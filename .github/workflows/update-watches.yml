@@ -7,6 +7,10 @@ on:
     - cron: "0 6 1,15 * *"
   workflow_dispatch:
 
+concurrency:
+  group: update-watches-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -60,7 +64,6 @@ jobs:
           print(f"OK: zwalidowano {len(data)} modeli.")
           EOF
 
-
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
@@ -68,4 +71,5 @@ jobs:
           git add meta.json watches.json
           git diff --cached --quiet && echo "Brak zmian do commitowania." && exit 0
           git commit -m "chore(data): bi-weekly watches database check $(date -u +%F)"
+          git pull --rebase origin main
           git push
