@@ -1,0 +1,261 @@
+const BUDGET_RANGES = [
+  { id: 'any', label: 'Dowolny budżet', min: 0, max: Infinity },
+  { id: '0-1000', label: 'do 1 000 zł', min: 0, max: 1000 },
+  { id: '1000-3000', label: '1 000 – 3 000 zł', min: 1000, max: 3000 },
+  { id: '3000-5000', label: '3 000 – 5 000 zł', min: 3000, max: 5000 },
+  { id: '5000-7500', label: '5 000 – 7 500 zł', min: 5000, max: 7500 },
+  { id: '7500-10000', label: '7 500 – 10 000 zł', min: 7500, max: 10000 },
+  { id: '10000-20000', label: '10 000 – 20 000 zł', min: 10000, max: 20000 },
+  { id: '20000-50000', label: '20 000 – 50 000 zł', min: 20000, max: 50000 },
+  { id: '50000+', label: '50 000 zł+', min: 50000, max: Infinity }
+];
+
+const MOVEMENT_LABELS = {
+  kwarc: 'Kwarc',
+  kwarc_solarny: 'Kwarc solarny',
+  mechaniczny: 'Mechaniczny',
+  automatyczny: 'Automatyczny'
+};
+
+const CATEGORY_LABELS = {
+  gada: 'GADA / uniwersalny',
+  garniturowy: 'Garniturowy',
+  sportowy: 'Sportowy'
+};
+
+let WATCHES = [];
+
+const el = (id) => document.getElementById(id);
+
+function formatPrice(val) {
+  return new Intl.NumberFormat('pl-PL').format(val) + ' zł';
+}
+
+function getSelectedBudget() {
+  return BUDGET_RANGES.find((b) => b.id === el('budget').value) || BUDGET_RANGES[0];
+}
+
+function buildOfferLinks(w, conditionFilter) {
+  const q = encodeURIComponent(`${w.brand} ${w.model}`);
+  const isUsed = conditionFilter === 'uzywany' || w.isVintage;
+  if (isUsed) {
+    return [
+      { label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}` },
+      { label: 'eBay', url: `https://www.ebay.com/sch/i.html?_nkw=${q}` },
+      { label: 'OLX', url: `https://www.olx.pl/oferty/q-${encodeURIComponent(w.brand + ' ' + w.model)}/` }
+    ];
+  }
+  return [
+    { label: 'Ceneo', url: `https://www.ceneo.pl/;szukaj-${q}` },
+    { label: 'Allegro', url: `https://allegro.pl/listing?string=${q}` },
+    { label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}` }
+  ];
+}
+
+function populateBudgets() {
+  el('budget').innerHTML = BUDGET_RANGES
+    .map((b) => `<option value="${b.id}">${b.label}</option>`)
+    .join('');
+}
+
+function updateBrandDropdown() {
+  const budget = getSelectedBudget();
+  const cond = el('condition').value;
+  const microOnly = el('microOnly').checked;
+  const prevBrand = el('brand').value;
+
+  const eligible = WATCHES.filter((w) => {
+    if (w.pricePln < budget.min || w.pricePln > budget.max) return false;
+    if (cond === 'nowy' && w.isVintage) return false;
+    if (cond !== 'any' && !w.condition.includes(cond)) return false;
+    if (microOnly && !w.isMicrobrand) return false;
+    return true;
+  });
+
+  const counts = {};
+  eligible.forEach((w) => {
+    counts[w.brand] = (counts[w.brand] || 0) + 1;
+  });
+
+  const brands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pl'));
+  el('brand').innerHTML =
+    `<option value="any">Dowolna (${brands.length} marek)</option>` +
+    brands.map((b) => `<option value="${b}">${b} (${counts[b]})</option>`).join('');
+
+  el('brand').value = counts[prevBrand] ? prevBrand : 'any';
+  el('brandHint').textContent = `Dostępne marki w tym budżecie: ${brands.length}`;
+}
+
+function renderResults() {
+  const budget = getSelectedBudget();
+  const cond = el('condition').value;
+  const brand = el('brand').value;
+  const purpose = el('purpose').value;
+  const movement = el('movement').value;
+  const size = el('size').value;
+  const color = el('color').value;
+  const strap = el('strap').value;
+  const cuff = el('cuff').value;
+  const microOnly = el('microOnly').checked;
+
+  const filtered = WATCHES.filter((w) => {
+    if (w.pricePln < budget.min || w.pricePln > budget.max) return false;
+    if (cond === 'nowy' && w.isVintage) return false;
+    if (cond !== 'any' && !w.condition.includes(cond)) return false;
+    if (brand !== 'any' && w.brand !== brand) return false;
+    if (purpose === 'any' && w.category === 'garniturowy') return false;
+    if (purpose !== 'any' && w.category !== purpose) return false;
+    if (movement !== 'any' && w.movement !== movement) return false;
+    if (size === 'lt36' && w.diameterMm >= 36) return false;
+    if (size === '36-40' && (w.diameterMm < 36 || w.diameterMm > 40)) return false;
+    if (size === 'gt40' && w.diameterMm <= 40) return false;
+    if (color !== 'any' && w.color !== color) return false;
+    if (strap !== 'any' && w.strap !== strap) return false;
+    if (cuff === 'tak' && w.thicknessMm > 11) return false;
+    if (microOnly && !w.isMicrobrand) return false;
+    return true;
+  });
+
+  el('resultsCount').textContent = `Znaleziono modeli: ${filtered.length}`;
+  if (!filtered.length) {
+    el('results').innerHTML =
+      `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
+        Brak modeli spełniających wybrane kryteria. Poluzuj któryś z filtrów.
+      </div>`;
+    return;
+  }
+
+  el('results').innerHTML = filtered
+    .map((w) => {
+      const links = buildOfferLinks(w, cond)
+        .map(
+          (l) =>
+            `<a href="${l.url}" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-indigo-600 transition">${l.label} ↗</a>`
+        )
+        .join('');
+
+      return `
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
+                <h3 class="text-base font-bold leading-snug">${w.model}</h3>
+              </div>
+              <span class="text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPrice(w.pricePln)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
+              <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
+              ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
+              ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-400 mt-3">${w.desc || ''}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex flex-col gap-2">
+            <div class="flex flex-wrap gap-1.5">${links}</div>
+            <button onclick="openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 text-left font-medium">
+              Podobne do tego modelu →
+            </button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function similarityScore(a, b) {
+  let score = 0;
+  if (a.category === b.category) score += 30;
+  if (a.movement === b.movement) score += 20;
+  if (a.strap === b.strap) score += 10;
+  if (a.color === b.color) score += 10;
+  if (Math.abs(a.diameterMm - b.diameterMm) <= 2) score += 15;
+  const priceRatio = Math.min(a.pricePln, b.pricePln) / Math.max(a.pricePln, b.pricePln);
+  score += Math.round(priceRatio * 15);
+  return score;
+}
+
+window.openSimilar = function (id) {
+  const base = WATCHES.find((w) => w.id === id);
+  if (!base) return;
+  el('baseWatchTitle').textContent = `${base.brand} ${base.model}`;
+  el('baseWatchMeta').textContent = `${formatPrice(base.pricePln)} • ${CATEGORY_LABELS[base.category]} • ${MOVEMENT_LABELS[base.movement]} • ${base.diameterMm} mm`;
+
+  const ranked = WATCHES.filter((w) => w.id !== base.id)
+    .map((w) => ({ watch: w, score: similarityScore(base, w) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+
+  el('similarList').innerHTML = ranked
+    .map(
+      ({ watch: w, score }) => `
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-indigo-400 font-semibold">${w.brand}</span>
+            <span class="text-xs font-bold text-emerald-400">${score}% podobieństwa</span>
+          </div>
+          <p class="text-sm font-bold">${w.model}</p>
+          <p class="text-xs text-slate-400 mt-1">${formatPrice(w.pricePln)} • ${w.diameterMm} mm • ${MOVEMENT_LABELS[w.movement]}</p>
+        </div>
+        <button onclick="openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 text-left">
+          Wybierz jako bazę →
+        </button>
+      </div>`
+    )
+    .join('');
+
+  el('similarModal').classList.remove('hidden');
+};
+
+async function init() {
+  populateBudgets();
+  try {
+    const res = await fetch('./watches.json');
+    WATCHES = await res.json();
+    const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
+    el('dbStats').textContent = `Baza: ${WATCHES.length} modeli / ${brandCount} marek`;
+  } catch (err) {
+    el('dbStats').textContent = 'Błąd ładowania watches.json (uruchom przez serwer / GitHub Pages)';
+    console.error(err);
+  }
+
+  updateBrandDropdown();
+  renderResults();
+
+  ['budget', 'condition', 'microOnly'].forEach((id) =>
+    el(id).addEventListener('change', () => {
+      updateBrandDropdown();
+      renderResults();
+    })
+  );
+
+  ['brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff'].forEach((id) =>
+    el(id).addEventListener('change', renderResults)
+  );
+
+  el('resetBtn').addEventListener('click', () => {
+    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff'].forEach((id) => {
+      el(id).value = 'any';
+    });
+    el('microOnly').checked = false;
+    updateBrandDropdown();
+    renderResults();
+  });
+
+  el('closeModal').addEventListener('click', () => el('similarModal').classList.add('hidden'));
+  el('similarModal').addEventListener('click', (e) => {
+    if (e.target === el('similarModal')) el('similarModal').classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') el('similarModal').classList.add('hidden');
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
