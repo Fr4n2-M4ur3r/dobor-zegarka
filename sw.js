@@ -1,4 +1,4 @@
-const CACHE_NAME = 'watch-finder-v2';
+const CACHE_NAME = 'watch-finder-v3';
 const ASSETS = [
   './',
   './index.html',
