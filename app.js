@@ -237,3 +237,28 @@ async function init() {
 
   ['brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
     el(id)?.addEventListener('change', renderResults)
+  );
+
+  el('resetBtn').addEventListener('click', () => {
+    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
+      if (el(id)) el(id).value = 'any';
+    });
+    el('microOnly').checked = false;
+    updateBrandDropdown();
+    renderResults();
+  });
+
+  el('closeModal').addEventListener('click', () => el('similarModal').classList.add('hidden'));
+  el('similarModal').addEventListener('click', (e) => {
+    if (e.target === el('similarModal')) el('similarModal').classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') el('similarModal').classList.add('hidden');
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
