@@ -1,4 +1,4 @@
-const CACHE_NAME = 'watch-finder-v4';
+const CACHE_NAME = 'watch-finder-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -38,25 +38,25 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network First dla HTML, JS i JSON — zero rozjazdu wersji między index.html, app.js i bazą
+  // Network First z poprawnym zapisem do cache (bez waitUntil wewnątrz promise chain)
   event.respondWith(
-    fetch(request)
-      .then((response) => {
+    (async () => {
+      try {
+        const response = await fetch(request);
         if (response && response.ok) {
           const copy = response.clone();
-          event.waitUntil(
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
-          );
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, copy);
         }
         return response;
-      })
-      .catch(async () => {
+      } catch {
         const cached = await caches.match(request, { ignoreSearch: true });
         if (cached) return cached;
         if (request.mode === 'navigate') {
           return caches.match('./index.html', { ignoreSearch: true });
         }
         return new Response('Offline', { status: 503 });
-      })
+      }
+    })()
   );
 });
