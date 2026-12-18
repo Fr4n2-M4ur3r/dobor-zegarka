@@ -1,4 +1,4 @@
-const CACHE_NAME = 'watch-finder-v3';
+const CACHE_NAME = 'watch-finder-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -38,45 +38,25 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isHtmlNavigation =
-    request.mode === 'navigate' || url.pathname.endsWith('/index.html');
-  const isWatchesJson = url.pathname.endsWith('/watches.json');
-
-  // Network First dla HTML i bazy JSON — zawsze świeże dane, gdy jest sieć
-  if (isHtmlNavigation || isWatchesJson) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          if (cached) return cached;
-          if (isHtmlNavigation) return caches.match('./index.html');
-          return new Response('Offline', { status: 503 });
-        })
-    );
-    return;
-  }
-
-  // Stale-While-Revalidate dla reszty plików z repo
+  // Network First dla HTML, JS i JSON — zero rozjazdu wersji między index.html, app.js i bazą
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+          );
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        if (request.mode === 'navigate') {
+          return caches.match('./index.html', { ignoreSearch: true });
+        }
+        return new Response('Offline', { status: 503 });
+      })
   );
 });
