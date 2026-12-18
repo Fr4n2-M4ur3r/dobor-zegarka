@@ -96,6 +96,7 @@ function renderResults() {
   const color = el('color').value;
   const strap = el('strap').value;
   const cuff = el('cuff').value;
+  const wr = el('wr')?.value || 'any';
   const microOnly = el('microOnly').checked;
 
   const filtered = WATCHES.filter((w) => {
@@ -112,6 +113,7 @@ function renderResults() {
     if (color !== 'any' && w.color !== color) return false;
     if (strap !== 'any' && w.strap !== strap) return false;
     if (cuff === 'tak' && w.thicknessMm > 11) return false;
+    if (wr !== 'any' && (w.waterResistanceM ?? 0) < Number(wr)) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
   });
@@ -148,6 +150,7 @@ function renderResults() {
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
               <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
+              ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
               ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
               ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
             </div>
@@ -232,30 +235,5 @@ async function init() {
     })
   );
 
-  ['brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff'].forEach((id) =>
-    el(id).addEventListener('change', renderResults)
-  );
-
-  el('resetBtn').addEventListener('click', () => {
-    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff'].forEach((id) => {
-      el(id).value = 'any';
-    });
-    el('microOnly').checked = false;
-    updateBrandDropdown();
-    renderResults();
-  });
-
-  el('closeModal').addEventListener('click', () => el('similarModal').classList.add('hidden'));
-  el('similarModal').addEventListener('click', (e) => {
-    if (e.target === el('similarModal')) el('similarModal').classList.add('hidden');
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') el('similarModal').classList.add('hidden');
-  });
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
-}
-
-document.addEventListener('DOMContentLoaded', init);
+  ['brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
+    el(id)?.addEventListener('change', renderResults)
