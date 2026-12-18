@@ -22,6 +22,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Add or update waterResistanceM
+        run: python3 scripts/add_water_resistance.py watches.json
+
       - name: Validate and stamp watches.json
         run: |
           python3 - <<'EOF'
@@ -56,6 +59,7 @@ jobs:
           )
           print(f"OK: zwalidowano {len(data)} modeli.")
           EOF
+
 
       - name: Commit changes if any
         run: |
