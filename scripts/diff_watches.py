@@ -104,9 +104,17 @@ def main() -> int:
     parser.add_argument("--max-price-change-pct", type=float, default=50.0, help="Maks. zmiana pricePln w %")
     parser.add_argument("--allow-zero-price", action="store_true", help="Nie traktuj pricePln <= 0 jako anomalii")
     parser.add_argument("--no-fail-on-price-anomaly", action="store_true", help="Tylko raportuj anomalie cenowe")
+    parser.add_argument(
+        "--relax-guards",
+        action="store_true",
+        help="Luzuje limity (max-removed=999, brak błędu na anomaliach cenowych)",
+    )
     parser.add_argument("--summary-md", type=Path, help="Opcjonalny plik podsumowania Markdown")
     parser.add_argument("--json-out", type=Path, help="Opcjonalny raport JSON")
     args = parser.parse_args()
+
+    max_removed = 999 if args.relax_guards else args.max_removed
+    fail_on_price_anomaly = False if args.relax_guards else (not args.no_fail_on_price_anomaly)
 
     current_items = load_file_json(Path(args.file))
     current_map = index_by_id(current_items)
@@ -195,9 +203,9 @@ def main() -> int:
         args.summary_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     errors: list[str] = []
-    if len(removed) > args.max_removed:
-        errors.append(f"Usunięto {len(removed)} rekordów (limit: {args.max_removed}).")
-    if price_anomalies and not args.no_fail_on_price_anomaly:
+    if len(removed) > max_removed:
+        errors.append(f"Usunięto {len(removed)} rekordów (limit: {max_removed}).")
+    if price_anomalies and fail_on_price_anomaly:
         errors.append(f"Wykryto {len(price_anomalies)} anomalii cenowych w pricePln.")
 
     if errors:
