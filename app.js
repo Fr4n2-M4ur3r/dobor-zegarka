@@ -291,6 +291,17 @@ window.openSimilar = function (id) {
   el('similarModal').classList.remove('hidden');
 };
 
+function scrollToQuizResults() {
+  requestAnimationFrame(() => {
+    const target = el('resultsCount') || el('results');
+    if (target) {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  });
+}
+
 async function init() {
   populateBudgets();
   try {
@@ -305,8 +316,8 @@ async function init() {
 
   updateBrandDropdown();
   renderResults();
-  
-    if (typeof window.initWatchQuiz === 'function') {
+
+  if (typeof window.initWatchQuiz === 'function') {
     window.initWatchQuiz({
       watches: WATCHES,
       onApply: (answers, filtered, meta) => {
@@ -318,13 +329,9 @@ async function init() {
           el('results').innerHTML =
             `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
               Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
-              requestAnimationFrame(() => {
-  window.scrollTo({ top: 0, behavior: 'auto' });
-});
             </div>`;
-        const resultsSection = el('resultsCount') || el('results');
-        resultsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
+          scrollToQuizResults();
+          return;
         }
 
         el('results').innerHTML = filtered
@@ -357,6 +364,8 @@ async function init() {
             </article>
           `)
           .join('');
+
+        scrollToQuizResults();
       }
     });
   }
