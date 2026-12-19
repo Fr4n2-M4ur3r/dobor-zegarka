@@ -319,6 +319,8 @@ async function init() {
             `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
               Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
             </div>`;
+                    const resultsSection = el('resultsCount') || el('results');
+        resultsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
 
