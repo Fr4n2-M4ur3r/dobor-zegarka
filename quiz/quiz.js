@@ -7,11 +7,11 @@
       title: "Jaki masz budżet?",
       subtitle: "Wybierz orientacyjny przedział cenowy (w PLN).",
       options: [
-        { value: "up_to_2500", label: "Do 2 500 zł", test: (w) => toNum(w.pricePln) <= 2500 },
-        { value: "2500_6000", label: "2 500 – 6 000 zł", test: (w) => toNum(w.pricePln) > 2500 && toNum(w.pricePln) <= 6000 },
-        { value: "6000_15000", label: "6 000 – 15 000 zł", test: (w) => toNum(w.pricePln) > 6000 && toNum(w.pricePln) <= 15000 },
-        { value: "15000_40000", label: "15 000 – 40 000 zł", test: (w) => toNum(w.pricePln) > 15000 && toNum(w.pricePln) <= 40000 },
-        { value: "over_40000", label: "Powyżej 40 000 zł", test: (w) => toNum(w.pricePln) > 40000 },
+        { value: "up_to_2500", label: "Do 2 500 zł", test: (w) => getPrice(w) > 0 && getPrice(w) <= 2500 },
+        { value: "2500_6000", label: "2 500 – 6 000 zł", test: (w) => getPrice(w) > 2500 && getPrice(w) <= 6000 },
+        { value: "6000_15000", label: "6 000 – 15 000 zł", test: (w) => getPrice(w) > 6000 && getPrice(w) <= 15000 },
+        { value: "15000_40000", label: "15 000 – 40 000 zł", test: (w) => getPrice(w) > 15000 && getPrice(w) <= 40000 },
+        { value: "over_40000", label: "Powyżej 40 000 zł", test: (w) => getPrice(w) > 40000 },
         { value: "any", label: "Bez znaczenia", test: () => true },
       ],
     },
@@ -20,9 +20,9 @@
       title: "Do czego głównie szukasz zegarka?",
       subtitle: "Dopasujemy styl koperty i charakter tarczy.",
       options: [
-        { value: "gada", label: "Uniwersalny (na co dzień)", test: (w) => norm(w.category) === "gada" },
-        { value: "sportowy", label: "Sportowy / diver / chrono", test: (w) => norm(w.category) === "sportowy" },
-        { value: "garniturowy", label: "Elegancki / do koszuli", test: (w) => norm(w.category) === "garniturowy" },
+        { value: "gada", label: "Uniwersalny (na co dzień)", test: (w) => matchCategory(w, ["gada", "uniwersal", "codzien", "everyday", "field"]) },
+        { value: "sportowy", label: "Sportowy / diver / chrono", test: (w) => matchCategory(w, ["sport", "diver", "nurek", "chrono", "pilot"]) },
+        { value: "garniturowy", label: "Elegancki / do koszuli", test: (w) => matchCategory(w, ["garnitur", "dress", "elegan", "classic"]) },
         { value: "any", label: "Obojętnie, pokaż wszystko", test: () => true },
       ],
     },
@@ -31,9 +31,9 @@
       title: "Jaki mechanizm preferujesz?",
       subtitle: "Jeśli dopiero zaczynasz, automat lub kwarc to najwygodniejszy wybór.",
       options: [
-        { value: "automatyczny", label: "Automatyczny (nakręca się ruchem ręki)", test: (w) => norm(w.movement).includes("automat") },
-        { value: "mechaniczny", label: "Mechaniczny (nakręcany ręcznie)", test: (w) => norm(w.movement).includes("mechan") },
-        { value: "kwarc", label: "Kwarcowy (maksymalna bezobsługowość)", test: (w) => norm(w.movement).includes("kwarc") },
+        { value: "automatyczny", label: "Automatyczny (nakręca się ruchem ręki)", test: (w) => matchMovement(w, ["automat", "automatic"]) },
+        { value: "mechaniczny", label: "Mechaniczny (nakręcany ręcznie)", test: (w) => matchMovement(w, ["mechan", "manual", "hand-wound", "ręczny"]) },
+        { value: "kwarc", label: "Kwarcowy (maksymalna bezobsługowość)", test: (w) => matchMovement(w, ["kwarc", "quartz", "solar", "eco-drive", "radio"]) },
         { value: "any", label: "Nie mam preferencji", test: () => true },
       ],
     },
@@ -42,9 +42,9 @@
       title: "Jaki rozmiar koperty wolisz?",
       subtitle: "W razie wątpliwości 38–41 mm leży najlepiej na większości nadgarstków.",
       options: [
-        { value: "small", label: "Kompaktowy (do 38 mm)", test: (w) => toNum(w.diameterMm) > 0 && toNum(w.diameterMm) <= 38 },
-        { value: "medium", label: "Uniwersalny (38 – 41 mm)", test: (w) => toNum(w.diameterMm) >= 38 && toNum(w.diameterMm) <= 41 },
-        { value: "large", label: "Większy (powyżej 41 mm)", test: (w) => toNum(w.diameterMm) > 41 },
+        { value: "small", label: "Kompaktowy (do 38 mm)", test: (w) => { const d = getDiameter(w); return d > 0 && d <= 38; } },
+        { value: "medium", label: "Uniwersalny (38 – 41 mm)", test: (w) => { const d = getDiameter(w); return d >= 38 && d <= 41; } },
+        { value: "large", label: "Większy (powyżej 41 mm)", test: (w) => getDiameter(w) > 41 },
         { value: "any", label: "Dowolny rozmiar", test: () => true },
       ],
     },
@@ -53,31 +53,89 @@
       title: "Czy planujesz w nim pływać?",
       subtitle: "Wyższa wodoszczelność daje większy spokój na co dzień i na wyjazdach.",
       options: [
-        { value: "swim", label: "Tak (min. 100 m wodoszczelności)", test: (w) => toNum(w.waterResistanceM) >= 100 },
-        { value: "diver", label: "Tak, w tym nurkowanie (min. 200 m)", test: (w) => toNum(w.waterResistanceM) >= 200 },
-        { value: "casual", label: "Nie, wystarczy odporność na deszcz", test: (w) => toNum(w.waterResistanceM) >= 30 },
+        { value: "swim", label: "Tak (min. 100 m wodoszczelności)", test: (w) => getWR(w) >= 100 },
+        { value: "diver", label: "Tak, w tym nurkowanie (min. 200 m)", test: (w) => getWR(w) >= 200 },
+        { value: "casual", label: "Nie, wystarczy odporność na deszcz", test: (w) => getWR(w) >= 30 },
         { value: "any", label: "Nie ma znaczenia", test: () => true },
       ],
     },
   ];
 
   function toNum(v) {
-    const n = Number(v);
-    return Number.isFinite(n) ? n : 0;
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    const cleaned = String(v ?? "").replace(",", ".").match(/-?\d+(\.\d+)?/);
+    return cleaned ? Number(cleaned[0]) : 0;
   }
 
   function norm(v) {
-    return String(v || "").trim().toLowerCase();
+    return String(v ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .toLowerCase();
   }
 
-  function filterByAnswers(watches, answers) {
-    return watches.filter((watch) =>
-      QUIZ_STEPS.every((step) => {
-        const chosen = answers[step.key] || "any";
-        const option = step.options.find((o) => o.value === chosen);
-        return option ? option.test(watch) : true;
-      })
+  function getPrice(w) {
+    return toNum(w.pricePln ?? w.price_pln ?? w.price ?? w.cena);
+  }
+
+  function getDiameter(w) {
+    return toNum(w.diameterMm ?? w.diameter_mm ?? w.diameter ?? w.caseSizeMm);
+  }
+
+  function getWR(w) {
+    return toNum(w.waterResistanceM ?? w.water_resistance_m ?? w.waterResistance ?? w.wr);
+  }
+
+  function matchCategory(w, needles) {
+    const val = norm(w.category ?? w.style ?? w.type);
+    return needles.some((n) => val.includes(norm(n)));
+  }
+
+  function matchMovement(w, needles) {
+    const val = norm(w.movement ?? w.caliberType ?? w.mechanism);
+    return needles.some((n) => val.includes(norm(n)));
+  }
+
+  function getOption(step, answers) {
+    const chosen = answers[step.key] || "any";
+    return step.options.find((o) => o.value === chosen) || step.options[step.options.length - 1];
+  }
+
+  function filterOrRankWatches(watches, answers) {
+    const activeSteps = QUIZ_STEPS.filter((step) => (answers[step.key] || "any") !== "any");
+
+    const strict = watches.filter((watch) =>
+      activeSteps.every((step) => getOption(step, answers).test(watch))
     );
+
+    if (strict.length > 0) {
+      return { items: strict, fallback: false, matchedCriteria: activeSteps.length };
+    }
+
+    const scored = watches
+      .map((watch) => {
+        let score = 0;
+        for (const step of activeSteps) {
+          if (getOption(step, answers).test(watch)) score += 1;
+        }
+        return { watch, score };
+      })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || getPrice(a.watch) - getPrice(b.watch));
+
+    const bestScore = scored[0]?.score ?? 0;
+    const fallbackItems = scored.slice(0, 30).map((entry) => entry.watch);
+
+    console.info("[WatchQuiz] Brak ścisłego dopasowania, użyto rankingu.", {
+      total: watches.length,
+      activeCriteria: activeSteps.length,
+      bestScore,
+      returned: fallbackItems.length,
+      sampleKeys: watches[0] ? Object.keys(watches[0]) : [],
+    });
+
+    return { items: fallbackItems, fallback: true, matchedCriteria: bestScore };
   }
 
   let initialized = false;
@@ -167,13 +225,13 @@
           }
         }
 
-        const filtered = filterByAnswers(dataset, answers);
+        const result = filterOrRankWatches(dataset, answers);
         close(true);
 
         if (typeof onApply === "function") {
-          onApply(answers, filtered);
+          onApply(answers, result.items, result);
         } else {
-          window.dispatchEvent(new CustomEvent("watch-quiz:apply", { detail: { answers, filtered } }));
+          window.dispatchEvent(new CustomEvent("watch-quiz:apply", { detail: { answers, ...result } }));
         }
       };
     }
