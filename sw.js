@@ -1,4 +1,4 @@
-const CACHE_NAME = 'watch-finder-v5';
+const CACHE_NAME = 'watch-finder-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -38,7 +38,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network First z poprawnym zapisem do cache (bez waitUntil wewnątrz promise chain)
   event.respondWith(
     (async () => {
       try {
