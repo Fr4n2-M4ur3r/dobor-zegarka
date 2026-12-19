@@ -1,0 +1,34 @@
+name: Merge watches parts (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Merge parts
+        run: |
+          python3 scripts/merge_watches.py \
+            --base watches.json \
+            --parts data/part1.json data/part2.json data/part3.json data/part4.json data/part5.json \
+            --out watches.json \
+            --on-dup merge-conditions
+      - name: Commit merged watches.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watches.json
+          git diff --cached --quiet && echo "Brak zmian." && exit 0
+          git commit -m "feat(data): merge watches parts"
+          git pull --rebase origin main
+          git push
