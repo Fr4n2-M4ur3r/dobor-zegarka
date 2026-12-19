@@ -305,6 +305,55 @@ async function init() {
 
   updateBrandDropdown();
   renderResults();
+    if (typeof window.initWatchQuiz === 'function') {
+    window.initWatchQuiz({
+      watches: WATCHES,
+      onApply: (answers, filtered, meta) => {
+        el('resultsCount').textContent = meta?.fallback
+          ? `Najbliższe dopasowania (quiz): ${filtered.length}`
+          : `Znaleziono modeli (quiz): ${filtered.length}`;
+
+        if (!filtered.length) {
+          el('results').innerHTML =
+            `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
+              Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
+            </div>`;
+          return;
+        }
+
+        el('results').innerHTML = filtered
+          .map((w) => `
+            <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
+                    <h3 class="text-base font-bold leading-snug">${w.model}</h3>
+                  </div>
+                  <span class="text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPrice(w.pricePln)}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
+                  ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
+                  ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
+                  ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+                </div>
+                <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
+                <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+                  Podobne
+                </button>
+              </div>
+            </article>
+          `)
+          .join('');
+      }
+    });
+  }
 
   ['budget', 'condition', 'microOnly'].forEach((id) =>
     el(id).addEventListener('change', () => {
