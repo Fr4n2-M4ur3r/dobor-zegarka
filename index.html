@@ -153,6 +153,38 @@
       <div id="similarList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
   </div>
+    <!-- Modal szczegółów modelu -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <p id="detailBrand" class="text-xs uppercase tracking-wider text-indigo-400 font-semibold"></p>
+          <h2 id="detailModel" class="text-xl font-bold leading-snug"></h2>
+          <p id="detailPrice" class="text-base font-semibold text-emerald-400 mt-1"></p>
+        </div>
+        <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+      </div>
+
+      <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
+      <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
+
+      <a id="detailOfficialLink" href="#" target="_blank" rel="noopener"
+         class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition mb-5">
+        Strona producenta ↗
+      </a>
+
+      <div class="border-t border-slate-800 pt-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Oferty i porównywarki</p>
+        <div id="detailOfferLinks" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <div class="border-t border-slate-800 mt-5 pt-4 flex items-center justify-between">
+        <button id="detailSimilarBtn" class="text-sm text-indigo-400 hover:text-indigo-300 font-medium">
+          Podobne do tego modelu →
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>
