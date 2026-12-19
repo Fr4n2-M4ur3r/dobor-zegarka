@@ -144,6 +144,7 @@ function renderResults() {
     if (cond === 'nowy' && w.isVintage) return false;
     if (cond !== 'any' && !w.condition.includes(cond)) return false;
     if (brand !== 'any' && w.brand !== brand) return false;
+    if (purpose === 'any' && w.category === 'garniturowy') return false;
     if (purpose !== 'any' && w.category !== purpose) return false;
     if (movement !== 'any' && w.movement !== movement) return false;
     if (size === 'lt36' && w.diameterMm >= 36) return false;
