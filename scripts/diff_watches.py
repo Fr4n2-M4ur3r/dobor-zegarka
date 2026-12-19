@@ -99,24 +99,11 @@ def detect_price_anomalies(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Porównuje watches.json i wykrywa anomalie cenowe")
     parser.add_argument("--file", default="watches.json", help="Ścieżka do watches.json")
-    parser.add_argument("--base-ref", default="HEAD~1", help="Git ref do porównania (np. HEAD~1 lub origin/main)")
-    parser.add_argument("--max-removed", type=int, default=0, help="Maks. liczba usuniętych rekordów (0 = blokuj)")
-    parser.add_argument(
-        "--max-price-change-pct",
-        type=float,
-        default=50.0,
-        help="Maks. dopuszczalna zmiana pricePln w %% (domyślnie 50.0)",
-    )
-    parser.add_argument(
-        "--allow-zero-price",
-        action="store_true",
-        help="Nie traktuj pricePln <= 0 jako anomalii",
-    )
-    parser.add_argument(
-        "--no-fail-on-price-anomaly",
-        action="store_true",
-        help="Tylko raportuj anomalie cenowe bez przerywania workflow",
-    )
+    parser.add_argument("--base-ref", default="HEAD~1", help="Git ref do porównania")
+    parser.add_argument("--max-removed", type=int, default=0, help="Maks. liczba usuniętych rekordów")
+    parser.add_argument("--max-price-change-pct", type=float, default=50.0, help="Maks. zmiana pricePln w %")
+    parser.add_argument("--allow-zero-price", action="store_true", help="Nie traktuj pricePln <= 0 jako anomalii")
+    parser.add_argument("--no-fail-on-price-anomaly", action="store_true", help="Tylko raportuj anomalie cenowe")
     parser.add_argument("--summary-md", type=Path, help="Opcjonalny plik podsumowania Markdown")
     parser.add_argument("--json-out", type=Path, help="Opcjonalny raport JSON")
     args = parser.parse_args()
@@ -128,7 +115,7 @@ def main() -> int:
         old_items = load_git_json(args.base_ref, args.file)
         old_map = index_by_id(old_items)
     except RuntimeError as exc:
-        print(f"[INFO] Brak bazowego pliku w {args.base_ref} ({exc}). Traktuję wszystkie rekordy jako dodane.")
+        print(f"[INFO] Brak bazowego pliku w {args.base_ref} ({exc}).")
         old_map = {}
 
     old_ids = set(old_map)
@@ -179,4 +166,47 @@ def main() -> int:
     }
 
     print(
-        f"Base: {args.base_ref} | Przed: {len(old_map)} | Po: {
+        f"Base: {args.base_ref} | Przed: {len(old_map)} | Po: {len(current_map)} | "
+        f"+{len(added)} / -{len(removed)} / ~{len(changed)} | anomalie cenowe: {len(price_anomalies)}"
+    )
+
+    if args.json_out:
+        args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    md_lines = [
+        "### Watch Finder — diff `watches.json`",
+        "",
+        f"- **Baza:** `{args.base_ref}`",
+        f"- **Rekordy:** `{len(old_map)}` → `{len(current_map)}`",
+        f"- **Dodane (`added`):** `{len(added)}`",
+        f"- **Usunięte (`removed`):** `{len(removed)}`",
+        f"- **Zmienione (`changed`):** `{len(changed)}`",
+        f"- **Anomalie cenowe (próg ±{args.max_price_change_pct:g}%):** `{len(price_anomalies)}`",
+    ]
+    if removed:
+        md_lines += ["", "**Usunięte ID:**", ", ".join(f"`{x}`" for x in removed[:50])]
+    if price_anomalies:
+        md_lines += ["", "**Anomalie `pricePln`:**"]
+        for a in price_anomalies[:25]:
+            pct = f" (`{a['change_pct']:+.2f}%`)" if a["change_pct"] is not None else ""
+            md_lines.append(f"- `{a['id']}` (`{a['reason']}`): `{a['from']}` → `{a['to']}`{pct}")
+
+    if args.summary_md:
+        args.summary_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+    errors: list[str] = []
+    if len(removed) > args.max_removed:
+        errors.append(f"Usunięto {len(removed)} rekordów (limit: {args.max_removed}).")
+    if price_anomalies and not args.no_fail_on_price_anomaly:
+        errors.append(f"Wykryto {len(price_anomalies)} anomalii cenowych w pricePln.")
+
+    if errors:
+        for err in errors:
+            print(f"[BŁĄD] {err}", file=sys.stderr)
+        return 1
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
