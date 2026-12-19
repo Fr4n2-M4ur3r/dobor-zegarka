@@ -187,5 +187,20 @@
   </div>
 
   <script src="./app.js"></script>
+  <div id="quizModal" class="quiz-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="quizTitle">
+  <div class="quiz-card">
+    <button type="button" id="quizClose" class="quiz-close" aria-label="Zamknij quiz">&times;</button>
+    <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
+    <h2 id="quizTitle" class="quiz-title"></h2>
+    <p id="quizSubtitle" class="quiz-subtitle"></p>
+    <div id="quizOptions" class="quiz-options"></div>
+
+    <div class="quiz-footer">
+      <button type="button" id="quizBack" class="quiz-btn quiz-btn-secondary">Wstecz</button>
+      <button type="button" id="quizSkip" class="quiz-btn quiz-btn-link">Pomiń</button>
+      <button type="button" id="quizNext" class="quiz-btn quiz-btn-primary">Dalej</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
