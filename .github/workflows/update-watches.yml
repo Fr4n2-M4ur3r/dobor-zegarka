@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -63,6 +65,16 @@ jobs:
           )
           print(f"OK: zwalidowano {len(data)} modeli.")
           EOF
+
+      - name: Diff watches.json against previous commit
+        run: |
+          python3 scripts/diff_watches.py \
+            --file watches.json \
+            --base-ref "HEAD~1" \
+            --max-removed 0 \
+            --summary-md diff_summary.md \
+            --json-out diff_report.json
+          cat diff_summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit changes if any
         run: |
