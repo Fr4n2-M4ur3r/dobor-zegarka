@@ -144,7 +144,6 @@ function renderResults() {
     if (cond === 'nowy' && w.isVintage) return false;
     if (cond !== 'any' && !w.condition.includes(cond)) return false;
     if (brand !== 'any' && w.brand !== brand) return false;
-    if (purpose === 'any' && w.category === 'garniturowy') return false;
     if (purpose !== 'any' && w.category !== purpose) return false;
     if (movement !== 'any' && w.movement !== movement) return false;
     if (size === 'lt36' && w.diameterMm >= 36) return false;
@@ -305,6 +304,7 @@ async function init() {
 
   updateBrandDropdown();
   renderResults();
+  
     if (typeof window.initWatchQuiz === 'function') {
     window.initWatchQuiz({
       watches: WATCHES,
@@ -393,7 +393,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=8').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=15').catch(() => {});
   }
 }
 
