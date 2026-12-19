@@ -1,10 +1,12 @@
-const CACHE_NAME = 'watch-finder-v12';
+const CACHE_NAME = 'watch-finder-v13';
 const ASSETS = [
   './',
   './index.html',
   './app.js',
   './watches.json',
-  './manifest.json'
+  './manifest.json',
+  './quiz/quiz.css',
+  './quiz/quiz.js'
 ];
 
 self.addEventListener('install', (event) => {
