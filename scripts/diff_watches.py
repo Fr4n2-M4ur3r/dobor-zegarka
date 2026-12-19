@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -44,11 +45,78 @@ def index_by_id(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return out
 
 
+def parse_price(value: Any) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        num = float(value)
+        return num if math.isfinite(num) else None
+    return None
+
+
+def detect_price_anomalies(
+    wid: str,
+    before: dict[str, Any],
+    after: dict[str, Any],
+    max_change_pct: float,
+    allow_zero_price: bool,
+) -> list[dict[str, Any]]:
+    old_raw = before.get("pricePln")
+    new_raw = after.get("pricePln")
+    old_price = parse_price(old_raw)
+    new_price = parse_price(new_raw)
+
+    anomalies: list[dict[str, Any]] = []
+
+    if new_price is None or (new_price <= 0 and not allow_zero_price):
+        anomalies.append(
+            {
+                "id": wid,
+                "reason": "zero_or_invalid_price",
+                "from": old_raw,
+                "to": new_raw,
+                "change_pct": None,
+            }
+        )
+        return anomalies
+
+    if old_price is not None and old_price > 0 and new_price > 0 and old_price != new_price:
+        change_pct = ((new_price - old_price) / old_price) * 100.0
+        if abs(change_pct) > max_change_pct:
+            anomalies.append(
+                {
+                    "id": wid,
+                    "reason": "price_spike" if change_pct > 0 else "price_drop",
+                    "from": old_price,
+                    "to": new_price,
+                    "change_pct": round(change_pct, 2),
+                }
+            )
+
+    return anomalies
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Porównuje watches.json względem poprzedniego stanu")
+    parser = argparse.ArgumentParser(description="Porównuje watches.json i wykrywa anomalie cenowe")
     parser.add_argument("--file", default="watches.json", help="Ścieżka do watches.json")
     parser.add_argument("--base-ref", default="HEAD~1", help="Git ref do porównania (np. HEAD~1 lub origin/main)")
     parser.add_argument("--max-removed", type=int, default=0, help="Maks. liczba usuniętych rekordów (0 = blokuj)")
+    parser.add_argument(
+        "--max-price-change-pct",
+        type=float,
+        default=50.0,
+        help="Maks. dopuszczalna zmiana pricePln w %% (domyślnie 50.0)",
+    )
+    parser.add_argument(
+        "--allow-zero-price",
+        action="store_true",
+        help="Nie traktuj pricePln <= 0 jako anomalii",
+    )
+    parser.add_argument(
+        "--no-fail-on-price-anomaly",
+        action="store_true",
+        help="Tylko raportuj anomalie cenowe bez przerywania workflow",
+    )
     parser.add_argument("--summary-md", type=Path, help="Opcjonalny plik podsumowania Markdown")
     parser.add_argument("--json-out", type=Path, help="Opcjonalny raport JSON")
     args = parser.parse_args()
@@ -70,9 +138,22 @@ def main() -> int:
     removed = sorted(old_ids - new_ids)
 
     changed: list[dict[str, Any]] = []
+    price_anomalies: list[dict[str, Any]] = []
+
     for wid in sorted(old_ids & new_ids):
         before = old_map[wid]
         after = current_map[wid]
+
+        price_anomalies.extend(
+            detect_price_anomalies(
+                wid=wid,
+                before=before,
+                after=after,
+                max_change_pct=args.max_price_change_pct,
+                allow_zero_price=args.allow_zero_price,
+            )
+        )
+
         if before != after:
             keys = sorted(set(before) | set(after))
             diffs = {
@@ -89,56 +170,13 @@ def main() -> int:
         "added_count": len(added),
         "removed_count": len(removed),
         "changed_count": len(changed),
+        "price_anomaly_count": len(price_anomalies),
+        "max_price_change_pct": args.max_price_change_pct,
         "added": added,
         "removed": removed,
         "changed": changed,
+        "price_anomalies": price_anomalies,
     }
 
     print(
-        f"Base: {args.base_ref} | Przed: {len(old_map)} | Po: {len(current_map)} | "
-        f"+{len(added)} / -{len(removed)} / ~{len(changed)}"
-    )
-    if added:
-        print("Dodane:", ", ".join(added[:25]), "..." if len(added) > 25 else "")
-    if removed:
-        print("Usunięte:", ", ".join(removed[:25]), "..." if len(removed) > 25 else "")
-    if changed:
-        for entry in changed[:20]:
-            fields = ", ".join(
-                f"{k}: {v['from']} -> {v['to']}" for k, v in entry["diffs"].items()
-            )
-            print(f"  ~ {entry['id']}: {fields}")
-
-    if args.json_out:
-        args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    md_lines = [
-        "### Watch Finder — diff `watches.json`",
-        "",
-        f"- **Baza:** `{args.base_ref}`",
-        f"- **Rekordy:** `{len(old_map)}` → `{len(current_map)}`",
-        f"- **Dodane (`added`):** `{len(added)}`",
-        f"- **Usunięte (`removed`):** `{len(removed)}`",
-        f"- **Zmienione (`changed`):** `{len(changed)}`",
-    ]
-    if removed:
-        md_lines += ["", "**Usunięte ID:**", ", ".join(f"`{x}`" for x in removed[:50])]
-    if changed:
-        md_lines += ["", "**Przykładowe zmiany:**"]
-        for entry in changed[:15]:
-            summary = "; ".join(f"`{k}`: `{v['from']}` → `{v['to']}`" for k, v in entry["diffs"].items())
-            md_lines.append(f"- `{entry['id']}`: {summary}")
-
-    md_text = "\n".join(md_lines) + "\n"
-    if args.summary_md:
-        args.summary_md.write_text(md_text, encoding="utf-8")
-
-    if len(removed) > args.max_removed:
-        print(f"[BŁĄD] Usunięto {len(removed)} rekordów (limit: {args.max_removed}).", file=sys.stderr)
-        return 1
-
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+        f"Base: {args.base_ref} | Przed: {len(old_map)} | Po: {
