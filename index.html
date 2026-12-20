@@ -129,8 +129,19 @@
         </div>
       </div>
 
-      <div class="mt-4 flex justify-end">
-        <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition">
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
+          <select id="sortBy" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-100">
+            <option value="default">Domyślne</option>
+            <option value="price-asc">Cena: rosnąco</option>
+            <option value="price-desc">Cena: malejąco</option>
+            <option value="name-asc">Nazwa: A–Z</option>
+            <option value="name-desc">Nazwa: Z–A</option>
+          </select>
+        </div>
+
+        <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
           Wyczyść filtry
         </button>
       </div>
@@ -154,7 +165,8 @@
       <div id="similarList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
   </div>
-    <!-- Modal szczegółów modelu -->
+
+  <!-- Modal szczegółów modelu -->
   <div id="detailModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6">
       <div class="flex items-start justify-between gap-4 mb-4">
@@ -187,22 +199,22 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <!-- Modal quizu -->
   <div id="quizModal" class="quiz-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="quizTitle">
-  <div class="quiz-card">
-    <button type="button" id="quizClose" class="quiz-close" aria-label="Zamknij quiz">&times;</button>
-    <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
-    <h2 id="quizTitle" class="quiz-title"></h2>
-    <p id="quizSubtitle" class="quiz-subtitle"></p>
-    <div id="quizOptions" class="quiz-options"></div>
-    <script src="quiz/quiz.js" defer></script>
+    <div class="quiz-card">
+      <button type="button" id="quizClose" class="quiz-close" aria-label="Zamknij quiz">&times;</button>
+      <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
+      <h2 id="quizTitle" class="quiz-title"></h2>
+      <p id="quizSubtitle" class="quiz-subtitle"></p>
+      <div id="quizOptions" class="quiz-options"></div>
 
-    <div class="quiz-footer">
-      <button type="button" id="quizBack" class="quiz-btn quiz-btn-secondary">Wstecz</button>
-      <button type="button" id="quizSkip" class="quiz-btn quiz-btn-link">Pomiń</button>
-      <button type="button" id="quizNext" class="quiz-btn quiz-btn-primary">Dalej</button>
+      <div class="quiz-footer">
+        <button type="button" id="quizBack" class="quiz-btn quiz-btn-secondary">Wstecz</button>
+        <button type="button" id="quizSkip" class="quiz-btn quiz-btn-link">Pomiń</button>
+        <button type="button" id="quizNext" class="quiz-btn quiz-btn-primary">Dalej</button>
+      </div>
     </div>
   </div>
-</div>
-</body>
-</html>
+
+  <script src="./quiz/quiz.js"></script>
+  <script src="./app.
