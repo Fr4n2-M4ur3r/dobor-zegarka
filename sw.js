@@ -11,10 +11,16 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of ASSETS) {
+        try {
+          await cache.add(asset);
+        } catch {
+          // pomiń pojedynczy brakujący zasób zamiast blokować instalację
+        }
+      }
+      await self.skipWaiting();
+    })
   );
 });
 
