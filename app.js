@@ -51,6 +51,8 @@ const BRAND_URLS = {
 };
 
 let WATCHES = [];
+let lastQuizResults = null;
+let lastQuizMeta = null;
 
 const el = (id) => document.getElementById(id);
 
@@ -134,7 +136,63 @@ function updateBrandDropdown() {
   el('brandHint').textContent = `Dostępne marki w tym budżecie: ${brands.length}`;
 }
 
+function sortWatches(list, mode = el('sortBy')?.value || 'default') {
+  const copy = [...list];
+  switch (mode) {
+    case 'price-asc':
+      return copy.sort((a, b) => (a.pricePln ?? 0) - (b.pricePln ?? 0));
+    case 'price-desc':
+      return copy.sort((a, b) => (b.pricePln ?? 0) - (a.pricePln ?? 0));
+    case 'name-asc':
+      return copy.sort((a, b) =>
+        `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`, 'pl', { sensitivity: 'base' })
+      );
+    case 'name-desc':
+      return copy.sort((a, b) =>
+        `${b.brand} ${b.model}`.localeCompare(`${a.brand} ${a.model}`, 'pl', { sensitivity: 'base' })
+      );
+    default:
+      return copy;
+  }
+}
+
+function renderWatchCards(list) {
+  return list
+    .map((w) => `
+      <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
+              <h3 class="text-base font-bold leading-snug">${w.model}</h3>
+            </div>
+            <span class="text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPrice(w.pricePln)}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
+            <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
+            ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
+            ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
+            ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+          </div>
+          <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
+        </div>
+        <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
+          <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+            Podobne
+          </button>
+        </div>
+      </article>
+    `)
+    .join('');
+}
+
 function renderResults() {
+  lastQuizResults = null;
+  lastQuizMeta = null;
+
   const budget = getSelectedBudget();
   const cond = el('condition').value;
   const brand = el('brand').value;
@@ -166,8 +224,10 @@ function renderResults() {
     return true;
   });
 
-  el('resultsCount').textContent = `Znaleziono modeli: ${filtered.length}`;
-  if (!filtered.length) {
+  const sorted = sortWatches(filtered);
+
+  el('resultsCount').textContent = `Znaleziono modeli: ${sorted.length}`;
+  if (!sorted.length) {
     el('results').innerHTML =
       `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
         Brak modeli spełniających wybrane kryteria. Poluzuj któryś z filtrów.
@@ -175,38 +235,25 @@ function renderResults() {
     return;
   }
 
-  el('results').innerHTML = filtered
-    .map((w) => {
-      return `
-        <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
-                <h3 class="text-base font-bold leading-snug">${w.model}</h3>
-              </div>
-              <span class="text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPrice(w.pricePln)}</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
-              <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
-              ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
-              ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
-              ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
-            </div>
-            <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
-            <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
-              Podobne
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+  el('results').innerHTML = renderWatchCards(sorted);
+}
+
+function renderQuizResults(filtered, meta) {
+  const sorted = sortWatches(filtered);
+
+  el('resultsCount').textContent = meta?.fallback
+    ? `Najbliższe dopasowania (quiz): ${sorted.length}`
+    : `Znaleziono modeli (quiz): ${sorted.length}`;
+
+  if (!sorted.length) {
+    el('results').innerHTML =
+      `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
+        Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
+      </div>`;
+    return;
+  }
+
+  el('results').innerHTML = renderWatchCards(sorted);
 }
 
 window.openDetails = function (id) {
@@ -335,50 +382,9 @@ async function init() {
     window.initWatchQuiz({
       watches: WATCHES,
       onApply: (answers, filtered, meta) => {
-        el('resultsCount').textContent = meta?.fallback
-          ? `Najbliższe dopasowania (quiz): ${filtered.length}`
-          : `Znaleziono modeli (quiz): ${filtered.length}`;
-
-        if (!filtered.length) {
-          el('results').innerHTML =
-            `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
-              Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
-            </div>`;
-          scrollToQuizResults();
-          return;
-        }
-
-        el('results').innerHTML = filtered
-          .map((w) => `
-            <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
-                    <h3 class="text-base font-bold leading-snug">${w.model}</h3>
-                  </div>
-                  <span class="text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPrice(w.pricePln)}</span>
-                </div>
-                <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
-                  <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
-                  ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
-                  ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
-                  ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
-                </div>
-                <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
-              </div>
-              <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-                <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
-                <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
-                  Podobne
-                </button>
-              </div>
-            </article>
-          `)
-          .join('');
-
+        lastQuizResults = filtered;
+        lastQuizMeta = meta;
+        renderQuizResults(filtered, meta);
         scrollToQuizResults();
       }
     });
@@ -395,10 +401,19 @@ async function init() {
     el(id)?.addEventListener('change', renderResults)
   );
 
+  el('sortBy')?.addEventListener('change', () => {
+    if (Array.isArray(lastQuizResults)) {
+      renderQuizResults(lastQuizResults, lastQuizMeta);
+    } else {
+      renderResults();
+    }
+  });
+
   el('resetBtn').addEventListener('click', () => {
     ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
       if (el(id)) el(id).value = 'any';
     });
+    if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
     renderResults();
@@ -422,8 +437,8 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=15').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=16').catch(() => {});
   }
 }
 
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded
