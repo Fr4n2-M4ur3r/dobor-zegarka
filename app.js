@@ -80,15 +80,23 @@ function buildOfferLinks(w, conditionFilter) {
     { label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` },
     { label: 'Zegarownia', url: `https://zegarownia.pl/catalogsearch/result/?q=${q}` },
     { label: 'W.KRUK', url: `https://wkruk.pl/search?q=${q}` },
-    { label: 'Apart', url: `https://www.apart.pl/zegarki/szukaj?q=${q}` },
-    { label: 'Zatoka Zegarków', url: `https://zatokazegarkow.pl/pl/search?q=${q}` }
+    { label: 'Apart', url: `https://www.apart.pl/zegarki/szukaj?q=${q}` }
   ];
 }
 
 function getOfficialUrl(w) {
   if (w.officialUrl) return w.officialUrl;
-  if (BRAND_URLS[w.brand]) return BRAND_URLS[w.brand];
-  const q = encodeURIComponent(`${w.brand} ${w.model} official`);
+  const brandUrl = BRAND_URLS[w.brand];
+  if (brandUrl) {
+    try {
+      const host = new URL(brandUrl).hostname.replace(/^www\./, '');
+      const q = encodeURIComponent(`site:${host} ${w.model}`);
+      return `https://www.google.com/search?q=${q}`;
+    } catch {
+      return brandUrl;
+    }
+  }
+  const q = encodeURIComponent(`${w.brand} ${w.model} official watch`);
   return `https://www.google.com/search?q=${q}`;
 }
 
@@ -272,7 +280,8 @@ window.openSimilar = function (id) {
   el('similarList').innerHTML = ranked
     .map(
       ({ watch: w, score }) => `
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
+      <div onclick="el('similarModal').classList.add('hidden'); openDetails('${w.id}');"
+           class="cursor-pointer bg-slate-950 border border-slate-800 hover:border-indigo-500/70 rounded-xl p-3 flex flex-col justify-between gap-2 transition">
         <div>
           <div class="flex items-center justify-between">
             <span class="text-xs text-indigo-400 font-semibold">${w.brand}</span>
@@ -281,9 +290,14 @@ window.openSimilar = function (id) {
           <p class="text-sm font-bold">${w.model}</p>
           <p class="text-xs text-slate-400 mt-1">${formatPrice(w.pricePln)} • ${w.diameterMm} mm • ${MOVEMENT_LABELS[w.movement]}</p>
         </div>
-        <button onclick="openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 text-left">
-          Wybierz jako bazę →
-        </button>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span class="text-xs text-emerald-400 font-medium">Otwórz model →</span>
+          <button type="button"
+                  onclick="event.stopPropagation(); openSimilar('${w.id}');"
+                  class="text-xs text-indigo-400 hover:text-indigo-300 text-left">
+            Ustaw jako bazę
+          </button>
+        </div>
       </div>`
     )
     .join('');
