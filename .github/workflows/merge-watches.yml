@@ -20,11 +20,13 @@ jobs:
         run: |
           python3 scripts/merge_watches.py \
             --base watches.json \
-            --parts data/part1.json data/part2.json data/part3.json data/part4.json data/part5.json \
+            --parts data/part*.json \
             --out watches.json \
             --on-dup merge-conditions
       - name: Normalize brand names
         run: python3 scripts/normalize_brands.py --file watches.json
+      - name: Normalize prices
+        run: python3 scripts/normalize_prices.py --file watches.json --step 50
       - name: Commit merged watches.json
         run: |
           git config user.name "github-actions[bot]"
