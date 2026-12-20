@@ -365,8 +365,8 @@ function scrollToQuizResults() {
 
 async function init() {
   populateBudgets();
-    try {
-    const res = await fetch('./watches.json');
+      try {
+    const res = await fetch('./watches.json', { cache: 'no-store' });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status} (${res.url})`);
     }
