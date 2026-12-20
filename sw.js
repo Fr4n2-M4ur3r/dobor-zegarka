@@ -6,7 +6,9 @@ const ASSETS = [
   './watches.json',
   './manifest.json',
   './quiz/quiz.css',
-  './quiz/quiz.js'
+  './quiz/quiz.js',
+  './data/brands.json'
+
 ];
 
 self.addEventListener('install', (event) => {
