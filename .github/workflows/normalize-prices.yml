@@ -1,0 +1,47 @@
+name: Normalize watch prices
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Zaokrąglenie PLN (np. 50 lub 100)"
+        required: true
+        default: "50"
+      dry_run:
+        description: "Tylko podgląd bez zapisu?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run normalize_prices.py
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/normalize_prices.py --step "${{ inputs.step }}" --dry-run
+          else
+            python scripts/normalize_prices.py --step "${{ inputs.step }}"
+          fi
+
+      - name: Commit changes
+        if: inputs.dry_run == false
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add watches.json
+            git commit -m "Normalize prices in watches.json"
+            git push
+          else
+            echo "Brak zmian do zapisania."
+          fi
