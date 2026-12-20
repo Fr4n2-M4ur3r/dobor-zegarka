@@ -365,13 +365,16 @@ function scrollToQuizResults() {
 
 async function init() {
   populateBudgets();
-  try {
+    try {
     const res = await fetch('./watches.json');
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} (${res.url})`);
+    }
     WATCHES = await res.json();
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
     el('dbStats').textContent = `Baza: ${WATCHES.length} modeli / ${brandCount} marek`;
   } catch (err) {
-    el('dbStats').textContent = 'Błąd ładowania watches.json (uruchom przez serwer / GitHub Pages)';
+    el('dbStats').textContent = `Błąd: ${err.message}`;
     console.error(err);
   }
 
