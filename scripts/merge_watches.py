@@ -47,7 +47,7 @@ def merge_conditions(a: Any, b: Any) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Walidacja duplikatów i scalanie watches.json")
     parser.add_argument("--base", type=Path, default=Path("watches.json"))
-    parser.add_argument("--parts", type=Path, nargs="*", default=[Path(f"data/part{i}.json") for i in range(1, 6)])
+    parser.add_argument("--parts", type=Path, nargs="*", default=[Path(f"data/part{i}.json") for i in range(1, 11)])
     parser.add_argument("--out", type=Path, default=Path("watches.json"))
     parser.add_argument(
         "--on-dup",
