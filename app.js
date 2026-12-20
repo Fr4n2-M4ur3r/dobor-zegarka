@@ -436,8 +436,8 @@ async function init() {
     }
   });
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=16').catch(() => {});
+    if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js?v=20').catch(() => {});
   }
 }
 
