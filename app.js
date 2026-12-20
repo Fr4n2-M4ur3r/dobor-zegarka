@@ -441,4 +441,4 @@ async function init() {
   }
 }
 
-document.addEventListener('DOMContentLoaded
+document.addEventListener('DOMContentLoaded', init);
