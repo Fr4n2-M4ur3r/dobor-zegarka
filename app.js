@@ -66,9 +66,24 @@ const BRAND_URLS = {
   'Zeppelin': 'https://www.pointtec.de/zeppelin/'
 };
 
+const L2L_OFFSETS = {
+  garniturowy: 5.5,
+  gada: 7.0,
+  codzienny: 7.2,
+  field: 7.5,
+  pilot: 8.0,
+  chronograf: 8.2,
+  gmt: 8.0,
+  diver: 8.5,
+  sportowy: 8.5,
+  sport: 8.5
+};
+
 const PAGE_SIZE = 48;
 
 let WATCHES = [];
+let L2L_ESTIMATED_MAP = {};
+let MEDIA_OVERRIDES = {};
 let lastQuizResults = null;
 let lastQuizMeta = null;
 let currentSortedList = [];
@@ -78,6 +93,10 @@ const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
 const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
 
 const el = (id) => document.getElementById(id);
+
+function isFiniteNumber(val) {
+  return typeof val === 'number' && Number.isFinite(val);
+}
 
 function applyTheme(theme) {
   const isLight = theme === 'light';
@@ -166,11 +185,64 @@ function updateSavedQuizUI() {
 
 function getWatchPrice(w) {
   const val = w.pricePln ?? w.price;
-  return typeof val === 'number' && Number.isFinite(val) ? val : 0;
+  return isFiniteNumber(val) ? val : 0;
 }
 
 function getWatchDiameter(w) {
   return w.diameterMm ?? w.caseDiameterMm ?? 0;
+}
+
+function estimateLugToLugMm(w) {
+  const rawDiam = isFiniteNumber(w?.diameterMm) ? w.diameterMm : w?.caseDiameterMm;
+  if (!isFiniteNumber(rawDiam)) return null;
+  const cat = String(w?.category || '').toLowerCase();
+  const offset = L2L_OFFSETS[cat] ?? 7.5;
+  return Math.round((rawDiam + offset) * 10) / 10;
+}
+
+function resolveLugToLug(w) {
+  const override = MEDIA_OVERRIDES?.[w?.id];
+  if (isFiniteNumber(override?.lugToLugMm)) {
+    return { value: override.lugToLugMm, source: 'measured' };
+  }
+  if (isFiniteNumber(w?.lugToLugMm)) {
+    return { value: w.lugToLugMm, source: 'measured' };
+  }
+  const fromMap = L2L_ESTIMATED_MAP?.[w?.id];
+  if (isFiniteNumber(fromMap)) {
+    return { value: fromMap, source: 'estimated' };
+  }
+  const est = estimateLugToLugMm(w);
+  if (isFiniteNumber(est)) {
+    return { value: est, source: 'estimated' };
+  }
+  return { value: null, source: 'none' };
+}
+
+function matchesLugToLugRange(value, rangeKey) {
+  if (!rangeKey || rangeKey === 'any') return true;
+  if (!isFiniteNumber(value)) return false;
+
+  switch (rangeKey) {
+    case 'lt46':
+      return value <= 46;
+    case '46-48':
+      return value >= 46 && value <= 48;
+    case '48-50':
+      return value >= 48 && value <= 50;
+    case 'gt50':
+      return value > 50;
+    default:
+      return true;
+  }
+}
+
+function matchesLugToLugFilter(w, rangeKey, requireMeasuredOnly = false) {
+  if (!rangeKey || rangeKey === 'any') return true;
+  const info = resolveLugToLug(w);
+  if (info.source === 'none') return false;
+  if (requireMeasuredOnly && info.source !== 'measured') return false;
+  return matchesLugToLugRange(info.value, rangeKey);
 }
 
 function formatSizeLabel(w) {
@@ -179,8 +251,12 @@ function formatSizeLabel(w) {
 }
 
 function formatLugToLugBadge(w) {
-  if (typeof w.lugToLugMm !== 'number' || !Number.isFinite(w.lugToLugMm)) return '';
-  return `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">L2L ${w.lugToLugMm} mm</span>`;
+  const info = resolveLugToLug(w);
+  if (info.source === 'none' || !isFiniteNumber(info.value)) return '';
+  if (info.source === 'measured') {
+    return `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">L2L ${info.value} mm</span>`;
+  }
+  return `<span class="px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/40" title="Szacunek ze średnicy i kategorii">L2L ~${info.value} mm (szac.)</span>`;
 }
 
 function formatPrice(val) {
@@ -230,23 +306,27 @@ function renderDetailImage(w) {
   const img = el('detailImage');
   if (!wrap || !img) return;
 
+  const overrideUrl = MEDIA_OVERRIDES?.[w.id]?.imageUrl;
   const sources = [];
-  if (w.imageUrl) sources.push(w.imageUrl);
+  if (typeof overrideUrl === 'string' && overrideUrl.trim()) sources.push(overrideUrl.trim());
+  if (typeof w.imageUrl === 'string' && w.imageUrl.trim()) sources.push(w.imageUrl.trim());
   sources.push(`./images/${w.id}.webp`);
 
   let idx = 0;
-  wrap.classList.add('hidden');
   img.alt = `${w.brand} ${w.model}`;
 
   const tryNext = () => {
     if (idx >= sources.length) {
       img.removeAttribute('src');
-      wrap.classList.add('hidden');
+      img.classList.add('hidden');
       return;
     }
     const nextSrc = sources[idx++];
     img.onerror = tryNext;
-    img.onload = () => wrap.classList.remove('hidden');
+    img.onload = () => {
+      wrap.classList.remove('hidden');
+      img.classList.remove('hidden');
+    };
     img.src = nextSrc;
   };
 
@@ -499,6 +579,7 @@ function renderResults() {
   const movement = el('movement').value;
   const size = el('size').value;
   const lugToLug = el('lugToLug')?.value || 'any';
+  const l2lMeasuredOnly = Boolean(el('l2lMeasuredOnly')?.checked);
   const color = el('color').value;
   const strap = el('strap').value;
   const cuff = el('cuff').value;
@@ -519,14 +600,7 @@ function renderResults() {
     if (size === 'lt36' && diameter >= 36) return false;
     if (size === '36-40' && (diameter < 36 || diameter > 40)) return false;
     if (size === 'gt40' && diameter <= 40) return false;
-    if (lugToLug !== 'any') {
-      const l2l = w.lugToLugMm;
-      if (typeof l2l !== 'number' || !Number.isFinite(l2l)) return false;
-      if (lugToLug === 'lt46' && l2l > 46) return false;
-      if (lugToLug === '46-48' && (l2l < 46 || l2l > 48)) return false;
-      if (lugToLug === '48-50' && (l2l < 48 || l2l > 50)) return false;
-      if (lugToLug === 'gt50' && l2l <= 50) return false;
-    }
+    if (!matchesLugToLugFilter(w, lugToLug, l2lMeasuredOnly)) return false;
     if (color !== 'any' && w.color !== color) return false;
     if (strap !== 'any' && w.strap !== strap) return false;
     if (cuff === 'tak' && (w.thicknessMm ?? 0) > 11) return false;
@@ -665,16 +739,33 @@ function scrollToQuizResults() {
   });
 }
 
+async function fetchOptionalJson(url) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return {};
+    const data = await res.json();
+    return data && typeof data === 'object' ? data : {};
+  } catch {
+    return {};
+  }
+}
+
 async function init() {
   initThemeToggle();
   populateBudgets();
 
   try {
-    const res = await fetch('./watches.json', { cache: 'no-store' });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} (${res.url})`);
+    const [watchesRes, l2lMap, overridesMap] = await Promise.all([
+      fetch('./watches.json', { cache: 'no-store' }),
+      fetchOptionalJson('./data/l2l_estimated.json'),
+      fetchOptionalJson('./data/media_overrides.json')
+    ]);
+    if (!watchesRes.ok) {
+      throw new Error(`HTTP ${watchesRes.status} (${watchesRes.url})`);
     }
-    WATCHES = await res.json();
+    WATCHES = await watchesRes.json();
+    L2L_ESTIMATED_MAP = l2lMap;
+    MEDIA_OVERRIDES = overridesMap;
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
     el('dbStats').textContent = `Baza: ${WATCHES.length} modeli / ${brandCount} marek`;
   } catch (err) {
@@ -736,7 +827,7 @@ async function init() {
     })
   );
 
-  ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
+  ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
     el(id)?.addEventListener('change', renderResults)
   );
 
@@ -752,6 +843,7 @@ async function init() {
     ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
       if (el(id)) el(id).value = 'any';
     });
+    if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = false;
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
