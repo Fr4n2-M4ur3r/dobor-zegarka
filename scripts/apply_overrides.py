@@ -25,8 +25,21 @@ def main() -> int:
     if not isinstance(watches, list):
         raise ValueError(f"{args.file} musi zawierać listę obiektów JSON.")
 
+    matched_ids = 0
     updated_l2l = 0
     updated_img = 0
+    non_null_override_l2l = 0
+    non_null_override_img = 0
+
+    for patch in overrides.values():
+        if not isinstance(patch, dict):
+            continue
+        l2l = patch.get("lugToLugMm")
+        if isinstance(l2l, (int, float)) and not isinstance(l2l, bool):
+            non_null_override_l2l += 1
+        img = patch.get("imageUrl")
+        if isinstance(img, str) and img.strip():
+            non_null_override_img += 1
 
     for watch in watches:
         if not isinstance(watch, dict):
@@ -35,6 +48,7 @@ def main() -> int:
         patch = overrides.get(watch_id)
         if not isinstance(patch, dict):
             continue
+        matched_ids += 1
 
         l2l = patch.get("lugToLugMm")
         if isinstance(l2l, (int, float)) and not isinstance(l2l, bool):
@@ -50,11 +64,16 @@ def main() -> int:
                 watch["imageUrl"] = clean_url
                 updated_img += 1
 
-    args.file.write_text(
-        json.dumps(watches, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    if updated_l2l > 0 or updated_img > 0:
+        args.file.write_text(
+            json.dumps(watches, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    print(
+        f"Overrides: {len(overrides)} (niepuste L2L={non_null_override_l2l}, img={non_null_override_img}) | "
+        f"dopasowane ID={matched_ids} | zaktualizowano L2L={updated_l2l}, img={updated_img}"
     )
-    print(f"Zaktualizowano lugToLugMm: {updated_l2l}, imageUrl: {updated_img}")
     return 0
 
 
