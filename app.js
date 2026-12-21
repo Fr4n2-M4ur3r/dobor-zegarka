@@ -13,14 +13,30 @@ const BUDGET_RANGES = [
 const MOVEMENT_LABELS = {
   kwarc: 'Kwarc',
   kwarc_solarny: 'Kwarc solarny',
+  solarny: 'Kwarc solarny',
   mechaniczny: 'Mechaniczny',
+  manualny: 'Manualny',
   automatyczny: 'Automatyczny'
 };
 
 const CATEGORY_LABELS = {
   gada: 'GADA / uniwersalny',
+  codzienny: 'Codzienny',
   garniturowy: 'Garniturowy',
-  sportowy: 'Sportowy'
+  sportowy: 'Sportowy',
+  sport: 'Sport',
+  diver: 'Diver',
+  pilot: 'Pilot',
+  chronograf: 'Chronograf',
+  field: 'Field',
+  gmt: 'GMT',
+  luksusowy: 'Luksusowy'
+};
+
+const PRICE_TYPE_LABELS = {
+  street: 'cena rynkowa (PL)',
+  msrp: 'katalogowo (MSRP)',
+  market: 'rynek wtórny'
 };
 
 const BRAND_URLS = {
@@ -56,8 +72,55 @@ let lastQuizMeta = null;
 
 const el = (id) => document.getElementById(id);
 
+function getWatchPrice(w) {
+  const val = w.pricePln ?? w.price;
+  return typeof val === 'number' && Number.isFinite(val) ? val : 0;
+}
+
+function getWatchDiameter(w) {
+  return w.diameterMm ?? w.caseDiameterMm ?? 0;
+}
+
 function formatPrice(val) {
   return new Intl.NumberFormat('pl-PL').format(val) + ' zł';
+}
+
+function formatUpdatedAt(ym) {
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return null;
+  const [year, month] = ym.split('-');
+  return `${month}.${year}`;
+}
+
+function formatPriceSummary(w) {
+  const price = getWatchPrice(w);
+  const min = w.priceRange?.min;
+  const max = w.priceRange?.max;
+
+  if (typeof min === 'number' && typeof max === 'number' && min > 0 && max > 0) {
+    return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL').format(min)}–${formatPrice(max)}`;
+  }
+  return price > 0 ? formatPrice(price) : 'brak ceny';
+}
+
+function formatPriceMeta(w) {
+  const parts = [PRICE_TYPE_LABELS[w.priceType] || 'orientacyjnie'];
+  const updated = formatUpdatedAt(w.priceUpdatedAt);
+  if (updated) parts.push(`akt. ${updated}`);
+  return parts.join(' · ');
+}
+
+function ensureDetailPriceMetaElement() {
+  const priceEl = el('detailPrice');
+  if (!priceEl) return null;
+
+  let metaEl = el('detailPriceMeta');
+  if (!metaEl) {
+    metaEl = document.createElement('p');
+    metaEl.id = 'detailPriceMeta';
+    metaEl.className = 'text-xs text-slate-400 mt-0.5';
+    priceEl.insertAdjacentElement('afterend', metaEl);
+  }
+  return metaEl;
 }
 
 function getSelectedBudget() {
@@ -115,9 +178,10 @@ function updateBrandDropdown() {
   const prevBrand = el('brand').value;
 
   const eligible = WATCHES.filter((w) => {
-    if (w.pricePln < budget.min || w.pricePln > budget.max) return false;
+    const price = getWatchPrice(w);
+    if (price < budget.min || price > budget.max) return false;
     if (cond === 'nowy' && w.isVintage) return false;
-    if (cond !== 'any' && !w.condition.includes(cond)) return false;
+    if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
   });
@@ -140,9 +204,9 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
   const copy = [...list];
   switch (mode) {
     case 'price-asc':
-      return copy.sort((a, b) => (a.pricePln ?? 0) - (b.pricePln ?? 0));
+      return copy.sort((a, b) => getWatchPrice(a) - getWatchPrice(b));
     case 'price-desc':
-      return copy.sort((a, b) => (b.pricePln ?? 0) - (a.pricePln ?? 0));
+      return copy.sort((a, b) => getWatchPrice(b) - getWatchPrice(a));
     case 'name-asc':
       return copy.sort((a, b) =>
         `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`, 'pl', { sensitivity: 'base' })
@@ -158,34 +222,44 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
 
 function renderWatchCards(list) {
   return list
-    .map((w) => `
-      <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-        <div>
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
-              <h3 class="text-base font-bold leading-snug">${w.model}</h3>
+    .map((w) => {
+      const diameter = getWatchDiameter(w);
+      const sizeLabel = w.thicknessMm
+        ? `${diameter} mm / ${w.thicknessMm} mm`
+        : `${diameter} mm`;
+
+      return `
+        <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
+                <h3 class="text-base font-bold leading-snug">${w.model}</h3>
+              </div>
+              <div class="text-right">
+                <span class="block text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPriceSummary(w)}</span>
+                <span class="block text-[10px] text-slate-400 whitespace-nowrap">${formatPriceMeta(w)}</span>
+              </div>
             </div>
-            <span class="text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPrice(w.pricePln)}</span>
+            <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
+              <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${sizeLabel}</span>
+              ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
+              ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
+              ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
           </div>
-          <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
-            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
-            <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
-            ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
-            ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
-            ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
+            <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+              Podobne
+            </button>
           </div>
-          <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
-        </div>
-        <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-          <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
-          <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
-            Podobne
-          </button>
-        </div>
-      </article>
-    `)
+        </article>
+      `;
+    })
     .join('');
 }
 
@@ -206,19 +280,22 @@ function renderResults() {
   const microOnly = el('microOnly').checked;
 
   const filtered = WATCHES.filter((w) => {
-    if (w.pricePln < budget.min || w.pricePln > budget.max) return false;
+    const price = getWatchPrice(w);
+    const diameter = getWatchDiameter(w);
+
+    if (price < budget.min || price > budget.max) return false;
     if (cond === 'nowy' && w.isVintage) return false;
-    if (cond !== 'any' && !w.condition.includes(cond)) return false;
+    if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
     if (brand !== 'any' && w.brand !== brand) return false;
     if (purpose === 'any' && w.category === 'garniturowy') return false;
     if (purpose !== 'any' && w.category !== purpose) return false;
     if (movement !== 'any' && w.movement !== movement) return false;
-    if (size === 'lt36' && w.diameterMm >= 36) return false;
-    if (size === '36-40' && (w.diameterMm < 36 || w.diameterMm > 40)) return false;
-    if (size === 'gt40' && w.diameterMm <= 40) return false;
+    if (size === 'lt36' && diameter >= 36) return false;
+    if (size === '36-40' && (diameter < 36 || diameter > 40)) return false;
+    if (size === 'gt40' && diameter <= 40) return false;
     if (color !== 'any' && w.color !== color) return false;
     if (strap !== 'any' && w.strap !== strap) return false;
-    if (cuff === 'tak' && w.thicknessMm > 11) return false;
+    if (cuff === 'tak' && (w.thicknessMm ?? 0) > 11) return false;
     if (wr !== 'any' && (w.waterResistanceM ?? 0) < Number(wr)) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
@@ -260,16 +337,26 @@ window.openDetails = function (id) {
   const w = WATCHES.find((item) => item.id === id);
   if (!w) return;
   const cond = el('condition').value;
+  const diameter = getWatchDiameter(w);
+  const sizeLabel = w.thicknessMm
+    ? `${diameter} mm / ${w.thicknessMm} mm`
+    : `${diameter} mm`;
 
   el('detailBrand').textContent = w.brand;
   el('detailModel').textContent = w.model;
-  el('detailPrice').textContent = formatPrice(w.pricePln);
+  el('detailPrice').textContent = formatPriceSummary(w);
+
+  const metaEl = ensureDetailPriceMetaElement();
+  if (metaEl) {
+    metaEl.textContent = formatPriceMeta(w);
+  }
+
   el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
 
   el('detailBadges').innerHTML = `
     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category] || w.category}</span>
     <span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
-    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${w.diameterMm} mm / ${w.thicknessMm} mm</span>
+    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${sizeLabel}</span>
     ${w.waterResistanceM ? `<span class="px-2.5 py-1 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
     ${w.isMicrobrand ? '<span class="px-2.5 py-1 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
     ${w.isVintage ? '<span class="px-2.5 py-1 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
@@ -307,8 +394,10 @@ function similarityScore(a, b) {
   if (a.movement === b.movement) score += 20;
   if (a.strap === b.strap) score += 10;
   if (a.color === b.color) score += 10;
-  if (Math.abs(a.diameterMm - b.diameterMm) <= 2) score += 15;
-  const priceRatio = Math.min(a.pricePln, b.pricePln) / Math.max(a.pricePln, b.pricePln);
+  if (Math.abs(getWatchDiameter(a) - getWatchDiameter(b)) <= 2) score += 15;
+  const priceA = Math.max(getWatchPrice(a), 1);
+  const priceB = Math.max(getWatchPrice(b), 1);
+  const priceRatio = Math.min(priceA, priceB) / Math.max(priceA, priceB);
   score += Math.round(priceRatio * 15);
   return score;
 }
@@ -316,8 +405,9 @@ function similarityScore(a, b) {
 window.openSimilar = function (id) {
   const base = WATCHES.find((w) => w.id === id);
   if (!base) return;
+  const baseDiameter = getWatchDiameter(base);
   el('baseWatchTitle').textContent = `${base.brand} ${base.model}`;
-  el('baseWatchMeta').textContent = `${formatPrice(base.pricePln)} • ${CATEGORY_LABELS[base.category]} • ${MOVEMENT_LABELS[base.movement]} • ${base.diameterMm} mm`;
+  el('baseWatchMeta').textContent = `${formatPriceSummary(base)} (${formatPriceMeta(base)}) • ${CATEGORY_LABELS[base.category] || base.category} • ${MOVEMENT_LABELS[base.movement] || base.movement} • ${baseDiameter} mm`;
 
   const ranked = WATCHES.filter((w) => w.id !== base.id)
     .map((w) => ({ watch: w, score: similarityScore(base, w) }))
@@ -335,7 +425,8 @@ window.openSimilar = function (id) {
             <span class="text-xs font-bold text-emerald-400">${score}% podobieństwa</span>
           </div>
           <p class="text-sm font-bold">${w.model}</p>
-          <p class="text-xs text-slate-400 mt-1">${formatPrice(w.pricePln)} • ${w.diameterMm} mm • ${MOVEMENT_LABELS[w.movement]}</p>
+          <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${getWatchDiameter(w)} mm • ${MOVEMENT_LABELS[w.movement] || w.movement}</p>
+          <p class="text-[10px] text-slate-500 mt-0.5">${formatPriceMeta(w)}</p>
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
           <span class="text-xs text-emerald-400 font-medium">Otwórz model →</span>
@@ -365,7 +456,7 @@ function scrollToQuizResults() {
 
 async function init() {
   populateBudgets();
-      try {
+  try {
     const res = await fetch('./watches.json', { cache: 'no-store' });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status} (${res.url})`);
@@ -416,7 +507,7 @@ async function init() {
     ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
       if (el(id)) el(id).value = 'any';
     });
-    if (el('sortBy')) el('sortBy').value = 'default';
+    if (el('sortBy')) el(id).value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
     renderResults();
@@ -439,8 +530,8 @@ async function init() {
     }
   });
 
-    if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=22').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js?v=23').catch(() => {});
   }
 }
 
