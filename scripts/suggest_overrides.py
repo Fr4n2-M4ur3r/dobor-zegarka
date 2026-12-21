@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -47,40 +48,78 @@ def estimate_l2l(watch: dict[str, Any]) -> float | None:
     return round(float(d) + offset, 1)
 
 
-def commons_search_image(brand: str, model: str, timeout: float = 8.0) -> str | None:
-    query = f"{brand} {model} watch"
-    params = urllib.parse.urlencode(
-        {
-            "action": "query",
-            "format": "json",
-            "generator": "search",
-            "gsrnamespace": "6",  # File:
-            "gsrsearch": query,
-            "gsrlimit": "3",
-            "prop": "imageinfo",
-            "iiprop": "url|mime",
-        }
-    )
-    url = f"https://commons.wikimedia.org/w/api.php?{params}"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "DoborZegarkaBot/1.0 (contact: local-script)"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-    except Exception:
-        return None
+def _model_variants(brand: str, model: str) -> list[str]:
+    m = model.strip()
+    variants: list[str] = [f"{brand} {m} watch"]
 
-    pages = (payload.get("query") or {}).get("pages") or {}
-    for page in pages.values():
-        infos = page.get("imageinfo") or []
-        for info in infos:
-            mime = str(info.get("mime") or "")
-            img_url = info.get("url")
-            if isinstance(img_url, str) and mime in {"image/jpeg", "image/png", "image/webp"}:
-                return img_url
-    return None
+    # Usuń sufiksy wariantów typu -1YER, -1A, -9DF
+    base = re.sub(r"-[A-Za-z0-9]+$", "", m).strip()
+    if base and base != m:
+        variants.append(f"{brand} {base}")
+
+    # Wersja bez myślników (np. F-91W -> F91W)
+    compact = re.sub(r"[-/]+", " ", base or m).strip()
+    if compact and compact != base:
+        variants.append(f"{brand} {compact}")
+
+    # Pierwszy token modelu (np. SKX007 / Bambino)
+    first_token = re.split(r"[\s/-]+", m)[0]
+    if len(first_token) >= 3:
+        variants.append(f"{brand} {first_token} watch")
+
+    seen: set[str] = set()
+    out: list[str] = []
+    for q in variants:
+        key = q.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(q)
+    return out
+
+
+def commons_search_image(brand: str, model: str, timeout: float = 8.0) -> tuple[str | None, str | None]:
+    blocked_words = ("logo", "map", "diagram", "flag", "coat_of_arms", "icon", "svg")
+
+    for query in _model_variants(brand, model):
+        params = urllib.parse.urlencode(
+            {
+                "action": "query",
+                "format": "json",
+                "generator": "search",
+                "gsrnamespace": "6",  # File:
+                "gsrsearch": query,
+                "gsrlimit": "5",
+                "prop": "imageinfo",
+                "iiprop": "url|mime",
+            }
+        )
+        url = f"https://commons.wikimedia.org/w/api.php?{params}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "DoborZegarkaBot/1.0 (contact: local-script)"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            continue
+
+        pages = (payload.get("query") or {}).get("pages") or {}
+        ordered_pages = sorted(
+            (p for p in pages.values() if isinstance(p, dict)),
+            key=lambda p: p.get("index", 999),
+        )
+        for page in ordered_pages:
+            title = str(page.get("title") or "").lower()
+            if any(bad in title for bad in blocked_words):
+                continue
+            infos = page.get("imageinfo") or []
+            for info in infos:
+                mime = str(info.get("mime") or "")
+                img_url = info.get("url")
+                if isinstance(img_url, str) and mime in {"image/jpeg", "image/png", "image/webp"}:
+                    return img_url, query
+    return None, None
 
 
 def apply_suggestions(
@@ -230,8 +269,9 @@ def main() -> int:
 
         q = urllib.parse.quote_plus(f"{brand} {model} watch")
         candidate_img = None
+        matched_query = None
         if args.wikimedia and not has_img:
-            candidate_img = commons_search_image(brand, model)
+            candidate_img, matched_query = commons_search_image(brand, model)
             if candidate_img:
                 found_imgs += 1
             if args.delay > 0:
@@ -244,6 +284,7 @@ def main() -> int:
             "estimatedLugToLugMm": None if has_l2l else estimate_l2l(w),
             "approvedLugToLugMm": None,
             "candidateImageUrl": candidate_img,
+            "matchedQuery": matched_query,
             "search": {
                 "googleImages": f"https://www.google.com/search?tbm=isch&q={q}",
                 "chrono24": f"https://www.chrono24.pl/search/index.htm?query={q}",
