@@ -66,9 +66,13 @@ const BRAND_URLS = {
   'Zeppelin': 'https://www.pointtec.de/zeppelin/'
 };
 
+const PAGE_SIZE = 48;
+
 let WATCHES = [];
 let lastQuizResults = null;
 let lastQuizMeta = null;
+let currentSortedList = [];
+let visibleCount = PAGE_SIZE;
 
 const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
 const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
@@ -388,6 +392,102 @@ function renderWatchCards(list) {
     .join('');
 }
 
+function ensureLoadMoreBar() {
+  const resultsEl = el('results');
+  if (!resultsEl) return null;
+
+  let bar = el('loadMoreBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'loadMoreBar';
+    bar.className = 'mt-6 flex flex-col sm:flex-row items-center justify-center gap-3';
+    resultsEl.insertAdjacentElement('afterend', bar);
+  }
+  return bar;
+}
+
+function updateResultsCountLabel(meta) {
+  const total = currentSortedList.length;
+  const shown = Math.min(visibleCount, total);
+  const prefix = meta?.fromQuiz
+    ? (meta?.fallback ? 'Najbliższe dopasowania (quiz)' : 'Znaleziono modeli (quiz)')
+    : 'Znaleziono modeli';
+
+  el('resultsCount').textContent =
+    total > shown
+      ? `${prefix}: pokazano ${shown} z ${total}`
+      : `${prefix}: ${total}`;
+}
+
+function renderPaginationControls(meta) {
+  const bar = ensureLoadMoreBar();
+  if (!bar) return;
+
+  const total = currentSortedList.length;
+  const remaining = total - visibleCount;
+
+  if (total === 0 || remaining <= 0) {
+    bar.innerHTML = '';
+    bar.classList.add('hidden');
+    return;
+  }
+
+  bar.classList.remove('hidden');
+  const nextBatch = Math.min(PAGE_SIZE, remaining);
+
+  bar.innerHTML = `
+    <button id="loadMoreBtn" type="button"
+      class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">
+      Pokaż więcej (+${nextBatch}, zostało ${remaining})
+    </button>
+    ${remaining > PAGE_SIZE ? `
+      <button id="showAllBtn" type="button"
+        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">
+        Pokaż wszystkie (${total})
+      </button>
+    ` : ''}
+  `;
+
+  el('loadMoreBtn')?.addEventListener('click', () => {
+    const prevCount = visibleCount;
+    visibleCount = Math.min(total, visibleCount + PAGE_SIZE);
+    const chunk = currentSortedList.slice(prevCount, visibleCount);
+    el('results').insertAdjacentHTML('beforeend', renderWatchCards(chunk));
+    updateResultsCountLabel(meta);
+    renderPaginationControls(meta);
+  });
+
+  el('showAllBtn')?.addEventListener('click', () => {
+    const prevCount = visibleCount;
+    visibleCount = total;
+    const chunk = currentSortedList.slice(prevCount, visibleCount);
+    el('results').insertAdjacentHTML('beforeend', renderWatchCards(chunk));
+    updateResultsCountLabel(meta);
+    renderPaginationControls(meta);
+  });
+}
+
+function renderPaginatedList(sorted, meta) {
+  currentSortedList = sorted;
+  visibleCount = PAGE_SIZE;
+  updateResultsCountLabel(meta);
+
+  if (!sorted.length) {
+    el('results').innerHTML = meta?.fromQuiz
+      ? `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
+          Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
+        </div>`
+      : `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
+          Brak modeli spełniających wybrane kryteria. Poluzuj któryś z filtrów.
+        </div>`;
+    renderPaginationControls(meta);
+    return;
+  }
+
+  el('results').innerHTML = renderWatchCards(sorted.slice(0, visibleCount));
+  renderPaginationControls(meta);
+}
+
 function renderResults() {
   lastQuizResults = null;
   lastQuizMeta = null;
@@ -436,35 +536,12 @@ function renderResults() {
   });
 
   const sorted = sortWatches(filtered);
-
-  el('resultsCount').textContent = `Znaleziono modeli: ${sorted.length}`;
-  if (!sorted.length) {
-    el('results').innerHTML =
-      `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
-        Brak modeli spełniających wybrane kryteria. Poluzuj któryś z filtrów.
-      </div>`;
-    return;
-  }
-
-  el('results').innerHTML = renderWatchCards(sorted);
+  renderPaginatedList(sorted, { fromQuiz: false });
 }
 
 function renderQuizResults(filtered, meta) {
   const sorted = sortWatches(filtered);
-
-  el('resultsCount').textContent = meta?.fallback
-    ? `Najbliższe dopasowania (quiz): ${sorted.length}`
-    : `Znaleziono modeli (quiz): ${sorted.length}`;
-
-  if (!sorted.length) {
-    el('results').innerHTML =
-      `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400">
-        Brak dopasowań z quizu. Poluzuj kryteria lub użyj filtrów ręcznych.
-      </div>`;
-    return;
-  }
-
-  el('results').innerHTML = renderWatchCards(sorted);
+  renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true });
 }
 
 window.openDetails = function (id) {
