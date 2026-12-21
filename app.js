@@ -200,6 +200,33 @@ const BRAND_URLS = {
   'Zodiac': 'https://www.zodiacwatches.com'
 };
 
+const BRAND_ALIASES = {
+  'Union Glashutte': 'Union Glashütte',
+  'Universal Geneve': 'Universal Genève',
+  'Xiccor': 'Xicorr'
+};
+
+function normalizeBrandKey(name) {
+  const raw = String(name || '').trim();
+  const aliased = BRAND_ALIASES[raw] || raw;
+  return aliased
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const BRAND_URLS_NORMALIZED = Object.fromEntries(
+  Object.entries(BRAND_URLS).map(([k, v]) => [normalizeBrandKey(k), v])
+);
+
+function resolveBrandUrl(brand) {
+  if (!brand) return null;
+  if (BRAND_URLS[brand]) return BRAND_URLS[brand];
+  const aliased = BRAND_ALIASES[brand];
+  if (aliased && BRAND_URLS[aliased]) return BRAND_URLS[aliased];
+  return BRAND_URLS_NORMALIZED[normalizeBrandKey(brand)] || null;
+}
+
 const L2L_OFFSETS = {
   garniturowy: 5.5,
   gada: 7.0,
@@ -471,7 +498,8 @@ function buildOfferLinks(w, conditionFilter) {
 
 function getOfficialUrl(w) {
   if (w.officialUrl) return w.officialUrl;
-  if (BRAND_URLS[w.brand]) return BRAND_URLS[w.brand];
+  const brandUrl = resolveBrandUrl(w.brand);
+  if (brandUrl) return brandUrl;
   const q = encodeURIComponent(`${w.brand} ${w.model} watch`);
   return `https://www.google.com/search?q=${q}`;
 }
@@ -749,11 +777,12 @@ window.openDetails = function (id) {
   `;
 
   const officialBtn = el('detailOfficialLink');
+  const resolvedBrandUrl = resolveBrandUrl(w.brand);
   officialBtn.href = getOfficialUrl(w);
   officialBtn.textContent = w.officialUrl
     ? 'Strona modelu u producenta ↗'
-    : BRAND_URLS[w.brand]
-      ? `Strona producenta (${w.brand}) ↗`
+    : resolvedBrandUrl
+      ? `Strona producenta (${BRAND_ALIASES[w.brand] || w.brand}) ↗`
       : `Szukaj ${w.brand} ${w.model} ↗`;
 
   el('detailOfferLinks').innerHTML = buildOfferLinks(w, cond)
