@@ -114,6 +114,10 @@
             <option value="48-50">48 – 50 mm</option>
             <option value="gt50">powyżej 50 mm</option>
           </select>
+          <label class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer select-none">
+            <input id="l2lMeasuredOnly" type="checkbox" class="accent-indigo-500 rounded" />
+            <span>Tylko zmierzone L2L (bez szacunków)</span>
+          </label>
         </div>
 
         <div>
@@ -416,7 +420,7 @@
       };
 
       img.addEventListener("error", () => {
-        img.removeAttribute("src");
+        img.classList.add("hidden");
         showPlaceholder();
       });
 
