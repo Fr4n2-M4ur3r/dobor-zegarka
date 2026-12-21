@@ -259,18 +259,9 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex-1 min-w-[130px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
+          class="flex-1 min-w-[160px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
         >
-          Szukaj w Google ↗
-        </a>
-        <a
-          id="detailSearchChrono24"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex-1 min-w-[110px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
-        >
-          Chrono24 ↗
+          Szukaj zdjęcia w Google ↗
         </a>
         <button
           id="detailCopyQueryBtn"
@@ -284,10 +275,16 @@
       <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
       <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
 
-      <a id="detailOfficialLink" href="#" target="_blank" rel="noopener"
-         class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition mb-5">
-        Strona producenta ↗
-      </a>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+        <a id="detailOfficialLink" href="#" target="_blank" rel="noopener"
+           class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition">
+          Strona producenta ↗
+        </a>
+        <a id="detailManufacturerSearchLink" href="#" target="_blank" rel="noopener noreferrer"
+           class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2.5 px-4 rounded-xl border border-slate-700 transition">
+          Szukaj u producenta ↗
+        </a>
+      </div>
 
       <div class="border-t border-slate-800 pt-4">
         <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Oferty i porównywarki</p>
@@ -323,6 +320,34 @@
   <script src="./app.js"></script>
   <script>
     (() => {
+      const MANUFACTURER_SEARCH = {
+        casio: (q) => `https://www.casio.com/intl/search/?q=${encodeURIComponent(q)}`,
+        seiko: (q) => `https://www.seikowatches.com/global-en/search?q=${encodeURIComponent(q)}`,
+        citizen: (q) => `https://www.citizenwatch-global.com/search/?q=${encodeURIComponent(q)}`,
+        orient: (q) => `https://orient-watch.com/Collections/search?q=${encodeURIComponent(q)}`,
+        tissot: (q) => `https://www.tissotwatches.com/en-en/search?q=${encodeURIComponent(q)}`,
+        hamilton: (q) => `https://www.hamiltonwatch.com/en-int/catalogsearch/result/?q=${encodeURIComponent(q)}`,
+        certina: (q) => `https://www.certina.com/en/search?q=${encodeURIComponent(q)}`,
+        longines: (q) => `https://www.longines.com/en/search?q=${encodeURIComponent(q)}`,
+        omega: (q) => `https://www.omegawatches.com/search?q=${encodeURIComponent(q)}`,
+      };
+
+      const MANUFACTURER_DOMAINS = {
+        casio: "casio.com",
+        seiko: "seikowatches.com",
+        citizen: "citizenwatch.com",
+        orient: "orient-watch.com",
+        tissot: "tissotwatches.com",
+        hamilton: "hamiltonwatch.com",
+        certina: "certina.com",
+        longines: "longines.com",
+        omega: "omegawatches.com",
+        timex: "timex.com",
+        swatch: "swatch.com",
+        tudor: "tudorwatch.com",
+        rolex: "rolex.com",
+      };
+
       const brandEl = document.getElementById("detailBrand");
       const modelEl = document.getElementById("detailModel");
       const imgWrap = document.getElementById("detailImageWrap");
@@ -331,10 +356,12 @@
       const mediaBrand = document.getElementById("detailMediaBrand");
       const mediaModel = document.getElementById("detailMediaModel");
       const googleLink = document.getElementById("detailSearchGoogle");
-      const chronoLink = document.getElementById("detailSearchChrono24");
+      const mfgSearchLink = document.getElementById("detailManufacturerSearchLink");
       const copyBtn = document.getElementById("detailCopyQueryBtn");
 
       if (!brandEl || !modelEl || !imgWrap || !img || !placeholder) return;
+
+      let syncing = false;
 
       const showPlaceholder = () => {
         imgWrap.classList.remove("hidden");
@@ -348,27 +375,43 @@
         placeholder.classList.add("hidden");
       };
 
+      const buildManufacturerSearchUrl = (brand, model) => {
+        const key = brand.trim().toLowerCase();
+        const phrase = `${brand} ${model}`.trim();
+        if (MANUFACTURER_SEARCH[key]) {
+          return MANUFACTURER_SEARCH[key](phrase);
+        }
+        const domain = MANUFACTURER_DOMAINS[key];
+        const query = domain ? `site:${domain} ${phrase}` : `${phrase} official watch`;
+        return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      };
+
       const syncDetailMedia = () => {
-        const brand = (brandEl.textContent || "").trim();
-        const model = (modelEl.textContent || "").trim();
-        const query = `${brand} ${model} watch`.trim();
-        const encoded = encodeURIComponent(query);
+        if (syncing) return;
+        syncing = true;
+        try {
+          const brand = (brandEl.textContent || "").trim();
+          const model = (modelEl.textContent || "").trim();
+          const query = `${brand} ${model} watch`.trim();
 
-        mediaBrand.textContent = brand;
-        mediaModel.textContent = model;
+          mediaBrand.textContent = brand;
+          mediaModel.textContent = model;
 
-        if (googleLink) {
-          googleLink.href = `https://www.google.com/search?tbm=isch&q=${encoded}`;
-        }
-        if (chronoLink) {
-          chronoLink.href = `https://www.chrono24.pl/search/index.htm?query=${encoded}`;
-        }
+          if (googleLink) {
+            googleLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
+          }
+          if (mfgSearchLink) {
+            mfgSearchLink.href = buildManufacturerSearchUrl(brand, model);
+          }
 
-        const src = (img.getAttribute("src") || "").trim();
-        if (!src || src === "#") {
-          showPlaceholder();
-        } else {
-          showImage();
+          const src = (img.getAttribute("src") || "").trim();
+          if (!src || src === "#") {
+            showPlaceholder();
+          } else {
+            showImage();
+          }
+        } finally {
+          syncing = false;
         }
       };
 
