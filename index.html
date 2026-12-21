@@ -236,15 +236,49 @@
         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
 
-      <div id="detailImageWrap" class="hidden mb-4 flex justify-center bg-slate-950 rounded-xl p-3 border border-slate-800">
+      <!-- Media + fallback -->
+      <div id="detailImageWrap" class="mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-3 border border-slate-800 min-h-[140px]">
         <img
           id="detailImage"
           src=""
           alt=""
           loading="lazy"
           referrerpolicy="no-referrer"
-          class="max-h-56 w-auto object-contain rounded-lg"
+          class="hidden max-h-56 w-auto object-contain rounded-lg"
         />
+        <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-4 px-3 gap-1">
+          <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
+          <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
+          <span class="text-xs text-slate-500 mt-1">Brak miniatury w bazie — użyj szybkiego wyszukiwania poniżej</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-4">
+        <a
+          id="detailSearchGoogle"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 min-w-[130px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
+        >
+          Szukaj w Google ↗
+        </a>
+        <a
+          id="detailSearchChrono24"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 min-w-[110px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
+        >
+          Chrono24 ↗
+        </a>
+        <button
+          id="detailCopyQueryBtn"
+          type="button"
+          class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
+        >
+          Kopiuj frazę
+        </button>
       </div>
 
       <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
@@ -287,5 +321,89 @@
 
   <script src="./quiz/quiz.js"></script>
   <script src="./app.js"></script>
+  <script>
+    (() => {
+      const brandEl = document.getElementById("detailBrand");
+      const modelEl = document.getElementById("detailModel");
+      const imgWrap = document.getElementById("detailImageWrap");
+      const img = document.getElementById("detailImage");
+      const placeholder = document.getElementById("detailImagePlaceholder");
+      const mediaBrand = document.getElementById("detailMediaBrand");
+      const mediaModel = document.getElementById("detailMediaModel");
+      const googleLink = document.getElementById("detailSearchGoogle");
+      const chronoLink = document.getElementById("detailSearchChrono24");
+      const copyBtn = document.getElementById("detailCopyQueryBtn");
+
+      if (!brandEl || !modelEl || !imgWrap || !img || !placeholder) return;
+
+      const showPlaceholder = () => {
+        imgWrap.classList.remove("hidden");
+        img.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+      };
+
+      const showImage = () => {
+        imgWrap.classList.remove("hidden");
+        img.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+      };
+
+      const syncDetailMedia = () => {
+        const brand = (brandEl.textContent || "").trim();
+        const model = (modelEl.textContent || "").trim();
+        const query = `${brand} ${model} watch`.trim();
+        const encoded = encodeURIComponent(query);
+
+        mediaBrand.textContent = brand;
+        mediaModel.textContent = model;
+
+        if (googleLink) {
+          googleLink.href = `https://www.google.com/search?tbm=isch&q=${encoded}`;
+        }
+        if (chronoLink) {
+          chronoLink.href = `https://www.chrono24.pl/search/index.htm?query=${encoded}`;
+        }
+
+        const src = (img.getAttribute("src") || "").trim();
+        if (!src || src === "#") {
+          showPlaceholder();
+        } else {
+          showImage();
+        }
+      };
+
+      img.addEventListener("error", () => {
+        img.removeAttribute("src");
+        showPlaceholder();
+      });
+
+      img.addEventListener("load", () => {
+        if ((img.getAttribute("src") || "").trim()) {
+          showImage();
+        }
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const query = `${(brandEl.textContent || "").trim()} ${(modelEl.textContent || "").trim()} watch`.trim();
+          if (!query) return;
+          try {
+            await navigator.clipboard.writeText(query);
+            copyBtn.textContent = "Skopiowano";
+            setTimeout(() => { copyBtn.textContent = "Kopiuj frazę"; }, 1200);
+          } catch {
+            // Ignoruj brak dostępu do schowka
+          }
+        });
+      }
+
+      const observer = new MutationObserver(syncDetailMedia);
+      observer.observe(brandEl, { childList: true, characterData: true, subtree: true });
+      observer.observe(modelEl, { childList: true, characterData: true, subtree: true });
+      observer.observe(img, { attributes: true, attributeFilter: ["src"] });
+
+      syncDetailMedia();
+    })();
+  </script>
 </body>
 </html>
