@@ -68,6 +68,15 @@ jobs:
           fi
           python3 scripts/normalize_prices.py --file watches.json --step "$STEP" "${EXTRA_ARGS[@]}"
 
+      - name: Apply approved override suggestions
+        run: |
+          if [ -f data/media_overrides_suggestions.json ]; then
+            python3 scripts/suggest_overrides.py \
+              --apply-suggestions \
+              --suggestions data/media_overrides_suggestions.json \
+              --overrides data/media_overrides.json
+          fi
+
       - name: Apply media and lug-to-lug overrides
         run: python3 scripts/apply_overrides.py --file watches.json --overrides data/media_overrides.json
 
@@ -81,9 +90,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add watches.json
+          git add watches.json data/media_overrides.json
           if git diff --cached --quiet; then
-            echo "Brak zmian w watches.json."
+            echo "Brak zmian w watches.json ani data/media_overrides.json."
             exit 0
           fi
           if [ "${{ steps.merge_parts.outputs.merged }}" = "true" ]; then
