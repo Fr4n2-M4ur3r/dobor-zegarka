@@ -69,7 +69,28 @@ const BRAND_URLS = {
 let WATCHES = [];
 let lastQuizResults = null;
 let lastQuizMeta = null;
+
 const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
+const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
+
+const el = (id) => document.getElementById(id);
+
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.documentElement.classList.toggle('light', isLight);
+  const btn = el('themeToggleBtn');
+  if (btn) btn.textContent = isLight ? '🌙 Ciemny' : '☀️ Jasny';
+}
+
+function initThemeToggle() {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+  applyTheme(saved);
+  el('themeToggleBtn')?.addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+    applyTheme(next);
+  });
+}
 
 function saveQuizState(answers, filtered, meta) {
   try {
@@ -93,7 +114,6 @@ function loadQuizState() {
     const parsed = JSON.parse(raw);
     if (!parsed || !Array.isArray(parsed.watchIds)) return null;
 
-    // Mapujemy ID na aktualne obiekty z WATCHES (świeże ceny!)
     const watchesById = new Map(WATCHES.map((w) => [w.id, w]));
     const restoredWatches = parsed.watchIds
       .map((id) => watchesById.get(id))
@@ -134,8 +154,6 @@ function updateSavedQuizUI() {
   clearBtn?.classList.remove('hidden');
 }
 
-const el = (id) => document.getElementById(id);
-
 function getWatchPrice(w) {
   const val = w.pricePln ?? w.price;
   return typeof val === 'number' && Number.isFinite(val) ? val : 0;
@@ -143,6 +161,16 @@ function getWatchPrice(w) {
 
 function getWatchDiameter(w) {
   return w.diameterMm ?? w.caseDiameterMm ?? 0;
+}
+
+function formatSizeLabel(w) {
+  const diameter = getWatchDiameter(w);
+  return w.thicknessMm ? `${diameter} mm / ${w.thicknessMm} mm` : `${diameter} mm`;
+}
+
+function formatLugToLugBadge(w) {
+  if (typeof w.lugToLugMm !== 'number' || !Number.isFinite(w.lugToLugMm)) return '';
+  return `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">L2L ${w.lugToLugMm} mm</span>`;
 }
 
 function formatPrice(val) {
@@ -185,6 +213,34 @@ function ensureDetailPriceMetaElement() {
     priceEl.insertAdjacentElement('afterend', metaEl);
   }
   return metaEl;
+}
+
+function renderDetailImage(w) {
+  const wrap = el('detailImageWrap');
+  const img = el('detailImage');
+  if (!wrap || !img) return;
+
+  const sources = [];
+  if (w.imageUrl) sources.push(w.imageUrl);
+  sources.push(`./images/${w.id}.webp`);
+
+  let idx = 0;
+  wrap.classList.add('hidden');
+  img.alt = `${w.brand} ${w.model}`;
+
+  const tryNext = () => {
+    if (idx >= sources.length) {
+      img.removeAttribute('src');
+      wrap.classList.add('hidden');
+      return;
+    }
+    const nextSrc = sources[idx++];
+    img.onerror = tryNext;
+    img.onload = () => wrap.classList.remove('hidden');
+    img.src = nextSrc;
+  };
+
+  tryNext();
 }
 
 function getSelectedBudget() {
@@ -287,10 +343,8 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
 function renderWatchCards(list) {
   return list
     .map((w) => {
-      const diameter = getWatchDiameter(w);
-      const sizeLabel = w.thicknessMm
-        ? `${diameter} mm / ${w.thicknessMm} mm`
-        : `${diameter} mm`;
+      const sizeLabel = formatSizeLabel(w);
+      const l2lBadge = formatLugToLugBadge(w);
 
       return `
         <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
@@ -309,6 +363,7 @@ function renderWatchCards(list) {
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
               <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${sizeLabel}</span>
+              ${l2lBadge}
               ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
               ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
               ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
@@ -337,6 +392,7 @@ function renderResults() {
   const purpose = el('purpose').value;
   const movement = el('movement').value;
   const size = el('size').value;
+  const lugToLug = el('lugToLug')?.value || 'any';
   const color = el('color').value;
   const strap = el('strap').value;
   const cuff = el('cuff').value;
@@ -357,6 +413,14 @@ function renderResults() {
     if (size === 'lt36' && diameter >= 36) return false;
     if (size === '36-40' && (diameter < 36 || diameter > 40)) return false;
     if (size === 'gt40' && diameter <= 40) return false;
+    if (lugToLug !== 'any') {
+      const l2l = w.lugToLugMm;
+      if (typeof l2l !== 'number' || !Number.isFinite(l2l)) return false;
+      if (lugToLug === 'lt46' && l2l > 46) return false;
+      if (lugToLug === '46-48' && (l2l < 46 || l2l > 48)) return false;
+      if (lugToLug === '48-50' && (l2l < 48 || l2l > 50)) return false;
+      if (lugToLug === 'gt50' && l2l <= 50) return false;
+    }
     if (color !== 'any' && w.color !== color) return false;
     if (strap !== 'any' && w.strap !== strap) return false;
     if (cuff === 'tak' && (w.thicknessMm ?? 0) > 11) return false;
@@ -401,10 +465,8 @@ window.openDetails = function (id) {
   const w = WATCHES.find((item) => item.id === id);
   if (!w) return;
   const cond = el('condition').value;
-  const diameter = getWatchDiameter(w);
-  const sizeLabel = w.thicknessMm
-    ? `${diameter} mm / ${w.thicknessMm} mm`
-    : `${diameter} mm`;
+  const sizeLabel = formatSizeLabel(w);
+  const l2lBadge = formatLugToLugBadge(w);
 
   el('detailBrand').textContent = w.brand;
   el('detailModel').textContent = w.model;
@@ -416,11 +478,13 @@ window.openDetails = function (id) {
   }
 
   el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
+  renderDetailImage(w);
 
   el('detailBadges').innerHTML = `
     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category] || w.category}</span>
     <span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${sizeLabel}</span>
+    ${l2lBadge}
     ${w.waterResistanceM ? `<span class="px-2.5 py-1 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
     ${w.isMicrobrand ? '<span class="px-2.5 py-1 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
     ${w.isVintage ? '<span class="px-2.5 py-1 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
@@ -519,7 +583,9 @@ function scrollToQuizResults() {
 }
 
 async function init() {
+  initThemeToggle();
   populateBudgets();
+
   try {
     const res = await fetch('./watches.json', { cache: 'no-store' });
     if (!res.ok) {
@@ -536,7 +602,7 @@ async function init() {
   updateBrandDropdown();
   renderResults();
 
-    if (typeof window.initWatchQuiz === 'function') {
+  if (typeof window.initWatchQuiz === 'function') {
     window.initWatchQuiz({
       watches: WATCHES,
       onApply: (answers, filtered, meta) => {
@@ -549,16 +615,13 @@ async function init() {
     });
   }
 
-  // Zaktualizuj widoczność przycisku "Ostatnie wyniki quizu" po wczytaniu bazy
   updateSavedQuizUI();
 
-  // Ręczny powrót do quizu
   el('openQuizBtn')?.addEventListener('click', () => {
     if (typeof window.openWatchQuiz === 'function') {
       window.openWatchQuiz();
       return;
     }
-    // Fallback, jeśli modal quizu ma typowe ID
     const modal = el('quizModal') || el('watchQuizModal');
     if (modal) {
       modal.classList.remove('hidden');
@@ -567,7 +630,6 @@ async function init() {
     }
   });
 
-  // Przywrócenie zapisanych wyników quizu
   el('restoreQuizBtn')?.addEventListener('click', () => {
     const saved = loadQuizState();
     if (!saved) return;
@@ -577,7 +639,6 @@ async function init() {
     scrollToQuizResults();
   });
 
-  // Wyczyszczenie zapisanych wyników
   el('clearSavedQuizBtn')?.addEventListener('click', () => {
     clearQuizState();
     lastQuizResults = null;
@@ -592,7 +653,7 @@ async function init() {
     })
   );
 
-  ['brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
+  ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
     el(id)?.addEventListener('change', renderResults)
   );
 
@@ -605,10 +666,10 @@ async function init() {
   });
 
   el('resetBtn').addEventListener('click', () => {
-    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
+    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
       if (el(id)) el(id).value = 'any';
     });
-    if (el('sortBy')) el(id).value = 'default';
+    if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
     renderResults();
@@ -632,7 +693,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=24').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=25').catch(() => {});
   }
 }
 
