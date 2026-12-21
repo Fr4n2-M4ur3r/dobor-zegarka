@@ -140,6 +140,23 @@
             <option value="name-desc">Nazwa: Z–A</option>
           </select>
         </div>
+        <div class="flex flex-wrap items-center gap-2 mt-2">
+  <button id="openQuizBtn" type="button"
+    class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
+    Uruchom quiz
+  </button>
+
+  <button id="restoreQuizBtn" type="button"
+    class="hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
+    Ostatnie wyniki quizu
+  </button>
+
+  <button id="clearSavedQuizBtn" type="button"
+    class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
+    title="Usuń zapisane wyniki quizu">
+    ✕
+  </button>
+</div>
 
         <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
           Wyczyść filtry
