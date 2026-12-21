@@ -11,6 +11,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+DEFAULT_UA = "DoborZegarkaBot/1.1 (https://github.com/local/dobor-zegarka)"
+IMAGE_EXTS_RE = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.IGNORECASE)
+L2L_PATTERNS = [
+    re.compile(r"lug[\s\-–—]*to[\s\-–—]*lug[^0-9]{0,20}(\d{2}(?:\.\d)?)\s*mm", re.IGNORECASE),
+    re.compile(r"\bl2l\b[^0-9]{0,20}(\d{2}(?:\.\d)?)\s*mm", re.IGNORECASE),
+]
+
 
 def is_number(val: Any) -> bool:
     return isinstance(val, (int, float)) and not isinstance(val, bool)
@@ -25,6 +32,25 @@ def load_json(path: Path, default: Any) -> Any:
 def save_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def http_get_json(url: str, user_agent: str, timeout: float = 8.0, debug: bool = False) -> dict[str, Any] | None:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": user_agent,
+            "Accept": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            data = json.loads(raw)
+            return data if isinstance(data, dict) else None
+    except Exception as exc:
+        if debug:
+            print(f"[http] {url} -> {exc}", file=sys.stderr)
+        return None
 
 
 def estimate_l2l(watch: dict[str, Any]) -> float | None:
@@ -48,21 +74,32 @@ def estimate_l2l(watch: dict[str, Any]) -> float | None:
     return round(float(d) + offset, 1)
 
 
+def extract_l2l_from_text(text: str) -> float | None:
+    for pat in L2L_PATTERNS:
+        m = pat.search(text)
+        if not m:
+            continue
+        try:
+            val = round(float(m.group(1)), 1)
+        except ValueError:
+            continue
+        if 30.0 <= val <= 65.0:
+            return val
+    return None
+
+
 def _model_variants(brand: str, model: str) -> list[str]:
     m = model.strip()
-    variants: list[str] = [f"{brand} {m} watch"]
+    variants: list[str] = [f"{brand} {m} watch", f"{brand} {m}"]
 
-    # Usuń sufiksy wariantów typu -1YER, -1A, -9DF
     base = re.sub(r"-[A-Za-z0-9]+$", "", m).strip()
     if base and base != m:
         variants.append(f"{brand} {base}")
 
-    # Wersja bez myślników (np. F-91W -> F91W)
     compact = re.sub(r"[-/]+", " ", base or m).strip()
     if compact and compact != base:
         variants.append(f"{brand} {compact}")
 
-    # Pierwszy token modelu (np. SKX007 / Bambino)
     first_token = re.split(r"[\s/-]+", m)[0]
     if len(first_token) >= 3:
         variants.append(f"{brand} {first_token} watch")
@@ -77,8 +114,19 @@ def _model_variants(brand: str, model: str) -> list[str]:
     return out
 
 
-def commons_search_image(brand: str, model: str, timeout: float = 8.0) -> tuple[str | None, str | None]:
+def commons_filename_to_url(filename: str, user_agent: str) -> str:
+    clean = filename.strip().replace(" ", "_")
+    if clean.lower().startswith("file:"):
+        clean = clean[5:]
+    encoded = urllib.parse.quote(clean, safe="()_-.")
+    return f"https://commons.wikimedia.org/wiki/Special:FilePath/{encoded}?width=800"
+
+
+def search_commons(
+    brand: str, model: str, user_agent: str, timeout: float = 8.0, debug: bool = False
+) -> list[dict[str, str]]:
     blocked_words = ("logo", "map", "diagram", "flag", "coat_of_arms", "icon", "svg")
+    results: list[dict[str, str]] = []
 
     for query in _model_variants(brand, model):
         params = urllib.parse.urlencode(
@@ -86,22 +134,20 @@ def commons_search_image(brand: str, model: str, timeout: float = 8.0) -> tuple[
                 "action": "query",
                 "format": "json",
                 "generator": "search",
-                "gsrnamespace": "6",  # File:
+                "gsrnamespace": "6",
                 "gsrsearch": query,
                 "gsrlimit": "5",
                 "prop": "imageinfo",
                 "iiprop": "url|mime",
             }
         )
-        url = f"https://commons.wikimedia.org/w/api.php?{params}"
-        req = urllib.request.Request(
-            url,
-            headers={"User-Agent": "DoborZegarkaBot/1.0 (contact: local-script)"},
+        payload = http_get_json(
+            f"https://commons.wikimedia.org/w/api.php?{params}",
+            user_agent=user_agent,
+            timeout=timeout,
+            debug=debug,
         )
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
-        except Exception:
+        if not payload:
             continue
 
         pages = (payload.get("query") or {}).get("pages") or {}
@@ -113,13 +159,175 @@ def commons_search_image(brand: str, model: str, timeout: float = 8.0) -> tuple[
             title = str(page.get("title") or "").lower()
             if any(bad in title for bad in blocked_words):
                 continue
-            infos = page.get("imageinfo") or []
-            for info in infos:
+            for info in page.get("imageinfo") or []:
                 mime = str(info.get("mime") or "")
                 img_url = info.get("url")
                 if isinstance(img_url, str) and mime in {"image/jpeg", "image/png", "image/webp"}:
-                    return img_url, query
-    return None, None
+                    results.append({"source": "commons", "query": query, "url": img_url})
+                    return results
+    return results
+
+
+def search_wikidata(
+    brand: str, model: str, user_agent: str, timeout: float = 8.0, debug: bool = False
+) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    img_results: list[dict[str, str]] = []
+    l2l_hints: list[dict[str, Any]] = []
+
+    for query in _model_variants(brand, model)[:3]:
+        params = urllib.parse.urlencode(
+            {
+                "action": "wbsearchentities",
+                "format": "json",
+                "language": "en",
+                "search": query,
+                "limit": "3",
+            }
+        )
+        payload = http_get_json(
+            f"https://www.wikidata.org/w/api.php?{params}",
+            user_agent=user_agent,
+            timeout=timeout,
+            debug=debug,
+        )
+        entities = (payload or {}).get("search") or []
+        for ent in entities:
+            if not isinstance(ent, dict):
+                continue
+            qid = ent.get("id")
+            desc = str(ent.get("description") or "")
+            l2l = extract_l2l_from_text(desc)
+            if l2l is not None:
+                l2l_hints.append({"source": "wikidata", "query": query, "entity": qid, "lugToLugMm": l2l})
+
+            if not isinstance(qid, str) or not qid:
+                continue
+            claims_payload = http_get_json(
+                f"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&entity={urllib.parse.quote(qid)}&props=claims",
+                user_agent=user_agent,
+                timeout=timeout,
+                debug=debug,
+            )
+            claims = (claims_payload or {}).get("claims") or {}
+            p18 = claims.get("P18") or []
+            for claim in p18:
+                mainsnak = (claim or {}).get("mainsnak") or {}
+                datavalue = ((mainsnak.get("datavalue") or {}).get("value"))
+                if isinstance(datavalue, str) and datavalue.strip():
+                    img_results.append(
+                        {
+                            "source": "wikidata",
+                            "query": query,
+                            "url": commons_filename_to_url(datavalue, user_agent),
+                        }
+                    )
+                    return img_results, l2l_hints
+    return img_results, l2l_hints
+
+
+def search_wikipedia(
+    brand: str, model: str, user_agent: str, timeout: float = 8.0, debug: bool = False
+) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    img_results: list[dict[str, str]] = []
+    l2l_hints: list[dict[str, Any]] = []
+
+    for query in _model_variants(brand, model)[:2]:
+        encoded = urllib.parse.quote(query.replace(" ", "_"))
+        payload = http_get_json(
+            f"https://en.wikipedia.org/api/rest_v1/page/summary/{encoded}",
+            user_agent=user_agent,
+            timeout=timeout,
+            debug=debug,
+        )
+        if not payload:
+            continue
+
+        extract = str(payload.get("extract") or "")
+        l2l = extract_l2l_from_text(extract)
+        if l2l is not None:
+            l2l_hints.append({"source": "wikipedia", "query": query, "lugToLugMm": l2l})
+
+        thumb = ((payload.get("thumbnail") or {}).get("source")) or ((payload.get("originalimage") or {}).get("source"))
+        if isinstance(thumb, str) and thumb.startswith("http"):
+            img_results.append({"source": "wikipedia", "query": query, "url": thumb})
+            return img_results, l2l_hints
+    return img_results, l2l_hints
+
+
+def search_ddg_instant(
+    brand: str, model: str, user_agent: str, timeout: float = 8.0, debug: bool = False
+) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    img_results: list[dict[str, str]] = []
+    l2l_hints: list[dict[str, Any]] = []
+
+    query = f"{brand} {model} watch"
+    params = urllib.parse.urlencode(
+        {
+            "q": query,
+            "format": "json",
+            "no_html": "1",
+            "skip_disambig": "1",
+        }
+    )
+    payload = http_get_json(
+        f"https://api.duckduckgo.com/?{params}",
+        user_agent=user_agent,
+        timeout=timeout,
+        debug=debug,
+    )
+    if not payload:
+        return img_results, l2l_hints
+
+    abstract = str(payload.get("AbstractText") or "")
+    l2l = extract_l2l_from_text(abstract)
+    if l2l is not None:
+        l2l_hints.append({"source": "ddg", "query": query, "lugToLugMm": l2l})
+
+    img = payload.get("Image")
+    if isinstance(img, str) and img.startswith("http"):
+        img_results.append({"source": "ddg", "query": query, "url": img})
+    return img_results, l2l_hints
+
+
+def collect_candidates(
+    brand: str,
+    model: str,
+    sources: list[str],
+    user_agent: str,
+    timeout: float = 8.0,
+    debug: bool = False,
+) -> tuple[str | None, str | None, list[dict[str, str]], list[dict[str, Any]]]:
+    candidates: list[dict[str, str]] = []
+    l2l_hints: list[dict[str, Any]] = []
+
+    for src in sources:
+        src_norm = src.strip().lower()
+        if src_norm == "commons":
+            candidates.extend(search_commons(brand, model, user_agent, timeout=timeout, debug=debug))
+        elif src_norm == "wikidata":
+            imgs, hints = search_wikidata(brand, model, user_agent, timeout=timeout, debug=debug)
+            candidates.extend(imgs)
+            l2l_hints.extend(hints)
+        elif src_norm == "wikipedia":
+            imgs, hints = search_wikipedia(brand, model, user_agent, timeout=timeout, debug=debug)
+            candidates.extend(imgs)
+            l2l_hints.extend(hints)
+        elif src_norm in {"ddg", "duckduckgo"}:
+            imgs, hints = search_ddg_instant(brand, model, user_agent, timeout=timeout, debug=debug)
+            candidates.extend(imgs)
+            l2l_hints.extend(hints)
+
+    deduped: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+    for item in candidates:
+        url = item.get("url", "")
+        if url and url not in seen_urls:
+            seen_urls.add(url)
+            deduped.append(item)
+
+    best_url = deduped[0]["url"] if deduped else None
+    best_query = f"{deduped[0]['source']}:{deduped[0]['query']}" if deduped else None
+    return best_url, best_query, deduped, l2l_hints
 
 
 def apply_suggestions(
@@ -159,8 +367,13 @@ def apply_suggestions(
         img_url = candidate_img.strip() if isinstance(candidate_img, str) and candidate_img.strip() else None
 
         approved_l2l = entry.get("approvedLugToLugMm")
+        suggested_l2l = entry.get("suggestedLugToLugMm")
         est_l2l = entry.get("estimatedLugToLugMm") if include_estimated_l2l else None
-        l2l_val = approved_l2l if is_number(approved_l2l) else (est_l2l if is_number(est_l2l) else None)
+        l2l_val = (
+            approved_l2l
+            if is_number(approved_l2l)
+            else (suggested_l2l if is_number(suggested_l2l) and include_estimated_l2l else (est_l2l if is_number(est_l2l) else None))
+        )
 
         if not img_url and l2l_val is None:
             skipped += 1
@@ -175,7 +388,7 @@ def apply_suggestions(
             changed = True
 
         if l2l_val is not None and (overwrite_existing or not is_number(target.get("lugToLugMm"))):
-            target["lugToLugMm"] = l2l_val
+            target["lugToLugMm"] = round(float(l2l_val), 1)
             applied_l2l += 1
             changed = True
 
@@ -199,15 +412,23 @@ def apply_suggestions(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generuje propozycje imageUrl/L2L po brand+model oraz scala zatwierdzone do media_overrides.json."
+        description="Generuje propozycje imageUrl/L2L z otwartych źródeł oraz scala zatwierdzone do media_overrides.json."
     )
     parser.add_argument("--watches", type=Path, default=Path("watches.json"))
     parser.add_argument("--overrides", type=Path, default=Path("data/media_overrides.json"))
     parser.add_argument("--suggestions", type=Path, default=Path("data/media_overrides_suggestions.json"))
     parser.add_argument("--limit", type=int, default=50, help="Ile brakujących modeli przetworzyć (0 = bez limitu).")
     parser.add_argument("--brand", type=str, default="", help="Opcjonalny filtr po marce.")
-    parser.add_argument("--wikimedia", action="store_true", help="Odpytaj Wikimedia Commons o zdjęcia.")
-    parser.add_argument("--delay", type=float, default=0.25, help="Pauza (s) między zapytaniami do Commons.")
+    parser.add_argument("--wikimedia", action="store_true", help="Włącza zapytania do otwartych źródeł (zgodność ze starszym workflow).")
+    parser.add_argument(
+        "--sources",
+        type=str,
+        default="commons,wikidata,wikipedia,ddg",
+        help="Lista źródeł po przecinku: commons,wikidata,wikipedia,ddg.",
+    )
+    parser.add_argument("--delay", type=float, default=0.35, help="Pauza (s) między modelami.")
+    parser.add_argument("--user-agent", type=str, default=DEFAULT_UA, help="Nagłówek User-Agent dla API.")
+    parser.add_argument("--debug-errors", action="store_true", help="Wypisuje błędy HTTP/sieci na stderr.")
     parser.add_argument(
         "--apply-suggestions",
         action="store_true",
@@ -216,7 +437,7 @@ def main() -> int:
     parser.add_argument(
         "--include-estimated-l2l",
         action="store_true",
-        help="Przy --apply-suggestions przenosi też estimatedLugToLugMm, jeśli brak approvedLugToLugMm.",
+        help="Przy --apply-suggestions przenosi też estimatedLugToLugMm / suggestedLugToLugMm, jeśli brak approvedLugToLugMm.",
     )
     parser.add_argument(
         "--overwrite-existing",
@@ -245,10 +466,12 @@ def main() -> int:
         print("BŁĄD: niepoprawna struktura JSON.", file=sys.stderr)
         return 1
 
+    sources = [s.strip() for s in args.sources.split(",") if s.strip()]
     brand_filter = args.brand.strip().lower()
     suggestions: dict[str, dict[str, Any]] = {}
     processed = 0
     found_imgs = 0
+    found_l2l_hints = 0
 
     for w in watches:
         if not isinstance(w, dict):
@@ -270,21 +493,37 @@ def main() -> int:
         q = urllib.parse.quote_plus(f"{brand} {model} watch")
         candidate_img = None
         matched_query = None
+        candidates: list[dict[str, str]] = []
+        l2l_hints: list[dict[str, Any]] = []
+
         if args.wikimedia and not has_img:
-            candidate_img, matched_query = commons_search_image(brand, model)
+            candidate_img, matched_query, candidates, l2l_hints = collect_candidates(
+                brand=brand,
+                model=model,
+                sources=sources,
+                user_agent=args.user_agent,
+                debug=args.debug_errors,
+            )
             if candidate_img:
                 found_imgs += 1
+            if l2l_hints:
+                found_l2l_hints += 1
             if args.delay > 0:
                 time.sleep(args.delay)
+
+        suggested_l2l = l2l_hints[0]["lugToLugMm"] if l2l_hints else None
 
         suggestions[watch_id] = {
             "approved": True,
             "brand": brand,
             "model": model,
             "estimatedLugToLugMm": None if has_l2l else estimate_l2l(w),
+            "suggestedLugToLugMm": None if has_l2l else suggested_l2l,
             "approvedLugToLugMm": None,
             "candidateImageUrl": candidate_img,
             "matchedQuery": matched_query,
+            "imageCandidates": candidates,
+            "l2lHints": l2l_hints,
             "search": {
                 "googleImages": f"https://www.google.com/search?tbm=isch&q={q}",
                 "chrono24": f"https://www.chrono24.pl/search/index.htm?query={q}",
@@ -296,7 +535,7 @@ def main() -> int:
 
     print(
         f"Wygenerowano {len(suggestions)} propozycji w {args.suggestions} "
-        f"(znaleziono zdjęć w Commons: {found_imgs})."
+        f"(znaleziono zdjęć: {found_imgs}, wskazówek L2L: {found_l2l_hints})."
     )
     if args.dry_run:
         print("Tryb --dry-run: plik sugestii nie został zapisany.")
