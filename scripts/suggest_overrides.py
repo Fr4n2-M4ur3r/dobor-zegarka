@@ -13,6 +13,26 @@ from typing import Any
 
 DEFAULT_UA = "DoborZegarkaBot/1.1 (https://github.com/local/dobor-zegarka)"
 IMAGE_EXTS_RE = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.IGNORECASE)
+BLOCKED_IMAGE_WORDS = (
+    "logo",
+    "map",
+    "diagram",
+    "flag",
+    "coat_of_arms",
+    "icon",
+    "svg",
+    "counterfeit",
+    "fake",
+    "replica",
+    "clone",
+    "broken",
+)
+SOURCE_PRIORITY = {
+    "wikidata": 30,
+    "wikipedia": 25,
+    "commons": 20,
+    "ddg": 10,
+}
 L2L_PATTERNS = [
     re.compile(r"lug[\s\-–—]*to[\s\-–—]*lug[^0-9]{0,20}(\d{2}(?:\.\d)?)\s*mm", re.IGNORECASE),
     re.compile(r"\bl2l\b[^0-9]{0,20}(\d{2}(?:\.\d)?)\s*mm", re.IGNORECASE),
@@ -32,6 +52,38 @@ def load_json(path: Path, default: Any) -> Any:
 def save_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def clean_image_url(url: str) -> str:
+    raw = url.strip()
+    if not raw:
+        return ""
+    parsed = urllib.parse.urlsplit(raw)
+    if not parsed.query:
+        return raw
+    kept_params = [
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_")
+    ]
+    new_query = urllib.parse.urlencode(kept_params)
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
+
+
+def _has_blocked_word(text: str) -> bool:
+    lowered = urllib.parse.unquote(text).lower()
+    return any(bad in lowered for bad in BLOCKED_IMAGE_WORDS)
+
+
+def _candidate_score(item: dict[str, str]) -> int:
+    src = str(item.get("source") or "").lower()
+    url = str(item.get("url") or "")
+    score = SOURCE_PRIORITY.get(src, 0)
+    if _has_blocked_word(url):
+        score -= 200
+    if "special:filepath" in url.lower():
+        score += 5
+    return score
 
 
 def http_get_json(url: str, user_agent: str, timeout: float = 8.0, debug: bool = False) -> dict[str, Any] | None:
@@ -115,6 +167,7 @@ def _model_variants(brand: str, model: str) -> list[str]:
 
 
 def commons_filename_to_url(filename: str, user_agent: str) -> str:
+    del user_agent
     clean = filename.strip().replace(" ", "_")
     if clean.lower().startswith("file:"):
         clean = clean[5:]
@@ -125,8 +178,8 @@ def commons_filename_to_url(filename: str, user_agent: str) -> str:
 def search_commons(
     brand: str, model: str, user_agent: str, timeout: float = 8.0, debug: bool = False
 ) -> list[dict[str, str]]:
-    blocked_words = ("logo", "map", "diagram", "flag", "coat_of_arms", "icon", "svg")
     results: list[dict[str, str]] = []
+    fallback_results: list[dict[str, str]] = []
 
     for query in _model_variants(brand, model):
         params = urllib.parse.urlencode(
@@ -156,16 +209,19 @@ def search_commons(
             key=lambda p: p.get("index", 999),
         )
         for page in ordered_pages:
-            title = str(page.get("title") or "").lower()
-            if any(bad in title for bad in blocked_words):
-                continue
+            title = str(page.get("title") or "")
             for info in page.get("imageinfo") or []:
                 mime = str(info.get("mime") or "")
                 img_url = info.get("url")
                 if isinstance(img_url, str) and mime in {"image/jpeg", "image/png", "image/webp"}:
-                    results.append({"source": "commons", "query": query, "url": img_url})
-                    return results
-    return results
+                    entry = {"source": "commons", "query": query, "url": clean_image_url(img_url)}
+                    if _has_blocked_word(title) or _has_blocked_word(img_url):
+                        fallback_results.append(entry)
+                    else:
+                        results.append(entry)
+        if results:
+            return results[:2]
+    return fallback_results[:1]
 
 
 def search_wikidata(
@@ -213,12 +269,12 @@ def search_wikidata(
             for claim in p18:
                 mainsnak = (claim or {}).get("mainsnak") or {}
                 datavalue = ((mainsnak.get("datavalue") or {}).get("value"))
-                if isinstance(datavalue, str) and datavalue.strip():
+                if isinstance(datavalue, str) and datavalue.strip() and not _has_blocked_word(datavalue):
                     img_results.append(
                         {
                             "source": "wikidata",
                             "query": query,
-                            "url": commons_filename_to_url(datavalue, user_agent),
+                            "url": clean_image_url(commons_filename_to_url(datavalue, user_agent)),
                         }
                     )
                     return img_results, l2l_hints
@@ -248,8 +304,8 @@ def search_wikipedia(
             l2l_hints.append({"source": "wikipedia", "query": query, "lugToLugMm": l2l})
 
         thumb = ((payload.get("thumbnail") or {}).get("source")) or ((payload.get("originalimage") or {}).get("source"))
-        if isinstance(thumb, str) and thumb.startswith("http"):
-            img_results.append({"source": "wikipedia", "query": query, "url": thumb})
+        if isinstance(thumb, str) and thumb.startswith("http") and not _has_blocked_word(thumb):
+            img_results.append({"source": "wikipedia", "query": query, "url": clean_image_url(thumb)})
             return img_results, l2l_hints
     return img_results, l2l_hints
 
@@ -284,8 +340,8 @@ def search_ddg_instant(
         l2l_hints.append({"source": "ddg", "query": query, "lugToLugMm": l2l})
 
     img = payload.get("Image")
-    if isinstance(img, str) and img.startswith("http"):
-        img_results.append({"source": "ddg", "query": query, "url": img})
+    if isinstance(img, str) and img.startswith("http") and not _has_blocked_word(img):
+        img_results.append({"source": "ddg", "query": query, "url": clean_image_url(img)})
     return img_results, l2l_hints
 
 
@@ -320,13 +376,17 @@ def collect_candidates(
     deduped: list[dict[str, str]] = []
     seen_urls: set[str] = set()
     for item in candidates:
-        url = item.get("url", "")
+        url = clean_image_url(str(item.get("url") or ""))
         if url and url not in seen_urls:
             seen_urls.add(url)
-            deduped.append(item)
+            deduped.append({**item, "url": url})
 
-    best_url = deduped[0]["url"] if deduped else None
-    best_query = f"{deduped[0]['source']}:{deduped[0]['query']}" if deduped else None
+    deduped.sort(key=_candidate_score, reverse=True)
+
+    clean_candidates = [c for c in deduped if not _has_blocked_word(c["url"])]
+    best = clean_candidates[0] if clean_candidates else (deduped[0] if deduped else None)
+    best_url = best["url"] if best else None
+    best_query = f"{best['source']}:{best['query']}" if best else None
     return best_url, best_query, deduped, l2l_hints
 
 
@@ -364,7 +424,8 @@ def apply_suggestions(
             continue
 
         candidate_img = entry.get("candidateImageUrl")
-        img_url = candidate_img.strip() if isinstance(candidate_img, str) and candidate_img.strip() else None
+        img_url = clean_image_url(candidate_img) if isinstance(candidate_img, str) else ""
+        img_url = img_url or None
 
         approved_l2l = entry.get("approvedLugToLugMm")
         suggested_l2l = entry.get("suggestedLugToLugMm")
@@ -372,7 +433,11 @@ def apply_suggestions(
         l2l_val = (
             approved_l2l
             if is_number(approved_l2l)
-            else (suggested_l2l if is_number(suggested_l2l) and include_estimated_l2l else (est_l2l if is_number(est_l2l) else None))
+            else (
+                suggested_l2l
+                if is_number(suggested_l2l) and include_estimated_l2l
+                else (est_l2l if is_number(est_l2l) else None)
+            )
         )
 
         if not img_url and l2l_val is None:
