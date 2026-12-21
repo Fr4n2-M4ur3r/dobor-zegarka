@@ -27,6 +27,8 @@ jobs:
         run: python3 scripts/normalize_brands.py --file watches.json
       - name: Normalize prices
         run: python3 scripts/normalize_prices.py --file watches.json --step 50
+      - name: Apply media and lug-to-lug overrides
+        run: python3 scripts/apply_overrides.py --file watches.json --overrides data/media_overrides.json
       - name: Commit merged watches.json
         run: |
           git config user.name "github-actions[bot]"
