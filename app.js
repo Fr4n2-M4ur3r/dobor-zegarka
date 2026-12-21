@@ -79,7 +79,11 @@ function applyTheme(theme) {
   const isLight = theme === 'light';
   document.documentElement.classList.toggle('light', isLight);
   const btn = el('themeToggleBtn');
-  if (btn) btn.textContent = isLight ? '🌙 Ciemny' : '☀️ Jasny';
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.textContent = isLight ? '🌙 Ciemny' : '☀️ Jasny';
+    btn.title = isLight ? 'Przełącz na tryb ciemny' : 'Przełącz na tryb jasny';
+  }
 }
 
 function initThemeToggle() {
