@@ -240,20 +240,12 @@
         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
 
-      <!-- Media + fallback -->
-      <div id="detailImageWrap" class="mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-3 border border-slate-800 min-h-[140px]">
-        <img
-          id="detailImage"
-          src=""
-          alt=""
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          class="hidden max-h-56 w-auto object-contain rounded-lg"
-        />
-        <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-4 px-3 gap-1">
+      <!-- Placeholder (miniatury odłożone na później) -->
+      <div id="detailImageWrap" class="mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
+        <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-2 px-3 gap-1">
           <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
           <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
-          <span class="text-xs text-slate-500 mt-1">Brak miniatury w bazie — użyj szybkiego wyszukiwania poniżej</span>
+          <span class="text-xs text-slate-500 mt-1">Miniatury w planie na później — sprawdź zdjęcia w Google</span>
         </div>
       </div>
 
@@ -279,14 +271,10 @@
       <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
       <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
-        <a id="detailOfficialLink" href="#" target="_blank" rel="noopener"
+      <div class="mb-5">
+        <a id="detailOfficialLink" href="#" target="_blank" rel="noopener noreferrer"
            class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition">
           Strona producenta ↗
-        </a>
-        <a id="detailManufacturerSearchLink" href="#" target="_blank" rel="noopener noreferrer"
-           class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2.5 px-4 rounded-xl border border-slate-700 transition">
-          Szukaj u producenta ↗
         </a>
       </div>
 
@@ -324,73 +312,18 @@
   <script src="./app.js"></script>
   <script>
     (() => {
-      const MANUFACTURER_SEARCH = {
-        casio: (q) => `https://www.casio.com/intl/search/?q=${encodeURIComponent(q)}`,
-        seiko: (q) => `https://www.seikowatches.com/global-en/search?q=${encodeURIComponent(q)}`,
-        citizen: (q) => `https://www.citizenwatch-global.com/search/?q=${encodeURIComponent(q)}`,
-        orient: (q) => `https://orient-watch.com/Collections/search?q=${encodeURIComponent(q)}`,
-        tissot: (q) => `https://www.tissotwatches.com/en-en/search?q=${encodeURIComponent(q)}`,
-        hamilton: (q) => `https://www.hamiltonwatch.com/en-int/catalogsearch/result/?q=${encodeURIComponent(q)}`,
-        certina: (q) => `https://www.certina.com/en/search?q=${encodeURIComponent(q)}`,
-        longines: (q) => `https://www.longines.com/en/search?q=${encodeURIComponent(q)}`,
-        omega: (q) => `https://www.omegawatches.com/search?q=${encodeURIComponent(q)}`,
-      };
-
-      const MANUFACTURER_DOMAINS = {
-        casio: "casio.com",
-        seiko: "seikowatches.com",
-        citizen: "citizenwatch.com",
-        orient: "orient-watch.com",
-        tissot: "tissotwatches.com",
-        hamilton: "hamiltonwatch.com",
-        certina: "certina.com",
-        longines: "longines.com",
-        omega: "omegawatches.com",
-        timex: "timex.com",
-        swatch: "swatch.com",
-        tudor: "tudorwatch.com",
-        rolex: "rolex.com",
-      };
-
       const brandEl = document.getElementById("detailBrand");
       const modelEl = document.getElementById("detailModel");
-      const imgWrap = document.getElementById("detailImageWrap");
-      const img = document.getElementById("detailImage");
-      const placeholder = document.getElementById("detailImagePlaceholder");
       const mediaBrand = document.getElementById("detailMediaBrand");
       const mediaModel = document.getElementById("detailMediaModel");
       const googleLink = document.getElementById("detailSearchGoogle");
-      const mfgSearchLink = document.getElementById("detailManufacturerSearchLink");
       const copyBtn = document.getElementById("detailCopyQueryBtn");
 
-      if (!brandEl || !modelEl || !imgWrap || !img || !placeholder) return;
+      if (!brandEl || !modelEl) return;
 
       let syncing = false;
 
-      const showPlaceholder = () => {
-        imgWrap.classList.remove("hidden");
-        img.classList.add("hidden");
-        placeholder.classList.remove("hidden");
-      };
-
-      const showImage = () => {
-        imgWrap.classList.remove("hidden");
-        img.classList.remove("hidden");
-        placeholder.classList.add("hidden");
-      };
-
-      const buildManufacturerSearchUrl = (brand, model) => {
-        const key = brand.trim().toLowerCase();
-        const phrase = `${brand} ${model}`.trim();
-        if (MANUFACTURER_SEARCH[key]) {
-          return MANUFACTURER_SEARCH[key](phrase);
-        }
-        const domain = MANUFACTURER_DOMAINS[key];
-        const query = domain ? `site:${domain} ${phrase}` : `${phrase} official watch`;
-        return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-      };
-
-      const syncDetailMedia = () => {
+      const syncDetailMeta = () => {
         if (syncing) return;
         syncing = true;
         try {
@@ -398,37 +331,15 @@
           const model = (modelEl.textContent || "").trim();
           const query = `${brand} ${model} watch`.trim();
 
-          mediaBrand.textContent = brand;
-          mediaModel.textContent = model;
-
+          if (mediaBrand) mediaBrand.textContent = brand;
+          if (mediaModel) mediaModel.textContent = model;
           if (googleLink) {
             googleLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
-          }
-          if (mfgSearchLink) {
-            mfgSearchLink.href = buildManufacturerSearchUrl(brand, model);
-          }
-
-          const src = (img.getAttribute("src") || "").trim();
-          if (!src || src === "#") {
-            showPlaceholder();
-          } else {
-            showImage();
           }
         } finally {
           syncing = false;
         }
       };
-
-      img.addEventListener("error", () => {
-        img.classList.add("hidden");
-        showPlaceholder();
-      });
-
-      img.addEventListener("load", () => {
-        if ((img.getAttribute("src") || "").trim()) {
-          showImage();
-        }
-      });
 
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
@@ -444,12 +355,11 @@
         });
       }
 
-      const observer = new MutationObserver(syncDetailMedia);
+      const observer = new MutationObserver(syncDetailMeta);
       observer.observe(brandEl, { childList: true, characterData: true, subtree: true });
       observer.observe(modelEl, { childList: true, characterData: true, subtree: true });
-      observer.observe(img, { attributes: true, attributeFilter: ["src"] });
 
-      syncDetailMedia();
+      syncDetailMeta();
     })();
   </script>
 </body>
