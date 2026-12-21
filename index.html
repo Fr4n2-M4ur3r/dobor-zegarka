@@ -1,20 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <style>
-  html.light body { background-color: #f1f5f9 !important; color: #0f172a !important; }
-  html.light .bg-slate-950,
-  html.light .bg-slate-950\/60 { background-color: #e2e8f0 !important; }
-  html.light .bg-slate-900 { background-color: #ffffff !important; }
-  html.light .bg-slate-800 { background-color: #f1f5f9 !important; }
-  html.light .border-slate-800 { border-color: #cbd5e1 !important; }
-  html.light .text-slate-200,
-  html.light .text-slate-300 { color: #1e293b !important; }
-  html.light .text-slate-400,
-  html.light .text-slate-500 { color: #475569 !important; }
-  html.light select,
-  html.light input { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dobór Zegarka – PWA</title>
@@ -22,6 +8,22 @@
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="quiz/quiz.css">
+  <style>
+    html.light body { background-color: #f1f5f9 !important; color: #0f172a !important; }
+    html.light .bg-slate-950 { background-color: #e2e8f0 !important; }
+    html.light .bg-slate-900,
+    html.light .bg-slate-900\/80 { background-color: #ffffff !important; }
+    html.light .bg-slate-800 { background-color: #f1f5f9 !important; }
+    html.light .border-slate-800,
+    html.light .border-slate-700 { border-color: #cbd5e1 !important; }
+    html.light .text-slate-100,
+    html.light .text-slate-200,
+    html.light .text-slate-300 { color: #0f172a !important; }
+    html.light .text-slate-400,
+    html.light .text-slate-500 { color: #475569 !important; }
+    html.light select,
+    html.light input { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+  </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
   <div class="max-w-6xl mx-auto px-4 py-8">
@@ -92,18 +94,20 @@
             <option value="gt40">&gt; 40 mm</option>
           </select>
         </div>
-<div>
-  <label for="lugToLug" class="block text-xs text-slate-400 mb-1">Lug-to-lug</label>
-  <select id="lugToLug" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm">
-    <option value="any">Dowolny</option>
-    <option value="lt46">do 46 mm (mały nadgarstek)</option>
-    <option value="46-48">46 – 48 mm</option>
-    <option value="48-50">48 – 50 mm</option>
-    <option value="gt50">powyżej 50 mm</option>
-  </select>
-</div>
+
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">7. Kolor tarczy</label>
+          <label for="lugToLug" class="block text-xs font-medium text-slate-400 mb-1">7. Lug-to-lug</label>
+          <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <option value="any">Dowolny</option>
+            <option value="lt46">do 46 mm (mały nadgarstek)</option>
+            <option value="46-48">46 – 48 mm</option>
+            <option value="48-50">48 – 50 mm</option>
+            <option value="gt50">powyżej 50 mm</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">8. Kolor tarczy</label>
           <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
             <option value="any">Dowolny</option>
             <option value="czarny">Czarny</option>
@@ -116,7 +120,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">8. Wodoszczelność</label>
+          <label class="block text-xs font-medium text-slate-400 mb-1">9. Wodoszczelność</label>
           <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
             <option value="any">Dowolna</option>
             <option value="30">od 30 m (3 ATM)</option>
@@ -128,7 +132,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">9. Pasek czy bransoleta?</label>
+          <label class="block text-xs font-medium text-slate-400 mb-1">10. Pasek czy bransoleta?</label>
           <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
             <option value="any">Obojętnie</option>
             <option value="pasek">Na pasku</option>
@@ -137,7 +141,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">10. Czy pod mankiet?</label>
+          <label class="block text-xs font-medium text-slate-400 mb-1">11. Czy pod mankiet?</label>
           <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
             <option value="any">Nie / obojętnie (11 mm+)</option>
             <option value="tak">Tak (≤ 11 mm)</option>
@@ -163,28 +167,27 @@
             <option value="name-desc">Nazwa: Z–A</option>
           </select>
         </div>
-        <div class="flex flex-wrap items-center gap-2 mt-2">
-  <button id="openQuizBtn" type="button"
-    class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
-    Uruchom quiz
-  </button>
-  <button id="themeToggleBtn" type="button"
-  class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium transition"
-  title="Przełącz motyw jasny/ciemny">
-  ☀️ Jasny
-</button>
 
-  <button id="restoreQuizBtn" type="button"
-    class="hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
-    Ostatnie wyniki quizu
-  </button>
-
-  <button id="clearSavedQuizBtn" type="button"
-    class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
-    title="Usuń zapisane wyniki quizu">
-    ✕
-  </button>
-</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="openQuizBtn" type="button"
+            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
+            Uruchom quiz
+          </button>
+          <button id="themeToggleBtn" type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium transition"
+            title="Przełącz motyw jasny/ciemny">
+            ☀️ Jasny
+          </button>
+          <button id="restoreQuizBtn" type="button"
+            class="hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
+            Ostatnie wyniki quizu
+          </button>
+          <button id="clearSavedQuizBtn" type="button"
+            class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
+            title="Usuń zapisane wyniki quizu">
+            ✕
+          </button>
+        </div>
 
         <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
           Wyczyść filtry
@@ -218,23 +221,20 @@
         <div>
           <p id="detailBrand" class="text-xs uppercase tracking-wider text-indigo-400 font-semibold"></p>
           <h2 id="detailModel" class="text-xl font-bold leading-snug"></h2>
-          <div id="detailImageWrap" class="hidden mb-4 flex justify-center bg-slate-950/60 rounded-xl p-3 border border-slate-800">
-  <img
-    id="detailImage"
-    src=""
-    alt=""
-    loading="lazy"
-    referrerpolicy="no-referrer"
-    class="max-h-56 w-auto object-contain rounded-lg"
-  />
-</div>
           <p id="detailPrice" class="text-base font-semibold text-emerald-400 mt-1"></p>
-          <div class="watch-details__price-box">
-  <div id="detail-price" class="watch-details__price"></div>
-  <div id="detail-price-meta" class="watch-details__price-meta"></div>
-</div>
         </div>
         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+      </div>
+
+      <div id="detailImageWrap" class="hidden mb-4 flex justify-center bg-slate-950 rounded-xl p-3 border border-slate-800">
+        <img
+          id="detailImage"
+          src=""
+          alt=""
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          class="max-h-56 w-auto object-contain rounded-lg"
+        />
       </div>
 
       <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
