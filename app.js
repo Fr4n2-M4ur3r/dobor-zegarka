@@ -894,6 +894,10 @@ async function init() {
       throw new Error(`HTTP ${watchesRes.status} (${watchesRes.url})`);
     }
     WATCHES = await watchesRes.json();
+    WATCHES = (await watchesRes.json()).map((w) => ({
+  ...w,
+  brand: BRAND_ALIASES[w.brand] || w.brand
+}));
     L2L_ESTIMATED_MAP = l2lMap;
     MEDIA_OVERRIDES = overridesMap;
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
