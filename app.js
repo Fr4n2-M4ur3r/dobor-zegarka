@@ -183,8 +183,8 @@ const BRAND_URLS = {
   'Tutima': 'https://www.tutima.com',
   'Ulysse Nardin': 'https://www.ulysse-nardin.com',
   'Unimatic': 'https://www.unimaticwatches.com',
-  'Union Glashutte': 'https://www.union-glashuette.com',
-  'Universal Geneve': 'https://www.universalgeneve.com',
+  'Union Glashütte': 'https://www.union-glashuette.com',
+  'Universal Genève': 'https://www.universalgeneve.com',
   'Urwerk': 'https://www.urwerk.com',
   'Vacheron Constantin': 'https://www.vacheron-constantin.com',
   'Venezianico': 'https://www.venezianico.com',
@@ -192,7 +192,7 @@ const BRAND_URLS = {
   'Vostok': 'https://meranom.com',
   'Vratislavia Conceptum': 'https://vratislavia-watches.com',
   'Vulcain': 'https://vulcain.ch',
-  'Xiccor': 'https://xicorr.com',
+  'Xicorr': 'https://xicorr.com',
   'Yema': 'https://yema.com',
   'Zelos': 'https://zeloswatches.com',
   'Zenith': 'https://www.zenith-watches.com',
@@ -893,11 +893,14 @@ async function init() {
     if (!watchesRes.ok) {
       throw new Error(`HTTP ${watchesRes.status} (${watchesRes.url})`);
     }
-    WATCHES = await watchesRes.json();
-    WATCHES = (await watchesRes.json()).map((w) => ({
-  ...w,
-  brand: BRAND_ALIASES[w.brand] || w.brand
-}));
+    const rawWatches = await watchesRes.json();
+    if (!Array.isArray(rawWatches)) {
+      throw new Error('watches.json musi zawierać tablicę modeli.');
+    }
+    WATCHES = rawWatches.map((w) => ({
+      ...w,
+      brand: BRAND_ALIASES[w.brand] || w.brand
+    }));
     L2L_ESTIMATED_MAP = l2lMap;
     MEDIA_OVERRIDES = overridesMap;
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
@@ -1002,7 +1005,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=26').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=27').catch(() => {});
   }
 }
 
