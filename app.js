@@ -208,6 +208,9 @@ function resolveLugToLug(w) {
   if (isFiniteNumber(w?.lugToLugMm)) {
     return { value: w.lugToLugMm, source: 'measured' };
   }
+  if (isFiniteNumber(w?.lugToLugEstimatedMm)) {
+    return { value: w.lugToLugEstimatedMm, source: 'estimated' };
+  }
   const fromMap = L2L_ESTIMATED_MAP?.[w?.id];
   if (isFiniteNumber(fromMap)) {
     return { value: fromMap, source: 'estimated' };
@@ -301,36 +304,9 @@ function ensureDetailPriceMetaElement() {
   return metaEl;
 }
 
-function renderDetailImage(w) {
+function renderDetailPlaceholder() {
   const wrap = el('detailImageWrap');
-  const img = el('detailImage');
-  if (!wrap || !img) return;
-
-  const overrideUrl = MEDIA_OVERRIDES?.[w.id]?.imageUrl;
-  const sources = [];
-  if (typeof overrideUrl === 'string' && overrideUrl.trim()) sources.push(overrideUrl.trim());
-  if (typeof w.imageUrl === 'string' && w.imageUrl.trim()) sources.push(w.imageUrl.trim());
-  sources.push(`./images/${w.id}.webp`);
-
-  let idx = 0;
-  img.alt = `${w.brand} ${w.model}`;
-
-  const tryNext = () => {
-    if (idx >= sources.length) {
-      img.removeAttribute('src');
-      img.classList.add('hidden');
-      return;
-    }
-    const nextSrc = sources[idx++];
-    img.onerror = tryNext;
-    img.onload = () => {
-      wrap.classList.remove('hidden');
-      img.classList.remove('hidden');
-    };
-    img.src = nextSrc;
-  };
-
-  tryNext();
+  if (wrap) wrap.classList.remove('hidden');
 }
 
 function getSelectedBudget() {
@@ -361,17 +337,8 @@ function buildOfferLinks(w, conditionFilter) {
 
 function getOfficialUrl(w) {
   if (w.officialUrl) return w.officialUrl;
-  const brandUrl = BRAND_URLS[w.brand];
-  if (brandUrl) {
-    try {
-      const host = new URL(brandUrl).hostname.replace(/^www\./, '');
-      const q = encodeURIComponent(`site:${host} ${w.model}`);
-      return `https://www.google.com/search?q=${q}`;
-    } catch {
-      return brandUrl;
-    }
-  }
-  const q = encodeURIComponent(`${w.brand} ${w.model} official watch`);
+  if (BRAND_URLS[w.brand]) return BRAND_URLS[w.brand];
+  const q = encodeURIComponent(`${w.brand} ${w.model} watch`);
   return `https://www.google.com/search?q=${q}`;
 }
 
@@ -635,7 +602,7 @@ window.openDetails = function (id) {
   }
 
   el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
-  renderDetailImage(w);
+  renderDetailPlaceholder();
 
   el('detailBadges').innerHTML = `
     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category] || w.category}</span>
