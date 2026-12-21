@@ -1,0 +1,104 @@
+name: Suggest media and L2L overrides (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Liczba brakujących modeli do sprawdzenia (0 = bez limitu)"
+        required: false
+        default: "50"
+        type: string
+      brand:
+        description: "Opcjonalny filtr marki (np. Casio)"
+        required: false
+        default: ""
+        type: string
+      wikimedia:
+        description: "Szukać kandydatów zdjęć w Wikimedia Commons?"
+        required: false
+        default: true
+        type: boolean
+      delay:
+        description: "Pauza między zapytaniami do Commons (sekundy)"
+        required: false
+        default: "0.35"
+        type: string
+      retention_days:
+        description: "Czas przechowywania artefaktu (dni)"
+        required: false
+        default: "14"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suggest-media-overrides
+  cancel-in-progress: true
+
+jobs:
+  suggest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate override suggestions
+        run: |
+          LIMIT="${{ inputs.limit }}"
+          if ! [[ "$LIMIT" =~ ^[0-9]+$ ]]; then
+            echo "Niepoprawny limit: '$LIMIT', używam 50."
+            LIMIT="50"
+          fi
+
+          DELAY="${{ inputs.delay }}"
+          if ! [[ "$DELAY" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "Niepoprawny delay: '$DELAY', używam 0.35."
+            DELAY="0.35"
+          fi
+
+          ARGS=(
+            --watches watches.json
+            --overrides data/media_overrides.json
+            --suggestions data/media_overrides_suggestions.json
+            --limit "$LIMIT"
+            --delay "$DELAY"
+          )
+
+          BRAND="${{ inputs.brand }}"
+          if [ -n "$BRAND" ]; then
+            ARGS+=(--brand "$BRAND")
+          fi
+
+          if [ "${{ inputs.wikimedia }}" = "true" ]; then
+            ARGS+=(--wikimedia)
+          fi
+
+          python3 scripts/suggest_overrides.py "${ARGS[@]}"
+
+      - name: Summary
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          p = Path("data/media_overrides_suggestions.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          total = len(data)
+          with_img = sum(1 for v in data.values() if v.get("candidateImageUrl"))
+          with_l2l = sum(1 for v in data.values() if v.get("estimatedLugToLugMm") is not None)
+          print(f"Propozycji: {total} | z candidateImageUrl: {with_img} | z estimatedLugToLugMm: {with_l2l}")
+          PY
+
+      - name: Upload suggestions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-overrides-suggestions
+          path: data/media_overrides_suggestions.json
+          retention-days: ${{ inputs.retention_days }}
+          if-no-files-error: true
