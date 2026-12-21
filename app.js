@@ -69,6 +69,70 @@ const BRAND_URLS = {
 let WATCHES = [];
 let lastQuizResults = null;
 let lastQuizMeta = null;
+const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
+
+function saveQuizState(answers, filtered, meta) {
+  try {
+    const payload = {
+      answers: answers || {},
+      meta: meta || {},
+      watchIds: (filtered || []).map((w) => w.id),
+      savedAt: new Date().toISOString()
+    };
+    localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(payload));
+    updateSavedQuizUI();
+  } catch (err) {
+    console.warn('Nie udało się zapisać wyników quizu:', err);
+  }
+}
+
+function loadQuizState() {
+  try {
+    const raw = localStorage.getItem(QUIZ_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.watchIds)) return null;
+
+    // Mapujemy ID na aktualne obiekty z WATCHES (świeże ceny!)
+    const watchesById = new Map(WATCHES.map((w) => [w.id, w]));
+    const restoredWatches = parsed.watchIds
+      .map((id) => watchesById.get(id))
+      .filter(Boolean);
+
+    if (!restoredWatches.length) return null;
+    return { ...parsed, watches: restoredWatches };
+  } catch {
+    return null;
+  }
+}
+
+function clearQuizState() {
+  localStorage.removeItem(QUIZ_STORAGE_KEY);
+  updateSavedQuizUI();
+}
+
+function updateSavedQuizUI() {
+  const restoreBtn = el('restoreQuizBtn');
+  const clearBtn = el('clearSavedQuizBtn');
+  if (!restoreBtn) return;
+
+  const saved = loadQuizState();
+  if (!saved) {
+    restoreBtn.classList.add('hidden');
+    clearBtn?.classList.add('hidden');
+    return;
+  }
+
+  const dateLabel = saved.savedAt
+    ? new Date(saved.savedAt).toLocaleDateString('pl-PL', {
+        day: '2-digit',
+        month: '2-digit'
+      })
+    : '';
+  restoreBtn.textContent = `Ostatnie wyniki quizu (${saved.watches.length}${dateLabel ? ` · ${dateLabel}` : ''})`;
+  restoreBtn.classList.remove('hidden');
+  clearBtn?.classList.remove('hidden');
+}
 
 const el = (id) => document.getElementById(id);
 
@@ -472,17 +536,54 @@ async function init() {
   updateBrandDropdown();
   renderResults();
 
-  if (typeof window.initWatchQuiz === 'function') {
+    if (typeof window.initWatchQuiz === 'function') {
     window.initWatchQuiz({
       watches: WATCHES,
       onApply: (answers, filtered, meta) => {
         lastQuizResults = filtered;
         lastQuizMeta = meta;
+        saveQuizState(answers, filtered, meta);
         renderQuizResults(filtered, meta);
         scrollToQuizResults();
       }
     });
   }
+
+  // Zaktualizuj widoczność przycisku "Ostatnie wyniki quizu" po wczytaniu bazy
+  updateSavedQuizUI();
+
+  // Ręczny powrót do quizu
+  el('openQuizBtn')?.addEventListener('click', () => {
+    if (typeof window.openWatchQuiz === 'function') {
+      window.openWatchQuiz();
+      return;
+    }
+    // Fallback, jeśli modal quizu ma typowe ID
+    const modal = el('quizModal') || el('watchQuizModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  // Przywrócenie zapisanych wyników quizu
+  el('restoreQuizBtn')?.addEventListener('click', () => {
+    const saved = loadQuizState();
+    if (!saved) return;
+    lastQuizResults = saved.watches;
+    lastQuizMeta = saved.meta;
+    renderQuizResults(saved.watches, saved.meta);
+    scrollToQuizResults();
+  });
+
+  // Wyczyszczenie zapisanych wyników
+  el('clearSavedQuizBtn')?.addEventListener('click', () => {
+    clearQuizState();
+    lastQuizResults = null;
+    lastQuizMeta = null;
+    renderResults();
+  });
 
   ['budget', 'condition', 'microOnly'].forEach((id) =>
     el(id).addEventListener('change', () => {
@@ -531,7 +632,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=23').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=24').catch(() => {});
   }
 }
 
