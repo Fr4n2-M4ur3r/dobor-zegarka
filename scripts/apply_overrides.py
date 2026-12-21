@@ -6,6 +6,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+BRAND_ALIASES = {
+    "Union Glashutte": "Union Glashütte",
+    "Universal Geneve": "Universal Genève",
+    "Xiccor": "Xicorr",
+}
+
 L2L_OFFSETS = {
     "garniturowy": 5.5,
     "gada": 7.0,
@@ -34,7 +40,7 @@ def estimate_lug_to_lug_mm(watch: dict[str, Any]) -> float | None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Nakłada lugToLugMm i imageUrl na watches.json")
+    parser = argparse.ArgumentParser(description="Normalizuje marki, nakłada lugToLugMm i imageUrl na watches.json")
     parser.add_argument("--file", type=Path, default=Path("watches.json"))
     parser.add_argument("--overrides", type=Path, default=Path("data/media_overrides.json"))
     parser.add_argument(
@@ -47,6 +53,15 @@ def main() -> int:
     watches = json.loads(args.file.read_text(encoding="utf-8"))
     if not isinstance(watches, list):
         raise ValueError(f"{args.file} musi zawierać listę obiektów JSON.")
+
+    updated_brands = 0
+    for watch in watches:
+        if not isinstance(watch, dict):
+            continue
+        brand = watch.get("brand")
+        if brand in BRAND_ALIASES:
+            watch["brand"] = BRAND_ALIASES[brand]
+            updated_brands += 1
 
     matched_ids = 0
     updated_l2l = 0
@@ -126,13 +141,14 @@ def main() -> int:
                 estimated_l2l += 1
                 dirty_estimates = True
 
-    if updated_l2l > 0 or updated_img > 0 or dirty_estimates:
+    if updated_brands > 0 or updated_l2l > 0 or updated_img > 0 or dirty_estimates:
         args.file.write_text(
             json.dumps(watches, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
     print(
+        f"Ujednolicone marki={updated_brands} | "
         f"Overrides: {overrides_count} (niepuste L2L={non_null_override_l2l}, img={non_null_override_img}) | "
         f"dopasowane ID={matched_ids} | zaktualizowano L2L={updated_l2l}, img={updated_img} | "
         f"szacowane L2L={estimated_l2l} (wyczyszczone={cleared_estimated_l2l}, brak średnicy={missing_diameter})"
