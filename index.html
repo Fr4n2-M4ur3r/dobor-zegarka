@@ -9,8 +9,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="quiz/quiz.css">
   <style>
-  html { color-scheme: dark; }
-html.light { color-scheme: light; }
+    html { color-scheme: dark; }
+    html.light { color-scheme: light; }
     html.light body { background-color: #f1f5f9 !important; color: #0f172a !important; }
     html.light .bg-slate-950 { background-color: #e2e8f0 !important; }
     html.light .bg-slate-900,
@@ -25,6 +25,14 @@ html.light { color-scheme: light; }
     html.light .text-slate-500 { color: #475569 !important; }
     html.light select,
     html.light input { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    html.light #themeToggleBtn {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+    }
+    html.light #themeToggleBtn:hover {
+      background-color: #cbd5e1 !important;
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
@@ -77,207 +85,4 @@ html.light { color-scheme: light; }
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">5. Mechanizm</label>
-          <select id="movement" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Dowolny</option>
-            <option value="kwarc">Kwarc</option>
-            <option value="kwarc_solarny">Kwarc solarny</option>
-            <option value="mechaniczny">Mechaniczny (ręczny naciąg)</option>
-            <option value="automatyczny">Automatyczny</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">6. Rozmiar koperty</label>
-          <select id="size" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Dowolny</option>
-            <option value="lt36">&lt; 36 mm</option>
-            <option value="36-40">36 – 40 mm</option>
-            <option value="gt40">&gt; 40 mm</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="lugToLug" class="block text-xs font-medium text-slate-400 mb-1">7. Lug-to-lug</label>
-          <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Dowolny</option>
-            <option value="lt46">do 46 mm (mały nadgarstek)</option>
-            <option value="46-48">46 – 48 mm</option>
-            <option value="48-50">48 – 50 mm</option>
-            <option value="gt50">powyżej 50 mm</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">8. Kolor tarczy</label>
-          <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Dowolny</option>
-            <option value="czarny">Czarny</option>
-            <option value="bialy">Biały / kremowy</option>
-            <option value="niebieski">Niebieski</option>
-            <option value="srebrny">Srebrny</option>
-            <option value="zielony">Zielony</option>
-            <option value="zloty">Złoty</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">9. Wodoszczelność</label>
-          <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Dowolna</option>
-            <option value="30">od 30 m (3 ATM)</option>
-            <option value="50">od 50 m (5 ATM)</option>
-            <option value="100">od 100 m (10 ATM)</option>
-            <option value="200">od 200 m (20 ATM)</option>
-            <option value="300">od 300 m (30 ATM)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">10. Pasek czy bransoleta?</label>
-          <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Obojętnie</option>
-            <option value="pasek">Na pasku</option>
-            <option value="bransoleta">Na bransolecie</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">11. Czy pod mankiet?</label>
-          <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="any">Nie / obojętnie (11 mm+)</option>
-            <option value="tak">Tak (≤ 11 mm)</option>
-          </select>
-        </div>
-
-        <div class="flex items-end">
-          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 w-full">
-            <input id="microOnly" type="checkbox" class="accent-indigo-500" />
-            <span>Tylko mikrobrandy</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
-          <select id="sortBy" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-100">
-            <option value="default">Domyślne</option>
-            <option value="price-asc">Cena: rosnąco</option>
-            <option value="price-desc">Cena: malejąco</option>
-            <option value="name-asc">Nazwa: A–Z</option>
-            <option value="name-desc">Nazwa: Z–A</option>
-          </select>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="openQuizBtn" type="button"
-            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
-            Uruchom quiz
-          </button>
-          <button id="themeToggleBtn" type="button"
-            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium transition"
-            title="Przełącz motyw jasny/ciemny">
-            ☀️ Jasny
-          </button>
-          <button id="restoreQuizBtn" type="button"
-            class="hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
-            Ostatnie wyniki quizu
-          </button>
-          <button id="clearSavedQuizBtn" type="button"
-            class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
-            title="Usuń zapisane wyniki quizu">
-            ✕
-          </button>
-        </div>
-
-        <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
-          Wyczyść filtry
-        </button>
-      </div>
-    </section>
-
-    <!-- Wyniki -->
-    <div id="resultsCount" class="text-sm text-slate-400 mb-4"></div>
-    <main id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
-  </div>
-
-  <!-- Modal podobnych modeli -->
-  <div id="similarModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <h2 class="text-lg font-bold">Podobne do: <span id="baseWatchTitle" class="text-indigo-400"></span></h2>
-          <p id="baseWatchMeta" class="text-xs text-slate-400 mt-1"></p>
-        </div>
-        <button id="closeModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
-      </div>
-      <div id="similarList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-    </div>
-  </div>
-
-  <!-- Modal szczegółów modelu -->
-  <div id="detailModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <p id="detailBrand" class="text-xs uppercase tracking-wider text-indigo-400 font-semibold"></p>
-          <h2 id="detailModel" class="text-xl font-bold leading-snug"></h2>
-          <p id="detailPrice" class="text-base font-semibold text-emerald-400 mt-1"></p>
-        </div>
-        <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
-      </div>
-
-      <div id="detailImageWrap" class="hidden mb-4 flex justify-center bg-slate-950 rounded-xl p-3 border border-slate-800">
-        <img
-          id="detailImage"
-          src=""
-          alt=""
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          class="max-h-56 w-auto object-contain rounded-lg"
-        />
-      </div>
-
-      <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
-      <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
-
-      <a id="detailOfficialLink" href="#" target="_blank" rel="noopener"
-         class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition mb-5">
-        Strona producenta ↗
-      </a>
-
-      <div class="border-t border-slate-800 pt-4">
-        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Oferty i porównywarki</p>
-        <div id="detailOfferLinks" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </div>
-
-      <div class="border-t border-slate-800 mt-5 pt-4 flex items-center justify-between">
-        <button id="detailSimilarBtn" class="text-sm text-indigo-400 hover:text-indigo-300 font-medium">
-          Podobne do tego modelu →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal quizu -->
-  <div id="quizModal" class="quiz-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="quizTitle">
-    <div class="quiz-card">
-      <button type="button" id="quizClose" class="quiz-close" aria-label="Zamknij quiz">&times;</button>
-      <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
-      <h2 id="quizTitle" class="quiz-title"></h2>
-      <p id="quizSubtitle" class="quiz-subtitle"></p>
-      <div id="quizOptions" class="quiz-options"></div>
-
-      <div class="quiz-footer">
-        <button type="button" id="quizBack" class="quiz-btn quiz-btn-secondary">Wstecz</button>
-        <button type="button" id="quizSkip" class="quiz-btn quiz-btn-link">Pomiń</button>
-        <button type="button" id="quizNext" class="quiz-btn quiz-btn-primary">Dalej</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="./quiz/quiz.js"></script>
-  <script src="./app.js"></script>
-</body>
-</html>
+          <label class="block text-
