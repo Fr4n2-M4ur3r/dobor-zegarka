@@ -9,6 +9,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="quiz/quiz.css">
   <style>
+    .watch-card-media {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid rgb(51 65 85);
+      border-radius: 0.75rem;
+      background: rgb(2 6 23);
+    }
+    .watch-card-media > img,
+    .watch-card-placeholder {
+      width: 100%;
+      height: 100%;
+    }
+    .watch-card-media > img {
+      display: block;
+      object-fit: contain;
+      padding: 0.75rem;
+    }
+    .watch-card-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+    .watch-card-placeholder[hidden] {
+      display: none;
+    }
     html { color-scheme: dark; }
     html.light { color-scheme: light; }
     html.light body { background-color: #f1f5f9 !important; color: #0f172a !important; }
@@ -170,6 +198,12 @@
         </div>
       </div>
 
+      <div class="mt-4 max-w-xl">
+        <label for="watchSearch" class="block text-xs font-medium text-slate-400 mb-1">Szukaj marki, modelu lub referencji</label>
+        <input id="watchSearch" type="search" autocomplete="off" placeholder="np. Casio F-91W"
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+      </div>
+
       <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-2">
           <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
@@ -309,6 +343,7 @@
   </div>
 
   <script src="./quiz/quiz.js"></script>
+  <script src="./catalog-loader.js"></script>
   <script src="./app.js"></script>
   <script>
     (() => {

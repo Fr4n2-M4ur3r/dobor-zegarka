@@ -349,6 +349,23 @@ function getWatchPrice(w) {
   return isFiniteNumber(val) ? val : 0;
 }
 
+function normalizeSearchQuery(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function matchesWatchSearch(watch, query) {
+  if (!query) return true;
+  const searchText = normalizeSearchQuery(
+    watch.searchText || `${watch.brand} ${watch.model} ${watch.ref || ''}`
+  );
+  return query.split(/\s+/).every((term) => searchText.includes(term));
+}
+
 function getWatchDiameter(w) {
   return w.diameterMm ?? w.caseDiameterMm ?? 0;
 }
@@ -559,6 +576,54 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
   }
 }
 
+function getApprovedThumbnailUrl(watch) {
+  const url = MEDIA_OVERRIDES?.[watch.id]?.imageUrl;
+  if (typeof url !== 'string' || !/^https?:\/\//i.test(url.trim())) return null;
+  return url.trim();
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function renderWatchThumbnail(watch) {
+  const brand = escapeHtml(watch.brand);
+  const model = escapeHtml(watch.model);
+  const reference = escapeHtml(watch.ref || 'Brak referencji');
+  const accessibleName = `${brand} ${model}, referencja ${reference}`;
+  const placeholder = `
+    <div class="watch-card-placeholder hidden" hidden aria-label="${accessibleName}">
+      <span class="text-xs uppercase tracking-wider text-slate-400">${brand}</span>
+      <span class="mt-1 text-sm font-semibold text-slate-200">${model}</span>
+      <span class="mt-1 text-xs text-slate-500">Ref. ${reference}</span>
+    </div>`;
+  const imageUrl = getApprovedThumbnailUrl(watch);
+
+  if (!imageUrl) {
+    return `
+      <div class="watch-card-media" style="aspect-ratio: 4 / 3">
+        <div class="watch-card-placeholder" role="img" aria-label="${accessibleName}">
+          <span class="text-xs uppercase tracking-wider text-slate-400">${brand}</span>
+          <span class="mt-1 text-sm font-semibold text-slate-200">${model}</span>
+          <span class="mt-1 text-xs text-slate-500">Ref. ${reference}</span>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="watch-card-media" style="aspect-ratio: 4 / 3">
+      <img src="${escapeHtml(imageUrl)}" alt="${accessibleName}" loading="lazy" decoding="async"
+        onerror="this.hidden=true; this.nextElementSibling.hidden=false; this.nextElementSibling.classList.remove('hidden')" />
+      ${placeholder}
+    </div>`;
+}
+
 function renderWatchCards(list) {
   return list
     .map((w) => {
@@ -567,6 +632,7 @@ function renderWatchCards(list) {
 
       return `
         <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+          ${renderWatchThumbnail(w)}
           <div>
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -714,11 +780,13 @@ function renderResults() {
   const cuff = el('cuff').value;
   const wr = el('wr')?.value || 'any';
   const microOnly = el('microOnly').checked;
+  const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
 
   const filtered = WATCHES.filter((w) => {
     const price = getWatchPrice(w);
     const diameter = getWatchDiameter(w);
 
+    if (!matchesWatchSearch(w, searchQuery)) return false;
     if (price < budget.min || price > budget.max) return false;
     if (cond === 'nowy' && w.isVintage) return false;
     if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
@@ -747,9 +815,31 @@ function renderQuizResults(filtered, meta) {
   renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true });
 }
 
-window.openDetails = function (id) {
-  const w = WATCHES.find((item) => item.id === id);
-  if (!w) return;
+let detailRequestId = 0;
+
+window.openDetails = async function (id) {
+  const indexEntry = WATCHES.find((item) => item.id === id);
+  if (!indexEntry) return;
+
+  const requestId = ++detailRequestId;
+  el('detailBrand').textContent = indexEntry.brand;
+  el('detailModel').textContent = indexEntry.model;
+  el('detailPrice').textContent = formatPriceSummary(indexEntry);
+  el('detailDesc').textContent = 'Wczytywanie pełnych danych modelu…';
+  el('detailModal').classList.remove('hidden');
+
+  let w;
+  try {
+    w = await window.WatchCatalog.loadWatch(indexEntry);
+  } catch (err) {
+    if (requestId !== detailRequestId) return;
+    el('detailDesc').textContent = 'Nie udało się pobrać pełnych danych modelu.';
+    console.error(err);
+    return;
+  }
+  if (requestId !== detailRequestId) return;
+  w = { ...w, brand: BRAND_ALIASES[w.brand] || w.brand };
+
   const cond = el('condition').value;
   const sizeLabel = formatSizeLabel(w);
   const l2lBadge = formatLugToLugBadge(w);
@@ -885,26 +975,22 @@ async function init() {
   populateBudgets();
 
   try {
-    const [watchesRes, l2lMap, overridesMap] = await Promise.all([
-      fetch('./watches.json', { cache: 'no-store' }),
+    const [catalog, l2lMap, overridesMap] = await Promise.all([
+      window.WatchCatalog.loadCatalog(),
       fetchOptionalJson('./data/l2l_estimated.json'),
       fetchOptionalJson('./data/media_overrides.json')
     ]);
-    if (!watchesRes.ok) {
-      throw new Error(`HTTP ${watchesRes.status} (${watchesRes.url})`);
-    }
-    const rawWatches = await watchesRes.json();
-    if (!Array.isArray(rawWatches)) {
-      throw new Error('watches.json musi zawierać tablicę modeli.');
-    }
-    WATCHES = rawWatches.map((w) => ({
+    WATCHES = catalog.watches.map((w) => ({
       ...w,
       brand: BRAND_ALIASES[w.brand] || w.brand
     }));
     L2L_ESTIMATED_MAP = l2lMap;
     MEDIA_OVERRIDES = overridesMap;
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
-    el('dbStats').textContent = `Baza: ${WATCHES.length} modeli / ${brandCount} marek`;
+    el('dbStats').textContent = `Baza: ${WATCHES.length} modeli / ${brandCount} marek${catalog.source === 'fallback' ? ' (tryb awaryjny)' : ''}`;
+    if (catalog.source === 'fallback') {
+      console.warn('Użyto awaryjnego watches.json:', catalog.indexError);
+    }
   } catch (err) {
     el('dbStats').textContent = `Błąd: ${err.message}`;
     console.error(err);
@@ -967,6 +1053,7 @@ async function init() {
   ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
     el(id)?.addEventListener('change', renderResults)
   );
+  el('watchSearch')?.addEventListener('input', renderResults);
 
   el('sortBy')?.addEventListener('change', () => {
     if (Array.isArray(lastQuizResults)) {
@@ -980,6 +1067,7 @@ async function init() {
     ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
       if (el(id)) el(id).value = 'any';
     });
+    if (el('watchSearch')) el('watchSearch').value = '';
     if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = false;
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
@@ -1005,7 +1093,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=27').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=29').catch(() => {});
   }
 }
 

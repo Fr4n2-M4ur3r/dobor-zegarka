@@ -1,4 +1,4 @@
-const CACHE_NAME = 'watch-finder-v27';
+const CACHE_NAME = 'watch-finder-v29';
 const IMAGE_CACHE = 'watch-images-v1';
 const MAX_IMAGE_ENTRIES = 200;
 
@@ -6,11 +6,11 @@ const ASSETS = [
   './',
   './index.html',
   './app.js',
-  './watches.json',
+  './catalog-loader.js',
+  './data/generated-watch-catalog/search-index.json',
   './manifest.json',
   './quiz/quiz.css',
-  './quiz/quiz.js',
-  './data/brands.json'
+  './quiz/quiz.js'
 ];
 
 async function trimCache(cacheName, maxEntries) {

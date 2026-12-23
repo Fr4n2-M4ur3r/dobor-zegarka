@@ -1,0 +1,959 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from hashlib import sha1
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse, urljoin
+from urllib.request import Request, urlopen
+
+try:
+    from .watch_imports import accept_staged_records, stage_import_records
+except ImportError:
+    from watch_imports import accept_staged_records, stage_import_records
+
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+MAX_CHUNK_SIZE = 500
+MAX_BATCH_SIZE = 10000
+MAX_IMPORT_BYTES = 100 * 1024 * 1024
+MISSING_FIELDS = (
+    "caliberType",
+    "caseDiameterMm",
+    "diameterMm",
+    "imageUrl",
+    "lugToLugEstimatedMm",
+    "lugToLugMm",
+    "lugToLugSource",
+    "ref",
+    "thicknessMm",
+)
+INDEX_FIELDS = (
+    "category",
+    "movement",
+    "color",
+    "strap",
+    "condition",
+    "desc",
+    "isVintage",
+    "isMicrobrand",
+    "diameterMm",
+    "caseDiameterMm",
+    "thicknessMm",
+    "lugToLugMm",
+    "lugToLugEstimatedMm",
+    "lugToLugSource",
+    "waterResistanceM",
+    "pricePln",
+    "priceRange",
+    "priceType",
+    "priceUpdatedAt",
+)
+
+
+def normalize_name(value: Any) -> str:
+    text = unicodedata.normalize("NFD", str(value or ""))
+    text = "".join(char for char in text if unicodedata.category(char) != "Mn")
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def normalize_search_text(*values: Any) -> str:
+    text = " ".join(str(value) for value in values if value not in (None, ""))
+    text = unicodedata.normalize("NFD", text)
+    text = "".join(char for char in text if unicodedata.category(char) != "Mn")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-zA-Z0-9]+", " ", text).lower()).strip()
+
+
+def is_missing(value: Any) -> bool:
+    return value is None or (isinstance(value, str) and not value.strip()) or value == []
+
+
+def _slug(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value)
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = re.sub(r"[^a-zA-Z0-9]+", "-", text.lower()).strip("-")
+    return re.sub(r"-+", "-", text)
+
+
+def _number(value: Any, allow_unit: bool = False) -> float | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    if allow_unit and not re.search(r"(?:\bm\b|meters?)\s*$", text, re.IGNORECASE):
+        return None
+    match = re.search(r"-?\d+(?:[.,]\d+)?", text)
+    if not match:
+        return None
+    try:
+        number = float(match.group().replace(",", "."))
+    except ValueError:
+        return None
+    return int(number) if number.is_integer() else number
+
+
+def _read_source_bytes(source: str) -> tuple[bytes, str]:
+    parsed = urlparse(source)
+    if parsed.scheme in {"http", "https"} and parsed.netloc:
+        request = Request(
+            source,
+            headers={
+                "User-Agent": "DoborZegarkaBatchImporter/1.0",
+                "Accept": "text/csv, application/json;q=0.9, */*;q=0.1",
+            },
+        )
+        with urlopen(request, timeout=30) as response:
+            payload = response.read(MAX_IMPORT_BYTES + 1)
+        label = source
+    else:
+        path = Path(source)
+        payload = path.read_bytes()
+        label = str(path)
+
+    if len(payload) > MAX_IMPORT_BYTES:
+        raise ValueError(f"Źródło przekracza limit {MAX_IMPORT_BYTES // (1024 * 1024)} MB.")
+    return payload, label
+
+
+def _timepiecepedia_csv_record(row: dict[str, str], source_url: str) -> dict[str, Any]:
+    brand = (row.get("brand") or "").strip()
+    reference = (row.get("reference") or "").strip()
+    model = (row.get("name") or row.get("family") or "").strip()
+    source_page = (row.get("url") or "").strip()
+    if source_page:
+        source_page = urljoin(source_url, source_page)
+
+    watch_id = (row.get("id") or "").strip()
+    if not watch_id and brand and reference:
+        watch_id = f"timepiecepedia-{_slug(brand)}-{_slug(reference)}"
+
+    return {
+        "id": watch_id or None,
+        "brand": brand or None,
+        "model": model or None,
+        "ref": reference or None,
+        "caliberType": (row.get("movement") or "").strip() or None,
+        "caseMaterial": (row.get("material") or "").strip() or None,
+        "diameterMm": _number(row.get("diameter_mm")),
+        "waterResistanceM": _number(row.get("water_resistance"), allow_unit=True),
+        "productionYear": (row.get("year_produced") or "").strip() or None,
+        "collectionFamily": (row.get("family") or "").strip() or None,
+        "sourceUrl": source_page or source_url,
+    }
+
+
+def _generic_csv_record(
+    row: dict[str, str],
+    source_url: str,
+    field_map: dict[str, str] | None,
+) -> dict[str, Any]:
+    aliases = {
+        "id": ("id",),
+        "brand": ("brand", "brand_name", "maker"),
+        "model": ("model", "name", "title"),
+        "ref": ("ref", "reference", "reference_number"),
+        "movement": ("movement",),
+        "caliberType": ("caliberType", "caliber_type", "caliber"),
+        "caseMaterial": ("caseMaterial", "case_material", "material"),
+        "category": ("category",),
+        "color": ("color", "dial_color"),
+        "strap": ("strap", "band"),
+        "diameterMm": ("diameterMm", "diameter_mm"),
+        "caseDiameterMm": ("caseDiameterMm", "case_diameter_mm"),
+        "thicknessMm": ("thicknessMm", "thickness_mm"),
+        "waterResistanceM": ("waterResistanceM", "water_resistance_m", "water_resistance"),
+        "productionYear": ("productionYear", "production_year", "year_produced"),
+        "collectionFamily": ("collectionFamily", "collection_family", "family"),
+        "pricePln": ("pricePln", "price_pln"),
+        "sourceUrl": ("sourceUrl", "source_url", "url"),
+    }
+    record: dict[str, Any] = {}
+    for target, source_columns in aliases.items():
+        selected_column = (field_map or {}).get(target)
+        if selected_column is None:
+            selected_column = next((key for key in source_columns if key in row), None)
+        if selected_column is None:
+            continue
+        value = row.get(selected_column)
+        if target in {"diameterMm", "caseDiameterMm", "thicknessMm", "waterResistanceM", "pricePln"}:
+            value = _number(value)
+        elif isinstance(value, str):
+            value = value.strip() or None
+        if value is not None:
+            record[target] = value
+
+    if not record.get("sourceUrl"):
+        record["sourceUrl"] = source_url
+    elif isinstance(record["sourceUrl"], str):
+        record["sourceUrl"] = urljoin(source_url, record["sourceUrl"])
+    if not record.get("id") and record.get("brand") and record.get("ref"):
+        record["id"] = f"import-{_slug(str(record['brand']))}-{_slug(str(record['ref']))}"
+    return record
+
+
+def _load_import_source(
+    source: str,
+    input_format: str,
+    field_map_path: Path | None,
+) -> tuple[list[Any], str, str]:
+    payload, source_label = _read_source_bytes(source)
+    text = payload.decode("utf-8-sig")
+    resolved_format = input_format
+    if resolved_format == "auto":
+        resolved_format = "csv" if Path(urlparse(source).path).suffix.lower() == ".csv" else "json"
+
+    if resolved_format == "json":
+        document = json.loads(text)
+        if isinstance(document, dict) and isinstance(document.get("watches"), list):
+            return document["watches"], resolved_format, source_label
+        if not isinstance(document, list):
+            raise ValueError("Źródło JSON musi zawierać tablicę rekordów lub pole 'watches'.")
+        return document, resolved_format, source_label
+
+    if resolved_format not in {"csv", "timepiecepedia-csv"}:
+        raise ValueError(f"Nieobsługiwany format wejściowy: {resolved_format}")
+
+    field_map: dict[str, str] | None = None
+    if field_map_path:
+        field_map = json.loads(field_map_path.read_text(encoding="utf-8"))
+        if not isinstance(field_map, dict) or not all(
+            isinstance(key, str) and isinstance(value, str)
+            for key, value in field_map.items()
+        ):
+            raise ValueError("Mapowanie CSV musi być obiektem JSON: pole_docelowe -> kolumna_źródłowa.")
+
+    reader = csv.DictReader(io.StringIO(text, newline=""))
+    if not reader.fieldnames:
+        raise ValueError("CSV nie ma nagłówka.")
+    is_timepiecepedia = {
+        "brand", "family", "reference", "name", "movement", "material",
+        "diameter_mm", "water_resistance", "url",
+    }.issubset(set(reader.fieldnames))
+    if resolved_format == "timepiecepedia-csv" and not is_timepiecepedia:
+        raise ValueError("CSV nie zawiera wymaganych kolumn Timepiecepedia.")
+
+    records = [
+        _timepiecepedia_csv_record(row, source_label)
+        if is_timepiecepedia
+        else _generic_csv_record(row, source_label, field_map)
+        for row in reader
+    ]
+    return records, "timepiecepedia-csv" if is_timepiecepedia else "csv", source_label
+
+
+def _processed_source_keys(
+    accepted_document: dict[str, Any], output_dir: Path, current_staging_path: Path
+) -> tuple[set[str], set[str], set[tuple[str, str]]]:
+    seen_ids: set[str] = set()
+    seen_urls: set[str] = set()
+    seen_brand_refs: set[tuple[str, str]] = set()
+
+    def remember(watch: dict[str, Any]) -> None:
+        watch_id = watch.get("id")
+        source_url = watch.get("sourceUrl")
+        brand_key = normalize_name(watch.get("brand"))
+        ref_key = normalize_name(watch.get("ref"))
+        if isinstance(watch_id, str) and watch_id:
+            seen_ids.add(watch_id)
+        if isinstance(source_url, str) and source_url:
+            seen_urls.add(source_url)
+        if brand_key and ref_key:
+            seen_brand_refs.add((brand_key, ref_key))
+
+    for entry in accepted_document.get("records", []):
+        if isinstance(entry, dict) and isinstance(entry.get("watch"), dict):
+            remember(entry["watch"])
+
+    for path in output_dir.glob("*.json"):
+        if path.resolve() == current_staging_path.resolve():
+            continue
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if (
+            not isinstance(document, dict)
+            or not isinstance(document.get("baseWatchCount"), int)
+            or not isinstance(document.get("source"), dict)
+            or not isinstance(document.get("records"), list)
+        ):
+            continue
+        for watch in document.get("records", []):
+            if isinstance(watch, dict):
+                remember(watch)
+    return seen_ids, seen_urls, seen_brand_refs
+
+
+def _select_batch(
+    incoming: list[Any],
+    batch_size: int,
+    seen_ids: set[str],
+    seen_urls: set[str],
+    seen_brand_refs: set[tuple[str, str]],
+) -> tuple[list[Any], int]:
+    groups: dict[str, list[Any]] = defaultdict(list)
+    skipped = 0
+    for record in incoming:
+        if not isinstance(record, dict):
+            groups[""].append(record)
+            continue
+        record_id = record.get("id")
+        source_url = record.get("sourceUrl")
+        brand_ref = (normalize_name(record.get("brand")), normalize_name(record.get("ref")))
+        already_seen = (
+            (isinstance(record_id, str) and record_id in seen_ids)
+            or (isinstance(source_url, str) and source_url in seen_urls)
+            or (all(brand_ref) and brand_ref in seen_brand_refs)
+        )
+        if already_seen:
+            skipped += 1
+            continue
+        groups[normalize_name(record.get("brand"))].append(record)
+
+    selected: list[Any] = []
+    keys = sorted(groups)
+    positions = {key: 0 for key in keys}
+    while len(selected) < batch_size:
+        added = False
+        for key in keys:
+            position = positions[key]
+            if position < len(groups[key]):
+                selected.append(groups[key][position])
+                positions[key] += 1
+                added = True
+                if len(selected) == batch_size:
+                    break
+        if not added:
+            break
+    return selected, skipped
+
+
+def _update_brand_registry(
+    brand_document: dict[str, Any], watches: list[dict[str, Any]]
+) -> dict[str, Any]:
+    updated = dict(brand_document)
+    brands = [dict(brand) for brand in brand_document["brands"] if isinstance(brand, dict)]
+    names = {normalize_name(brand.get("name")) for brand in brands}
+    ids = {brand.get("id") for brand in brands}
+
+    for watch in watches:
+        name = watch.get("brand")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        name = name.strip()
+        name_key = normalize_name(name)
+        if not name_key or name_key in names:
+            continue
+
+        base_id = _slug(name) or f"brand-{sha1(name.encode('utf-8')).hexdigest()[:8]}"
+        brand_id = base_id
+        suffix = 2
+        while brand_id in ids:
+            brand_id = f"{base_id}-{suffix}"
+            suffix += 1
+        brands.append({"id": brand_id, "name": name})
+        ids.add(brand_id)
+        names.add(name_key)
+
+    updated["brands"] = brands
+    updated["count"] = len(brands)
+    return updated
+
+
+def _add_issue(
+    report: dict[str, Any],
+    severity: str,
+    code: str,
+    message: str,
+    **details: Any,
+) -> None:
+    issue = {"code": code, "message": message}
+    issue.update(details)
+    report[severity].append(issue)
+
+
+def build_export(
+    watches: list[Any],
+    brand_document: dict[str, Any],
+    chunk_size: int = MAX_CHUNK_SIZE,
+) -> dict[str, Any]:
+    if not isinstance(watches, list):
+        raise ValueError("watches.json musi zawierać tablicę.")
+    if not isinstance(brand_document, dict) or not isinstance(
+        brand_document.get("brands"), list
+    ):
+        raise ValueError("brands.json musi zawierać tablicę 'brands'.")
+    if isinstance(chunk_size, bool) or not isinstance(chunk_size, int):
+        raise ValueError("Rozmiar porcji musi być liczbą całkowitą.")
+    if not 1 <= chunk_size <= MAX_CHUNK_SIZE:
+        raise ValueError(f"Rozmiar porcji musi mieścić się w zakresie 1-{MAX_CHUNK_SIZE}.")
+
+    brands = brand_document["brands"]
+    report: dict[str, Any] = {
+        "watchCount": len(watches),
+        "brandCount": len(brands),
+        "chunkSizeLimit": MAX_CHUNK_SIZE,
+        "missingFieldCounts": {},
+        "errors": [],
+        "warnings": [],
+    }
+
+    declared_count = brand_document.get("count")
+    if declared_count != len(brands):
+        _add_issue(
+            report,
+            "errors",
+            "brand_count_mismatch",
+            "Deklarowana liczba marek różni się od liczby wpisów.",
+            declared=declared_count,
+            actual=len(brands),
+        )
+
+    normalized_brands: dict[str, list[dict[str, str]]] = defaultdict(list)
+    exported_brands: list[dict[str, Any]] = []
+    seen_brand_ids: set[str] = set()
+    for brand_index, brand in enumerate(brands):
+        if not isinstance(brand, dict):
+            _add_issue(
+                report,
+                "errors",
+                "invalid_brand_record",
+                "Wpis marki nie jest obiektem.",
+                recordIndex=brand_index,
+            )
+            continue
+
+        brand_id = brand.get("id")
+        name = brand.get("name")
+        if not isinstance(brand_id, str) or not brand_id.strip():
+            _add_issue(
+                report,
+                "errors",
+                "missing_brand_id",
+                "Marka nie ma poprawnego ID.",
+                recordIndex=brand_index,
+            )
+            continue
+        if brand_id in seen_brand_ids:
+            _add_issue(
+                report,
+                "errors",
+                "duplicate_brand_id",
+                "Powtórzone ID marki; rekord pozostaje w eksporcie.",
+                brandId=brand_id,
+                recordIndex=brand_index,
+            )
+        seen_brand_ids.add(brand_id)
+
+        if not isinstance(name, str) or not name.strip():
+            _add_issue(
+                report,
+                "errors",
+                "missing_brand_name",
+                "Marka nie ma poprawnej nazwy.",
+                brandId=brand_id,
+                recordIndex=brand_index,
+            )
+            continue
+
+        normalized_brands[normalize_name(name)].append(
+            {"id": brand_id, "name": name}
+        )
+        exported_brands.append({"id": brand_id, "name": name})
+
+    for key, matches in normalized_brands.items():
+        if key and len(matches) > 1:
+            _add_issue(
+                report,
+                "errors",
+                "ambiguous_brand_name",
+                "Kilka marek ma tę samą nazwę po normalizacji.",
+                brandIds=[item["id"] for item in matches],
+                names=[item["name"] for item in matches],
+            )
+
+    brand_label_counts: Counter[str] = Counter()
+    brand_label_ids: dict[str, list[str]] = defaultdict(list)
+    duplicate_id_indexes: dict[str, list[int]] = defaultdict(list)
+    candidate_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    missing_counts: Counter[str] = Counter()
+    out_of_range_ids: list[str] = []
+
+    for record_index, watch in enumerate(watches):
+        if not isinstance(watch, dict):
+            _add_issue(
+                report,
+                "errors",
+                "invalid_watch_record",
+                "Rekord zegarka nie jest obiektem; zachowano go w pliku pełnych danych.",
+                recordIndex=record_index,
+            )
+            for field in MISSING_FIELDS:
+                missing_counts[field] += 1
+            continue
+
+        for field in MISSING_FIELDS:
+            if field not in watch or is_missing(watch[field]):
+                missing_counts[field] += 1
+
+        watch_id = watch.get("id")
+        if not isinstance(watch_id, str) or not watch_id.strip():
+            _add_issue(
+                report,
+                "errors",
+                "missing_watch_id",
+                "Zegarek nie ma poprawnego ID; rekord pozostaje w eksporcie.",
+                recordIndex=record_index,
+            )
+            watch_id = None
+        else:
+            duplicate_id_indexes[watch_id].append(record_index)
+
+        brand_name = watch.get("brand")
+        if not isinstance(brand_name, str) or not brand_name.strip():
+            _add_issue(
+                report,
+                "errors",
+                "missing_watch_brand",
+                "Zegarek nie ma poprawnej nazwy marki.",
+                watchId=watch_id,
+                recordIndex=record_index,
+            )
+            brand_name = None
+        else:
+            brand_label_counts[brand_name] += 1
+
+        model = watch.get("model")
+        if not isinstance(model, str) or not model.strip():
+            _add_issue(
+                report,
+                "errors",
+                "missing_watch_model",
+                "Zegarek nie ma poprawnej nazwy modelu.",
+                watchId=watch_id,
+                recordIndex=record_index,
+            )
+
+        normalized_brand = normalize_name(brand_name)
+        matches = normalized_brands.get(normalized_brand, [])
+        if brand_name and not matches:
+            brand_label_ids[brand_name].append(watch_id or f"record:{record_index}")
+        elif brand_name and len(matches) > 1:
+            brand_label_ids[brand_name].append(watch_id or f"record:{record_index}")
+
+        normalized_model = normalize_name(model)
+        if normalized_brand and normalized_model:
+            candidate_groups[f"{normalized_brand}|{normalized_model}"].append(
+                {"id": watch_id, "brand": brand_name, "model": model}
+            )
+
+        price_range = watch.get("priceRange")
+        price = watch.get("pricePln")
+        if (
+            isinstance(price_range, dict)
+            and isinstance(price, (int, float))
+            and not isinstance(price, bool)
+            and isinstance(price_range.get("min"), (int, float))
+            and isinstance(price_range.get("max"), (int, float))
+            and not price_range["min"] <= price <= price_range["max"]
+        ):
+            out_of_range_ids.append(watch_id or f"record:{record_index}")
+
+    for watch_id, indexes in duplicate_id_indexes.items():
+        if len(indexes) > 1:
+            _add_issue(
+                report,
+                "errors",
+                "duplicate_watch_id",
+                "Powtórzone ID zegarka; wszystkie rekordy pozostają w eksporcie.",
+                watchId=watch_id,
+                recordIndexes=indexes,
+            )
+
+    for brand_name, watch_ids in sorted(brand_label_ids.items()):
+        normalized_brand = normalize_name(brand_name)
+        matches = normalized_brands.get(normalized_brand, [])
+        _add_issue(
+            report,
+            "errors",
+            "unmatched_brand" if not matches else "ambiguous_watch_brand",
+            "Marka zegarka nie ma jednoznacznego wpisu w katalogu marek.",
+            brand=brand_name,
+            watchIds=watch_ids,
+        )
+
+    for group in candidate_groups.values():
+        if len(group) > 1:
+            _add_issue(
+                report,
+                "warnings",
+                "possible_duplicate_group",
+                "Podobna znormalizowana marka i model; rekordów nie scalono.",
+                brand=group[0]["brand"],
+                model=group[0]["model"],
+                watchIds=[item["id"] for item in group],
+            )
+
+    if out_of_range_ids:
+        _add_issue(
+            report,
+            "warnings",
+            "price_outside_range",
+            "Cena pricePln znajduje się poza podanym priceRange.",
+            watchIds=out_of_range_ids,
+        )
+
+    report["missingFieldCounts"] = dict(sorted(missing_counts.items()))
+    report["uniqueWatchIdCount"] = len(duplicate_id_indexes)
+    report["unmatchedBrandLabels"] = dict(sorted(brand_label_counts.items()))
+    report["unmatchedBrandLabels"] = {
+        name: count
+        for name, count in report["unmatchedBrandLabels"].items()
+        if not normalized_brands.get(normalize_name(name))
+    }
+
+    chunk_records: list[dict[str, Any]] = []
+    for start in range(0, len(watches), chunk_size):
+        chunk_number = start // chunk_size + 1
+        file_name = f"watches-{chunk_number:03d}.json"
+        records = watches[start : start + chunk_size]
+        chunk_records.append(
+            {"file": file_name, "startIndex": start, "count": len(records), "records": records}
+        )
+
+    watch_chunks = {
+        record_index: chunk["file"]
+        for chunk in chunk_records
+        for record_index in range(
+            chunk["startIndex"], chunk["startIndex"] + chunk["count"]
+        )
+    }
+    index_items: list[dict[str, Any]] = []
+    facet_values: dict[str, set[str]] = {
+        field: set() for field in ("brand", "category", "movement", "color", "strap", "priceType")
+    }
+    facet_values["condition"] = set()
+
+    for record_index, watch in enumerate(watches):
+        if not isinstance(watch, dict):
+            index_items.append(
+                {
+                    "id": None,
+                    "chunkFile": watch_chunks[record_index],
+                    "recordIndex": record_index % chunk_size,
+                }
+            )
+            continue
+
+        brand_name = watch.get("brand")
+        matches = normalized_brands.get(normalize_name(brand_name), [])
+        item: dict[str, Any] = {
+            "id": watch.get("id"),
+            "brand": brand_name,
+            "brandId": matches[0]["id"] if len(matches) == 1 else None,
+            "model": watch.get("model"),
+            "ref": watch.get("ref"),
+            "searchText": normalize_search_text(brand_name, watch.get("model"), watch.get("ref")),
+            "chunkFile": watch_chunks[record_index],
+            "recordIndex": record_index % chunk_size,
+        }
+        for field in INDEX_FIELDS:
+            item[field] = watch.get(field)
+            value = watch.get(field)
+            if field == "condition" and isinstance(value, list):
+                facet_values[field].update(
+                    entry for entry in value if isinstance(entry, str) and entry
+                )
+            elif field in facet_values and isinstance(value, str) and value:
+                facet_values[field].add(value)
+        if isinstance(brand_name, str) and brand_name:
+            facet_values["brand"].add(brand_name)
+        index_items.append(item)
+
+    index = {
+        "schemaVersion": 1,
+        "watchCount": len(watches),
+        "chunkSizeLimit": MAX_CHUNK_SIZE,
+        "brands": exported_brands,
+        "facets": {
+            field: sorted(values, key=str.casefold)
+            for field, values in sorted(facet_values.items())
+        },
+        "chunks": [
+            {"file": chunk["file"], "count": chunk["count"]}
+            for chunk in chunk_records
+        ],
+        "items": index_items,
+    }
+
+    report["chunkCount"] = len(chunk_records)
+    report["chunks"] = [
+        {"file": chunk["file"], "count": chunk["count"]}
+        for chunk in chunk_records
+    ]
+    return {"index": index, "chunks": chunk_records, "report": report}
+
+
+def write_export(export: dict[str, Any], output_dir: Path) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    active_chunks = {chunk["file"] for chunk in export["chunks"]}
+    for stale_chunk in output_dir.glob("watches-*.json"):
+        if re.fullmatch(r"watches-\d+\.json", stale_chunk.name) and stale_chunk.name not in active_chunks:
+            stale_chunk.unlink()
+    for chunk in export["chunks"]:
+        _write_json(output_dir / chunk["file"], chunk["records"])
+    _write_json(output_dir / "search-index.json", export["index"])
+    _write_json(output_dir / "validation-report.json", export["report"])
+
+
+def _write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = path.with_name(path.name + ".tmp")
+    temporary_path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    temporary_path.replace(path)
+
+
+def _read_watch_list(path: Path, label: str) -> list[Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and isinstance(data.get("watches"), list):
+        return data["watches"]
+    if not isinstance(data, list):
+        raise ValueError(f"{label} musi zawierać tablicę rekordów.")
+    return data
+
+
+def _load_accepted_imports(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {"schemaVersion": 1, "records": []}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("records"), list):
+        raise ValueError(f"Niepoprawny plik zaakceptowanych importów: {path}")
+    for index, entry in enumerate(data["records"]):
+        if not isinstance(entry, dict) or not isinstance(entry.get("watch"), dict):
+            raise ValueError(
+                f"Niepoprawny wpis zaakceptowanego importu pod indeksem {index}."
+            )
+    return data
+
+
+def _accepted_watch_records(accepted_document: dict[str, Any]) -> list[dict[str, Any]]:
+    return [
+        {key: value for key, value in entry["watch"].items() if key != "_staging"}
+        for entry in accepted_document["records"]
+    ]
+
+
+def _write_import_error(output_dir: Path, exc: Exception) -> None:
+    _write_json(
+        output_dir / "import-error-report.json",
+        {
+            "errors": [{"code": "import_error", "message": str(exc)}],
+            "warnings": [],
+        },
+    )
+
+
+def _print_stage_summary(staging: dict[str, Any], path: Path) -> int:
+    statuses = Counter(
+        entry.get("_staging", {}).get("status", "invalid")
+        for entry in staging["records"]
+    )
+    print(
+        f"Zapisano staging: {path} | "
+        f"pending: {statuses['pending']}, needs_review: {statuses['needs_review']}, "
+        f"odrzucone duplikaty: {statuses['rejected_duplicate']}, "
+        f"niepoprawne: {statuses['rejected_invalid']}."
+    )
+    return 1 if staging["errors"] else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generuje lekki indeks zegarków i pełne dane w porcjach JSON."
+    )
+    parser.add_argument("--watches", type=Path, default=ROOT_DIR / "watches.json")
+    parser.add_argument("--brands", type=Path, default=ROOT_DIR / "data/brands.json")
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT_DIR / "data/generated-watch-catalog",
+    )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=MAX_CHUNK_SIZE,
+        help=f"Maksymalnie {MAX_CHUNK_SIZE} zegarków w pliku (domyślnie: {MAX_CHUNK_SIZE}).",
+    )
+    import_mode = parser.add_mutually_exclusive_group()
+    import_mode.add_argument(
+        "--stage-import",
+        help="Lokalny plik albo URL JSON/CSV do przygotowania batcha w stagingu.",
+    )
+    import_mode.add_argument(
+        "--accept-staged",
+        action="store_true",
+        help="Zaakceptuj pending; needs_review wymaga osobnego --approve-id.",
+    )
+    parser.add_argument(
+        "--source",
+        help="Etykieta źródła zapisana przy każdym rekordzie stagingowym.",
+    )
+    parser.add_argument(
+        "--input-format",
+        choices=("auto", "json", "csv", "timepiecepedia-csv"),
+        default="auto",
+        help="Format wejściowy; auto rozpoznaje JSON/CSV, a timepiecepedia-csv mapuje oficjalny schemat Timepiecepedia.",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=500,
+        help="Maksymalna liczba nieprzetworzonych rekordów wybranych do stagingu, rotacyjnie po markach.",
+    )
+    parser.add_argument(
+        "--field-map-file",
+        type=Path,
+        help="Opcjonalny JSON mapujący pola docelowe na nagłówki kolumn CSV.",
+    )
+    parser.add_argument(
+        "--staging-file",
+        type=Path,
+        help="Plik stagingowy; domyślnie <output-dir>/staged-imports.json.",
+    )
+    parser.add_argument(
+        "--accepted-imports-file",
+        type=Path,
+        help="Trwały rejestr zaakceptowanych importów; domyślnie <output-dir>/accepted-imports.json.",
+    )
+    parser.add_argument(
+        "--approve-id",
+        action="append",
+        default=[],
+        help="Jawnie zaakceptuj rekord needs_review o podanym ID; można podać wielokrotnie.",
+    )
+    parser.add_argument(
+        "--replace-staging",
+        action="store_true",
+        help="Pozwól nadpisać istniejący plik stagingowy podczas nowego importu.",
+    )
+    args = parser.parse_args()
+
+    try:
+        watches = _read_watch_list(args.watches, "watches.json")
+        brand_document = json.loads(args.brands.read_text(encoding="utf-8"))
+        accepted_path = args.accepted_imports_file or (
+            args.output_dir / "accepted-imports.json"
+        )
+        staging_path = args.staging_file or (args.output_dir / "staged-imports.json")
+        accepted_document = _load_accepted_imports(accepted_path)
+        accepted_watches = _accepted_watch_records(accepted_document)
+
+        if args.stage_import:
+            if isinstance(args.batch_size, bool) or not 1 <= args.batch_size <= MAX_BATCH_SIZE:
+                raise ValueError(f"Rozmiar batcha musi mieścić się w zakresie 1-{MAX_BATCH_SIZE}.")
+            source_url = urlparse(args.stage_import)
+            if not source_url.scheme and Path(args.stage_import).resolve() == staging_path.resolve():
+                raise ValueError("Plik wejściowy i plik stagingowy nie mogą być tym samym plikiem.")
+            if staging_path.exists() and not args.replace_staging:
+                raise ValueError(
+                    f"Plik stagingowy już istnieje: {staging_path}. "
+                    "Użyj innej ścieżki lub jawnie podaj --replace-staging."
+                )
+            incoming, resolved_format, source_label = _load_import_source(
+                args.stage_import,
+                args.input_format,
+                args.field_map_file,
+            )
+            seen_ids, seen_urls, seen_brand_refs = _processed_source_keys(
+                accepted_document,
+                args.output_dir,
+                staging_path if args.replace_staging else Path("__no_current_staging__"),
+            )
+            selected, skipped_before_batch = _select_batch(
+                incoming,
+                args.batch_size,
+                seen_ids,
+                seen_urls,
+                seen_brand_refs,
+            )
+            staging = stage_import_records(
+                selected,
+                watches + accepted_watches,
+                args.source or source_label,
+            )
+            staging["batch"] = {
+                "requestedSize": args.batch_size,
+                "sourceRecordCount": len(incoming),
+                "skippedPreviouslyProcessed": skipped_before_batch,
+                "selectedRecordCount": len(selected),
+                "inputFormat": resolved_format,
+            }
+            _write_json(staging_path, staging)
+            return _print_stage_summary(staging, staging_path)
+
+        import_summary = None
+        staging_to_write: dict[str, Any] | None = None
+        accepted_to_write: dict[str, Any] | None = None
+        brands_to_write: dict[str, Any] | None = None
+        if args.accept_staged:
+            if not staging_path.exists():
+                raise ValueError(f"Nie znaleziono pliku stagingowego: {staging_path}")
+            staging = json.loads(staging_path.read_text(encoding="utf-8"))
+            if not isinstance(staging, dict) or not isinstance(staging.get("records"), list):
+                raise ValueError(f"Niepoprawny plik stagingowy: {staging_path}")
+            accepted_document, staging, import_summary = accept_staged_records(
+                staging,
+                watches,
+                accepted_document,
+                approve_ids=set(args.approve_id),
+            )
+            brands_to_write = _update_brand_registry(
+                brand_document,
+                _accepted_watch_records(accepted_document),
+            )
+            accepted_to_write = accepted_document
+            staging_to_write = staging
+            brand_document = brands_to_write
+
+        export = build_export(
+            watches + _accepted_watch_records(accepted_document),
+            brand_document,
+            args.chunk_size,
+        )
+        if import_summary is not None:
+            export["report"]["importAcceptance"] = import_summary
+            for issue in staging.get("errors", []):
+                export["report"]["errors"].append(issue)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        _write_import_error(args.output_dir, exc)
+        print(f"Błąd wejścia: {exc}", file=sys.stderr)
+        return 1
+
+    write_export(export, args.output_dir)
+    if accepted_to_write is not None and staging_to_write is not None and brands_to_write is not None:
+        _write_json(accepted_path, accepted_to_write)
+        _write_json(staging_path, staging_to_write)
+        _write_json(args.brands, brands_to_write)
+    error_count = len(export["report"]["errors"])
+    warning_count = len(export["report"]["warnings"])
+    print(
+        f"Zapisano {export['report']['watchCount']} zegarków w "
+        f"{export['report']['chunkCount']} plikach; błędy: {error_count}, "
+        f"ostrzeżenia: {warning_count}."
+    )
+    print(f"Raport: {args.output_dir / 'validation-report.json'}")
+    return 1 if error_count else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

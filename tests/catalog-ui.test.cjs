@@ -1,0 +1,266 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+
+class FakeClassList {
+  constructor() {
+    this.values = new Set();
+  }
+
+  add(value) {
+    this.values.add(value);
+  }
+
+  remove(value) {
+    this.values.delete(value);
+  }
+
+  contains(value) {
+    return this.values.has(value);
+  }
+
+  toggle(value, force) {
+    const shouldAdd = force === undefined ? !this.values.has(value) : force;
+    if (shouldAdd) this.add(value);
+    else this.remove(value);
+    return shouldAdd;
+  }
+}
+
+class FakeElement {
+  constructor(id, register) {
+    this._id = id;
+    this.register = register;
+    this.value = id === 'sortBy' ? 'default' : 'any';
+    this.checked = false;
+    this.hidden = true;
+    this.textContent = '';
+    this.innerHTML = '';
+    this.style = {};
+    this.classList = new FakeClassList();
+    this.listeners = {};
+    this.children = [];
+  }
+
+  get id() {
+    return this._id;
+  }
+
+  set id(value) {
+    this._id = value;
+    this.register(value, this);
+  }
+
+  addEventListener(type, listener) {
+    (this.listeners[type] ||= []).push(listener);
+  }
+
+  dispatch(type, event = {}) {
+    for (const listener of this.listeners[type] || []) {
+      listener({ target: this, ...event });
+    }
+  }
+
+  setAttribute() {}
+  insertAdjacentElement() {}
+  insertAdjacentHTML(_position, html) {
+    this.innerHTML += html;
+  }
+  appendChild(child) {
+    this.children.push(child);
+  }
+  querySelectorAll() {
+    return [];
+  }
+  scrollIntoView() {}
+}
+
+function createPageContext() {
+  const elements = new Map();
+  const documentListeners = {};
+  const requests = [];
+  const localStorageValues = new Map();
+  const document = {
+    documentElement: { classList: new FakeClassList() },
+    getElementById(id) {
+      if (!elements.has(id)) {
+        elements.set(id, new FakeElement(id, (newId, element) => elements.set(newId, element)));
+      }
+      return elements.get(id);
+    },
+    createElement() {
+      return new FakeElement('', (id, element) => elements.set(id, element));
+    },
+    addEventListener(type, listener) {
+      (documentListeners[type] ||= []).push(listener);
+    },
+  };
+  const fetch = async (url) => {
+    requests.push(url);
+    const filePath = path.resolve(root, url.replace(/^\.\//, ''));
+    if (!fs.existsSync(filePath)) {
+      return { ok: false, status: 404, url, json: async () => null };
+    }
+    return {
+      ok: true,
+      status: 200,
+      url,
+      json: async () => JSON.parse(fs.readFileSync(filePath, 'utf8')),
+    };
+  };
+  const window = {
+    fetch,
+    scrollTo() {},
+    dispatchEvent() {},
+  };
+  const context = {
+    window,
+    document,
+    navigator: {},
+    fetch,
+    console,
+    localStorage: {
+      getItem: (key) => localStorageValues.get(key) || null,
+      setItem: (key, value) => localStorageValues.set(key, value),
+      removeItem: (key) => localStorageValues.delete(key),
+    },
+    requestAnimationFrame: (callback) => callback(),
+    setTimeout: () => 0,
+    CustomEvent: class CustomEvent {},
+    encodeURIComponent,
+  };
+
+  for (const id of [
+    'budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug',
+    'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr', 'microOnly', 'sortBy',
+    'watchSearch', 'results', 'resultsCount', 'dbStats', 'brandHint', 'quizModal',
+    'quizProgress', 'quizTitle', 'quizSubtitle', 'quizOptions', 'quizBack',
+    'quizNext', 'quizSkip', 'quizClose', 'openQuizBtn', 'themeToggleBtn',
+    'restoreQuizBtn', 'clearSavedQuizBtn', 'resetBtn', 'closeModal', 'similarModal',
+    'closeDetailModal', 'detailModal', 'detailBrand', 'detailModel', 'detailPrice',
+    'detailDesc', 'detailBadges', 'detailOfficialLink', 'detailOfferLinks',
+    'detailSimilarBtn', 'detailImageWrap', 'detailPriceMeta', 'similarList',
+    'baseWatchTitle', 'baseWatchMeta',
+  ]) {
+    document.getElementById(id);
+  }
+
+  return { context, document, documentListeners, elements, requests, window };
+}
+
+test('page uses the generated index for search, filters and quiz; details load on click', async () => {
+  const page = createPageContext();
+  const index = JSON.parse(
+    fs.readFileSync(path.join(root, 'data/generated-watch-catalog/search-index.json'), 'utf8')
+  );
+  const expectedCount = index.watchCount;
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+  for (const listener of page.documentListeners.DOMContentLoaded) {
+    await listener();
+  }
+
+  assert.match(
+    page.elements.get('dbStats').textContent,
+    new RegExp(`${expectedCount} modeli`),
+    JSON.stringify({ listeners: Object.keys(page.documentListeners), requests: page.requests })
+  );
+  assert.equal(
+    page.requests.some((url) => /generated-watch-catalog\/watches-\d+\.json/.test(url)),
+    false
+  );
+
+  const search = page.elements.get('watchSearch');
+  search.value = 'casio f-91w';
+  search.dispatch('input');
+  assert.match(page.elements.get('resultsCount').textContent, /: 2$/);
+  assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w'\)/);
+  assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w-1'\)/);
+
+  search.value = '';
+  search.dispatch('input');
+  const movement = page.elements.get('movement');
+  movement.value = 'kwarc';
+  movement.dispatch('change');
+  assert.match(page.elements.get('results').innerHTML, /Casio/);
+  assert.doesNotMatch(page.elements.get('resultsCount').textContent, /918$/);
+
+  const quizNext = page.elements.get('quizNext');
+  for (let step = 0; step < 5; step += 1) {
+    await quizNext.onclick();
+  }
+  assert.match(page.elements.get('resultsCount').textContent, new RegExp(`\\b${expectedCount}\\b`));
+  assert.equal(
+    page.requests.some((url) => /generated-watch-catalog\/watches-\d+\.json/.test(url)),
+    false
+  );
+
+  const requestsBeforeDetails = page.requests.length;
+  await page.window.openDetails('casio-f91w');
+  assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
+    './data/generated-watch-catalog/watches-001.json',
+  ]);
+  assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+  assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+
+  const importedEntry = index.items.find((watch) => watch.id.startsWith('timepiecepedia-'));
+  assert.ok(importedEntry);
+  page.elements.get('movement').value = 'any';
+  page.elements.get('movement').dispatch('change');
+  search.value = importedEntry.ref;
+  search.dispatch('input');
+  assert.match(
+    page.elements.get('results').innerHTML,
+    new RegExp(`openDetails\\('${importedEntry.id}'\\)`)
+  );
+  const importedCard = page.context.renderWatchCards([importedEntry]);
+  assert.match(importedCard, /watch-card-placeholder/);
+  assert.doesNotMatch(importedCard, /<img/);
+});
+
+test('watch cards show placeholders unless the exact watch has an approved thumbnail', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+
+  vm.runInNewContext(
+    'MEDIA_OVERRIDES = { "watch-approved": { imageUrl: "https://images.example/exact-model.jpg" } }',
+    page.context
+  );
+  const baseWatch = {
+    id: 'watch-unapproved',
+    brand: 'Example & Co',
+    model: 'Exact Model',
+    ref: 'EX-123',
+    imageUrl: 'https://images.example/similar-watch.jpg',
+    category: 'sportowy',
+    movement: 'automatyczny',
+    diameterMm: 40,
+    pricePln: 1000,
+    priceType: 'market',
+  };
+  const placeholderCard = page.context.renderWatchCards([baseWatch]);
+
+  assert.match(placeholderCard, /style="aspect-ratio: 4 \/ 3"/);
+  assert.match(placeholderCard, /Example &amp; Co/);
+  assert.match(placeholderCard, /Ref\. EX-123/);
+  assert.doesNotMatch(placeholderCard, /<img/);
+  assert.doesNotMatch(placeholderCard, /similar-watch\.jpg/);
+
+  const approvedCard = page.context.renderWatchCards([
+    { ...baseWatch, id: 'watch-approved' },
+  ]);
+  assert.match(approvedCard, /src="https:\/\/images\.example\/exact-model\.jpg"/);
+  assert.match(approvedCard, /alt="Example &amp; Co Exact Model, referencja EX-123"/);
+  assert.match(approvedCard, /class="watch-card-placeholder hidden" hidden/);
+});

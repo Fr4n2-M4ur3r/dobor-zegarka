@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -21,6 +22,18 @@ BLOCKED_IMAGE_WORDS = (
     "coat_of_arms",
     "icon",
     "svg",
+    "banner",
+    "lifestyle",
+    "advert",
+    "campaign",
+    "group photo",
+    "group_photo",
+    "collection",
+    "packaging",
+    "on_wrist",
+    "on wrist",
+    "wristshot",
+    "wrist shot",
     "counterfeit",
     "fake",
     "replica",
@@ -75,15 +88,64 @@ def _has_blocked_word(text: str) -> bool:
     return any(bad in lowered for bad in BLOCKED_IMAGE_WORDS)
 
 
-def _candidate_score(item: dict[str, str]) -> int:
+def _model_reference(model: str) -> str:
+    tokens = re.findall(r"[A-Za-z0-9]+(?:[-/._][A-Za-z0-9]+)*", model)
+    references = [
+        token
+        for token in tokens
+        if re.search(r"[A-Za-z]", token)
+        and re.search(r"\d", token)
+        and len(re.sub(r"[^A-Za-z0-9]", "", token)) >= 5
+    ]
+    return references[-1] if references else model.strip()
+
+
+def _contains_exact_reference(model: str, candidate: dict[str, Any]) -> bool:
+    reference = _model_reference(model)
+    parts = re.findall(r"[A-Za-z0-9]+", reference)
+    if not parts:
+        return False
+    reference_pattern = r"(?<![A-Za-z0-9])" + r"[\W_]*".join(
+        re.escape(part) for part in parts
+    ) + r"(?![A-Za-z0-9])"
+    evidence = " ".join(
+        str(candidate.get(field) or "")
+        for field in ("title", "description", "url")
+    )
+    return re.search(reference_pattern, evidence, re.IGNORECASE) is not None
+
+
+def _candidate_score(item: dict[str, Any]) -> int:
     src = str(item.get("source") or "").lower()
     url = str(item.get("url") or "")
     score = SOURCE_PRIORITY.get(src, 0)
+    if item.get("manufacturerSource"):
+        score += 100
     if _has_blocked_word(url):
         score -= 200
     if "special:filepath" in url.lower():
         score += 5
     return score
+
+
+def _is_manufacturer_source(brand: str, candidate: dict[str, Any]) -> bool:
+    description = str(candidate.get("description") or "")
+    if not re.search(r"\bofficial\b", description, re.IGNORECASE):
+        return False
+    brand_ascii = unicodedata.normalize("NFKD", brand.casefold())
+    brand_ascii = "".join(
+        char for char in brand_ascii if not unicodedata.combining(char)
+    )
+    brand_tokens = [token for token in re.findall(r"[a-z0-9]+", brand_ascii) if len(token) > 2]
+    evidence = " ".join(
+        str(candidate.get(field) or "")
+        for field in ("title", "description", "url")
+    ).casefold()
+    evidence = unicodedata.normalize("NFKD", evidence)
+    evidence = "".join(
+        char for char in evidence if not unicodedata.combining(char)
+    )
+    return bool(brand_tokens) and all(token in evidence for token in brand_tokens)
 
 
 def http_get_json(url: str, user_agent: str, timeout: float = 8.0, debug: bool = False) -> dict[str, Any] | None:
@@ -191,7 +253,7 @@ def search_commons(
                 "gsrsearch": query,
                 "gsrlimit": "5",
                 "prop": "imageinfo",
-                "iiprop": "url|mime",
+                "iiprop": "url|mime|extmetadata",
             }
         )
         payload = http_get_json(
@@ -214,13 +276,27 @@ def search_commons(
                 mime = str(info.get("mime") or "")
                 img_url = info.get("url")
                 if isinstance(img_url, str) and mime in {"image/jpeg", "image/png", "image/webp"}:
-                    entry = {"source": "commons", "query": query, "url": clean_image_url(img_url)}
+                    metadata = info.get("extmetadata") or {}
+                    if not isinstance(metadata, dict):
+                        metadata = {}
+                    description = " ".join(
+                        str(metadata.get(key, {}).get("value") or "")
+                        for key in ("ImageDescription", "ObjectName", "Credit", "Source")
+                        if isinstance(metadata.get(key), dict)
+                    )
+                    entry = {
+                        "source": "commons",
+                        "query": query,
+                        "url": clean_image_url(img_url),
+                        "title": title,
+                        "description": description,
+                    }
                     if _has_blocked_word(title) or _has_blocked_word(img_url):
                         fallback_results.append(entry)
                     else:
                         results.append(entry)
         if results:
-            return results[:2]
+            return results[:5]
     return fallback_results[:1]
 
 
@@ -275,9 +351,10 @@ def search_wikidata(
                             "source": "wikidata",
                             "query": query,
                             "url": clean_image_url(commons_filename_to_url(datavalue, user_agent)),
+                            "title": str(ent.get("label") or ""),
+                            "description": desc,
                         }
                     )
-                    return img_results, l2l_hints
     return img_results, l2l_hints
 
 
@@ -305,7 +382,15 @@ def search_wikipedia(
 
         thumb = ((payload.get("thumbnail") or {}).get("source")) or ((payload.get("originalimage") or {}).get("source"))
         if isinstance(thumb, str) and thumb.startswith("http") and not _has_blocked_word(thumb):
-            img_results.append({"source": "wikipedia", "query": query, "url": clean_image_url(thumb)})
+            img_results.append(
+                {
+                    "source": "wikipedia",
+                    "query": query,
+                    "url": clean_image_url(thumb),
+                    "title": str(payload.get("title") or ""),
+                    "description": extract,
+                }
+            )
             return img_results, l2l_hints
     return img_results, l2l_hints
 
@@ -341,7 +426,15 @@ def search_ddg_instant(
 
     img = payload.get("Image")
     if isinstance(img, str) and img.startswith("http") and not _has_blocked_word(img):
-        img_results.append({"source": "ddg", "query": query, "url": clean_image_url(img)})
+        img_results.append(
+            {
+                "source": "ddg",
+                "query": query,
+                "url": clean_image_url(img),
+                "title": str(payload.get("Heading") or ""),
+                "description": abstract,
+            }
+        )
     return img_results, l2l_hints
 
 
@@ -352,8 +445,8 @@ def collect_candidates(
     user_agent: str,
     timeout: float = 8.0,
     debug: bool = False,
-) -> tuple[str | None, str | None, list[dict[str, str]], list[dict[str, Any]]]:
-    candidates: list[dict[str, str]] = []
+) -> tuple[str | None, str | None, list[dict[str, Any]], list[dict[str, Any]]]:
+    candidates: list[dict[str, Any]] = []
     l2l_hints: list[dict[str, Any]] = []
 
     for src in sources:
@@ -373,18 +466,31 @@ def collect_candidates(
             candidates.extend(imgs)
             l2l_hints.extend(hints)
 
-    deduped: list[dict[str, str]] = []
+    deduped: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     for item in candidates:
         url = clean_image_url(str(item.get("url") or ""))
         if url and url not in seen_urls:
             seen_urls.add(url)
-            deduped.append({**item, "url": url})
+            candidate = {**item, "url": url}
+            candidate["referenceMatch"] = _contains_exact_reference(model, candidate)
+            candidate["manufacturerSource"] = _is_manufacturer_source(brand, candidate)
+            deduped.append(candidate)
 
     deduped.sort(key=_candidate_score, reverse=True)
 
-    clean_candidates = [c for c in deduped if not _has_blocked_word(c["url"])]
-    best = clean_candidates[0] if clean_candidates else (deduped[0] if deduped else None)
+    clean_candidates = [
+        candidate
+        for candidate in deduped
+        if not _has_blocked_word(
+            " ".join(
+                str(candidate.get(field) or "")
+                for field in ("url", "title", "description")
+            )
+        )
+        and candidate["referenceMatch"]
+    ]
+    best = clean_candidates[0] if clean_candidates else None
     best_url = best["url"] if best else None
     best_query = f"{best['source']}:{best['query']}" if best else None
     return best_url, best_query, deduped, l2l_hints
@@ -424,7 +530,12 @@ def apply_suggestions(
             continue
 
         candidate_img = entry.get("candidateImageUrl")
-        img_url = clean_image_url(candidate_img) if isinstance(candidate_img, str) else ""
+        image_approved = entry.get("imageReviewStatus") == "approved"
+        img_url = (
+            clean_image_url(candidate_img)
+            if image_approved and isinstance(candidate_img, str)
+            else ""
+        )
         img_url = img_url or None
 
         approved_l2l = entry.get("approvedLugToLugMm")
@@ -558,8 +669,16 @@ def main() -> int:
         q = urllib.parse.quote_plus(f"{brand} {model} watch")
         candidate_img = None
         matched_query = None
-        candidates: list[dict[str, str]] = []
+        candidates: list[dict[str, Any]] = []
         l2l_hints: list[dict[str, Any]] = []
+        image_review_criteria = [
+            "Preferuj zdjęcie producenta.",
+            "Cały zegarek od frontu, wyśrodkowany, na białym lub jasnym tle.",
+            "Nie akceptuj podobnego modelu tej samej marki.",
+        ]
+        image_review_reason = (
+            "Brak kandydata z dokładną referencją w metadanych; nie wybieram podobnego modelu."
+        )
 
         if args.wikimedia and not has_img:
             candidate_img, matched_query, candidates, l2l_hints = collect_candidates(
@@ -569,6 +688,11 @@ def main() -> int:
                 user_agent=args.user_agent,
                 debug=args.debug_errors,
             )
+            if candidate_img:
+                image_review_reason = (
+                    "Referencja jest w metadanych kandydata. Potwierdź ręcznie, że zdjęcie "
+                    "pokazuje cały zegarek od frontu, centralnie, na jasnym tle."
+                )
             if candidate_img:
                 found_imgs += 1
             if l2l_hints:
@@ -586,6 +710,9 @@ def main() -> int:
             "suggestedLugToLugMm": None if has_l2l else suggested_l2l,
             "approvedLugToLugMm": None,
             "candidateImageUrl": candidate_img,
+            "imageReviewStatus": "needs_review",
+            "imageReviewReason": image_review_reason,
+            "imageReviewCriteria": image_review_criteria,
             "matchedQuery": matched_query,
             "imageCandidates": candidates,
             "l2lHints": l2l_hints,

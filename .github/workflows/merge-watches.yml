@@ -1,15 +1,54 @@
-name: Merge watches parts (manual)
+name: Watch catalog batch import
 
 on:
   workflow_dispatch:
     inputs:
-      price_step:
-        description: "Zaokrąglenie cen w PLN (np. 50 lub 100)"
+      operation:
+        description: "Etap wspólnego procesu batchowego"
+        required: true
+        default: stage
+        type: choice
+        options:
+          - stage
+          - accept
+          - rebuild
+      source:
+        description: "Lokalny plik z repo albo URL JSON/CSV (wymagany dla stage)"
         required: false
-        default: "50"
+        default: ""
         type: string
-      refresh_price_date:
-        description: "Nadpisać priceUpdatedAt bieżącym YYYY-MM?"
+      source_label:
+        description: "Pochodzenie zapisane w stagingu (domyślnie ścieżka/URL źródła)"
+        required: false
+        default: ""
+        type: string
+      input_format:
+        description: "Format źródła"
+        required: true
+        default: auto
+        type: choice
+        options:
+          - auto
+          - json
+          - csv
+          - timepiecepedia-csv
+      batch_size:
+        description: "Maksymalna liczba rekordów batcha"
+        required: true
+        default: "500"
+        type: string
+      field_map_file:
+        description: "Opcjonalny plik JSON mapujący nagłówki CSV"
+        required: false
+        default: ""
+        type: string
+      staging_file:
+        description: "Plik stagingu do zapisania/zaakceptowania"
+        required: true
+        default: data/generated-watch-catalog/staged-imports.json
+        type: string
+      replace_staging:
+        description: "Jawnie zastąp istniejący plik podczas stage"
         required: false
         default: false
         type: boolean
@@ -18,11 +57,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: merge-watches-${{ github.ref }}
+  group: watch-catalog-batch-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  merge:
+  batch:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -35,71 +74,58 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Merge parts
-        id: merge_parts
+      - name: Set up Node for frontend tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run canonical batch operation
+        env:
+          OPERATION: ${{ inputs.operation }}
+          SOURCE: ${{ inputs.source }}
+          SOURCE_LABEL: ${{ inputs.source_label }}
+          INPUT_FORMAT: ${{ inputs.input_format }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          FIELD_MAP_FILE: ${{ inputs.field_map_file }}
+          STAGING_FILE: ${{ inputs.staging_file }}
+          REPLACE_STAGING: ${{ inputs.replace_staging }}
         run: |
-          shopt -s nullglob
-          parts=(data/part*.json)
-          if [ ${#parts[@]} -eq 0 ]; then
-            echo "Brak plików data/part*.json — pomijam scalanie."
-            echo "merged=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 scripts/merge_watches.py \
-            --base watches.json \
-            --parts "${parts[@]}" \
-            --out watches.json \
-            --on-dup merge-conditions
-          echo "merged=true" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          case "$OPERATION" in
+            stage)
+              if [ -z "$SOURCE" ]; then
+                echo "Błąd: podaj source dla operacji stage." >&2
+                exit 1
+              fi
+              ARGS=(--stage-import "$SOURCE" --input-format "$INPUT_FORMAT" --batch-size "$BATCH_SIZE" --staging-file "$STAGING_FILE")
+              if [ -n "$SOURCE_LABEL" ]; then ARGS+=(--source "$SOURCE_LABEL"); fi
+              if [ -n "$FIELD_MAP_FILE" ]; then ARGS+=(--field-map-file "$FIELD_MAP_FILE"); fi
+              if [ "$REPLACE_STAGING" = "true" ]; then ARGS+=(--replace-staging); fi
+              python3 scripts/build_watch_catalog.py "${ARGS[@]}"
+              ;;
+            accept)
+              python3 scripts/build_watch_catalog.py --accept-staged --staging-file "$STAGING_FILE"
+              ;;
+            rebuild)
+              python3 scripts/build_watch_catalog.py
+              ;;
+            *) echo "Nieznana operation: $OPERATION" >&2; exit 1 ;;
+          esac
 
-      - name: Normalize brand names
-        run: python3 scripts/normalize_brands.py --file watches.json
-
-      - name: Normalize prices
+      - name: Validate batch process
         run: |
-          STEP="${{ inputs.price_step }}"
-          if ! [[ "$STEP" =~ ^[1-9][0-9]*$ ]]; then
-            echo "Niepoprawny price_step: '$STEP', używam 50."
-            STEP="50"
-          fi
-          EXTRA_ARGS=()
-          if [ "${{ inputs.refresh_price_date }}" = "true" ]; then
-            EXTRA_ARGS+=(--refresh-date)
-          fi
-          python3 scripts/normalize_prices.py --file watches.json --step "$STEP" "${EXTRA_ARGS[@]}"
+          python3 -m unittest tests.test_build_watch_catalog tests.test_watch_imports
+          node --test tests/*.test.cjs
 
-      - name: Apply approved override suggestions
-        run: |
-          if [ -f data/media_overrides_suggestions.json ]; then
-            python3 scripts/suggest_overrides.py \
-              --apply-suggestions \
-              --suggestions data/media_overrides_suggestions.json \
-              --overrides data/media_overrides.json
-          fi
-
-      - name: Apply media and lug-to-lug overrides
-        run: python3 scripts/apply_overrides.py --file watches.json --overrides data/media_overrides.json
-
-      - name: Validate merged watches.json
-        run: python3 scripts/validate_watches.py --file watches.json --overrides data/media_overrides.json --sample 10
-
-      - name: Check output size
-        run: ls -lh watches.json
-
-      - name: Commit merged watches.json
+      - name: Commit staged or generated catalog
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add watches.json data/media_overrides.json
+          git add data/brands.json data/generated-watch-catalog
           if git diff --cached --quiet; then
-            echo "Brak zmian w watches.json ani data/media_overrides.json."
+            echo "Brak zmian katalogu lub stagingu."
             exit 0
           fi
-          if [ "${{ steps.merge_parts.outputs.merged }}" = "true" ]; then
-            MSG="feat(data): merge and normalize watches parts"
-          else
-            MSG="chore(data): normalize and validate watches.json"
-          fi
-          git commit -m "$MSG"
+          git commit -m "data: ${OPERATION} watch catalog batch"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
           git push origin "HEAD:${GITHUB_REF_NAME:-main}"

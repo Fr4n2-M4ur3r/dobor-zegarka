@@ -15,6 +15,7 @@ from PIL import Image, ImageOps
 
 IMAGEKIT_UPLOAD_URL = "https://upload.imagekit.io/api/v1/files/upload"
 TARGET_SIZE = (400, 400)
+REMOTE_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
 DEFAULT_FOLDER = "/watches_thumbnails"
 
 
@@ -87,6 +88,7 @@ def append_manifest_row(path: Path, row: Dict[str, str]) -> None:
 
 def extract_source_url(watch: Dict[str, Any]) -> Optional[str]:
     for key in (
+        "imageUrl",
         "image_url",
         "image",
         "thumbnail_url",
@@ -186,24 +188,38 @@ def upload_to_imagekit(
     return payload
 
 
-def verify_remote_webp(url: str, session: requests.Session, timeout: int = 15) -> bool:
+def verify_remote_image(
+    url: str,
+    session: requests.Session,
+    timeout: int = 15,
+) -> Tuple[int, int, str]:
     resp = session.get(url, timeout=timeout)
     resp.raise_for_status()
     with Image.open(io.BytesIO(resp.content)) as img:
-        return img.size == TARGET_SIZE and (img.format or "").upper() == "WEBP"
+        actual = (img.width, img.height, (img.format or "").upper())
+    if actual[:2] != TARGET_SIZE or actual[2] not in REMOTE_IMAGE_FORMATS:
+        raise ValueError(
+            f"Weryfikacja ImageKit nie przeszła: otrzymano "
+            f"{actual[2]} {actual[0]}x{actual[1]}, oczekiwano JPEG, PNG lub WEBP 400x400."
+        )
+    return actual
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Wsadowy upload miniatur zegarków do ImageKit.io")
     parser.add_argument("--input", default="watches.json", help="Ścieżka do watches.json")
-    parser.add_argument("--manifest", default="manifest.csv", help="Ścieżka do manifest.csv")
+    parser.add_argument(
+        "--manifest",
+        default="data/watches_thumbnails_manifest.csv",
+        help="Ścieżka do manifestu miniatur",
+    )
     parser.add_argument("--limit", type=int, default=50, help="Liczba modeli w paczce (domyślnie 50)")
     parser.add_argument("--folder", default=DEFAULT_FOLDER, help="Folder docelowy w ImageKit")
     parser.add_argument("--sleep", type=float, default=0.35, help="Pauza między rekordami (sek.)")
     parser.add_argument(
         "--skip-missing",
         action="store_true",
-        help="Pomijaj rekordy już oznaczone w manifeście jako missing",
+        help="Pomijaj rekordy oznaczone w manifeście jako missing lub needs_review",
     )
     args = parser.parse_args()
 
@@ -219,6 +235,7 @@ def main() -> None:
     processed = 0
     done_count = 0
     missing_count = 0
+    review_count = 0
 
     with requests.Session() as session:
         for watch in watches:
@@ -232,7 +249,7 @@ def main() -> None:
             prev = manifest.get(watch_id)
             if prev and prev.get("status") == "done":
                 continue
-            if prev and args.skip_missing and prev.get("status") == "missing":
+            if prev and args.skip_missing and prev.get("status") in {"missing", "needs_review"}:
                 continue
 
             processed += 1
@@ -245,23 +262,23 @@ def main() -> None:
             if not source_url:
                 row = {
                     "id": watch_id,
-                    "status": "missing",
+                    "status": "needs_review",
                     "source_url": "",
                     "imagekit_file_id": "",
                     "imagekit_url": "",
                     "width": "",
                     "height": "",
                     "format": "",
-                    "error": "Brak URL zdjęcia w rekordzie",
+                    "error": "Brak zatwierdzonego zdjęcia dokładnego modelu.",
                 }
                 append_manifest_row(manifest_path, row)
                 manifest[watch_id] = row
-                missing_count += 1
+                review_count += 1
                 continue
 
             try:
                 raw_bytes = download_image(source_url, session=session)
-                webp_bytes, w, h, fmt = to_centered_webp_400(raw_bytes)
+                webp_bytes, _, _, _ = to_centered_webp_400(raw_bytes)
                 uploaded = upload_to_imagekit(
                     webp_bytes=webp_bytes,
                     file_name=file_name,
@@ -270,8 +287,7 @@ def main() -> None:
                     session=session,
                 )
                 remote_url = str(uploaded["url"])
-                if not verify_remote_webp(remote_url, session=session):
-                    raise ValueError("Weryfikacja zdalnego pliku WebP nie przeszła.")
+                w, h, fmt = verify_remote_image(remote_url, session=session)
 
                 row = {
                     "id": watch_id,
@@ -308,7 +324,8 @@ def main() -> None:
                 time.sleep(args.sleep)
 
     print(
-        f"Gotowe. Przetworzono w tej paczce: {processed} | done: {done_count} | missing: {missing_count}"
+        f"Gotowe. Przetworzono w tej paczce: {processed} | done: {done_count} | "
+        f"needs_review: {review_count} | missing: {missing_count}"
     )
 
 

@@ -91,8 +91,12 @@ jobs:
           data = json.loads(p.read_text(encoding="utf-8"))
           total = len(data)
           with_img = sum(1 for v in data.values() if v.get("candidateImageUrl"))
+          needs_review = sum(1 for v in data.values() if v.get("imageReviewStatus") == "needs_review")
           with_l2l = sum(1 for v in data.values() if v.get("estimatedLugToLugMm") is not None)
-          print(f"Propozycji: {total} | z candidateImageUrl: {with_img} | z estimatedLugToLugMm: {with_l2l}")
+          print(
+              f"Propozycji: {total} | kandydatów zdjęć: {with_img} | "
+              f"needs_review: {needs_review} | z estimatedLugToLugMm: {with_l2l}"
+          )
           PY
 
       - name: Upload suggestions artifact
