@@ -367,6 +367,117 @@ def _update_brand_registry(
     return updated
 
 
+def apply_price_snapshots(
+    watches: list[Any],
+    prices_document: dict[str, Any] | None,
+) -> tuple[list[Any], dict[str, Any]]:
+    report: dict[str, Any] = {
+        "enabled": prices_document is not None,
+        "snapshotCount": 0,
+        "matchedWatches": 0,
+        "skippedMissingRef": 0,
+        "nonPlnSkipped": 0,
+        "needsReview": [],
+        "unusedSnapshots": [],
+    }
+    if not prices_document:
+        return watches, report
+
+    entries = prices_document.get("prices")
+    if not isinstance(entries, list):
+        raise ValueError("Plik cen musi zawierać tablicę 'prices'.")
+
+    snapshots: dict[tuple[str, str], dict[str, Any]] = {}
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            report["needsReview"].append({"index": index, "reason": "not_an_object"})
+            continue
+        brand_key = normalize_name(entry.get("brand"))
+        ref_key = normalize_name(entry.get("ref"))
+        amount = entry.get("amount")
+        currency = str(entry.get("currency") or "PLN").upper()
+        if not brand_key or not ref_key:
+            report["skippedMissingRef"] += 1
+            report["needsReview"].append(
+                {
+                    "index": index,
+                    "brand": entry.get("brand"),
+                    "ref": entry.get("ref"),
+                    "reason": "missing_brand_or_ref",
+                }
+            )
+            continue
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+            report["needsReview"].append(
+                {
+                    "index": index,
+                    "brand": entry.get("brand"),
+                    "ref": entry.get("ref"),
+                    "reason": "invalid_amount",
+                }
+            )
+            continue
+        if currency != "PLN":
+            report["nonPlnSkipped"] += 1
+            report["needsReview"].append(
+                {
+                    "index": index,
+                    "brand": entry.get("brand"),
+                    "ref": entry.get("ref"),
+                    "currency": currency,
+                    "reason": "currency_not_pln",
+                }
+            )
+            continue
+        snapshots[(brand_key, ref_key)] = entry
+
+    report["snapshotCount"] = len(snapshots)
+    used_keys: set[tuple[str, str]] = set()
+    updated_watches: list[Any] = []
+
+    for watch in watches:
+        if not isinstance(watch, dict):
+            updated_watches.append(watch)
+            continue
+        key = (normalize_name(watch.get("brand")), normalize_name(watch.get("ref")))
+        snapshot = snapshots.get(key)
+        if not snapshot:
+            updated_watches.append(watch)
+            continue
+
+        amount = snapshot["amount"]
+        updated = dict(watch)
+        updated["pricePln"] = amount
+        updated["price"] = amount
+        updated["priceRange"] = {"min": amount, "max": amount}
+        if snapshot.get("priceType"):
+            updated["priceType"] = snapshot["priceType"]
+        if snapshot.get("checkedAt"):
+            updated["priceUpdatedAt"] = snapshot["checkedAt"]
+        updated_watches.append(updated)
+        used_keys.add(key)
+        report["matchedWatches"] += 1
+
+    for key, entry in sorted(snapshots.items()):
+        if key not in used_keys:
+            report["unusedSnapshots"].append(
+                {"brand": entry.get("brand"), "ref": entry.get("ref")}
+            )
+
+    return updated_watches, report
+
+
+def _load_prices_document(path: Path | None) -> tuple[dict[str, Any] | None, str | None]:
+    if path is None:
+        return None, None
+    if not path.exists():
+        return None, f"Nie znaleziono pliku cen: {path}; pominięto nakładanie migawek."
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Niepoprawny plik cen: {path}")
+    return data, None
+
+
 def _add_issue(
     report: dict[str, Any],
     severity: str,
@@ -612,10 +723,9 @@ def build_export(
 
     report["missingFieldCounts"] = dict(sorted(missing_counts.items()))
     report["uniqueWatchIdCount"] = len(duplicate_id_indexes)
-    report["unmatchedBrandLabels"] = dict(sorted(brand_label_counts.items()))
     report["unmatchedBrandLabels"] = {
         name: count
-        for name, count in report["unmatchedBrandLabels"].items()
+        for name, count in sorted(brand_label_counts.items())
         if not normalized_brands.get(normalize_name(name))
     }
 
@@ -784,6 +894,12 @@ def main() -> int:
     parser.add_argument("--watches", type=Path, default=ROOT_DIR / "watches.json")
     parser.add_argument("--brands", type=Path, default=ROOT_DIR / "data/brands.json")
     parser.add_argument(
+        "--prices-file",
+        type=Path,
+        default=ROOT_DIR / "data/prices.json",
+        help="Opcjonalny plik migawek cenowych JSON (domyślnie: data/prices.json).",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=ROOT_DIR / "data/generated-watch-catalog",
@@ -925,11 +1041,26 @@ def main() -> int:
             staging_to_write = staging
             brand_document = brands_to_write
 
-        export = build_export(
+        prices_document, price_warning = _load_prices_document(args.prices_file)
+        merged_watches, price_report = apply_price_snapshots(
             watches + _accepted_watch_records(accepted_document),
+            prices_document,
+        )
+
+        export = build_export(
+            merged_watches,
             brand_document,
             args.chunk_size,
         )
+        export["report"]["priceSnapshotReport"] = price_report
+        if price_warning:
+            _add_issue(
+                export["report"],
+                "warnings",
+                "missing_prices_file",
+                price_warning,
+                pricesFile=str(args.prices_file),
+            )
         if import_summary is not None:
             export["report"]["importAcceptance"] = import_summary
             for issue in staging.get("errors", []):
