@@ -417,8 +417,9 @@ def normalize_watches_brands(
             normalized.append(watch)
             continue
         _, canonical_name = resolve_brand_alias(watch.get("brand"), alias_map)
-        if canonical_name and canonical_name != watch.get("brand"):
+                if canonical_name and canonical_name != watch.get("brand"):
             copy_watch = dict(watch)
+            copy_watch.setdefault("rawBrand", watch.get("brand"))
             copy_watch["brand"] = canonical_name
             normalized.append(copy_watch)
         else:
