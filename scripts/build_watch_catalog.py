@@ -381,7 +381,95 @@ def _extract_model_code_key(brand: Any, model: Any) -> tuple[str, str] | None:
     if len(code_key) < 4:
         return None
     return (brand_key, code_key)
+PROTECTED_NON_MERGED_BRAND_KEYS = {
+    normalize_name("TAG Heuer Connected"),
+    normalize_name("Seiko Credor"),
+    normalize_name("Orient Star"),
+    normalize_name("Junghans Max Bill"),
+}
 
+
+def build_brand_alias_map(
+    brand_document: dict[str, Any],
+) -> tuple[dict[str, dict[str, str]], list[dict[str, Any]]]:
+    alias_map: dict[str, dict[str, str]] = {}
+    conflicts: list[dict[str, Any]] = []
+
+    for brand in brand_document.get("brands", []):
+        if not isinstance(brand, dict):
+            continue
+        brand_id = str(brand.get("id") or "").strip()
+        canonical_name = str(brand.get("name") or "").strip()
+        if not brand_id or not canonical_name:
+            continue
+
+        entry = {"id": brand_id, "name": canonical_name}
+        labels = [canonical_name]
+        aliases = brand.get("aliases")
+        if isinstance(aliases, list):
+            for alias in aliases:
+                alias_str = str(alias or "").strip()
+                if alias_str:
+                    labels.append(alias_str)
+
+        for label in labels:
+            key = normalize_name(label)
+            if not key:
+                continue
+            existing = alias_map.get(key)
+            if existing is not None and existing["id"] != brand_id:
+                conflicts.append(
+                    {
+                        "alias": label,
+                        "normalizedKey": key,
+                        "firstBrandId": existing["id"],
+                        "firstBrandName": existing["name"],
+                        "secondBrandId": brand_id,
+                        "secondBrandName": canonical_name,
+                    }
+                )
+                continue
+            alias_map[key] = entry
+
+    return alias_map, conflicts
+
+
+def resolve_brand_alias(
+    brand_name: Any,
+    alias_map: dict[str, dict[str, str]],
+) -> tuple[str | None, str | None]:
+    raw = str(brand_name or "").strip()
+    if not raw:
+        return None, None
+    key = normalize_name(raw)
+    if key in PROTECTED_NON_MERGED_BRAND_KEYS:
+        entry = alias_map.get(key)
+        if entry and normalize_name(entry["name"]) == key:
+            return entry["id"], entry["name"]
+        return None, raw
+    entry = alias_map.get(key)
+    if entry:
+        return entry["id"], entry["name"]
+    return None, raw
+
+
+def normalize_watches_brands(
+    watches: list[Any],
+    alias_map: dict[str, dict[str, str]],
+) -> list[Any]:
+    normalized: list[Any] = []
+    for watch in watches:
+        if not isinstance(watch, dict):
+            normalized.append(watch)
+            continue
+        _, canonical_name = resolve_brand_alias(watch.get("brand"), alias_map)
+        if canonical_name and canonical_name != watch.get("brand"):
+            copy_watch = dict(watch)
+            copy_watch["brand"] = canonical_name
+            normalized.append(copy_watch)
+        else:
+            normalized.append(watch)
+    return normalized
 
 def apply_price_snapshots(
     watches: list[Any],
