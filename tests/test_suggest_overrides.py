@@ -15,6 +15,8 @@ class SuggestOverridesTests(unittest.TestCase):
             root = Path(temp_dir)
             watches_path = root / "watches.json"
             suggestions_path = root / "suggestions.json"
+            overrides_path = root / "overrides.json"
+            overrides_path.write_text("{}", encoding="utf-8")
             watches_path.write_text(
                 json.dumps(
                     [
@@ -36,6 +38,7 @@ class SuggestOverridesTests(unittest.TestCase):
                         str(watches_path),
                         "--suggestions",
                         str(suggestions_path),
+                        "--overrides", str(overrides_path),
                         "--wikimedia",
                         "--sources",
                         "commons",
