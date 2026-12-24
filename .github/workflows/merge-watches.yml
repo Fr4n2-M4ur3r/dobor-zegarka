@@ -47,6 +47,11 @@ on:
         required: true
         default: data/generated-watch-catalog/staged-imports.json
         type: string
+      prices_file:
+        description: "Plik migawek cenowych JSON (dla accept i rebuild)"
+        required: false
+        default: data/prices.json
+        type: string
       replace_staging:
         description: "Jawnie zastąp istniejący plik podczas stage"
         required: false
@@ -88,6 +93,7 @@ jobs:
           BATCH_SIZE: ${{ inputs.batch_size }}
           FIELD_MAP_FILE: ${{ inputs.field_map_file }}
           STAGING_FILE: ${{ inputs.staging_file }}
+          PRICES_FILE: ${{ inputs.prices_file }}
           REPLACE_STAGING: ${{ inputs.replace_staging }}
         run: |
           set -euo pipefail
@@ -104,13 +110,42 @@ jobs:
               python3 scripts/build_watch_catalog.py "${ARGS[@]}"
               ;;
             accept)
-              python3 scripts/build_watch_catalog.py --accept-staged --staging-file "$STAGING_FILE"
+              python3 scripts/build_watch_catalog.py --accept-staged --staging-file "$STAGING_FILE" --prices-file "$PRICES_FILE"
               ;;
             rebuild)
-              python3 scripts/build_watch_catalog.py
+              python3 scripts/build_watch_catalog.py --prices-file "$PRICES_FILE"
               ;;
             *) echo "Nieznana operation: $OPERATION" >&2; exit 1 ;;
           esac
+
+      - name: Print price snapshot summary
+        if: inputs.operation != 'stage'
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          report_path = Path("data/generated-watch-catalog/validation-report.json")
+          if not report_path.exists():
+              print("Brak validation-report.json")
+              raise SystemExit(0)
+
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          ps = report.get("priceSnapshotReport", {})
+          print("Price snapshot enabled:", ps.get("enabled"))
+          print("Snapshot count:", ps.get("snapshotCount"))
+          print(
+              "Matched:", ps.get("matchedWatches"),
+              "| byId:", ps.get("matchedById"),
+              "| byBrandRef:", ps.get("matchedByBrandRef"),
+              "| byModelCode:", ps.get("matchedByModelCode"),
+          )
+          print(
+              "Skipped missing ref:", ps.get("skippedMissingRef"),
+              "| non-PLN skipped:", ps.get("nonPlnSkipped"),
+              "| needsReview:", len(ps.get("needsReview", [])),
+          )
+          EOF
 
       - name: Validate batch process
         run: |
