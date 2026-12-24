@@ -65,6 +65,14 @@ def normalize_name(value: Any) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+PROTECTED_NON_MERGED_BRAND_KEYS = {
+    normalize_name("TAG Heuer Connected"),
+    normalize_name("Seiko Credor"),
+    normalize_name("Orient Star"),
+    normalize_name("Junghans Max Bill"),
+}
+
+
 def normalize_search_text(*values: Any) -> str:
     text = " ".join(str(value) for value in values if value not in (None, ""))
     text = unicodedata.normalize("NFD", text)
@@ -335,60 +343,6 @@ def _select_batch(
     return selected, skipped
 
 
-def _update_brand_registry(
-    brand_document: dict[str, Any], watches: list[dict[str, Any]]
-) -> dict[str, Any]:
-    updated = dict(brand_document)
-    brands = [dict(brand) for brand in brand_document["brands"] if isinstance(brand, dict)]
-    names = {normalize_name(brand.get("name")) for brand in brands}
-    ids = {brand.get("id") for brand in brands}
-
-    for watch in watches:
-        name = watch.get("brand")
-        if not isinstance(name, str) or not name.strip():
-            continue
-        name = name.strip()
-        name_key = normalize_name(name)
-        if not name_key or name_key in names:
-            continue
-
-        base_id = _slug(name) or f"brand-{sha1(name.encode('utf-8')).hexdigest()[:8]}"
-        brand_id = base_id
-        suffix = 2
-        while brand_id in ids:
-            brand_id = f"{base_id}-{suffix}"
-            suffix += 1
-        brands.append({"id": brand_id, "name": name})
-        ids.add(brand_id)
-        names.add(name_key)
-
-    updated["brands"] = brands
-    updated["count"] = len(brands)
-    return updated
-
-
-def _extract_model_code_key(brand: Any, model: Any) -> tuple[str, str] | None:
-    brand_key = normalize_name(brand)
-    raw_model = str(model or "").strip()
-    if not brand_key or not raw_model:
-        return None
-    match = re.search(
-        r"\b(?=[A-Za-z0-9./-]*\d)[A-Za-z0-9]+(?:[./-][A-Za-z0-9]+)+\b",
-        raw_model,
-    )
-    candidate = match.group(0) if match else raw_model
-    code_key = normalize_name(candidate)
-    if len(code_key) < 4:
-        return None
-    return (brand_key, code_key)
-PROTECTED_NON_MERGED_BRAND_KEYS = {
-    normalize_name("TAG Heuer Connected"),
-    normalize_name("Seiko Credor"),
-    normalize_name("Orient Star"),
-    normalize_name("Junghans Max Bill"),
-}
-
-
 def build_brand_alias_map(
     brand_document: dict[str, Any],
 ) -> tuple[dict[str, dict[str, str]], list[dict[str, Any]]]:
@@ -470,6 +424,55 @@ def normalize_watches_brands(
         else:
             normalized.append(watch)
     return normalized
+
+
+def _update_brand_registry(
+    brand_document: dict[str, Any], watches: list[dict[str, Any]]
+) -> dict[str, Any]:
+    updated = dict(brand_document)
+    brands = [dict(brand) for brand in brand_document["brands"] if isinstance(brand, dict)]
+    alias_map, _ = build_brand_alias_map({"brands": brands})
+    ids = {brand.get("id") for brand in brands}
+
+    for watch in watches:
+        name = watch.get("brand")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        name = name.strip()
+        name_key = normalize_name(name)
+        if not name_key or name_key in alias_map:
+            continue
+
+        base_id = _slug(name) or f"brand-{sha1(name.encode('utf-8')).hexdigest()[:8]}"
+        brand_id = base_id
+        suffix = 2
+        while brand_id in ids:
+            brand_id = f"{base_id}-{suffix}"
+            suffix += 1
+        brands.append({"id": brand_id, "name": name, "aliases": []})
+        ids.add(brand_id)
+        alias_map[name_key] = {"id": brand_id, "name": name}
+
+    updated["brands"] = brands
+    updated["count"] = len(brands)
+    return updated
+
+
+def _extract_model_code_key(brand: Any, model: Any) -> tuple[str, str] | None:
+    brand_key = normalize_name(brand)
+    raw_model = str(model or "").strip()
+    if not brand_key or not raw_model:
+        return None
+    match = re.search(
+        r"\b(?=[A-Za-z0-9./-]*\d)[A-Za-z0-9]+(?:[./-][A-Za-z0-9]+)+\b",
+        raw_model,
+    )
+    candidate = match.group(0) if match else raw_model
+    code_key = normalize_name(candidate)
+    if len(code_key) < 4:
+        return None
+    return (brand_key, code_key)
+
 
 def apply_price_snapshots(
     watches: list[Any],
@@ -733,6 +736,18 @@ def build_export(
             actual=len(brands),
         )
 
+    alias_map, alias_conflicts = build_brand_alias_map(brand_document)
+    watches = normalize_watches_brands(watches, alias_map)
+    for conflict in alias_conflicts:
+        _add_issue(
+            report,
+            "errors",
+            "duplicate_brand_alias",
+            "Konflikt aliasu marki między dwoma wpisami w brands.json.",
+            **conflict,
+        )
+    report["brandAliasConflicts"] = alias_conflicts
+
     normalized_brands: dict[str, list[dict[str, str]]] = defaultdict(list)
     exported_brands: list[dict[str, Any]] = []
     seen_brand_ids: set[str] = set()
@@ -858,13 +873,11 @@ def build_export(
                 recordIndex=record_index,
             )
 
-        normalized_brand = normalize_name(brand_name)
-        matches = normalized_brands.get(normalized_brand, [])
-        if brand_name and not matches:
-            brand_label_ids[brand_name].append(watch_id or f"record:{record_index}")
-        elif brand_name and len(matches) > 1:
+        resolved_brand_id, _ = resolve_brand_alias(brand_name, alias_map)
+        if brand_name and not resolved_brand_id:
             brand_label_ids[brand_name].append(watch_id or f"record:{record_index}")
 
+        normalized_brand = normalize_name(brand_name)
         normalized_model = normalize_name(model)
         if normalized_brand and normalized_model:
             candidate_groups[f"{normalized_brand}|{normalized_model}"].append(
@@ -932,7 +945,7 @@ def build_export(
     report["unmatchedBrandLabels"] = {
         name: count
         for name, count in sorted(brand_label_counts.items())
-        if not normalized_brands.get(normalize_name(name))
+        if resolve_brand_alias(name, alias_map)[0] is None
     }
 
     chunk_records: list[dict[str, Any]] = []
@@ -969,14 +982,17 @@ def build_export(
             continue
 
         brand_name = watch.get("brand")
-        matches = normalized_brands.get(normalize_name(brand_name), [])
+        resolved_brand_id, canonical_brand_name = resolve_brand_alias(brand_name, alias_map)
+        effective_brand = canonical_brand_name or brand_name
         item: dict[str, Any] = {
             "id": watch.get("id"),
-            "brand": brand_name,
-            "brandId": matches[0]["id"] if len(matches) == 1 else None,
+            "brand": effective_brand,
+            "brandId": resolved_brand_id,
             "model": watch.get("model"),
             "ref": watch.get("ref"),
-            "searchText": normalize_search_text(brand_name, watch.get("model"), watch.get("ref")),
+            "searchText": normalize_search_text(
+                effective_brand, watch.get("model"), watch.get("ref")
+            ),
             "chunkFile": watch_chunks[record_index],
             "recordIndex": record_index % chunk_size,
         }
@@ -989,8 +1005,8 @@ def build_export(
                 )
             elif field in facet_values and isinstance(value, str) and value:
                 facet_values[field].add(value)
-        if isinstance(brand_name, str) and brand_name:
-            facet_values["brand"].add(brand_name)
+        if isinstance(effective_brand, str) and effective_brand:
+            facet_values["brand"].add(effective_brand)
         index_items.append(item)
 
     index = {
@@ -1179,6 +1195,7 @@ def main() -> int:
         staging_path = args.staging_file or (args.output_dir / "staged-imports.json")
         accepted_document = _load_accepted_imports(accepted_path)
         accepted_watches = _accepted_watch_records(accepted_document)
+        alias_map, _ = build_brand_alias_map(brand_document)
 
         if args.stage_import:
             if isinstance(args.batch_size, bool) or not 1 <= args.batch_size <= MAX_BATCH_SIZE:
@@ -1208,6 +1225,7 @@ def main() -> int:
                 seen_urls,
                 seen_brand_refs,
             )
+            selected = normalize_watches_brands(selected, alias_map)
             staging = stage_import_records(
                 selected,
                 watches + accepted_watches,
@@ -1246,10 +1264,16 @@ def main() -> int:
             accepted_to_write = accepted_document
             staging_to_write = staging
             brand_document = brands_to_write
+            alias_map, _ = build_brand_alias_map(brand_document)
+
+        normalized_watches = normalize_watches_brands(watches, alias_map)
+        normalized_accepted = normalize_watches_brands(
+            _accepted_watch_records(accepted_document), alias_map
+        )
 
         prices_document, price_warning = _load_prices_document(args.prices_file)
         merged_watches, price_report = apply_price_snapshots(
-            watches + _accepted_watch_records(accepted_document),
+            normalized_watches + normalized_accepted,
             prices_document,
         )
 
