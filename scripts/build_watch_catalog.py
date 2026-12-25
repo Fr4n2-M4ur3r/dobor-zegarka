@@ -476,6 +476,161 @@ def _extract_model_code_key(brand: Any, model: Any) -> tuple[str, str] | None:
     return (brand_key, code_key)
 
 
+ALLOWED_PRICE_TYPES = ("msrp", "retail", "dealer", "secondary")
+NEW_PRICE_TYPES = ("retail", "dealer")
+
+
+def _is_example_url(url: Any) -> bool:
+    if not isinstance(url, str) or not url.strip():
+        return False
+    parsed = urlparse(url.strip())
+    host = (parsed.hostname or "").lower()
+    return host == "example.com" or host.endswith(".example.com")
+
+
+def _normalize_ref_exact(value: Any) -> str:
+    return str(value or "").strip()
+
+
+def _validate_price_observation(
+    index: int,
+    entry: Any,
+    watches_by_id: dict[str, list[int]],
+    watches: list[Any],
+) -> tuple[bool, dict[str, Any] | None, dict[str, Any] | None]:
+    if not isinstance(entry, dict):
+        return False, None, {"index": index, "reason": "not_an_object"}
+
+    watch_id = str(entry.get("watchId") or "").strip()
+    brand = str(entry.get("brand") or "").strip()
+    ref = _normalize_ref_exact(entry.get("ref"))
+    amount = entry.get("amount")
+    currency = str(entry.get("currency") or "").strip().upper()
+    price_type = str(entry.get("priceType") or "").strip().lower()
+    source = str(entry.get("source") or "").strip()
+    url = str(entry.get("url") or "").strip()
+    checked_at = str(entry.get("checkedAt") or "").strip()
+
+    base_info = {
+        "index": index,
+        "watchId": watch_id or None,
+        "brand": brand or None,
+        "ref": ref or None,
+        "currency": currency or None,
+        "priceType": price_type or None,
+        "source": source or None,
+        "url": url or None,
+        "checkedAt": checked_at or None,
+    }
+
+    if not watch_id:
+        return False, None, {**base_info, "reason": "missing_watch_id"}
+
+    if not ref:
+        return False, None, {**base_info, "reason": "missing_ref"}
+
+    if _is_example_url(url):
+        return False, None, {**base_info, "reason": "example_url_rejected"}
+
+    if price_type not in ALLOWED_PRICE_TYPES:
+        return False, None, {**base_info, "reason": "invalid_price_type"}
+
+    if isinstance(amount, bool) or not isinstance(amount, (int, float)) or amount <= 0:
+        return False, None, {**base_info, "reason": "invalid_amount"}
+
+    matched_indices = watches_by_id.get(watch_id, [])
+    if not matched_indices:
+        return False, None, {**base_info, "reason": "unmatched_watch_id"}
+    if len(matched_indices) > 1:
+        return False, None, {**base_info, "reason": "ambiguous_watch_id"}
+
+    watch = watches[matched_indices[0]]
+    if not isinstance(watch, dict):
+        return False, None, {**base_info, "reason": "invalid_watch_record"}
+
+    watch_brand_key = normalize_name(watch.get("brand"))
+    obs_brand_key = normalize_name(brand)
+    if not obs_brand_key or watch_brand_key != obs_brand_key:
+        return False, None, {
+            **base_info,
+            "expectedBrand": watch.get("brand"),
+            "reason": "brand_mismatch",
+        }
+
+    watch_ref = _normalize_ref_exact(watch.get("ref"))
+    if not watch_ref or watch_ref != ref:
+        return False, None, {
+            **base_info,
+            "expectedRef": watch.get("ref"),
+            "reason": "ref_mismatch",
+        }
+
+    if currency != "PLN":
+        return False, None, {**base_info, "reason": "currency_skipped_for_price_estimate"}
+
+    normalized_obs = {
+        "watchId": watch_id,
+        "brand": brand,
+        "ref": ref,
+        "amount": amount,
+        "currency": currency,
+        "priceType": price_type,
+        "source": source,
+        "url": url,
+        "checkedAt": checked_at,
+    }
+    return True, normalized_obs, None
+
+
+def _build_price_estimate(
+    observations: list[dict[str, Any]],
+) -> tuple[dict[str, Any] | None, str | None]:
+    new_obs = [o for o in observations if o["priceType"] in NEW_PRICE_TYPES]
+    msrp_obs = [o for o in observations if o["priceType"] == "msrp"]
+    secondary_obs = [o for o in observations if o["priceType"] == "secondary"]
+
+    if new_obs:
+        basis = "retail_range"
+        selected = new_obs
+        compat_price_type = "retail"
+    elif msrp_obs:
+        basis = "msrp"
+        selected = msrp_obs
+        compat_price_type = "msrp"
+    elif secondary_obs:
+        basis = "secondary"
+        selected = secondary_obs
+        compat_price_type = "secondary"
+    else:
+        return None, None
+
+    amounts = [o["amount"] for o in selected]
+    min_amount = min(amounts)
+    max_amount = max(amounts)
+    dates = [o["checkedAt"] for o in selected if o.get("checkedAt")]
+    checked_at = max(dates) if dates else None
+
+    estimate = {
+        "basis": basis,
+        "currency": "PLN",
+        "min": min_amount,
+        "max": max_amount,
+        "offerCount": len(selected),
+        "checkedAt": checked_at,
+        "sources": [
+            {
+                "source": o["source"],
+                "priceType": o["priceType"],
+                "amount": o["amount"],
+                "url": o["url"],
+                "checkedAt": o["checkedAt"],
+            }
+            for o in selected
+        ],
+    }
+    return estimate, compat_price_type
+
+
 def apply_price_snapshots(
     watches: list[Any],
     prices_document: dict[str, Any] | None,
@@ -483,12 +638,10 @@ def apply_price_snapshots(
     report: dict[str, Any] = {
         "enabled": prices_document is not None,
         "snapshotCount": 0,
+        "acceptedObservationCount": 0,
         "matchedWatches": 0,
-        "matchedById": 0,
-        "matchedByBrandRef": 0,
-        "matchedByModelCode": 0,
-        "skippedMissingRef": 0,
-        "nonPlnSkipped": 0,
+        "skippedNonPln": [],
+        "rejectedObservations": [],
         "needsReview": [],
         "unusedSnapshots": [],
     }
@@ -499,184 +652,58 @@ def apply_price_snapshots(
     if not isinstance(entries, list):
         raise ValueError("Plik cen musi zawierać tablicę 'prices'.")
 
-    snapshots: list[tuple[int, dict[str, Any]]] = []
-    for index, entry in enumerate(entries):
-        if not isinstance(entry, dict):
-            report["needsReview"].append({"index": index, "reason": "not_an_object"})
-            continue
+    report["snapshotCount"] = len(entries)
 
-        watch_id = str(entry.get("watchId") or "").strip()
-        brand_key = normalize_name(entry.get("brand"))
-        ref_key = normalize_name(entry.get("ref"))
-        amount = entry.get("amount")
-        currency = str(entry.get("currency") or "PLN").upper()
-
-        if not watch_id and (not brand_key or not ref_key):
-            report["skippedMissingRef"] += 1
-            report["needsReview"].append(
-                {
-                    "index": index,
-                    "watchId": entry.get("watchId"),
-                    "brand": entry.get("brand"),
-                    "ref": entry.get("ref"),
-                    "reason": "missing_watch_id_or_brand_ref",
-                }
-            )
-            continue
-
-        if isinstance(amount, bool) or not isinstance(amount, (int, float)):
-            report["needsReview"].append(
-                {
-                    "index": index,
-                    "watchId": entry.get("watchId"),
-                    "brand": entry.get("brand"),
-                    "ref": entry.get("ref"),
-                    "reason": "invalid_amount",
-                }
-            )
-            continue
-
-        if currency != "PLN":
-            report["nonPlnSkipped"] += 1
-            report["needsReview"].append(
-                {
-                    "index": index,
-                    "watchId": entry.get("watchId"),
-                    "brand": entry.get("brand"),
-                    "ref": entry.get("ref"),
-                    "currency": currency,
-                    "reason": "currency_not_pln",
-                }
-            )
-            continue
-
-        snapshots.append((index, entry))
-
-    report["snapshotCount"] = len(snapshots)
-
-    by_id: dict[str, list[int]] = defaultdict(list)
-    by_brand_ref: dict[tuple[str, str], list[int]] = defaultdict(list)
-    by_model_code: dict[tuple[str, str], list[int]] = defaultdict(list)
-
+    watches_by_id: dict[str, list[int]] = defaultdict(list)
     for watch_idx, watch in enumerate(watches):
-        if not isinstance(watch, dict):
+        if isinstance(watch, dict):
+            wid = str(watch.get("id") or "").strip()
+            if wid:
+                watches_by_id[wid].append(watch_idx)
+
+    grouped_observations: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for index, entry in enumerate(entries):
+        ok, normalized_obs, issue = _validate_price_observation(
+            index, entry, watches_by_id, watches
+        )
+        if not ok or normalized_obs is None:
+            issue = issue or {"index": index, "reason": "invalid_observation"}
+            if issue.get("reason") == "currency_skipped_for_price_estimate":
+                report["skippedNonPln"].append(issue)
+            elif issue.get("reason") == "unmatched_watch_id":
+                report["unusedSnapshots"].append(issue)
+                report["needsReview"].append(issue)
+            else:
+                report["rejectedObservations"].append(issue)
+                report["needsReview"].append(issue)
             continue
-        wid = watch.get("id")
-        if isinstance(wid, str) and wid.strip():
-            by_id[wid.strip()].append(watch_idx)
 
-        b_key = normalize_name(watch.get("brand"))
-        r_key = normalize_name(watch.get("ref"))
-        if b_key and r_key:
-            by_brand_ref[(b_key, r_key)].append(watch_idx)
-
-        code_key = _extract_model_code_key(watch.get("brand"), watch.get("model"))
-        if code_key:
-            by_model_code[code_key].append(watch_idx)
-
-    unique_brand_ref = {k: idxs[0] for k, idxs in by_brand_ref.items() if len(idxs) == 1}
-    unique_model_code = {k: idxs[0] for k, idxs in by_model_code.items() if len(idxs) == 1}
+        report["acceptedObservationCount"] += 1
+        grouped_observations[normalized_obs["watchId"]].append(normalized_obs)
 
     updated_watches = [dict(w) if isinstance(w, dict) else w for w in watches]
-    applied_by_watch: dict[int, tuple[str, dict[str, Any]]] = {}
 
-    for snap_idx, entry in snapshots:
-        wid = str(entry.get("watchId") or "").strip()
-        b_key = normalize_name(entry.get("brand"))
-        r_key = normalize_name(entry.get("ref"))
-        code_key = _extract_model_code_key(
-            entry.get("brand"), entry.get("ref") or entry.get("model")
-        )
-
-        matched_watch_idx: int | None = None
-        match_method: str | None = None
-
-        if wid and wid in by_id:
-            if len(by_id[wid]) == 1:
-                matched_watch_idx = by_id[wid][0]
-                match_method = "watchId"
-            else:
-                report["needsReview"].append(
-                    {"index": snap_idx, "watchId": wid, "reason": "ambiguous_watch_id"}
-                )
-                continue
-        elif b_key and r_key and (b_key, r_key) in unique_brand_ref:
-            matched_watch_idx = unique_brand_ref[(b_key, r_key)]
-            match_method = "brand_ref"
-        elif b_key and r_key and (b_key, r_key) in by_brand_ref:
-            report["needsReview"].append(
-                {
-                    "index": snap_idx,
-                    "brand": entry.get("brand"),
-                    "ref": entry.get("ref"),
-                    "reason": "ambiguous_brand_ref",
-                }
-            )
-            continue
-        elif code_key and code_key in unique_model_code:
-            matched_watch_idx = unique_model_code[code_key]
-            match_method = "model_code"
-        elif code_key and code_key in by_model_code:
-            report["needsReview"].append(
-                {
-                    "index": snap_idx,
-                    "brand": entry.get("brand"),
-                    "ref": entry.get("ref"),
-                    "reason": "ambiguous_model_code",
-                }
-            )
+    for watch_id, obs_list in grouped_observations.items():
+        estimate, compat_price_type = _build_price_estimate(obs_list)
+        if estimate is None or compat_price_type is None:
             continue
 
-        if matched_watch_idx is None:
-            unused = {
-                "index": snap_idx,
-                "watchId": entry.get("watchId"),
-                "brand": entry.get("brand"),
-                "ref": entry.get("ref"),
-            }
-            report["unusedSnapshots"].append(unused)
-            report["needsReview"].append({**unused, "reason": "unmatched_snapshot"})
-            continue
-
-        if matched_watch_idx in applied_by_watch:
-            prev_method, prev_entry = applied_by_watch[matched_watch_idx]
-            report["needsReview"].append(
-                {
-                    "index": snap_idx,
-                    "watchId": updated_watches[matched_watch_idx].get("id"),
-                    "previousMethod": prev_method,
-                    "previousRef": prev_entry.get("ref"),
-                    "currentMethod": match_method,
-                    "currentRef": entry.get("ref"),
-                    "reason": "duplicate_snapshot_for_watch",
-                }
-            )
-            continue
-
-        watch_copy = updated_watches[matched_watch_idx]
+        watch_idx = watches_by_id[watch_id][0]
+        watch_copy = updated_watches[watch_idx]
         if not isinstance(watch_copy, dict):
             continue
 
-        amount = entry["amount"]
-        watch_copy["pricePln"] = amount
-        watch_copy["price"] = amount
-        watch_copy["priceRange"] = {"min": amount, "max": amount}
-        if entry.get("priceType"):
-            watch_copy["priceType"] = entry["priceType"]
-        if entry.get("checkedAt"):
-            watch_copy["priceUpdatedAt"] = entry["checkedAt"]
-
-        applied_by_watch[matched_watch_idx] = (match_method or "unknown", entry)
+        watch_copy["priceEstimate"] = estimate
+        watch_copy["pricePln"] = estimate["min"]
+        watch_copy["price"] = estimate["min"]
+        watch_copy["priceRange"] = {"min": estimate["min"], "max": estimate["max"]}
+        watch_copy["priceType"] = compat_price_type
+        if estimate.get("checkedAt"):
+            watch_copy["priceUpdatedAt"] = estimate["checkedAt"]
         report["matchedWatches"] += 1
-        if match_method == "watchId":
-            report["matchedById"] += 1
-        elif match_method == "brand_ref":
-            report["matchedByBrandRef"] += 1
-        elif match_method == "model_code":
-            report["matchedByModelCode"] += 1
 
     return updated_watches, report
-
 
 def _load_prices_document(path: Path | None) -> tuple[dict[str, Any] | None, str | None]:
     if path is None:
