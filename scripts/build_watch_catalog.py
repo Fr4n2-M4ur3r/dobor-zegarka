@@ -56,6 +56,7 @@ INDEX_FIELDS = (
     "priceRange",
     "priceType",
     "priceUpdatedAt",
+    "priceEstimate",
 )
 
 
