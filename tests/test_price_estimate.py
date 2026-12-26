@@ -101,7 +101,7 @@ class PriceEstimateTests(unittest.TestCase):
 
         self.assertEqual(len(updated), len(watches))
         self.assertEqual([w["id"] for w in updated], [w["id"] for w in watches])
-        self.assertEqual(report["acceptedObservationCount"], 3)
+        self.assertEqual(report["acceptedObservationCount"], 4)
         self.assertEqual(
             seiko["priceEstimate"],
             {
