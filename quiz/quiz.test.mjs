@@ -158,5 +158,5 @@ test("brak modeli spełniających twarde ograniczenia zwraca pustą listę", () 
   const result = filterOrRankWatches(watches, answers);
 
   assert.equal(result.fallback, true);
-  assert.deepEqual(result.items, []);
+  assert.equal(result.items.length, 0);
 });
