@@ -1,5 +1,7 @@
 (() => {
   const STORAGE_KEY = "watchFinderQuizDone_v1";
+  const HARD_KEYS = ["budget", "movement"];
+  const SOFT_KEYS = ["category", "diameter", "waterResistance"];
 
   const QUIZ_STEPS = [
     {
@@ -110,33 +112,85 @@
     );
 
     if (strict.length > 0) {
-      return { items: strict, fallback: false, matchedCriteria: activeSteps.length };
+      return {
+        items: strict,
+        fallback: false,
+        matchedCriteria: activeSteps.length,
+        relaxedCriteria: [],
+      };
     }
 
-    const scored = watches
+    const hardSteps = activeSteps.filter((step) => HARD_KEYS.includes(step.key));
+    const softSteps = activeSteps.filter((step) => SOFT_KEYS.includes(step.key));
+    const relaxedCriteria = softSteps.map((step) => step.key);
+
+    // Budżet i mechanizm pozostają twardymi ograniczeniami w fallbacku.
+    const hardFiltered = watches.filter((watch) =>
+      hardSteps.every((step) => getOption(step, answers).test(watch))
+    );
+
+    if (hardFiltered.length === 0) {
+      console.info("[WatchQuiz] Brak modeli spełniających twarde ograniczenia w fallbacku.", {
+        total: watches.length,
+        hardCriteria: hardSteps.map((s) => s.key),
+        relaxedCriteria,
+      });
+      return {
+        items: [],
+        fallback: true,
+        matchedCriteria: 0,
+        relaxedCriteria,
+      };
+    }
+
+    const scored = hardFiltered
       .map((watch) => {
-        let score = 0;
-        for (const step of activeSteps) {
-          if (getOption(step, answers).test(watch)) score += 1;
+        let softScore = 0;
+        for (const step of softSteps) {
+          if (getOption(step, answers).test(watch)) softScore += 1;
         }
-        return { watch, score };
+        return { watch, softScore };
       })
-      .filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score || getPrice(a.watch) - getPrice(b.watch));
+      .filter((entry) => softSteps.length === 0 || entry.softScore > 0);
 
-    const bestScore = scored[0]?.score ?? 0;
-    const fallbackItems = scored.slice(0, 30).map((entry) => entry.watch);
+    if (scored.length === 0) {
+      return {
+        items: [],
+        fallback: true,
+        matchedCriteria: 0,
+        relaxedCriteria,
+      };
+    }
 
-    console.info("[WatchQuiz] Brak ścisłego dopasowania, użyto rankingu.", {
+    const bestSoftScore = Math.max(...scored.map((entry) => entry.softScore));
+
+    // Zwracamy wyłącznie modele z najwyższym wynikiem kryteriów miękkich (bez dopychania do 30).
+    const fallbackItems = scored
+      .filter((entry) => entry.softScore === bestSoftScore)
+      .sort((a, b) => getPrice(a.watch) - getPrice(b.watch))
+      .map((entry) => entry.watch);
+
+    const matchedCriteria = hardSteps.length + bestSoftScore;
+
+    console.info("[WatchQuiz] Brak ścisłego dopasowania, użyto fallbacku z twardymi limitami.", {
       total: watches.length,
-      activeCriteria: activeSteps.length,
-      bestScore,
+      hardCriteria: hardSteps.map((s) => s.key),
+      relaxedCriteria,
+      bestSoftScore,
+      matchedCriteria,
       returned: fallbackItems.length,
       sampleKeys: watches[0] ? Object.keys(watches[0]) : [],
     });
 
-    return { items: fallbackItems, fallback: true, matchedCriteria: bestScore };
+    return {
+      items: fallbackItems,
+      fallback: true,
+      matchedCriteria,
+      relaxedCriteria,
+    };
   }
+
+  window.__watchQuizInternals = { filterOrRankWatches };
 
   let initialized = false;
 
