@@ -320,7 +320,7 @@ test('budget excludes models without price and price meta explains its source', 
   assert.equal(page.context.matchesBudgetFilter({}, budget), false);
   assert.equal(page.context.matchesBudgetFilter({}, { id: 'any', min: 0, max: Infinity }), true);
   assert.equal(page.context.formatPriceMeta({}), '');
-  assert.equal(page.context.formatPriceSummary({}), 'cena nie podana');
+  assert.equal(page.context.formatPriceSummary({}), 'cena nie została podana');
   assert.equal(
     page.context.formatPriceMeta({ pricePln: 12000, priceType: 'msrp', priceUpdatedAt: '2026-12' }),
     'cena katalogowa (MSRP) · sprawdzono 12.2026'

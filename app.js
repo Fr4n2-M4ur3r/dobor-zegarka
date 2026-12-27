@@ -8,7 +8,7 @@ const BUDGET_RANGES = [
   { id: '10000-20000', label: '10 000 – 20 000 zł', min: 10000, max: 20000 },
   { id: '20000-50000', label: '20 000 – 50 000 zł', min: 20000, max: 50000 },
   { id: '50000+', label: '50 000 zł+', min: 50000, max: Infinity },
-  { id: 'no-price', label: 'Cena nie podana', min: 0, max: 0 }
+  { id: 'no-price', label: 'Cena nie została podana', min: 0, max: 0 }
 ];
 
 const MOVEMENT_LABELS = {
@@ -569,7 +569,7 @@ function formatPriceSummary(w) {
   if (typeof min === 'number' && typeof max === 'number' && min > 0 && max > 0) {
     return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL').format(min)}–${formatPrice(max)}`;
   }
-  return price > 0 ? formatPrice(price) : 'cena nie podana';
+  return price > 0 ? formatPrice(price) : 'cena nie została podana';
 }
 
 function formatPriceMeta(w) {
@@ -1222,7 +1222,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=37').catch(() => {});
   }
 }
 
