@@ -51,8 +51,8 @@
         "percent": 93.0
       },
       "pricePln": {
-        "count": 918,
-        "percent": 13.8
+        "count": 935,
+        "percent": 14.0
       }
     },
     "fieldCoverageAfter": {
@@ -105,8 +105,8 @@
         "percent": 93.0
       },
       "pricePln": {
-        "count": 918,
-        "percent": 13.8
+        "count": 935,
+        "percent": 14.0
       }
     },
     "derivedFieldCounts": {
@@ -589,13 +589,10 @@
       "code": "price_outside_range",
       "message": "Cena pricePln znajduje się poza podanym priceRange.",
       "watchIds": [
-        "certina-ds-action-diver-38",
         "mido-multifort-tv-big-date",
         "glycine-combat-sub-39",
-        "laco-augsburg-39",
         "cartier-tank-must-large",
         "stowa-marine-classic-36",
-        "laco-aachen-39",
         "traska-summiteer-38",
         "nomos-tangente-38",
         "breguet-classique-5177",
@@ -668,135 +665,12 @@
   ],
   "priceSnapshotReport": {
     "enabled": true,
-    "snapshotCount": 5,
-    "acceptedObservationCount": 0,
-    "matchedWatches": 0,
+    "snapshotCount": 53,
+    "acceptedObservationCount": 53,
+    "matchedWatches": 49,
     "skippedNonPln": [],
-    "rejectedObservations": [
-      {
-        "index": 0,
-        "watchId": "casio-f91w-1",
-        "brand": "Casio",
-        "ref": "F-91W-1YER",
-        "currency": "PLN",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": "https://example.com/casio-f-91w-1yer",
-        "checkedAt": "2026-12-23",
-        "reason": "example_url_rejected"
-      },
-      {
-        "index": 1,
-        "watchId": "omega-seamaster-300m",
-        "brand": "Omega",
-        "ref": "210.30.42.20.01.001",
-        "currency": "PLN",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": "https://example.com/omega-smp",
-        "checkedAt": "2026-12-23",
-        "reason": "example_url_rejected"
-      },
-      {
-        "index": 2,
-        "watchId": "seiko-5-sports-srpd55k1",
-        "brand": "Seiko",
-        "ref": "SRPD55K1",
-        "currency": "PLN",
-        "priceType": "retail",
-        "source": "authorized_dealer",
-        "url": "https://example.com/seiko-5",
-        "checkedAt": "2026-12-23",
-        "reason": "example_url_rejected"
-      },
-      {
-        "index": 3,
-        "watchId": "tissot-needs-review",
-        "brand": "Tissot",
-        "ref": null,
-        "currency": "PLN",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": null,
-        "checkedAt": "2026-12-23",
-        "reason": "missing_ref"
-      }
-    ],
-    "needsReview": [
-      {
-        "index": 0,
-        "watchId": "casio-f91w-1",
-        "brand": "Casio",
-        "ref": "F-91W-1YER",
-        "currency": "PLN",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": "https://example.com/casio-f-91w-1yer",
-        "checkedAt": "2026-12-23",
-        "reason": "example_url_rejected"
-      },
-      {
-        "index": 1,
-        "watchId": "omega-seamaster-300m",
-        "brand": "Omega",
-        "ref": "210.30.42.20.01.001",
-        "currency": "PLN",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": "https://example.com/omega-smp",
-        "checkedAt": "2026-12-23",
-        "reason": "example_url_rejected"
-      },
-      {
-        "index": 2,
-        "watchId": "seiko-5-sports-srpd55k1",
-        "brand": "Seiko",
-        "ref": "SRPD55K1",
-        "currency": "PLN",
-        "priceType": "retail",
-        "source": "authorized_dealer",
-        "url": "https://example.com/seiko-5",
-        "checkedAt": "2026-12-23",
-        "reason": "example_url_rejected"
-      },
-      {
-        "index": 3,
-        "watchId": "tissot-needs-review",
-        "brand": "Tissot",
-        "ref": null,
-        "currency": "PLN",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": null,
-        "checkedAt": "2026-12-23",
-        "reason": "missing_ref"
-      },
-      {
-        "index": 4,
-        "watchId": "longines-l4-209-4-11-6",
-        "brand": "Longines",
-        "ref": "L4.209.4.11.6",
-        "currency": "EUR",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": null,
-        "checkedAt": "2026-12-23",
-        "reason": "unmatched_watch_id"
-      }
-    ],
-    "unusedSnapshots": [
-      {
-        "index": 4,
-        "watchId": "longines-l4-209-4-11-6",
-        "brand": "Longines",
-        "ref": "L4.209.4.11.6",
-        "currency": "EUR",
-        "priceType": "msrp",
-        "source": "manufacturer",
-        "url": null,
-        "checkedAt": "2026-12-23",
-        "reason": "unmatched_watch_id"
-      }
-    ]
+    "rejectedObservations": [],
+    "needsReview": [],
+    "unusedSnapshots": []
   }
 }

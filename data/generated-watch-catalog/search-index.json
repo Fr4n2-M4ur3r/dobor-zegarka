@@ -1461,6 +1461,7 @@
     "priceType": [
       "market",
       "msrp",
+      "retail",
       "street"
     ],
     "strap": [
@@ -3516,14 +3517,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 300,
-      "pricePln": 3950,
+      "pricePln": 3272,
       "priceRange": {
-        "min": 3150,
-        "max": 3750
+        "min": 3272,
+        "max": 3272
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 3272,
+        "max": 3272,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarek.net",
+            "priceType": "dealer",
+            "amount": 3272,
+            "originalAmount": 3272,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarek.net/zegarki-certina/zegarek-c032.807.11.051.00",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja -20%, produkt niedostępny, ostatnio dostępny 04/2026"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -4511,14 +4534,36 @@
       "lugToLugEstimatedMm": 45.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 7200,
+      "pricePln": 6700,
       "priceRange": {
-        "min": 6300,
-        "max": 7500
+        "min": 6700,
+        "max": 6700
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 6700,
+        "max": 6700,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Montresor",
+            "priceType": "dealer",
+            "amount": 6700,
+            "originalAmount": 6700,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://montresor.pl/products/nomos-club-campus-38-735",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "wariant na pasku vegan velour; brak w magazynie"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -4732,14 +4777,36 @@
       "lugToLugEstimatedMm": 46.0,
       "lugToLugSource": "estimated",
       "waterResistanceM": 50,
-      "pricePln": 3100,
+      "pricePln": 1759,
       "priceRange": {
-        "min": 1550,
-        "max": 1950
+        "min": 1759,
+        "max": 1759
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1759,
+        "max": 1759,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarownia.pl",
+            "priceType": "dealer",
+            "amount": 1759,
+            "originalAmount": 1759,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://zegarownia.pl/zegarek-meski-laco-augsburg-automatic-la-861988",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "dostępny w magazynie; autoryzowana dystrybucja"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -8810,14 +8877,36 @@
       "lugToLugEstimatedMm": 47.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 36000,
+      "pricePln": 32000,
       "priceRange": {
-        "min": 31500,
-        "max": 37500
+        "min": 32000,
+        "max": 32000
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 32000,
+        "max": 32000,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Westwatches.pl",
+            "priceType": "retail",
+            "amount": 32000,
+            "originalAmount": 32000,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://westwatches.pl/en/tag-heuer-monaco-caw211pfc6356",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "komplet dokumentów, fabryczne folie, nigdy nie noszony"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -16348,14 +16437,49 @@
       "lugToLugEstimatedMm": 49.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 200,
-      "pricePln": 7600,
+      "pricePln": 6609,
       "priceRange": {
-        "min": 7200,
-        "max": 8600
+        "min": 6609,
+        "max": 8250
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 6609,
+        "max": 8250,
+        "offerCount": 2,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zatoka Zegarków",
+            "priceType": "dealer",
+            "amount": 6609,
+            "originalAmount": 6609,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://zatokazegarkow.pl/zegarki-automatyczne/sinn/piloty/sinn-104-st-sa-i",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "wariant na pasku skórzanym"
+          },
+          {
+            "source": "Zatoka Zegarków",
+            "priceType": "dealer",
+            "amount": 8250,
+            "originalAmount": 8250,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://zatokazegarkow.pl/zegarki-automatyczne/sinn/piloty/sinn-104-st-sa-i-bransoleta",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "wariant na bransolecie fine link"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -16607,14 +16731,36 @@
       "lugToLugEstimatedMm": 46.0,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 2150,
+      "pricePln": 1759,
       "priceRange": {
-        "min": 1550,
-        "max": 1950
+        "min": 1759,
+        "max": 1759
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1759,
+        "max": 1759,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarownia.pl",
+            "priceType": "dealer",
+            "amount": 1759,
+            "originalAmount": 1759,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://zegarownia.pl/zegarek-meski-laco-aachen-automatic-la-861990",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "w magazynie; gwarancja 2 lata"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -18050,14 +18196,36 @@
       "lugToLugEstimatedMm": 47.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 200,
-      "pricePln": 20500,
+      "pricePln": 20949,
       "priceRange": {
-        "min": 19000,
-        "max": 22000
+        "min": 20949,
+        "max": 20949
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 20949,
+        "max": 20949,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Czas Zegarków",
+            "priceType": "dealer",
+            "amount": 20949,
+            "originalAmount": 20949,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.czaszegarkow.pl/tudor/pelagos/m25407n-0001/659666",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "ostatni egzemplarz w magazynie; cena katalogowa 25 596 zł"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -31148,14 +31316,36 @@
       "lugToLugEstimatedMm": 46.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 46500,
+      "pricePln": 32999,
       "priceRange": {
-        "min": 42500,
-        "max": 50500
+        "min": 32999,
+        "max": 32999
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 32999,
+        "max": 32999,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "MS Watches",
+            "priceType": "dealer",
+            "amount": 32999,
+            "originalAmount": 32999,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://mswatches.pl/en/product/watch-zenith-chronomaster-original-38mm-sku-03-3200-3600-69-m3200/",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "egzemplarz oznaczony jako sprzedany"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -31296,14 +31486,36 @@
       "lugToLugEstimatedMm": 50.0,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 1250,
+      "pricePln": 1370,
       "priceRange": {
-        "min": 1100,
-        "max": 1400
+        "min": 1370,
+        "max": 1370
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1370,
+        "max": 1370,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "SWISS",
+            "priceType": "retail",
+            "amount": 1370,
+            "originalAmount": 1370,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swiss.com.pl/pl/zegarek-meski/zeppelin-lz-127-graf-zeppelin-7642-5",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": ""
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -31333,14 +31545,49 @@
       "lugToLugEstimatedMm": 50.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 1550,
+      "pricePln": 1123.46,
       "priceRange": {
-        "min": 1350,
-        "max": 1750
+        "min": 1123.46,
+        "max": 1580
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1123.46,
+        "max": 1580,
+        "offerCount": 2,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "EasyOffice24.pl",
+            "priceType": "retail",
+            "amount": 1123.46,
+            "originalAmount": 1123.46,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://easyoffice24.pl/zegarek-meski-zeppelin-76801-quarz-kartapdf-126928.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena brutto; na zamówienie"
+          },
+          {
+            "source": "ZegarekTyka",
+            "priceType": "dealer",
+            "amount": 1580,
+            "originalAmount": 1580,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarektyka.pl/en/products/zegarek-zeppelin-100-jahre-76801-quarz",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "dostępny; oficjalna dystrybucja"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -31848,14 +32095,36 @@
       "lugToLugEstimatedMm": 50.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 1250,
+      "pricePln": 1383,
       "priceRange": {
-        "min": 1150,
-        "max": 1350
+        "min": 1383,
+        "max": 1383
       },
       "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "dostępny wyłącznie w wybranych salonach firmowych Swatch; limit 1 szt. dziennie na osobę w jednym salonie"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -31922,14 +32191,36 @@
       "lugToLugEstimatedMm": 50.8,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 1850,
+      "pricePln": 1870,
       "priceRange": {
-        "min": 1750,
-        "max": 1950
+        "min": 1870,
+        "max": 1870
       },
       "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1870,
+        "max": 1870,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1870,
+            "originalAmount": 1870,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/atlantic-ocean-so35a100d/SO35A100D.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "polski sklep producenta listuje wariant SO35A100D; referencja bazowa SO35A100"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -31959,14 +32250,36 @@
       "lugToLugEstimatedMm": 46.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 14500,
+      "pricePln": 16050,
       "priceRange": {
-        "min": 13500,
-        "max": 15800
+        "min": 16050,
+        "max": 16050
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 16050,
+        "max": 16050,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Noble Place",
+            "priceType": "dealer",
+            "amount": 16050,
+            "originalAmount": 16050,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://nobleplace.pl/zegarek-meski-tag-heuer-carrera-date-automatyczny-39-mm-wbn2112-ba0639",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena orientacyjna"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -31996,14 +32309,36 @@
       "lugToLugEstimatedMm": 51.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 300,
-      "pricePln": 16200,
+      "pricePln": 12759,
       "priceRange": {
-        "min": 14900,
-        "max": 17500
+        "min": 12759,
+        "max": 12759
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 12759,
+        "max": 12759,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Ponadczasowi",
+            "priceType": "retail",
+            "amount": 12759,
+            "originalAmount": 12759,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://ponadczasowi.pl/sklep/produkt/tag-heuer-wbp201a-ba0632-aquaracer-professional-300-date",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja; produkt niedostępny"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -32033,14 +32368,36 @@
       "lugToLugEstimatedMm": 45.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 750,
+      "pricePln": 1099,
       "priceRange": {
-        "min": 650,
-        "max": 850
+        "min": 1099,
+        "max": 1099
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1099,
+        "max": 1099,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "ZegarkowyGigant.pl",
+            "priceType": "retail",
+            "amount": 1099,
+            "originalAmount": 1099,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarkowygigant.pl/timex-q-reissue-38mm-tw2t80700",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "dostępny w magazynie"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -32143,14 +32500,36 @@
       "lugToLugEstimatedMm": 47.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 3200,
+      "pricePln": 3600,
       "priceRange": {
-        "min": 2950,
-        "max": 3500
+        "min": 3600,
+        "max": 3600
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 3600,
+        "max": 3600,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarek.net",
+            "priceType": "dealer",
+            "amount": 3600,
+            "originalAmount": 3600,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarek.net/zegarki-tissot/zegarek-t137.407.11.041.00",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": ""
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -32217,14 +32596,36 @@
       "lugToLugEstimatedMm": 48.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 300,
-      "pricePln": 3350,
+      "pricePln": 3500,
       "priceRange": {
-        "min": 3100,
-        "max": 3650
+        "min": 3500,
+        "max": 3500
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 3500,
+        "max": 3500,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarek.net",
+            "priceType": "dealer",
+            "amount": 3500,
+            "originalAmount": 3500,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarek.net/zegarki-tissot/zegarek-t1208071105100",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "produkt niedostępny, ostatnio dostępny 12/2026"
+          }
+        ]
+      },
       "dataCompleteness": 85
     },
     {
@@ -33176,14 +33577,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30,
-      "pricePln": 1950,
+      "pricePln": 1900,
       "priceRange": {
-        "min": 1750,
-        "max": 2200
+        "min": 1900,
+        "max": 1900
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1900,
+        "max": 1900,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarmistrz.com",
+            "priceType": "dealer",
+            "amount": 1900,
+            "originalAmount": 1900,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarmistrz.com/pl/p/Zegarek-Seiko-Presage-Cocktail-Time-Automatic-SRPB41J1-/3801",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "wyprzedany"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33286,14 +33709,36 @@
       "lugToLugEstimatedMm": 43.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 44000,
+      "pricePln": 35150,
       "priceRange": {
-        "min": 40500,
-        "max": 48500
+        "min": 35150,
+        "max": 35150
       },
-      "priceType": "market",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 35150,
+        "max": 35150,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "W.KRUK",
+            "priceType": "retail",
+            "amount": 35150,
+            "originalAmount": 35150,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://wkruk.pl/rolex/zegarki/datejust/m126200-0002",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "konfiguracja M126200-0002, srebrna tarcza, bransoleta Oyster; dostępność na zamówienie"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33323,14 +33768,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 100,
-      "pricePln": 14900,
+      "pricePln": 15900,
       "priceRange": {
-        "min": 13800,
-        "max": 16200
+        "min": 15900,
+        "max": 15900
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 15900,
+        "max": 15900,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarki Zgóra",
+            "priceType": "retail",
+            "amount": 15900,
+            "originalAmount": 15900,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarki.zgora.pl/zegarek/51050_Longines_Spirit_Zulu_Time_39mm_GMT_COSC_Chronometer_L38024636",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": ""
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33360,14 +33827,36 @@
       "lugToLugEstimatedMm": 45.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 30,
-      "pricePln": 11800,
+      "pricePln": 12900,
       "priceRange": {
-        "min": 10900,
+        "min": 12900,
         "max": 12900
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 12900,
+        "max": 12900,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Jubiler Pluciński",
+            "priceType": "dealer",
+            "amount": 12900,
+            "originalAmount": 12900,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://plucinski.pl/produkt/the-longines-master-collection-l2-909-4-78-3/",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "produkt dostępny na zamówienie"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33397,14 +33886,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 100,
-      "pricePln": 600,
+      "pricePln": 454,
       "priceRange": {
-        "min": 550,
-        "max": 720
+        "min": 454,
+        "max": 454
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 454,
+        "max": 454,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "CrazyTime.pl",
+            "priceType": "retail",
+            "amount": 454,
+            "originalAmount": 454,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.crazytime.pl/product-pol-25845-Zegarek-meski-CASIO-G-SHOCK-GW-M5610U-1ER.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja; cena katalogowa 715 zł"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33617,14 +34128,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 100,
-      "pricePln": 4350,
+      "pricePln": 4092,
       "priceRange": {
-        "min": 4050,
-        "max": 4700
+        "min": 4092,
+        "max": 4092
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 4092,
+        "max": 4092,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Westwatches.pl",
+            "priceType": "retail",
+            "amount": 4092,
+            "originalAmount": 4092,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://westwatches.pl/en/zegarek-meski-hamilton-khaki-field-murph-automatic-38mm-h70405730",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja -12%"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33654,14 +34187,36 @@
       "lugToLugEstimatedMm": 48.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 9800,
+      "pricePln": 11400,
       "priceRange": {
-        "min": 9100,
-        "max": 10700
+        "min": 11400,
+        "max": 11400
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 11400,
+        "max": 11400,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Hamilton",
+            "priceType": "msrp",
+            "amount": 11400,
+            "originalAmount": 11400,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.hamiltonwatch.com/pl-pl/h38416541-intra-matic.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "sugerowana cena detaliczna z VAT"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -33691,14 +34246,36 @@
       "lugToLugEstimatedMm": 51.3,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 3550,
+      "pricePln": 2629,
       "priceRange": {
-        "min": 3250,
-        "max": 3900
+        "min": 2629,
+        "max": 2629
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 2629,
+        "max": 2629,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarownia.pl",
+            "priceType": "retail",
+            "amount": 2629,
+            "originalAmount": 2629,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://zegarownia.pl/zegarek-meski-certina-heritage-ds-ph200m-powermatic-80-c036-407-16-050-00",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja New Year Sale, do wyczerpania zapasów"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -34024,14 +34601,36 @@
       "lugToLugEstimatedMm": 45.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 30,
-      "pricePln": 4650,
+      "pricePln": 5990,
       "priceRange": {
-        "min": 4200,
-        "max": 5100
+        "min": 5990,
+        "max": 5990
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 5990,
+        "max": 5990,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarownia.pl",
+            "priceType": "dealer",
+            "amount": 5990,
+            "originalAmount": 5990,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://zegarownia.pl/zegarek-meski-frederique-constant-classics-index-automatic-fc-303nn5b6b",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "w magazynie; autoryzowany sklep"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -34690,14 +35289,36 @@
       "lugToLugEstimatedMm": 51.5,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 51500,
+      "pricePln": 37900,
       "priceRange": {
-        "min": 46500,
-        "max": 56500
+        "min": 37900,
+        "max": 37900
       },
-      "priceType": "msrp",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 37900,
+        "max": 37900,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "LeSabre",
+            "priceType": "dealer",
+            "amount": 37900,
+            "originalAmount": 37900,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://lesabre.pl/en/sklep/fifty-fathoms-bathyscaphe-5000-1110-b52a-43-mm/",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "nowy/nieużywany, pierwsza sprzedaż 2024; egzemplarz oznaczony jako sprzedany"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -34875,14 +35496,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30,
-      "pricePln": 950,
+      "pricePln": 1010,
       "priceRange": {
-        "min": 850,
-        "max": 1100
+        "min": 1010,
+        "max": 1010
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1010,
+        "max": 1010,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Otozegarki.pl",
+            "priceType": "retail",
+            "amount": 1010,
+            "originalAmount": 1010,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.otozegarki.pl/orient-fac00009w0-zegarek-meski-japonskiej-marki-orient-ac00009w",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": ""
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -34912,14 +35555,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 100,
-      "pricePln": 1250,
+      "pricePln": 1818,
       "priceRange": {
-        "min": 1100,
-        "max": 1450
+        "min": 1818,
+        "max": 1818
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1818,
+        "max": 1818,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarmistrz.com",
+            "priceType": "dealer",
+            "amount": 1818,
+            "originalAmount": 1818,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarmistrz.com/pl/p/Zegarek-Orient-Sports-RA-AA0002L19B-RAAA0002L19B/9119",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja -10% względem ceny sugerowanej 2020 zł; wysyłka w 3-7 dni"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -35168,14 +35833,49 @@
       "lugToLugEstimatedMm": 53.2,
       "lugToLugSource": "estimated",
       "waterResistanceM": 100,
-      "pricePln": 2350,
+      "pricePln": 2112,
       "priceRange": {
-        "min": 2100,
-        "max": 2650
+        "min": 2112,
+        "max": 2473.8
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 2112,
+        "max": 2473.8,
+        "offerCount": 2,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Westwatches.pl",
+            "priceType": "retail",
+            "amount": 2112,
+            "originalAmount": 2112,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://westwatches.pl/en/bulova-moon-watch-apollo-15-special-edition-96b251",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja"
+          },
+          {
+            "source": "Zegarmistrz.com",
+            "priceType": "dealer",
+            "amount": 2473.8,
+            "originalAmount": 2473.8,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarmistrz.com/pl/p/Zegarek-Bulova-Lunar-Pilot-Special-Edition-96B251/7467",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "promocja -16%"
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -35313,14 +36013,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 100,
-      "pricePln": 1250,
+      "pricePln": 1400,
       "priceRange": {
-        "min": 1100,
-        "max": 1450
+        "min": 1400,
+        "max": 1400
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1400,
+        "max": 1400,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Zegarek.net",
+            "priceType": "dealer",
+            "amount": 1400,
+            "originalAmount": 1400,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.zegarek.net/zegarki-seiko/zegarek-srpe53k1",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": ""
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -35350,14 +36072,36 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 100,
-      "pricePln": 1200,
+      "pricePln": 1299,
       "priceRange": {
-        "min": 1050,
-        "max": 1400
+        "min": 1299,
+        "max": 1299
       },
-      "priceType": "street",
-      "priceUpdatedAt": "2026-12",
-      "priceEstimate": null,
+      "priceType": "retail",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "retail_range",
+        "currency": "PLN",
+        "min": 1299,
+        "max": 1299,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Tayma.pl",
+            "priceType": "retail",
+            "amount": 1299,
+            "originalAmount": 1299,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://tayma.pl/pl/products/meskie/styl/sportowe/zegarek-meski-seiko-srpg27k1-box-56567.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": ""
+          }
+        ]
+      },
       "dataCompleteness": 100
     },
     {
@@ -42943,12 +43687,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-mercury-so33a100/SO33A100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-as",
@@ -47419,12 +48188,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1600,
+      "priceRange": {
+        "min": 1600,
+        "max": 1600
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1600,
+        "max": 1600,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1600,
+            "originalAmount": 1600,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-the-moonphase-new-moon-so33b700/SO33B700.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-cb",
@@ -51486,12 +52280,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-jupiter-so33c100/SO33C100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-hi",
@@ -55903,12 +56722,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-on-earth-so33g100/SO33G100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-im",
@@ -59505,12 +60349,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-the-sun-so33j100/SO33J100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-pe",
@@ -62918,12 +63787,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-uranus-so33l100/SO33L100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-sb",
@@ -72103,12 +72997,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-pluto-so33m101/SO33M101.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mafe-bl-tu",
@@ -101463,12 +102382,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1660,
+      "priceRange": {
+        "min": 1660,
+        "max": 1660
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1660,
+        "max": 1660,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1660,
+            "originalAmount": 1660,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-earthphase-so33m700/SO33M700.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-as",
@@ -103478,12 +104422,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-neptune-so33n100/SO33N100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-cb",
@@ -109523,12 +110492,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-on-earth-lava-so33o100/SO33O100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-pe",
@@ -111569,12 +112563,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-venus-so33p100/SO33P100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-sb",
@@ -115630,12 +116649,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-mars-so33r100/SO33R100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-sy",
@@ -117614,12 +118658,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-saturn-so33t100/SO33T100.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-tu",
@@ -121210,12 +122279,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1383,
+      "priceRange": {
+        "min": 1383,
+        "max": 1383
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1383,
+        "max": 1383,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1383,
+            "originalAmount": 1383,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-on-earth-desert-so33t103/SO33T103.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-bl-wh",
@@ -123070,12 +124164,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 30.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1600,
+      "priceRange": {
+        "min": 1600,
+        "max": 1600
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1600,
+        "max": 1600,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1600,
+            "originalAmount": 1600,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/mission-to-the-moonphase-so33w700/SO33W700.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-si-as",
@@ -130262,12 +131381,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 91.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1870,
+      "priceRange": {
+        "min": 1870,
+        "max": 1870
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1870,
+        "max": 1870,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1870,
+            "originalAmount": 1870,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/indian-ocean-so35i100d/SO35I100D.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; polska strona wariantu SO35I100D"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-si-pe",
@@ -136989,12 +138133,37 @@
       "lugToLugEstimatedMm": null,
       "lugToLugSource": null,
       "waterResistanceM": 91.0,
-      "pricePln": null,
-      "priceRange": null,
-      "priceType": null,
-      "priceUpdatedAt": null,
-      "priceEstimate": null,
-      "dataCompleteness": 62
+      "pricePln": 1870,
+      "priceRange": {
+        "min": 1870,
+        "max": 1870
+      },
+      "priceType": "msrp",
+      "priceUpdatedAt": "2026-12-27",
+      "priceEstimate": {
+        "basis": "msrp",
+        "currency": "PLN",
+        "min": 1870,
+        "max": 1870,
+        "offerCount": 1,
+        "checkedAt": "2026-12-27",
+        "sources": [
+          {
+            "source": "Swatch Polska",
+            "priceType": "msrp",
+            "amount": 1870,
+            "originalAmount": 1870,
+            "originalCurrency": "PLN",
+            "ratePln": null,
+            "rateDate": null,
+            "url": "https://www.swatch.com/pl-pl/pacific-ocean-so35p100d/SO35P100D.html",
+            "checkedAt": "2026-12-27",
+            "condition": "nowy",
+            "note": "cena producenta; polska strona wariantu SO35P100D"
+          }
+        ]
+      },
+      "dataCompleteness": 69
     },
     {
       "id": "timepiecepedia-sye-mcfe-si-tu",
