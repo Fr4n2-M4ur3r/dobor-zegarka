@@ -306,3 +306,23 @@ test('water resistance, size and microbrand filters use explicit ranges and know
   }]);
   assert.match(microCard, /Mikrobrand/);
 });
+
+test('budget excludes models without price and price meta explains its source', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+
+  const budget = { id: '0-1000', min: 0, max: 1000 };
+  assert.equal(page.context.matchesBudgetFilter({ pricePln: 900 }, budget), true);
+  assert.equal(page.context.matchesBudgetFilter({}, budget), false);
+  assert.equal(page.context.matchesBudgetFilter({}, { id: 'any', min: 0, max: Infinity }), true);
+  assert.equal(page.context.formatPriceMeta({}), 'brak danych o cenie');
+  assert.equal(
+    page.context.formatPriceMeta({ pricePln: 12000, priceType: 'msrp', priceUpdatedAt: '2026-12' }),
+    'cena katalogowa (MSRP) · sprawdzono 12.2026'
+  );
+  assert.match(page.context.formatPriceSummary({ pricePln: 12000 }), /12.000 zł/);
+});
