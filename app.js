@@ -531,8 +531,10 @@ function ensureDetailPriceMetaElement() {
 }
 
 function renderDetailPlaceholder() {
+  // Zostawiamy ten kontener w DOM jako przyszłe miejsce na zdjęcia
+  // użytkowników, ale na razie nie pokazujemy pustego okna w modalu.
   const wrap = el('detailImageWrap');
-  if (wrap) wrap.classList.remove('hidden');
+  if (wrap) wrap.classList.add('hidden');
 }
 
 function getSelectedBudget() {
@@ -1146,7 +1148,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
   }
 }
 

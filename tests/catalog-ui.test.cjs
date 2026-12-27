@@ -209,6 +209,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), true);
 
   const importedEntry = index.items.find((watch) => watch.id.startsWith('timepiecepedia-'));
   assert.ok(importedEntry);
