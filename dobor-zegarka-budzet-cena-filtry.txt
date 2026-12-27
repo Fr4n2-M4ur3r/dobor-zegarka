@@ -1,0 +1,142 @@
+diff --git a/app.js b/app.js
+index 9da61ca..fe78742 100644
+--- a/app.js
++++ b/app.js
+@@ -48,8 +48,8 @@ const PLACEHOLDER_CATEGORY_LABELS = {
+ };
+ 
+ const PRICE_TYPE_LABELS = {
+-  street: 'cena rynkowa (PL)',
+-  msrp: 'katalogowo (MSRP)',
++  street: 'cena ofertowa w Polsce',
++  msrp: 'cena katalogowa (MSRP)',
+   market: 'rynek wtórny'
+ };
+ 
+@@ -363,6 +363,12 @@ function getWatchPrice(w) {
+   return isFiniteNumber(val) ? val : 0;
+ }
+ 
++function matchesBudgetFilter(w, budget) {
++  if (!budget || budget.id === 'any') return true;
++  const price = getWatchPrice(w);
++  return price > 0 && price >= budget.min && price <= budget.max;
++}
++
+ function normalizeSearchQuery(value) {
+   return String(value || '')
+     .normalize('NFD')
+@@ -510,9 +516,10 @@ function formatPriceSummary(w) {
+ }
+ 
+ function formatPriceMeta(w) {
+-  const parts = [PRICE_TYPE_LABELS[w.priceType] || 'orientacyjnie'];
++  if (getWatchPrice(w) <= 0) return 'brak danych o cenie';
++  const parts = [PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
+   const updated = formatUpdatedAt(w.priceUpdatedAt);
+-  if (updated) parts.push(`akt. ${updated}`);
++  if (updated) parts.push(`sprawdzono ${updated}`);
+   return parts.join(' · ');
+ }
+ 
+@@ -584,8 +591,7 @@ function updateBrandDropdown() {
+   const prevBrand = el('brand').value;
+ 
+   const eligible = WATCHES.filter((w) => {
+-    const price = getWatchPrice(w);
+-    if (price < budget.min || price > budget.max) return false;
++    if (!matchesBudgetFilter(w, budget)) return false;
+     if (cond === 'nowy' && w.isVintage) return false;
+     if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
+     if (microOnly && !w.isMicrobrand) return false;
+@@ -613,7 +619,7 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
+   const copy = [...list];
+   switch (mode) {
+     case 'price-asc':
+-      return copy.sort((a, b) => getWatchPrice(a) - getWatchPrice(b));
++      return copy.sort((a, b) => (getWatchPrice(a) || Infinity) - (getWatchPrice(b) || Infinity));
+     case 'price-desc':
+       return copy.sort((a, b) => getWatchPrice(b) - getWatchPrice(a));
+     case 'name-asc':
+@@ -842,11 +848,10 @@ function renderResults() {
+     const diameter = getWatchDiameter(w);
+ 
+     if (!matchesWatchSearch(w, searchQuery)) return false;
+-    if (price < budget.min || price > budget.max) return false;
++    if (!matchesBudgetFilter(w, budget)) return false;
+     if (cond === 'nowy' && w.isVintage) return false;
+     if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
+     if (brand !== 'any' && w.brand !== brand) return false;
+-    if (purpose === 'any' && w.category === 'garniturowy') return false;
+     if (purpose !== 'any' && w.category !== purpose) return false;
+     if (movement !== 'any' && w.movement !== movement) return false;
+     if (!matchesSizeFilter(w, size)) return false;
+@@ -985,7 +990,7 @@ window.openSimilar = function (id) {
+             <span class="text-xs font-bold text-emerald-400">${score}% podobieństwa</span>
+           </div>
+           <p class="text-sm font-bold">${w.model}</p>
+-          <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${getWatchDiameter(w)} mm • ${MOVEMENT_LABELS[w.movement] || w.movement}</p>
++          <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${formatSizeLabel(w)} • ${MOVEMENT_LABELS[w.movement] || w.movement || 'Brak mechanizmu'}</p>
+           <p class="text-[10px] text-slate-500 mt-0.5">${formatPriceMeta(w)}</p>
+         </div>
+         <div class="flex items-center justify-between gap-2 pt-1">
+@@ -1148,7 +1153,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=34').catch(() => {});
+   }
+ }
+ 
+diff --git a/index.html b/index.html
+index af9a5f0..a712c9a 100644
+--- a/index.html
++++ b/index.html
+@@ -222,7 +222,7 @@
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">4. Do czego ma służyć?</label>
+           <select id="purpose" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+-            <option value="any">Nie określono (GADA, bez garniturowców)</option>
++            <option value="any">Dowolny (wszystkie kategorie)</option>
+             <option value="gada">Na co dzień / uniwersalny (GADA)</option>
+             <option value="garniturowy">Elegancki / garniturowy</option>
+             <option value="sportowy">Sportowy / diver / chrono</option>
+diff --git a/sw.js b/sw.js
+index 2eec106..bfdefd7 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v33';
++const CACHE_NAME = 'watch-finder-v34';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 7ebebfc..9330e68 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -306,3 +306,23 @@ test('water resistance, size and microbrand filters use explicit ranges and know
+   }]);
+   assert.match(microCard, /Mikrobrand/);
+ });
++
++test('budget excludes models without price and price meta explains its source', () => {
++  const page = createPageContext();
++  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
++    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
++      filename: file,
++    });
++  }
++
++  const budget = { id: '0-1000', min: 0, max: 1000 };
++  assert.equal(page.context.matchesBudgetFilter({ pricePln: 900 }, budget), true);
++  assert.equal(page.context.matchesBudgetFilter({}, budget), false);
++  assert.equal(page.context.matchesBudgetFilter({}, { id: 'any', min: 0, max: Infinity }), true);
++  assert.equal(page.context.formatPriceMeta({}), 'brak danych o cenie');
++  assert.equal(
++    page.context.formatPriceMeta({ pricePln: 12000, priceType: 'msrp', priceUpdatedAt: '2026-12' }),
++    'cena katalogowa (MSRP) · sprawdzono 12.2026'
++  );
++  assert.match(page.context.formatPriceSummary({ pricePln: 12000 }), /12.000 zł/);
++});
