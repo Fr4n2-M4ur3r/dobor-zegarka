@@ -225,7 +225,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   assert.doesNotMatch(importedCard, /<img/);
 });
 
-test('watch cards show placeholders unless the exact watch has an approved thumbnail', () => {
+test('watch cards always use typographic placeholders instead of model photos', () => {
   const page = createPageContext();
   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
@@ -252,6 +252,8 @@ test('watch cards show placeholders unless the exact watch has an approved thumb
   const placeholderCard = page.context.renderWatchCards([baseWatch]);
 
   assert.match(placeholderCard, /style="aspect-ratio: 4 \/ 3"/);
+  assert.match(placeholderCard, /placeholder-theme-sportowy/);
+  assert.match(placeholderCard, /Sportowy · Automatyczny/);
   assert.match(placeholderCard, /Example &amp; Co/);
   assert.match(placeholderCard, /Ref\. EX-123/);
   assert.doesNotMatch(placeholderCard, /<img/);
@@ -260,7 +262,14 @@ test('watch cards show placeholders unless the exact watch has an approved thumb
   const approvedCard = page.context.renderWatchCards([
     { ...baseWatch, id: 'watch-approved' },
   ]);
-  assert.match(approvedCard, /src="https:\/\/images\.example\/exact-model\.jpg"/);
-  assert.match(approvedCard, /alt="Example &amp; Co Exact Model, referencja EX-123"/);
-  assert.match(approvedCard, /class="watch-card-placeholder hidden" hidden/);
+  assert.match(approvedCard, /watch-card-placeholder/);
+  assert.doesNotMatch(approvedCard, /<img/);
+  assert.doesNotMatch(approvedCard, /exact-model\.jpg/);
+
+  const importedCard = page.context.renderWatchCards([
+    { ...baseWatch, id: 'watch-imported', category: null, movement: null },
+  ]);
+  assert.match(importedCard, /placeholder-theme-neutral/);
+  assert.match(importedCard, /Zdjęcia modelu w Google Grafika/);
+  assert.doesNotMatch(importedCard, /undefined/);
 });

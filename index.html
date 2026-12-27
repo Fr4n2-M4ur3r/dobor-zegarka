@@ -16,26 +16,143 @@
       border-radius: 0.75rem;
       background: rgb(2 6 23);
     }
-    .watch-card-media > img,
     .watch-card-placeholder {
+      --placeholder-bg: #1e1b4b;
+      --placeholder-bg-2: #0f172a;
+      --placeholder-accent: #a5b4fc;
+      --placeholder-ring-width: 2px;
+      position: relative;
+      isolation: isolate;
       width: 100%;
       height: 100%;
-    }
-    .watch-card-media > img {
-      display: block;
-      object-fit: contain;
-      padding: 0.75rem;
-    }
-    .watch-card-placeholder {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.3rem;
+      overflow: hidden;
       padding: 1rem;
       text-align: center;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 78% 8%, color-mix(in srgb, var(--placeholder-accent) 28%, transparent), transparent 42%),
+        radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--placeholder-bg) 72%, white 8%), transparent 58%),
+        linear-gradient(145deg, var(--placeholder-bg), var(--placeholder-bg-2));
     }
-    .watch-card-placeholder[hidden] {
-      display: none;
+    .watch-card-placeholder::before,
+    .watch-card-placeholder::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid color-mix(in srgb, var(--placeholder-accent) 34%, transparent);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .watch-card-placeholder::before {
+      width: 11rem;
+      height: 11rem;
+      left: -4.5rem;
+      bottom: -6rem;
+    }
+    .watch-card-placeholder::after {
+      width: 8rem;
+      height: 8rem;
+      right: -3.5rem;
+      top: -4rem;
+    }
+    .placeholder-theme-gada {
+      --placeholder-bg: #581c2c;
+      --placeholder-bg-2: #2b0f1d;
+      --placeholder-accent: #e7c46a;
+    }
+    .placeholder-theme-diver,
+    .placeholder-theme-sportowy,
+    .placeholder-theme-sport {
+      --placeholder-bg: #075985;
+      --placeholder-bg-2: #082f49;
+      --placeholder-accent: #7dd3fc;
+      --placeholder-ring-width: 5px;
+    }
+    .placeholder-theme-garniturowy,
+    .placeholder-theme-luksusowy {
+      --placeholder-bg: #292524;
+      --placeholder-bg-2: #0c0a09;
+      --placeholder-accent: #d6b25e;
+    }
+    .placeholder-theme-field,
+    .placeholder-theme-pilot {
+      --placeholder-bg: #3f4a2a;
+      --placeholder-bg-2: #1c2415;
+      --placeholder-accent: #d9c27a;
+    }
+    .placeholder-theme-chronograf,
+    .placeholder-theme-gmt {
+      --placeholder-bg: #134e4a;
+      --placeholder-bg-2: #042f2e;
+      --placeholder-accent: #5eead4;
+    }
+    .placeholder-theme-codzienny {
+      --placeholder-bg: #155e75;
+      --placeholder-bg-2: #082f49;
+      --placeholder-accent: #67e8f9;
+    }
+    .watch-placeholder-kicker {
+      color: var(--placeholder-accent);
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .watch-placeholder-clock {
+      width: 3.25rem;
+      height: 3.25rem;
+      margin: 0.15rem 0 0.25rem;
+      color: #f8fafc;
+    }
+    .watch-placeholder-clock circle {
+      fill: none;
+      stroke: color-mix(in srgb, var(--placeholder-accent) 72%, white);
+      stroke-width: var(--placeholder-ring-width);
+    }
+    .watch-placeholder-clock .clock-hand-accent {
+      stroke: var(--placeholder-accent);
+    }
+    .watch-placeholder-clock line {
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 3;
+    }
+    .watch-placeholder-clock .clock-center {
+      fill: currentColor;
+      stroke: none;
+    }
+    .watch-placeholder-brand {
+      color: var(--placeholder-accent);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .watch-placeholder-model {
+      max-width: 100%;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .watch-placeholder-ref {
+      color: color-mix(in srgb, var(--placeholder-accent) 78%, white);
+      font-size: 0.75rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .watch-placeholder-note {
+      margin-top: 0.2rem;
+      color: rgb(203 213 225 / 0.78);
+      font-size: 0.6875rem;
+      line-height: 1.25;
     }
     html { color-scheme: dark; }
     html.light { color-scheme: light; }
@@ -274,12 +391,12 @@
         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
 
-      <!-- Placeholder (miniatury odłożone na później) -->
+      <!-- Typograficzny placeholder zamiast zdjęcia modelu -->
       <div id="detailImageWrap" class="mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
         <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-2 px-3 gap-1">
           <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
           <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
-          <span class="text-xs text-slate-500 mt-1">Miniatury w planie na później — sprawdź zdjęcia w Google</span>
+          <span class="text-xs text-slate-500 mt-1">Zdjęcia modelu w Google Grafika</span>
         </div>
       </div>
 

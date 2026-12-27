@@ -33,6 +33,20 @@ const CATEGORY_LABELS = {
   luksusowy: 'Luksusowy'
 };
 
+const PLACEHOLDER_CATEGORY_LABELS = {
+  gada: 'GADA',
+  codzienny: 'Codzienny',
+  garniturowy: 'Garniturowy',
+  sportowy: 'Sportowy',
+  sport: 'Sport',
+  diver: 'Diver',
+  pilot: 'Pilot',
+  chronograf: 'Chronograf',
+  field: 'Field',
+  gmt: 'GMT',
+  luksusowy: 'Luksusowy'
+};
+
 const PRICE_TYPE_LABELS = {
   street: 'cena rynkowa (PL)',
   msrp: 'katalogowo (MSRP)',
@@ -576,12 +590,6 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
   }
 }
 
-function getApprovedThumbnailUrl(watch) {
-  const url = MEDIA_OVERRIDES?.[watch.id]?.imageUrl;
-  if (typeof url !== 'string' || !/^https?:\/\//i.test(url.trim())) return null;
-  return url.trim();
-}
-
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
@@ -592,35 +600,43 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function renderWatchThumbnail(watch) {
+function getPlaceholderTheme(watch) {
+  const category = String(watch?.category || '').toLowerCase();
+  return PLACEHOLDER_CATEGORY_LABELS[category] ? category : 'neutral';
+}
+
+function renderWatchPlaceholder(watch) {
   const brand = escapeHtml(watch.brand);
   const model = escapeHtml(watch.model);
   const reference = escapeHtml(watch.ref || 'Brak referencji');
   const accessibleName = `${brand} ${model}, referencja ${reference}`;
-  const placeholder = `
-    <div class="watch-card-placeholder hidden" hidden aria-label="${accessibleName}">
-      <span class="text-xs uppercase tracking-wider text-slate-400">${brand}</span>
-      <span class="mt-1 text-sm font-semibold text-slate-200">${model}</span>
-      <span class="mt-1 text-xs text-slate-500">Ref. ${reference}</span>
-    </div>`;
-  const imageUrl = getApprovedThumbnailUrl(watch);
-
-  if (!imageUrl) {
-    return `
-      <div class="watch-card-media" style="aspect-ratio: 4 / 3">
-        <div class="watch-card-placeholder" role="img" aria-label="${accessibleName}">
-          <span class="text-xs uppercase tracking-wider text-slate-400">${brand}</span>
-          <span class="mt-1 text-sm font-semibold text-slate-200">${model}</span>
-          <span class="mt-1 text-xs text-slate-500">Ref. ${reference}</span>
-        </div>
-      </div>`;
-  }
+  const theme = getPlaceholderTheme(watch);
+  const kickerParts = [
+    PLACEHOLDER_CATEGORY_LABELS[watch.category],
+    MOVEMENT_LABELS[watch.movement]
+  ].filter(Boolean);
+  const kicker = kickerParts.length
+    ? `<span class="watch-placeholder-kicker">${escapeHtml(kickerParts.join(' · '))}</span>`
+    : '';
+  const note = kickerParts.length
+    ? ''
+    : '<span class="watch-placeholder-note">Zdjęcia modelu w Google Grafika</span>';
 
   return `
     <div class="watch-card-media" style="aspect-ratio: 4 / 3">
-      <img src="${escapeHtml(imageUrl)}" alt="${accessibleName}" loading="lazy" decoding="async"
-        onerror="this.hidden=true; this.nextElementSibling.hidden=false; this.nextElementSibling.classList.remove('hidden')" />
-      ${placeholder}
+      <div class="watch-card-placeholder placeholder-theme-${theme}" role="img" aria-label="${accessibleName}">
+        ${kicker}
+        <svg class="watch-placeholder-clock" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="27"></circle>
+          <line class="clock-hand-accent" x1="32" y1="32" x2="21" y2="26"></line>
+          <line x1="32" y1="32" x2="40" y2="17"></line>
+          <circle class="clock-center" cx="32" cy="32" r="2.5"></circle>
+        </svg>
+        <span class="watch-placeholder-brand">${brand}</span>
+        <span class="watch-placeholder-model">${model}</span>
+        <span class="watch-placeholder-ref">Ref. ${reference}</span>
+        ${note}
+      </div>
     </div>`;
 }
 
@@ -632,7 +648,7 @@ function renderWatchCards(list) {
 
       return `
         <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-          ${renderWatchThumbnail(w)}
+          ${renderWatchPlaceholder(w)}
           <div>
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -645,8 +661,8 @@ function renderWatchCards(list) {
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
-              <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
+              ${CATEGORY_LABELS[w.category] ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category]}</span>` : ''}
+              ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${sizeLabel}</span>
               ${l2lBadge}
               ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
@@ -857,8 +873,8 @@ window.openDetails = async function (id) {
   renderDetailPlaceholder();
 
   el('detailBadges').innerHTML = `
-    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category] || w.category}</span>
-    <span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
+    ${CATEGORY_LABELS[w.category] ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category]}</span>` : ''}
+    ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${sizeLabel}</span>
     ${l2lBadge}
     ${w.waterResistanceM ? `<span class="px-2.5 py-1 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
