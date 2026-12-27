@@ -1,0 +1,62 @@
+diff --git a/app.js b/app.js
+index 8d688ef..9da61ca 100644
+--- a/app.js
++++ b/app.js
+@@ -531,8 +531,10 @@ function ensureDetailPriceMetaElement() {
+ }
+ 
+ function renderDetailPlaceholder() {
++  // Zostawiamy ten kontener w DOM jako przyszłe miejsce na zdjęcia
++  // użytkowników, ale na razie nie pokazujemy pustego okna w modalu.
+   const wrap = el('detailImageWrap');
+-  if (wrap) wrap.classList.remove('hidden');
++  if (wrap) wrap.classList.add('hidden');
+ }
+ 
+ function getSelectedBudget() {
+@@ -1146,7 +1148,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
+   }
+ }
+ 
+diff --git a/index.html b/index.html
+index b74717e..af9a5f0 100644
+--- a/index.html
++++ b/index.html
+@@ -392,8 +392,8 @@
+         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+       </div>
+ 
+-      <!-- Typograficzny placeholder zamiast zdjęcia modelu -->
+-      <div id="detailImageWrap" class="mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
++      <!-- Ukryte na razie miejsce na przyszłe zdjęcia użytkowników -->
++      <div id="detailImageWrap" class="hidden mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
+         <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-2 px-3 gap-1">
+           <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
+           <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
+diff --git a/sw.js b/sw.js
+index 3f62897..2eec106 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v32';
++const CACHE_NAME = 'watch-finder-v33';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index ff198c5..7ebebfc 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -209,6 +209,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   ]);
+   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
++  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), true);
+ 
+   const importedEntry = index.items.find((watch) => watch.id.startsWith('timepiecepedia-'));
+   assert.ok(importedEntry);
