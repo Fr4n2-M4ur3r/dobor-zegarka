@@ -50,8 +50,11 @@ const PLACEHOLDER_CATEGORY_LABELS = {
 
 const PRICE_TYPE_LABELS = {
   street: 'cena ofertowa w Polsce',
+  retail: 'oferty sklepów w Polsce',
+  dealer: 'oferty dealerów w Polsce',
   msrp: 'cena katalogowa (MSRP)',
-  market: 'rynek wtórny'
+  market: 'rynek wtórny',
+  secondary: 'rynek wtórny'
 };
 
 const BRAND_URLS = {
@@ -368,7 +371,10 @@ function matchesBudgetFilter(w, budget) {
   if (!budget || budget.id === 'any') return true;
   const price = getWatchPrice(w);
   if (budget.id === 'no-price') return price <= 0;
-  return price > 0 && price >= budget.min && price <= budget.max;
+  if (price <= 0) return false;
+  const min = isFiniteNumber(w.priceRange?.min) ? w.priceRange.min : price;
+  const max = isFiniteNumber(w.priceRange?.max) ? w.priceRange.max : price;
+  return max >= budget.min && min <= budget.max;
 }
 
 function matchesPurposeFilter(w, purpose) {
@@ -546,10 +552,13 @@ function formatPrice(val) {
   return new Intl.NumberFormat('pl-PL').format(val) + ' zł';
 }
 
-function formatUpdatedAt(ym) {
-  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return null;
-  const [year, month] = ym.split('-');
-  return `${month}.${year}`;
+function formatUpdatedAt(value) {
+  if (!value) return null;
+  const full = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (full) return `${full[3]}.${full[2]}.${full[1]}`;
+  const monthOnly = String(value).match(/^(\d{4})-(\d{2})$/);
+  if (monthOnly) return `${monthOnly[2]}.${monthOnly[1]}`;
+  return null;
 }
 
 function formatPriceSummary(w) {
@@ -566,8 +575,16 @@ function formatPriceSummary(w) {
 function formatPriceMeta(w) {
   if (getWatchPrice(w) <= 0) return '';
   const parts = [PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
-  const updated = formatUpdatedAt(w.priceUpdatedAt);
+  const offerCount = w.priceEstimate?.offerCount;
+  if (offerCount > 1) parts.push(`${offerCount} oferty`);
+  const updated = formatUpdatedAt(w.priceEstimate?.checkedAt || w.priceUpdatedAt);
   if (updated) parts.push(`sprawdzono ${updated}`);
+  const converted = (w.priceEstimate?.sources || []).find((src) => src.originalCurrency && src.originalCurrency !== 'PLN');
+  if (converted) {
+    const original = new Intl.NumberFormat('pl-PL').format(converted.originalAmount);
+    const rateDate = formatUpdatedAt(converted.rateDate);
+    parts.push(`${original} ${converted.originalCurrency} · kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
+  }
   return parts.join(' · ');
 }
 
@@ -956,7 +973,10 @@ window.openDetails = async function (id) {
 
   const metaEl = ensureDetailPriceMetaElement();
   if (metaEl) {
-    metaEl.textContent = formatPriceMeta(w);
+    const source = w.priceEstimate?.sources?.[0];
+    metaEl.innerHTML = escapeHtml(formatPriceMeta(w)) + (source?.url
+      ? ` · <a class="text-indigo-400 hover:text-indigo-300 underline" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">źródło ceny</a>`
+      : '');
   }
 
   el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
@@ -1202,7 +1222,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=35').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
   }
 }
 

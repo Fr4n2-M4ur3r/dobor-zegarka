@@ -9,6 +9,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from hashlib import sha1
 from pathlib import Path
 from typing import Any
@@ -495,6 +496,18 @@ def _normalize_ref_exact(value: Any) -> str:
     return str(value or "").strip()
 
 
+_CURRENCY_RATES_CACHE = None
+
+def load_currency_rates():
+    global _CURRENCY_RATES_CACHE
+    if _CURRENCY_RATES_CACHE is None:
+        path = Path(__file__).resolve().parent.parent / "data" / "rates.json"
+        try:
+            _CURRENCY_RATES_CACHE = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            _CURRENCY_RATES_CACHE = {"rates": {}}
+    return _CURRENCY_RATES_CACHE
+
 def _validate_price_observation(
     index: int,
     entry: Any,
@@ -535,6 +548,23 @@ def _validate_price_observation(
     if _is_example_url(url):
         return False, None, {**base_info, "reason": "example_url_rejected"}
 
+    if not source:
+        return False, None, {**base_info, "reason": "missing_source"}
+    parsed_url = urlparse(url)
+    if parsed_url.scheme != "https" or not parsed_url.hostname:
+        return False, None, {**base_info, "reason": "missing_or_invalid_url"}
+    try:
+        date.fromisoformat(checked_at)
+    except ValueError:
+        return False, None, {**base_info, "reason": "invalid_checked_at"}
+    condition = str(entry.get("condition") or "").strip().lower()
+    if condition and condition not in {"nowy", "uzywany"}:
+        return False, None, {**base_info, "reason": "invalid_condition"}
+    if price_type == "secondary" and condition == "nowy":
+        return False, None, {**base_info, "reason": "secondary_must_be_used"}
+    if price_type in {"retail", "dealer", "msrp"} and condition == "uzywany":
+        return False, None, {**base_info, "reason": "new_price_must_be_new"}
+
     if price_type not in ALLOWED_PRICE_TYPES:
         return False, None, {**base_info, "reason": "invalid_price_type"}
 
@@ -568,8 +598,9 @@ def _validate_price_observation(
             "reason": "ref_mismatch",
         }
 
-    if currency != "PLN":
-        return False, None, {**base_info, "reason": "currency_skipped_for_price_estimate"}
+    rates = load_currency_rates()
+    if currency != "PLN" and currency not in rates.get("rates", {}):
+        return False, None, {**base_info, "reason": "missing_currency_rate"}
 
     normalized_obs = {
         "watchId": watch_id,
@@ -581,6 +612,8 @@ def _validate_price_observation(
         "source": source,
         "url": url,
         "checkedAt": checked_at,
+        "condition": condition or ("uzywany" if price_type == "secondary" else "nowy"),
+        "note": str(entry.get("note") or "").strip(),
     }
     return True, normalized_obs, None
 
@@ -588,6 +621,27 @@ def _validate_price_observation(
 def _build_price_estimate(
     observations: list[dict[str, Any]],
 ) -> tuple[dict[str, Any] | None, str | None]:
+    # History may contain many snapshots.  Keep only the newest observation
+    # per source URL, then drop observations that are stale relative to the
+    # newest snapshot in the file: retail/dealer/secondary after 45 days,
+    # MSRP after 120 days.
+    latest_by_source: dict[str, dict[str, Any]] = {}
+    for obs in observations:
+        key = obs.get("url") or obs.get("source") or ""
+        current = latest_by_source.get(key)
+        if current is None or obs["checkedAt"] > current["checkedAt"]:
+            latest_by_source[key] = obs
+    observations = list(latest_by_source.values())
+    if not observations:
+        return None, None
+    reference_date = max(date.fromisoformat(o["checkedAt"]) for o in observations)
+
+    def fresh(obs: dict[str, Any]) -> bool:
+        age_days = (reference_date - date.fromisoformat(obs["checkedAt"])).days
+        limit = 120 if obs["priceType"] == "msrp" else 45
+        return age_days <= limit
+
+    observations = [o for o in observations if fresh(o)]
     new_obs = [o for o in observations if o["priceType"] in NEW_PRICE_TYPES]
     msrp_obs = [o for o in observations if o["priceType"] == "msrp"]
     secondary_obs = [o for o in observations if o["priceType"] == "secondary"]
@@ -607,7 +661,13 @@ def _build_price_estimate(
     else:
         return None, None
 
-    amounts = [o["amount"] for o in selected]
+    rates_doc = load_currency_rates()
+    rates = rates_doc.get("rates", {})
+    def amount_pln(o):
+        if o["currency"] == "PLN":
+            return o["amount"]
+        return round(o["amount"] * rates[o["currency"]])
+    amounts = [amount_pln(o) for o in selected]
     min_amount = min(amounts)
     max_amount = max(amounts)
     dates = [o["checkedAt"] for o in selected if o.get("checkedAt")]
@@ -624,9 +684,15 @@ def _build_price_estimate(
             {
                 "source": o["source"],
                 "priceType": o["priceType"],
-                "amount": o["amount"],
+                "amount": amount_pln(o),
+                "originalAmount": o["amount"],
+                "originalCurrency": o["currency"],
+                "ratePln": rates.get(o["currency"]) if o["currency"] != "PLN" else None,
+                "rateDate": rates_doc.get("effectiveDate") if o["currency"] != "PLN" else None,
                 "url": o["url"],
                 "checkedAt": o["checkedAt"],
+                "condition": o.get("condition"),
+                "note": o.get("note") or "",
             }
             for o in selected
         ],

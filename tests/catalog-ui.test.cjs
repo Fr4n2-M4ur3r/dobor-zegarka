@@ -346,3 +346,20 @@ test('purpose, strap and unknown-data filters cover all catalog values', () => {
   assert.equal(page.context.matchesKnownOrUnknownFilter(null, 'unknown'), true);
   assert.equal(page.context.matchesBudgetFilter({}, { id: 'no-price', min: 0, max: 0 }), true);
 });
+
+test('snapshot price labels, date and budget range overlap', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+  const watch = {
+    pricePln: 900,
+    priceRange: { min: 900, max: 1200 },
+    priceType: 'retail',
+    priceEstimate: { offerCount: 2, checkedAt: '2026-12-27' },
+  };
+  assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
+  assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), true);
+});
