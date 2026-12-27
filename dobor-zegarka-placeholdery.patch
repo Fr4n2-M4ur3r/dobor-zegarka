@@ -1,0 +1,360 @@
+diff --git a/app.js b/app.js
+index 9456a8f..460d047 100644
+--- a/app.js
++++ b/app.js
+@@ -33,6 +33,20 @@ const CATEGORY_LABELS = {
+   luksusowy: 'Luksusowy'
+ };
+ 
++const PLACEHOLDER_CATEGORY_LABELS = {
++  gada: 'GADA',
++  codzienny: 'Codzienny',
++  garniturowy: 'Garniturowy',
++  sportowy: 'Sportowy',
++  sport: 'Sport',
++  diver: 'Diver',
++  pilot: 'Pilot',
++  chronograf: 'Chronograf',
++  field: 'Field',
++  gmt: 'GMT',
++  luksusowy: 'Luksusowy'
++};
++
+ const PRICE_TYPE_LABELS = {
+   street: 'cena rynkowa (PL)',
+   msrp: 'katalogowo (MSRP)',
+@@ -576,12 +590,6 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
+   }
+ }
+ 
+-function getApprovedThumbnailUrl(watch) {
+-  const url = MEDIA_OVERRIDES?.[watch.id]?.imageUrl;
+-  if (typeof url !== 'string' || !/^https?:\/\//i.test(url.trim())) return null;
+-  return url.trim();
+-}
+-
+ function escapeHtml(value) {
+   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+     '&': '&amp;',
+@@ -592,35 +600,43 @@ function escapeHtml(value) {
+   })[char]);
+ }
+ 
+-function renderWatchThumbnail(watch) {
++function getPlaceholderTheme(watch) {
++  const category = String(watch?.category || '').toLowerCase();
++  return PLACEHOLDER_CATEGORY_LABELS[category] ? category : 'neutral';
++}
++
++function renderWatchPlaceholder(watch) {
+   const brand = escapeHtml(watch.brand);
+   const model = escapeHtml(watch.model);
+   const reference = escapeHtml(watch.ref || 'Brak referencji');
+   const accessibleName = `${brand} ${model}, referencja ${reference}`;
+-  const placeholder = `
+-    <div class="watch-card-placeholder hidden" hidden aria-label="${accessibleName}">
+-      <span class="text-xs uppercase tracking-wider text-slate-400">${brand}</span>
+-      <span class="mt-1 text-sm font-semibold text-slate-200">${model}</span>
+-      <span class="mt-1 text-xs text-slate-500">Ref. ${reference}</span>
+-    </div>`;
+-  const imageUrl = getApprovedThumbnailUrl(watch);
+-
+-  if (!imageUrl) {
+-    return `
+-      <div class="watch-card-media" style="aspect-ratio: 4 / 3">
+-        <div class="watch-card-placeholder" role="img" aria-label="${accessibleName}">
+-          <span class="text-xs uppercase tracking-wider text-slate-400">${brand}</span>
+-          <span class="mt-1 text-sm font-semibold text-slate-200">${model}</span>
+-          <span class="mt-1 text-xs text-slate-500">Ref. ${reference}</span>
+-        </div>
+-      </div>`;
+-  }
++  const theme = getPlaceholderTheme(watch);
++  const kickerParts = [
++    PLACEHOLDER_CATEGORY_LABELS[watch.category],
++    MOVEMENT_LABELS[watch.movement]
++  ].filter(Boolean);
++  const kicker = kickerParts.length
++    ? `<span class="watch-placeholder-kicker">${escapeHtml(kickerParts.join(' · '))}</span>`
++    : '';
++  const note = kickerParts.length
++    ? ''
++    : '<span class="watch-placeholder-note">Zdjęcia modelu w Google Grafika</span>';
+ 
+   return `
+     <div class="watch-card-media" style="aspect-ratio: 4 / 3">
+-      <img src="${escapeHtml(imageUrl)}" alt="${accessibleName}" loading="lazy" decoding="async"
+-        onerror="this.hidden=true; this.nextElementSibling.hidden=false; this.nextElementSibling.classList.remove('hidden')" />
+-      ${placeholder}
++      <div class="watch-card-placeholder placeholder-theme-${theme}" role="img" aria-label="${accessibleName}">
++        ${kicker}
++        <svg class="watch-placeholder-clock" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
++          <circle cx="32" cy="32" r="27"></circle>
++          <line class="clock-hand-accent" x1="32" y1="32" x2="21" y2="26"></line>
++          <line x1="32" y1="32" x2="40" y2="17"></line>
++          <circle class="clock-center" cx="32" cy="32" r="2.5"></circle>
++        </svg>
++        <span class="watch-placeholder-brand">${brand}</span>
++        <span class="watch-placeholder-model">${model}</span>
++        <span class="watch-placeholder-ref">Ref. ${reference}</span>
++        ${note}
++      </div>
+     </div>`;
+ }
+ 
+@@ -632,7 +648,7 @@ function renderWatchCards(list) {
+ 
+       return `
+         <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+-          ${renderWatchThumbnail(w)}
++          ${renderWatchPlaceholder(w)}
+           <div>
+             <div class="flex items-start justify-between gap-2">
+               <div>
+@@ -645,8 +661,8 @@ function renderWatchCards(list) {
+               </div>
+             </div>
+             <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category] || w.category}</span>
+-              <span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
++              ${CATEGORY_LABELS[w.category] ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category]}</span>` : ''}
++              ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
+               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${sizeLabel}</span>
+               ${l2lBadge}
+               ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
+@@ -857,8 +873,8 @@ window.openDetails = async function (id) {
+   renderDetailPlaceholder();
+ 
+   el('detailBadges').innerHTML = `
+-    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category] || w.category}</span>
+-    <span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement] || w.movement}</span>
++    ${CATEGORY_LABELS[w.category] ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category]}</span>` : ''}
++    ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
+     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${sizeLabel}</span>
+     ${l2lBadge}
+     ${w.waterResistanceM ? `<span class="px-2.5 py-1 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
+diff --git a/index.html b/index.html
+index c899f30..01faddb 100644
+--- a/index.html
++++ b/index.html
+@@ -16,26 +16,143 @@
+       border-radius: 0.75rem;
+       background: rgb(2 6 23);
+     }
+-    .watch-card-media > img,
+     .watch-card-placeholder {
++      --placeholder-bg: #1e1b4b;
++      --placeholder-bg-2: #0f172a;
++      --placeholder-accent: #a5b4fc;
++      --placeholder-ring-width: 2px;
++      position: relative;
++      isolation: isolate;
+       width: 100%;
+       height: 100%;
+-    }
+-    .watch-card-media > img {
+-      display: block;
+-      object-fit: contain;
+-      padding: 0.75rem;
+-    }
+-    .watch-card-placeholder {
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       justify-content: center;
++      gap: 0.3rem;
++      overflow: hidden;
+       padding: 1rem;
+       text-align: center;
++      color: #f8fafc;
++      background:
++        radial-gradient(circle at 78% 8%, color-mix(in srgb, var(--placeholder-accent) 28%, transparent), transparent 42%),
++        radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--placeholder-bg) 72%, white 8%), transparent 58%),
++        linear-gradient(145deg, var(--placeholder-bg), var(--placeholder-bg-2));
++    }
++    .watch-card-placeholder::before,
++    .watch-card-placeholder::after {
++      content: "";
++      position: absolute;
++      z-index: -1;
++      border: 1px solid color-mix(in srgb, var(--placeholder-accent) 34%, transparent);
++      border-radius: 999px;
++      pointer-events: none;
++    }
++    .watch-card-placeholder::before {
++      width: 11rem;
++      height: 11rem;
++      left: -4.5rem;
++      bottom: -6rem;
++    }
++    .watch-card-placeholder::after {
++      width: 8rem;
++      height: 8rem;
++      right: -3.5rem;
++      top: -4rem;
++    }
++    .placeholder-theme-gada {
++      --placeholder-bg: #581c2c;
++      --placeholder-bg-2: #2b0f1d;
++      --placeholder-accent: #e7c46a;
++    }
++    .placeholder-theme-diver,
++    .placeholder-theme-sportowy,
++    .placeholder-theme-sport {
++      --placeholder-bg: #075985;
++      --placeholder-bg-2: #082f49;
++      --placeholder-accent: #7dd3fc;
++      --placeholder-ring-width: 5px;
++    }
++    .placeholder-theme-garniturowy,
++    .placeholder-theme-luksusowy {
++      --placeholder-bg: #292524;
++      --placeholder-bg-2: #0c0a09;
++      --placeholder-accent: #d6b25e;
++    }
++    .placeholder-theme-field,
++    .placeholder-theme-pilot {
++      --placeholder-bg: #3f4a2a;
++      --placeholder-bg-2: #1c2415;
++      --placeholder-accent: #d9c27a;
++    }
++    .placeholder-theme-chronograf,
++    .placeholder-theme-gmt {
++      --placeholder-bg: #134e4a;
++      --placeholder-bg-2: #042f2e;
++      --placeholder-accent: #5eead4;
++    }
++    .placeholder-theme-codzienny {
++      --placeholder-bg: #155e75;
++      --placeholder-bg-2: #082f49;
++      --placeholder-accent: #67e8f9;
++    }
++    .watch-placeholder-kicker {
++      color: var(--placeholder-accent);
++      font-size: 0.625rem;
++      font-weight: 700;
++      letter-spacing: 0.18em;
++      line-height: 1.2;
++      text-transform: uppercase;
++    }
++    .watch-placeholder-clock {
++      width: 3.25rem;
++      height: 3.25rem;
++      margin: 0.15rem 0 0.25rem;
++      color: #f8fafc;
++    }
++    .watch-placeholder-clock circle {
++      fill: none;
++      stroke: color-mix(in srgb, var(--placeholder-accent) 72%, white);
++      stroke-width: var(--placeholder-ring-width);
++    }
++    .watch-placeholder-clock .clock-hand-accent {
++      stroke: var(--placeholder-accent);
++    }
++    .watch-placeholder-clock line {
++      stroke: currentColor;
++      stroke-linecap: round;
++      stroke-width: 3;
++    }
++    .watch-placeholder-clock .clock-center {
++      fill: currentColor;
++      stroke: none;
++    }
++    .watch-placeholder-brand {
++      color: var(--placeholder-accent);
++      font-size: 0.6875rem;
++      font-weight: 700;
++      letter-spacing: 0.22em;
++      line-height: 1.25;
++      text-transform: uppercase;
++    }
++    .watch-placeholder-model {
++      max-width: 100%;
++      font-size: 1rem;
++      font-weight: 700;
++      line-height: 1.2;
++      overflow-wrap: anywhere;
++    }
++    .watch-placeholder-ref {
++      color: color-mix(in srgb, var(--placeholder-accent) 78%, white);
++      font-size: 0.75rem;
++      line-height: 1.25;
++      overflow-wrap: anywhere;
+     }
+-    .watch-card-placeholder[hidden] {
+-      display: none;
++    .watch-placeholder-note {
++      margin-top: 0.2rem;
++      color: rgb(203 213 225 / 0.78);
++      font-size: 0.6875rem;
++      line-height: 1.25;
+     }
+     html { color-scheme: dark; }
+     html.light { color-scheme: light; }
+@@ -274,12 +391,12 @@
+         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+       </div>
+ 
+-      <!-- Placeholder (miniatury odłożone na później) -->
++      <!-- Typograficzny placeholder zamiast zdjęcia modelu -->
+       <div id="detailImageWrap" class="mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
+         <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-2 px-3 gap-1">
+           <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
+           <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
+-          <span class="text-xs text-slate-500 mt-1">Miniatury w planie na później — sprawdź zdjęcia w Google</span>
++          <span class="text-xs text-slate-500 mt-1">Zdjęcia modelu w Google Grafika</span>
+         </div>
+       </div>
+ 
+diff --git a/sw.js b/sw.js
+index 2cf89c3..f4e200b 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v29';
++const CACHE_NAME = 'watch-finder-v30';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index ba41712..ebb4008 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -225,7 +225,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   assert.doesNotMatch(importedCard, /<img/);
+ });
+ 
+-test('watch cards show placeholders unless the exact watch has an approved thumbnail', () => {
++test('watch cards always use typographic placeholders instead of model photos', () => {
+   const page = createPageContext();
+   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+@@ -252,6 +252,8 @@ test('watch cards show placeholders unless the exact watch has an approved thumb
+   const placeholderCard = page.context.renderWatchCards([baseWatch]);
+ 
+   assert.match(placeholderCard, /style="aspect-ratio: 4 \/ 3"/);
++  assert.match(placeholderCard, /placeholder-theme-sportowy/);
++  assert.match(placeholderCard, /Sportowy · Automatyczny/);
+   assert.match(placeholderCard, /Example &amp; Co/);
+   assert.match(placeholderCard, /Ref\. EX-123/);
+   assert.doesNotMatch(placeholderCard, /<img/);
+@@ -260,7 +262,14 @@ test('watch cards show placeholders unless the exact watch has an approved thumb
+   const approvedCard = page.context.renderWatchCards([
+     { ...baseWatch, id: 'watch-approved' },
+   ]);
+-  assert.match(approvedCard, /src="https:\/\/images\.example\/exact-model\.jpg"/);
+-  assert.match(approvedCard, /alt="Example &amp; Co Exact Model, referencja EX-123"/);
+-  assert.match(approvedCard, /class="watch-card-placeholder hidden" hidden/);
+-});
+\ No newline at end of file
++  assert.match(approvedCard, /watch-card-placeholder/);
++  assert.doesNotMatch(approvedCard, /<img/);
++  assert.doesNotMatch(approvedCard, /exact-model\.jpg/);
++
++  const importedCard = page.context.renderWatchCards([
++    { ...baseWatch, id: 'watch-imported', category: null, movement: null },
++  ]);
++  assert.match(importedCard, /placeholder-theme-neutral/);
++  assert.match(importedCard, /Zdjęcia modelu w Google Grafika/);
++  assert.doesNotMatch(importedCard, /undefined/);
++});
