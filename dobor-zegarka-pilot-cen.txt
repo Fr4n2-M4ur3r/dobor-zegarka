@@ -1,0 +1,1106 @@
+diff --git a/.github/workflows/update-rates.yml b/.github/workflows/update-rates.yml
+new file mode 100644
+index 0000000..5c8e4dd
+--- /dev/null
++++ b/.github/workflows/update-rates.yml
+@@ -0,0 +1,33 @@
++name: Update NBP currency rates
++
++on:
++  schedule:
++    - cron: "30 6 * * 1-5"
++  workflow_dispatch:
++
++permissions:
++  contents: write
++
++jobs:
++  update-rates:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++      - name: Fetch NBP rates and rebuild catalog
++        run: |
++          python3 scripts/update_rates.py
++          python3 scripts/build_watch_catalog.py
++      - name: Commit updated rates
++        run: |
++          git config user.name "github-actions[bot]"
++          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
++          git add data/rates.json data/generated-watch-catalog
++          if git diff --cached --quiet; then
++            echo "Brak zmian kursów."
++          else
++            git commit -m "Update NBP currency rates"
++            git push
++          fi
+diff --git a/app.js b/app.js
+index 826819d..b14ac4a 100644
+--- a/app.js
++++ b/app.js
+@@ -50,8 +50,11 @@ const PLACEHOLDER_CATEGORY_LABELS = {
+ 
+ const PRICE_TYPE_LABELS = {
+   street: 'cena ofertowa w Polsce',
++  retail: 'oferty sklepów w Polsce',
++  dealer: 'oferty dealerów w Polsce',
+   msrp: 'cena katalogowa (MSRP)',
+-  market: 'rynek wtórny'
++  market: 'rynek wtórny',
++  secondary: 'rynek wtórny'
+ };
+ 
+ const BRAND_URLS = {
+@@ -368,7 +371,10 @@ function matchesBudgetFilter(w, budget) {
+   if (!budget || budget.id === 'any') return true;
+   const price = getWatchPrice(w);
+   if (budget.id === 'no-price') return price <= 0;
+-  return price > 0 && price >= budget.min && price <= budget.max;
++  if (price <= 0) return false;
++  const min = isFiniteNumber(w.priceRange?.min) ? w.priceRange.min : price;
++  const max = isFiniteNumber(w.priceRange?.max) ? w.priceRange.max : price;
++  return max >= budget.min && min <= budget.max;
+ }
+ 
+ function matchesPurposeFilter(w, purpose) {
+@@ -546,10 +552,13 @@ function formatPrice(val) {
+   return new Intl.NumberFormat('pl-PL').format(val) + ' zł';
+ }
+ 
+-function formatUpdatedAt(ym) {
+-  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return null;
+-  const [year, month] = ym.split('-');
+-  return `${month}.${year}`;
++function formatUpdatedAt(value) {
++  if (!value) return null;
++  const full = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
++  if (full) return `${full[3]}.${full[2]}.${full[1]}`;
++  const monthOnly = String(value).match(/^(\d{4})-(\d{2})$/);
++  if (monthOnly) return `${monthOnly[2]}.${monthOnly[1]}`;
++  return null;
+ }
+ 
+ function formatPriceSummary(w) {
+@@ -566,8 +575,16 @@ function formatPriceSummary(w) {
+ function formatPriceMeta(w) {
+   if (getWatchPrice(w) <= 0) return '';
+   const parts = [PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
+-  const updated = formatUpdatedAt(w.priceUpdatedAt);
++  const offerCount = w.priceEstimate?.offerCount;
++  if (offerCount > 1) parts.push(`${offerCount} oferty`);
++  const updated = formatUpdatedAt(w.priceEstimate?.checkedAt || w.priceUpdatedAt);
+   if (updated) parts.push(`sprawdzono ${updated}`);
++  const converted = (w.priceEstimate?.sources || []).find((src) => src.originalCurrency && src.originalCurrency !== 'PLN');
++  if (converted) {
++    const original = new Intl.NumberFormat('pl-PL').format(converted.originalAmount);
++    const rateDate = formatUpdatedAt(converted.rateDate);
++    parts.push(`${original} ${converted.originalCurrency} · kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
++  }
+   return parts.join(' · ');
+ }
+ 
+@@ -956,7 +973,10 @@ window.openDetails = async function (id) {
+ 
+   const metaEl = ensureDetailPriceMetaElement();
+   if (metaEl) {
+-    metaEl.textContent = formatPriceMeta(w);
++    const source = w.priceEstimate?.sources?.[0];
++    metaEl.innerHTML = escapeHtml(formatPriceMeta(w)) + (source?.url
++      ? ` · <a class="text-indigo-400 hover:text-indigo-300 underline" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">źródło ceny</a>`
++      : '');
+   }
+ 
+   el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
+@@ -1202,7 +1222,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=35').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
+   }
+ }
+ 
+diff --git a/data/prices.json b/data/prices.json
+index 872e4dd..4113a60 100644
+--- a/data/prices.json
++++ b/data/prices.json
+@@ -1,59 +1,695 @@
+ {
+   "schemaVersion": 1,
+-  "updatedAt": "2026-12-23",
++  "updatedAt": "2026-12-27",
+   "prices": [
+     {
+-      "watchId": "casio-f91w-1",
++      "watchId": "blancpain-fifty-fathoms-bathyscaphe-43",
++      "brand": "Blancpain",
++      "ref": "5000-1110-B52A",
++      "amount": 37900,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "LeSabre",
++      "url": "https://lesabre.pl/en/sklep/fifty-fathoms-bathyscaphe-5000-1110-b52a-43-mm/",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "nowy/nieużywany, pierwsza sprzedaż 2024; egzemplarz oznaczony jako sprzedany"
++    },
++    {
++      "watchId": "bulova-lunar-pilot-96b251",
++      "brand": "Bulova",
++      "ref": "96B251",
++      "amount": 2112,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Westwatches.pl",
++      "url": "https://westwatches.pl/en/bulova-moon-watch-apollo-15-special-edition-96b251",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja"
++    },
++    {
++      "watchId": "bulova-lunar-pilot-96b251",
++      "brand": "Bulova",
++      "ref": "96B251",
++      "amount": 2473.8,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarmistrz.com",
++      "url": "https://www.zegarmistrz.com/pl/p/Zegarek-Bulova-Lunar-Pilot-Special-Edition-96B251/7467",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja -16%"
++    },
++    {
++      "watchId": "casio-g-shock-gw-m5610u-1er",
+       "brand": "Casio",
+-      "ref": "F-91W-1YER",
+-      "amount": 100,
++      "ref": "GW-M5610U-1ER",
++      "amount": 454,
+       "currency": "PLN",
+-      "priceType": "msrp",
+-      "source": "manufacturer",
+-      "url": "https://example.com/casio-f-91w-1yer",
+-      "checkedAt": "2026-12-23"
++      "priceType": "retail",
++      "source": "CrazyTime.pl",
++      "url": "https://www.crazytime.pl/product-pol-25845-Zegarek-meski-CASIO-G-SHOCK-GW-M5610U-1ER.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja; cena katalogowa 715 zł"
+     },
+     {
+-      "watchId": "omega-seamaster-300m",
+-      "brand": "Omega",
+-      "ref": "210.30.42.20.01.001",
+-      "amount": 27400,
++      "watchId": "certina-ds-action-diver-38",
++      "brand": "Certina",
++      "ref": "C032.807.11.051.00",
++      "amount": 3272,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki-certina/zegarek-c032.807.11.051.00",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja -20%, produkt niedostępny, ostatnio dostępny 04/2026"
++    },
++    {
++      "watchId": "certina-ds-ph200m-powermatic",
++      "brand": "Certina",
++      "ref": "C036.407.16.050.00",
++      "amount": 2629,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Zegarownia.pl",
++      "url": "https://zegarownia.pl/zegarek-meski-certina-heritage-ds-ph200m-powermatic-80-c036-407-16-050-00",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja New Year Sale, do wyczerpania zapasów"
++    },
++    {
++      "watchId": "frederique-constant-classics-index-auto",
++      "brand": "Frederique Constant",
++      "ref": "FC-303NN5B6B",
++      "amount": 5990,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarownia.pl",
++      "url": "https://zegarownia.pl/zegarek-meski-frederique-constant-classics-index-automatic-fc-303nn5b6b",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "w magazynie; autoryzowany sklep"
++    },
++    {
++      "watchId": "hamilton-intra-matic-auto-chrono-40",
++      "brand": "Hamilton",
++      "ref": "H38416541",
++      "amount": 11400,
+       "currency": "PLN",
+       "priceType": "msrp",
+-      "source": "manufacturer",
+-      "url": "https://example.com/omega-smp",
+-      "checkedAt": "2026-12-23"
++      "source": "Hamilton",
++      "url": "https://www.hamiltonwatch.com/pl-pl/h38416541-intra-matic.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "sugerowana cena detaliczna z VAT"
++    },
++    {
++      "watchId": "hamilton-khaki-field-murph-38",
++      "brand": "Hamilton",
++      "ref": "H70405730",
++      "amount": 4092,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Westwatches.pl",
++      "url": "https://westwatches.pl/en/zegarek-meski-hamilton-khaki-field-murph-automatic-38mm-h70405730",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja -12%"
++    },
++    {
++      "watchId": "laco-aachen-39",
++      "brand": "Laco",
++      "ref": "861990",
++      "amount": 1759,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarownia.pl",
++      "url": "https://zegarownia.pl/zegarek-meski-laco-aachen-automatic-la-861990",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "w magazynie; gwarancja 2 lata"
++    },
++    {
++      "watchId": "laco-augsburg-39",
++      "brand": "Laco",
++      "ref": "861988",
++      "amount": 1759,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarownia.pl",
++      "url": "https://zegarownia.pl/zegarek-meski-laco-augsburg-automatic-la-861988",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "dostępny w magazynie; autoryzowana dystrybucja"
++    },
++    {
++      "watchId": "longines-master-collection-moonphase",
++      "brand": "Longines",
++      "ref": "L2.909.4.78.3",
++      "amount": 12900,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Jubiler Pluciński",
++      "url": "https://plucinski.pl/produkt/the-longines-master-collection-l2-909-4-78-3/",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "produkt dostępny na zamówienie"
++    },
++    {
++      "watchId": "longines-spirit-zulu-time-39",
++      "brand": "Longines",
++      "ref": "L3.802.4.63.6",
++      "amount": 15900,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Zegarki Zgóra",
++      "url": "https://www.zegarki.zgora.pl/zegarek/51050_Longines_Spirit_Zulu_Time_39mm_GMT_COSC_Chronometer_L38024636",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "nomos-club-campus-38",
++      "brand": "NOMOS Glashütte",
++      "ref": "735",
++      "amount": 6700,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Montresor",
++      "url": "https://montresor.pl/products/nomos-club-campus-38-735",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "wariant na pasku vegan velour; brak w magazynie"
++    },
++    {
++      "watchId": "orient-bambino-v2-fac00009w0",
++      "brand": "Orient",
++      "ref": "FAC00009W0",
++      "amount": 1010,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Otozegarki.pl",
++      "url": "https://www.otozegarki.pl/orient-fac00009w0-zegarek-meski-japonskiej-marki-orient-ac00009w",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "orient-kamasu-ra-aa0002l19b",
++      "brand": "Orient",
++      "ref": "RA-AA0002L19B",
++      "amount": 1818,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarmistrz.com",
++      "url": "https://www.zegarmistrz.com/pl/p/Zegarek-Orient-Sports-RA-AA0002L19B-RAAA0002L19B/9119",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja -10% względem ceny sugerowanej 2020 zł; wysyłka w 3-7 dni"
++    },
++    {
++      "watchId": "rolex-datejust-126200",
++      "brand": "Rolex",
++      "ref": "126200",
++      "amount": 35150,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "W.KRUK",
++      "url": "https://wkruk.pl/rolex/zegarki/datejust/m126200-0002",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "konfiguracja M126200-0002, srebrna tarcza, bransoleta Oyster; dostępność na zamówienie"
+     },
+     {
+-      "watchId": "seiko-5-sports-srpd55k1",
++      "watchId": "seiko-5-field-srpg27k1",
+       "brand": "Seiko",
+-      "ref": "SRPD55K1",
+-      "amount": 1350,
++      "ref": "SRPG27K1",
++      "amount": 1299,
+       "currency": "PLN",
+       "priceType": "retail",
+-      "source": "authorized_dealer",
+-      "url": "https://example.com/seiko-5",
+-      "checkedAt": "2026-12-23"
++      "source": "Tayma.pl",
++      "url": "https://tayma.pl/pl/products/meskie/styl/sportowe/zegarek-meski-seiko-srpg27k1-box-56567.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": ""
+     },
+     {
+-      "watchId": "tissot-needs-review",
+-      "brand": "Tissot",
+-      "ref": "",
+-      "amount": 3200,
++      "watchId": "seiko-5-sports-srpe53k1",
++      "brand": "Seiko",
++      "ref": "SRPE53K1",
++      "amount": 1400,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki-seiko/zegarek-srpe53k1",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "seiko-presage-cocktail-time-srpb41",
++      "brand": "Seiko",
++      "ref": "SRPB41J1",
++      "amount": 1900,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarmistrz.com",
++      "url": "https://www.zegarmistrz.com/pl/p/Zegarek-Seiko-Presage-Cocktail-Time-Automatic-SRPB41J1-/3801",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "wyprzedany"
++    },
++    {
++      "watchId": "sinn-104-st-sa-i",
++      "brand": "Sinn",
++      "ref": "104.010",
++      "amount": 6609,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zatoka Zegarków",
++      "url": "https://zatokazegarkow.pl/zegarki-automatyczne/sinn/piloty/sinn-104-st-sa-i",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "wariant na pasku skórzanym"
++    },
++    {
++      "watchId": "sinn-104-st-sa-i",
++      "brand": "Sinn",
++      "ref": "104.010",
++      "amount": 8250,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zatoka Zegarków",
++      "url": "https://zatokazegarkow.pl/zegarki-automatyczne/sinn/piloty/sinn-104-st-sa-i-bransoleta",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "wariant na bransolecie fine link"
++    },
++    {
++      "watchId": "swatch-bioceramic-moonswatch-mission-to-the-moon",
++      "brand": "Swatch",
++      "ref": "SO33M100",
++      "amount": 1383,
+       "currency": "PLN",
+       "priceType": "msrp",
+-      "source": "manufacturer",
+-      "checkedAt": "2026-12-23"
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "dostępny wyłącznie w wybranych salonach firmowych Swatch; limit 1 szt. dziennie na osobę w jednym salonie"
+     },
+     {
+-      "watchId": "longines-l4-209-4-11-6",
+-      "brand": "Longines",
+-      "ref": "L4.209.4.11.6",
+-      "amount": 1450,
+-      "currency": "EUR",
++      "watchId": "swatch-scuba-fifty-fathoms-atlantic",
++      "brand": "Swatch",
++      "ref": "SO35A100",
++      "amount": 1870,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/atlantic-ocean-so35a100d/SO35A100D.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "polski sklep producenta listuje wariant SO35A100D; referencja bazowa SO35A100"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33a100",
++      "brand": "Swatch",
++      "ref": "SO33A100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-mercury-so33a100/SO33A100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33b700",
++      "brand": "Swatch",
++      "ref": "SO33B700",
++      "amount": 1600,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-the-moonphase-new-moon-so33b700/SO33B700.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33c100",
++      "brand": "Swatch",
++      "ref": "SO33C100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-jupiter-so33c100/SO33C100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33g100",
++      "brand": "Swatch",
++      "ref": "SO33G100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-on-earth-so33g100/SO33G100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33j100",
++      "brand": "Swatch",
++      "ref": "SO33J100",
++      "amount": 1383,
++      "currency": "PLN",
+       "priceType": "msrp",
+-      "source": "manufacturer",
+-      "checkedAt": "2026-12-23"
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-the-sun-so33j100/SO33J100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach firmowych Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33l100",
++      "brand": "Swatch",
++      "ref": "SO33L100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-uranus-so33l100/SO33L100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33m101",
++      "brand": "Swatch",
++      "ref": "SO33M101",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-pluto-so33m101/SO33M101.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33m700",
++      "brand": "Swatch",
++      "ref": "SO33M700",
++      "amount": 1660,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-earthphase-so33m700/SO33M700.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33n100",
++      "brand": "Swatch",
++      "ref": "SO33N100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-neptune-so33n100/SO33N100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33o100",
++      "brand": "Swatch",
++      "ref": "SO33O100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-on-earth-lava-so33o100/SO33O100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33p100",
++      "brand": "Swatch",
++      "ref": "SO33P100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-venus-so33p100/SO33P100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33r100",
++      "brand": "Swatch",
++      "ref": "SO33R100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-mars-so33r100/SO33R100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33t100",
++      "brand": "Swatch",
++      "ref": "SO33T100",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-saturn-so33t100/SO33T100.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; sprzedaż wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33t103",
++      "brand": "Swatch",
++      "ref": "SO33T103",
++      "amount": 1383,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-on-earth-desert-so33t103/SO33T103.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so33w700",
++      "brand": "Swatch",
++      "ref": "SO33W700",
++      "amount": 1600,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/mission-to-the-moonphase-so33w700/SO33W700.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; dostępny wyłącznie w wybranych salonach Swatch"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so35i100",
++      "brand": "Swatch",
++      "ref": "SO35I100",
++      "amount": 1870,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/indian-ocean-so35i100d/SO35I100D.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; polska strona wariantu SO35I100D"
++    },
++    {
++      "watchId": "timepiecepedia-swatch-so35p100",
++      "brand": "Swatch",
++      "ref": "SO35P100",
++      "amount": 1870,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Swatch Polska",
++      "url": "https://www.swatch.com/pl-pl/pacific-ocean-so35p100d/SO35P100D.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena producenta; polska strona wariantu SO35P100D"
++    },
++    {
++      "watchId": "tag-heuer-monaco-calibre-11",
++      "brand": "TAG Heuer",
++      "ref": "CAW211P.FC6356",
++      "amount": 32000,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Westwatches.pl",
++      "url": "https://westwatches.pl/en/tag-heuer-monaco-caw211pfc6356",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "komplet dokumentów, fabryczne folie, nigdy nie noszony"
++    },
++    {
++      "watchId": "tag-heuer-monaco-calibre-11",
++      "brand": "TAG Heuer",
++      "ref": "CAW211P.FC6356",
++      "amount": 37100,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "TAG Heuer Polska",
++      "url": "https://www.tagheuer.com/pl/en/timepieces/collections/tag-heuer-monaco/39-mm-calibre-11-automatic/CAW211P.FC6356.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena katalogowa; produkt oznaczony jako niedostępny"
++    },
++    {
++      "watchId": "tag-heuer-aquaracer-pro-300",
++      "brand": "Tag Heuer",
++      "ref": "WBP201A.BA0632",
++      "amount": 12759,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "Ponadczasowi",
++      "url": "https://ponadczasowi.pl/sklep/produkt/tag-heuer-wbp201a-ba0632-aquaracer-professional-300-date",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "promocja; produkt niedostępny"
++    },
++    {
++      "watchId": "tag-heuer-carrera-date-39",
++      "brand": "Tag Heuer",
++      "ref": "WBN2112.BA0639",
++      "amount": 16050,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Noble Place",
++      "url": "https://nobleplace.pl/zegarek-meski-tag-heuer-carrera-date-automatyczny-39-mm-wbn2112-ba0639",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena orientacyjna"
++    },
++    {
++      "watchId": "timex-q-reissue-pepsi",
++      "brand": "Timex",
++      "ref": "TW2T80700",
++      "amount": 1099,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "ZegarkowyGigant.pl",
++      "url": "https://www.zegarkowygigant.pl/timex-q-reissue-38mm-tw2t80700",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "dostępny w magazynie"
++    },
++    {
++      "watchId": "tissot-prx-powermatic-80-40",
++      "brand": "Tissot",
++      "ref": "T137.407.11.041.00",
++      "amount": 3600,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki-tissot/zegarek-t137.407.11.041.00",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "tissot-seastar-1000-powermatic-80-40",
++      "brand": "Tissot",
++      "ref": "T120.807.11.051.00",
++      "amount": 3500,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki-tissot/zegarek-t1208071105100",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "produkt niedostępny, ostatnio dostępny 12/2026"
++    },
++    {
++      "watchId": "tudor-pelagos-39",
++      "brand": "Tudor",
++      "ref": "M25407N-0001",
++      "amount": 20949,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Czas Zegarków",
++      "url": "https://www.czaszegarkow.pl/tudor/pelagos/m25407n-0001/659666",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "ostatni egzemplarz w magazynie; cena katalogowa 25 596 zł"
++    },
++    {
++      "watchId": "zenith-chronomaster-original-38",
++      "brand": "Zenith",
++      "ref": "03.3200.3600/69.M3200",
++      "amount": 32999,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "MS Watches",
++      "url": "https://mswatches.pl/en/product/watch-zenith-chronomaster-original-38mm-sku-03-3200-3600-69-m3200/",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "egzemplarz oznaczony jako sprzedany"
++    },
++    {
++      "watchId": "zeppelin-100-years-7680-1",
++      "brand": "Zeppelin",
++      "ref": "7680-1",
++      "amount": 1123.46,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "EasyOffice24.pl",
++      "url": "https://easyoffice24.pl/zegarek-meski-zeppelin-76801-quarz-kartapdf-126928.html",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "cena brutto; na zamówienie"
++    },
++    {
++      "watchId": "zeppelin-100-years-7680-1",
++      "brand": "Zeppelin",
++      "ref": "7680-1",
++      "amount": 1580,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "ZegarekTyka",
++      "url": "https://www.zegarektyka.pl/en/products/zegarek-zeppelin-100-jahre-76801-quarz",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": "dostępny; oficjalna dystrybucja"
++    },
++    {
++      "watchId": "zeppelin-lz127-graf-zeppelin-7642-5",
++      "brand": "Zeppelin",
++      "ref": "7642-5",
++      "amount": 1370,
++      "currency": "PLN",
++      "priceType": "retail",
++      "source": "SWISS",
++      "url": "https://www.swiss.com.pl/pl/zegarek-meski/zeppelin-lz-127-graf-zeppelin-7642-5",
++      "checkedAt": "2026-12-27",
++      "condition": "nowy",
++      "note": ""
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/data/rates.json b/data/rates.json
+new file mode 100644
+index 0000000..9df7a8a
+--- /dev/null
++++ b/data/rates.json
+@@ -0,0 +1,14 @@
++{
++  "source": "NBP",
++  "table": "A",
++  "tableNo": "249/A/NBP/2026",
++  "effectiveDate": "2026-12-23",
++  "rates": {
++    "EUR": 4.4388,
++    "CHF": 4.7951,
++    "USD": 4.1542,
++    "GBP": 5.3042,
++    "JPY": 0.025678,
++    "CZK": 0.1815
++  }
++}
+diff --git a/scripts/build_watch_catalog.py b/scripts/build_watch_catalog.py
+index c3f2234..ffaae30 100644
+--- a/scripts/build_watch_catalog.py
++++ b/scripts/build_watch_catalog.py
+@@ -9,6 +9,7 @@ import re
+ import sys
+ import unicodedata
+ from collections import Counter, defaultdict
++from datetime import date
+ from hashlib import sha1
+ from pathlib import Path
+ from typing import Any
+@@ -495,6 +496,18 @@ def _normalize_ref_exact(value: Any) -> str:
+     return str(value or "").strip()
+ 
+ 
++_CURRENCY_RATES_CACHE = None
++
++def load_currency_rates():
++    global _CURRENCY_RATES_CACHE
++    if _CURRENCY_RATES_CACHE is None:
++        path = Path(__file__).resolve().parent.parent / "data" / "rates.json"
++        try:
++            _CURRENCY_RATES_CACHE = json.loads(path.read_text(encoding="utf-8"))
++        except Exception:
++            _CURRENCY_RATES_CACHE = {"rates": {}}
++    return _CURRENCY_RATES_CACHE
++
+ def _validate_price_observation(
+     index: int,
+     entry: Any,
+@@ -535,6 +548,23 @@ def _validate_price_observation(
+     if _is_example_url(url):
+         return False, None, {**base_info, "reason": "example_url_rejected"}
+ 
++    if not source:
++        return False, None, {**base_info, "reason": "missing_source"}
++    parsed_url = urlparse(url)
++    if parsed_url.scheme != "https" or not parsed_url.hostname:
++        return False, None, {**base_info, "reason": "missing_or_invalid_url"}
++    try:
++        date.fromisoformat(checked_at)
++    except ValueError:
++        return False, None, {**base_info, "reason": "invalid_checked_at"}
++    condition = str(entry.get("condition") or "").strip().lower()
++    if condition and condition not in {"nowy", "uzywany"}:
++        return False, None, {**base_info, "reason": "invalid_condition"}
++    if price_type == "secondary" and condition == "nowy":
++        return False, None, {**base_info, "reason": "secondary_must_be_used"}
++    if price_type in {"retail", "dealer", "msrp"} and condition == "uzywany":
++        return False, None, {**base_info, "reason": "new_price_must_be_new"}
++
+     if price_type not in ALLOWED_PRICE_TYPES:
+         return False, None, {**base_info, "reason": "invalid_price_type"}
+ 
+@@ -568,8 +598,9 @@ def _validate_price_observation(
+             "reason": "ref_mismatch",
+         }
+ 
+-    if currency != "PLN":
+-        return False, None, {**base_info, "reason": "currency_skipped_for_price_estimate"}
++    rates = load_currency_rates()
++    if currency != "PLN" and currency not in rates.get("rates", {}):
++        return False, None, {**base_info, "reason": "missing_currency_rate"}
+ 
+     normalized_obs = {
+         "watchId": watch_id,
+@@ -581,6 +612,8 @@ def _validate_price_observation(
+         "source": source,
+         "url": url,
+         "checkedAt": checked_at,
++        "condition": condition or ("uzywany" if price_type == "secondary" else "nowy"),
++        "note": str(entry.get("note") or "").strip(),
+     }
+     return True, normalized_obs, None
+ 
+@@ -588,6 +621,27 @@ def _validate_price_observation(
+ def _build_price_estimate(
+     observations: list[dict[str, Any]],
+ ) -> tuple[dict[str, Any] | None, str | None]:
++    # History may contain many snapshots.  Keep only the newest observation
++    # per source URL, then drop observations that are stale relative to the
++    # newest snapshot in the file: retail/dealer/secondary after 45 days,
++    # MSRP after 120 days.
++    latest_by_source: dict[str, dict[str, Any]] = {}
++    for obs in observations:
++        key = obs.get("url") or obs.get("source") or ""
++        current = latest_by_source.get(key)
++        if current is None or obs["checkedAt"] > current["checkedAt"]:
++            latest_by_source[key] = obs
++    observations = list(latest_by_source.values())
++    if not observations:
++        return None, None
++    reference_date = max(date.fromisoformat(o["checkedAt"]) for o in observations)
++
++    def fresh(obs: dict[str, Any]) -> bool:
++        age_days = (reference_date - date.fromisoformat(obs["checkedAt"])).days
++        limit = 120 if obs["priceType"] == "msrp" else 45
++        return age_days <= limit
++
++    observations = [o for o in observations if fresh(o)]
+     new_obs = [o for o in observations if o["priceType"] in NEW_PRICE_TYPES]
+     msrp_obs = [o for o in observations if o["priceType"] == "msrp"]
+     secondary_obs = [o for o in observations if o["priceType"] == "secondary"]
+@@ -607,7 +661,13 @@ def _build_price_estimate(
+     else:
+         return None, None
+ 
+-    amounts = [o["amount"] for o in selected]
++    rates_doc = load_currency_rates()
++    rates = rates_doc.get("rates", {})
++    def amount_pln(o):
++        if o["currency"] == "PLN":
++            return o["amount"]
++        return round(o["amount"] * rates[o["currency"]])
++    amounts = [amount_pln(o) for o in selected]
+     min_amount = min(amounts)
+     max_amount = max(amounts)
+     dates = [o["checkedAt"] for o in selected if o.get("checkedAt")]
+@@ -624,9 +684,15 @@ def _build_price_estimate(
+             {
+                 "source": o["source"],
+                 "priceType": o["priceType"],
+-                "amount": o["amount"],
++                "amount": amount_pln(o),
++                "originalAmount": o["amount"],
++                "originalCurrency": o["currency"],
++                "ratePln": rates.get(o["currency"]) if o["currency"] != "PLN" else None,
++                "rateDate": rates_doc.get("effectiveDate") if o["currency"] != "PLN" else None,
+                 "url": o["url"],
+                 "checkedAt": o["checkedAt"],
++                "condition": o.get("condition"),
++                "note": o.get("note") or "",
+             }
+             for o in selected
+         ],
+diff --git a/scripts/update_rates.py b/scripts/update_rates.py
+new file mode 100644
+index 0000000..bd10a36
+--- /dev/null
++++ b/scripts/update_rates.py
+@@ -0,0 +1,26 @@
++#!/usr/bin/env python3
++"""Pobiera kursy średnie NBP (tabela A) do data/rates.json."""
++import json
++import urllib.request
++from pathlib import Path
++
++URL = "https://api.nbp.pl/api/exchangerates/tables/A/?format=json"
++CODES = ["EUR", "CHF", "USD", "GBP", "JPY", "CZK"]
++
++def main():
++    with urllib.request.urlopen(URL, timeout=30) as response:
++        table = json.load(response)[0]
++    rates = {r["code"]: r["mid"] for r in table["rates"] if r["code"] in CODES}
++    doc = {
++        "source": "NBP",
++        "table": table.get("table", "A"),
++        "tableNo": table.get("no"),
++        "effectiveDate": table.get("effectiveDate"),
++        "rates": rates,
++    }
++    path = Path(__file__).resolve().parent.parent / "data" / "rates.json"
++    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(f"Zapisano kursy NBP z {doc['effectiveDate']} do {path}")
++
++if __name__ == "__main__":
++    main()
+diff --git a/sw.js b/sw.js
+index aaf57d7..f724756 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v35';
++const CACHE_NAME = 'watch-finder-v36';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index e9341b4..41d42d8 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -346,3 +346,20 @@ test('purpose, strap and unknown-data filters cover all catalog values', () => {
+   assert.equal(page.context.matchesKnownOrUnknownFilter(null, 'unknown'), true);
+   assert.equal(page.context.matchesBudgetFilter({}, { id: 'no-price', min: 0, max: 0 }), true);
+ });
++
++test('snapshot price labels, date and budget range overlap', () => {
++  const page = createPageContext();
++  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
++    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
++      filename: file,
++    });
++  }
++  const watch = {
++    pricePln: 900,
++    priceRange: { min: 900, max: 1200 },
++    priceType: 'retail',
++    priceEstimate: { offerCount: 2, checkedAt: '2026-12-27' },
++  };
++  assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
++  assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), true);
++});
+diff --git a/tests/test_price_estimate.py b/tests/test_price_estimate.py
+index 40c3644..f706cca 100644
+--- a/tests/test_price_estimate.py
++++ b/tests/test_price_estimate.py
+@@ -118,6 +118,8 @@ class PriceEstimateTests(unittest.TestCase):
+                         "amount": 1290,
+                         "url": "https://shop-a.example.org/srpd55k1",
+                         "checkedAt": "2026-12-22",
++                        "condition": "nowy",
++                        "note": "",
+                     },
+                     {
+                         "source": "dealer-b",
+@@ -125,6 +127,8 @@ class PriceEstimateTests(unittest.TestCase):
+                         "amount": 1420,
+                         "url": "https://dealer-b.example.org/srpd55k1",
+                         "checkedAt": "2026-12-24",
++                        "condition": "nowy",
++                        "note": "",
+                     },
+                 ],
+             },
