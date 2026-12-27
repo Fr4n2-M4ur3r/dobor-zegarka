@@ -1,0 +1,33 @@
+name: Update NBP currency rates
+
+on:
+  schedule:
+    - cron: "30 6 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch NBP rates and rebuild catalog
+        run: |
+          python3 scripts/update_rates.py
+          python3 scripts/build_watch_catalog.py
+      - name: Commit updated rates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates.json data/generated-watch-catalog
+          if git diff --cached --quiet; then
+            echo "Brak zmian kursów."
+          else
+            git commit -m "Update NBP currency rates"
+            git push
+          fi
