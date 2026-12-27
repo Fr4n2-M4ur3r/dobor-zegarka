@@ -7,7 +7,8 @@ const BUDGET_RANGES = [
   { id: '7500-10000', label: '7 500 – 10 000 zł', min: 7500, max: 10000 },
   { id: '10000-20000', label: '10 000 – 20 000 zł', min: 10000, max: 20000 },
   { id: '20000-50000', label: '20 000 – 50 000 zł', min: 20000, max: 50000 },
-  { id: '50000+', label: '50 000 zł+', min: 50000, max: Infinity }
+  { id: '50000+', label: '50 000 zł+', min: 50000, max: Infinity },
+  { id: 'no-price', label: 'Cena nie podana', min: 0, max: 0 }
 ];
 
 const MOVEMENT_LABELS = {
@@ -366,7 +367,54 @@ function getWatchPrice(w) {
 function matchesBudgetFilter(w, budget) {
   if (!budget || budget.id === 'any') return true;
   const price = getWatchPrice(w);
+  if (budget.id === 'no-price') return price <= 0;
   return price > 0 && price >= budget.min && price <= budget.max;
+}
+
+function matchesPurposeFilter(w, purpose) {
+  if (!purpose || purpose === 'any') return true;
+  if (purpose === 'unknown') return !w.category;
+  if (purpose === 'sportowy') {
+    return ['sportowy', 'diver', 'chronograf'].includes(w.category);
+  }
+  return w.category === purpose;
+}
+
+function matchesStrapFilter(w, strap) {
+  if (!strap || strap === 'any') return true;
+  if (strap === 'unknown') return !w.strap;
+  if (strap === 'pasek') return ['pasek', 'skora', 'guma', 'nato'].includes(w.strap);
+  return w.strap === strap;
+}
+
+function matchesKnownOrUnknownFilter(value, selected) {
+  if (!selected || selected === 'any') return true;
+  if (selected === 'unknown') return !value;
+  return value === selected;
+}
+
+function populateFilterCounts() {
+  const counters = {
+    budget: (w, value) => matchesBudgetFilter(w, BUDGET_RANGES.find((b) => b.id === value)),
+    condition: (w, value) => value === 'any'
+      || (value === 'nowy' ? !w.isVintage && (w.condition || []).includes('nowy') : (w.condition || []).includes(value)),
+    purpose: (w, value) => matchesPurposeFilter(w, value),
+    movement: (w, value) => matchesKnownOrUnknownFilter(w.movement, value),
+    size: (w, value) => matchesSizeFilter(w, value),
+    color: (w, value) => matchesKnownOrUnknownFilter(w.color, value),
+    wr: (w, value) => matchesWaterResistanceFilter(w, value),
+    strap: (w, value) => matchesStrapFilter(w, value),
+  };
+  Object.entries(counters).forEach(([id, matcher]) => {
+    const select = el(id);
+    if (!select?.querySelectorAll) return;
+    select.querySelectorAll('option').forEach((option) => {
+      const baseLabel = option.dataset?.label || option.textContent.replace(/ \(\d+\)$/, '');
+      if (option.dataset) option.dataset.label = baseLabel;
+      const count = WATCHES.filter((w) => matcher(w, option.value)).length;
+      option.textContent = `${baseLabel} (${count})`;
+    });
+  });
 }
 
 function normalizeSearchQuery(value) {
@@ -512,11 +560,11 @@ function formatPriceSummary(w) {
   if (typeof min === 'number' && typeof max === 'number' && min > 0 && max > 0) {
     return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL').format(min)}–${formatPrice(max)}`;
   }
-  return price > 0 ? formatPrice(price) : 'brak ceny';
+  return price > 0 ? formatPrice(price) : 'cena nie podana';
 }
 
 function formatPriceMeta(w) {
-  if (getWatchPrice(w) <= 0) return 'brak danych o cenie';
+  if (getWatchPrice(w) <= 0) return '';
   const parts = [PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
   const updated = formatUpdatedAt(w.priceUpdatedAt);
   if (updated) parts.push(`sprawdzono ${updated}`);
@@ -852,12 +900,12 @@ function renderResults() {
     if (cond === 'nowy' && w.isVintage) return false;
     if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
     if (brand !== 'any' && w.brand !== brand) return false;
-    if (purpose !== 'any' && w.category !== purpose) return false;
-    if (movement !== 'any' && w.movement !== movement) return false;
+    if (!matchesPurposeFilter(w, purpose)) return false;
+    if (!matchesKnownOrUnknownFilter(w.movement, movement)) return false;
     if (!matchesSizeFilter(w, size)) return false;
     if (!matchesLugToLugFilter(w, lugToLug, l2lMeasuredOnly)) return false;
-    if (color !== 'any' && w.color !== color) return false;
-    if (strap !== 'any' && w.strap !== strap) return false;
+    if (!matchesKnownOrUnknownFilter(w.color, color)) return false;
+    if (!matchesStrapFilter(w, strap)) return false;
     if (cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
     if (!matchesWaterResistanceFilter(w, wr)) return false;
     if (microOnly && !w.isMicrobrand) return false;
@@ -972,7 +1020,7 @@ window.openSimilar = function (id) {
   if (!base) return;
   const baseDiameter = getWatchDiameter(base);
   el('baseWatchTitle').textContent = `${base.brand} ${base.model}`;
-  el('baseWatchMeta').textContent = `${formatPriceSummary(base)} (${formatPriceMeta(base)}) • ${CATEGORY_LABELS[base.category] || base.category || 'Brak kategorii'} • ${MOVEMENT_LABELS[base.movement] || base.movement || 'Brak mechanizmu'} • ${baseDiameter === null ? 'brak rozmiaru koperty' : `${baseDiameter} mm`}`;
+  el('baseWatchMeta').textContent = `${formatPriceSummary(base)} (${formatPriceMeta(base)}) • ${CATEGORY_LABELS[base.category] || base.category || 'Brak kategorii'} • ${MOVEMENT_LABELS[base.movement] || base.movement || 'Brak informacji o mechanizmie'} • ${baseDiameter === null ? 'brak rozmiaru koperty' : `${baseDiameter} mm`}`;
 
   const ranked = WATCHES.filter((w) => w.id !== base.id)
     .map((w) => ({ watch: w, score: similarityScore(base, w) }))
@@ -990,7 +1038,7 @@ window.openSimilar = function (id) {
             <span class="text-xs font-bold text-emerald-400">${score}% podobieństwa</span>
           </div>
           <p class="text-sm font-bold">${w.model}</p>
-          <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${formatSizeLabel(w)} • ${MOVEMENT_LABELS[w.movement] || w.movement || 'Brak mechanizmu'}</p>
+          <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${formatSizeLabel(w)} • ${MOVEMENT_LABELS[w.movement] || w.movement || 'Brak informacji o mechanizmie'}</p>
           <p class="text-[10px] text-slate-500 mt-0.5">${formatPriceMeta(w)}</p>
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
@@ -1057,6 +1105,7 @@ async function init() {
   }
 
   updateBrandDropdown();
+  populateFilterCounts();
   renderResults();
 
   if (typeof window.initWatchQuiz === 'function') {
@@ -1153,7 +1202,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=34').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=35').catch(() => {});
   }
 }
 

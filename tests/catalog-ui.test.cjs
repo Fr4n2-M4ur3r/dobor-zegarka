@@ -319,10 +319,30 @@ test('budget excludes models without price and price meta explains its source', 
   assert.equal(page.context.matchesBudgetFilter({ pricePln: 900 }, budget), true);
   assert.equal(page.context.matchesBudgetFilter({}, budget), false);
   assert.equal(page.context.matchesBudgetFilter({}, { id: 'any', min: 0, max: Infinity }), true);
-  assert.equal(page.context.formatPriceMeta({}), 'brak danych o cenie');
+  assert.equal(page.context.formatPriceMeta({}), '');
+  assert.equal(page.context.formatPriceSummary({}), 'cena nie podana');
   assert.equal(
     page.context.formatPriceMeta({ pricePln: 12000, priceType: 'msrp', priceUpdatedAt: '2026-12' }),
     'cena katalogowa (MSRP) · sprawdzono 12.2026'
   );
   assert.match(page.context.formatPriceSummary({ pricePln: 12000 }), /12.000 zł/);
+});
+
+test('purpose, strap and unknown-data filters cover all catalog values', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+
+  assert.equal(page.context.matchesPurposeFilter({ category: 'garniturowy' }, 'any'), true);
+  assert.equal(page.context.matchesPurposeFilter({ category: 'diver' }, 'sportowy'), true);
+  assert.equal(page.context.matchesPurposeFilter({ category: 'chronograf' }, 'sportowy'), true);
+  assert.equal(page.context.matchesPurposeFilter({}, 'unknown'), true);
+  assert.equal(page.context.matchesStrapFilter({ strap: 'skora' }, 'pasek'), true);
+  assert.equal(page.context.matchesStrapFilter({ strap: 'guma' }, 'pasek'), true);
+  assert.equal(page.context.matchesStrapFilter({}, 'unknown'), true);
+  assert.equal(page.context.matchesKnownOrUnknownFilter(null, 'unknown'), true);
+  assert.equal(page.context.matchesBudgetFilter({}, { id: 'no-price', min: 0, max: 0 }), true);
 });
