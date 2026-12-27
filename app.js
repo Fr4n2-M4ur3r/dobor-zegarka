@@ -381,7 +381,40 @@ function matchesWatchSearch(watch, query) {
 }
 
 function getWatchDiameter(w) {
-  return w.diameterMm ?? w.caseDiameterMm ?? 0;
+  const diameter = w?.diameterMm ?? w?.caseDiameterMm;
+  return isFiniteNumber(diameter) && diameter > 0 ? diameter : null;
+}
+
+function matchesSizeFilter(w, size) {
+  if (!size || size === 'any') return true;
+  const diameter = getWatchDiameter(w);
+  if (diameter === null) return false;
+  if (size === 'lt36') return diameter < 36;
+  if (size === '36-40') return diameter >= 36 && diameter <= 40;
+  if (size === 'gt40') return diameter > 40;
+  return true;
+}
+
+function matchesWaterResistanceFilter(w, rangeKey) {
+  if (!rangeKey || rangeKey === 'any') return true;
+  const waterResistance = w?.waterResistanceM;
+  if (!isFiniteNumber(waterResistance)) return false;
+  switch (rangeKey) {
+    case 'lt30':
+      return waterResistance < 30;
+    case '30-49':
+      return waterResistance >= 30 && waterResistance < 50;
+    case '50-99':
+      return waterResistance >= 50 && waterResistance < 100;
+    case '100-199':
+      return waterResistance >= 100 && waterResistance < 200;
+    case '200-299':
+      return waterResistance >= 200 && waterResistance < 300;
+    case '300+':
+      return waterResistance >= 300;
+    default:
+      return true;
+  }
 }
 
 function estimateLugToLugMm(w) {
@@ -442,6 +475,7 @@ function matchesLugToLugFilter(w, rangeKey, requireMeasuredOnly = false) {
 
 function formatSizeLabel(w) {
   const diameter = getWatchDiameter(w);
+  if (diameter === null) return 'Brak rozmiaru koperty';
   return w.thicknessMm ? `${diameter} mm / ${w.thicknessMm} mm` : `${diameter} mm`;
 }
 
@@ -568,6 +602,9 @@ function updateBrandDropdown() {
 
   el('brand').value = counts[prevBrand] ? prevBrand : 'any';
   el('brandHint').textContent = `Dostępne marki w tym budżecie: ${brands.length}`;
+  const microCount = WATCHES.filter((w) => w.isMicrobrand).length;
+  const microLabel = el('microOnlyLabel');
+  if (microLabel) microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
 }
 
 function sortWatches(list, mode = el('sortBy')?.value || 'default') {
@@ -810,14 +847,12 @@ function renderResults() {
     if (purpose === 'any' && w.category === 'garniturowy') return false;
     if (purpose !== 'any' && w.category !== purpose) return false;
     if (movement !== 'any' && w.movement !== movement) return false;
-    if (size === 'lt36' && diameter >= 36) return false;
-    if (size === '36-40' && (diameter < 36 || diameter > 40)) return false;
-    if (size === 'gt40' && diameter <= 40) return false;
+    if (!matchesSizeFilter(w, size)) return false;
     if (!matchesLugToLugFilter(w, lugToLug, l2lMeasuredOnly)) return false;
     if (color !== 'any' && w.color !== color) return false;
     if (strap !== 'any' && w.strap !== strap) return false;
-    if (cuff === 'tak' && (w.thicknessMm ?? 0) > 11) return false;
-    if (wr !== 'any' && (w.waterResistanceM ?? 0) < Number(wr)) return false;
+    if (cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
+    if (!matchesWaterResistanceFilter(w, wr)) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
   });
@@ -915,7 +950,9 @@ function similarityScore(a, b) {
   if (a.movement === b.movement) score += 20;
   if (a.strap === b.strap) score += 10;
   if (a.color === b.color) score += 10;
-  if (Math.abs(getWatchDiameter(a) - getWatchDiameter(b)) <= 2) score += 15;
+  const diameterA = getWatchDiameter(a);
+  const diameterB = getWatchDiameter(b);
+  if (diameterA !== null && diameterB !== null && Math.abs(diameterA - diameterB) <= 2) score += 15;
   const priceA = Math.max(getWatchPrice(a), 1);
   const priceB = Math.max(getWatchPrice(b), 1);
   const priceRatio = Math.min(priceA, priceB) / Math.max(priceA, priceB);
@@ -928,7 +965,7 @@ window.openSimilar = function (id) {
   if (!base) return;
   const baseDiameter = getWatchDiameter(base);
   el('baseWatchTitle').textContent = `${base.brand} ${base.model}`;
-  el('baseWatchMeta').textContent = `${formatPriceSummary(base)} (${formatPriceMeta(base)}) • ${CATEGORY_LABELS[base.category] || base.category} • ${MOVEMENT_LABELS[base.movement] || base.movement} • ${baseDiameter} mm`;
+  el('baseWatchMeta').textContent = `${formatPriceSummary(base)} (${formatPriceMeta(base)}) • ${CATEGORY_LABELS[base.category] || base.category || 'Brak kategorii'} • ${MOVEMENT_LABELS[base.movement] || base.movement || 'Brak mechanizmu'} • ${baseDiameter === null ? 'brak rozmiaru koperty' : `${baseDiameter} mm`}`;
 
   const ranked = WATCHES.filter((w) => w.id !== base.id)
     .map((w) => ({ watch: w, score: similarityScore(base, w) }))
@@ -1109,7 +1146,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=31').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
   }
 }
 

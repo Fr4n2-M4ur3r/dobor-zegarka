@@ -282,11 +282,12 @@
           <label class="block text-xs font-medium text-slate-400 mb-1">9. Wodoszczelność</label>
           <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
             <option value="any">Dowolna</option>
-            <option value="30">od 30 m (3 ATM)</option>
-            <option value="50">od 50 m (5 ATM)</option>
-            <option value="100">od 100 m (10 ATM)</option>
-            <option value="200">od 200 m (20 ATM)</option>
-            <option value="300">od 300 m (30 ATM)</option>
+            <option value="lt30">poniżej 30 m</option>
+            <option value="30-49">30–49 m (3 ATM)</option>
+            <option value="50-99">50–99 m (5 ATM)</option>
+            <option value="100-199">100–199 m (10 ATM)</option>
+            <option value="200-299">200–299 m (20 ATM)</option>
+            <option value="300+">300 m i więcej (30 ATM+)</option>
           </select>
         </div>
 
@@ -310,7 +311,7 @@
         <div class="flex items-end">
           <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 w-full">
             <input id="microOnly" type="checkbox" class="accent-indigo-500" />
-            <span>Tylko mikrobrandy</span>
+            <span id="microOnlyLabel">Tylko mikrobrandy</span>
           </label>
         </div>
       </div>

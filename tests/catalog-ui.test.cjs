@@ -273,3 +273,35 @@ test('watch cards always use typographic placeholders instead of model photos', 
   assert.match(importedCard, /Zdjęcia modelu w Google Grafika/);
   assert.doesNotMatch(importedCard, /undefined/);
 });
+
+test('water resistance, size and microbrand filters use explicit ranges and known data', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+
+  assert.equal(page.context.matchesWaterResistanceFilter({ waterResistanceM: 50 }, '50-99'), true);
+  assert.equal(page.context.matchesWaterResistanceFilter({ waterResistanceM: 100 }, '50-99'), false);
+  assert.equal(page.context.matchesWaterResistanceFilter({ waterResistanceM: 120 }, '100-199'), true);
+  assert.equal(page.context.matchesWaterResistanceFilter({}, '50-99'), false);
+
+  assert.equal(page.context.matchesSizeFilter({ diameterMm: 35 }, 'lt36'), true);
+  assert.equal(page.context.matchesSizeFilter({}, 'lt36'), false);
+  assert.equal(page.context.formatSizeLabel({}), 'Brak rozmiaru koperty');
+
+  const microCard = page.context.renderWatchCards([{
+    id: 'micro-example',
+    brand: 'Baltic',
+    model: 'Aquascaphe',
+    ref: 'EX-1',
+    category: 'diver',
+    movement: 'automatyczny',
+    diameterMm: 39,
+    waterResistanceM: 200,
+    isMicrobrand: true,
+    pricePln: 3000,
+  }]);
+  assert.match(microCard, /Mikrobrand/);
+});

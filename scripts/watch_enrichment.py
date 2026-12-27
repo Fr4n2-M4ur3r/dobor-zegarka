@@ -193,6 +193,81 @@ def derive_movement(record: dict[str, Any]) -> tuple[str | None, str | None]:
     ):
         return "automatyczny", "caliberType"
 
+    # Second stage: curated caliber families that occur frequently in the
+    # imported catalog.  These are exact maker/code signals, not guesses from
+    # price or brand prestige.  Spring Drive is grouped with automatyczny for
+    # filtering because it is a self-winding mechanical movement with
+    # electronic regulation.
+    if re.search(
+        r"(eta (?:caliber )?(?:251\.|e49|f03|f04|f06|f08|g10|980)|"
+        r"grand seiko (?:caliber )?9f|omega (?:caliber )?(?:1456|1538|4564)|"
+        r"patek philippe (?:caliber )?e15|breitling (?:caliber )?caliber 73|"
+        r"junghans (?:caliber )?j645|longines (?:caliber )?l343)",
+        caliber,
+    ):
+        return "kwarc", "caliberType"
+
+    if re.search(
+        r"(eta (?:caliber )?(?:2801|2804)|sellita (?:caliber )?sw266|"
+        r"nomos.*duw (?:4101|4401)|oris (?:caliber )?oris 11[15]|"
+        r"mb&f (?:caliber )?lm(?:2| flyingt| perpetual)|"
+        r"piaget (?:caliber )?(?:430p|900p|970p)|"
+        r"patek philippe (?:caliber )?(?:215|260|410|430)|"
+        r"vacheron constantin (?:caliber )?(?:4400|5300|1400)|"
+        r"jaeger-lecoultre (?:caliber )?(?:822|925|943|978)|"
+        r"a\. lange.*(?:caliber )?l0(?:51|43|91)|"
+        r"parmigiani.*(?:caliber )?pf(?:701|110|111)|"
+        r"glashutte original (?:caliber )?03-01|"
+        r"panerai (?:caliber )?(?:p\.?3000|p\.?2002|p\.?2003|p\.?2004|p\.?2005)|"
+        r"bvl 128|omega (?:caliber )?(?:1861|1863|321)|"
+        r"zeitwinkel (?:caliber )?zw0102|czapek (?:caliber )?sxh1|"
+        r"leroy (?:caliber )?l51[12]|hamilton (?:caliber )?h-50)",
+        caliber,
+    ):
+        return "mechaniczny", "caliberType"
+
+    if re.search(
+        r"(eta (?:caliber )?(?:7754|c01\.211|c51|2893|2671|2000)|"
+        r"soprod (?:caliber )?a10|la joux-perret (?:caliber )?g101|"
+        r"grand seiko (?:caliber )?(?:9s|9r|9sa)|"
+        r"hamilton (?:caliber )?h-(?:10|21|22|31|40)|"
+        r"frederique constant (?:caliber )?fc-(?:303|310|330|345|360|775|980)|"
+        r"rolex (?:caliber )?\d{4}|tudor (?:caliber )?(?:t601|mt\d+)|"
+        r"omega (?:caliber )?(?:1120|2500|8500|8900|9300|9900)|"
+        r"longines (?:caliber )?l(?:592|619|633|688|704|888)|"
+        r"panerai (?:caliber )?(?:op ii|op iii|p\.?9000|p\.?9001|p\.?9010|p\.?9012)|"
+        r"iwc (?:caliber )?(?:80111|30110|32110|35111|37524|69380|8541)|"
+        r"hublot (?:caliber )?hub(?:1110|1112|1242|1270|1280)|"
+        r"bvl (?:191|193|138|150)|"
+        r"chopard (?:caliber )?l\.u\.c (?:96\.|01\.|03\.|04\.)|"
+        r"carl f\. bucherer (?:caliber )?cfb (?:1970|1972|1950|1969)|"
+        r"bell & ross (?:caliber )?br-cal\.(?:301|321|302|303)|"
+        r"bremont (?:caliber )?be-\d+(?:-\d+)?ae|"
+        r"ball watch (?:caliber )?rr(?:1103|1402|1601|7309)|"
+        r"girard-perregaux (?:caliber )?gp(?:01800|03300|3300|3800)|"
+        r"breitling (?:caliber )?caliber (?:01|10|13|17|18|20)|"
+        r"tag heuer (?:caliber )?calibre (?:02|5|6|7|8|16|17|18)|"
+        r"blancpain (?:caliber )?(?:1150|1315|6651|6654|6939)|"
+        r"cartier (?:caliber )?(?:049|1847|1904|9611)|"
+        r"muhle glashutte (?:caliber )?mu 94|"
+        r"norqain (?:caliber )?nn(?:08|09|20)|"
+        r"schwarz etienne (?:caliber )?ase 120|"
+        r"corum (?:caliber )?co ?(?:082|390|407)|"
+        r"alexandre meerson (?:caliber )?am-4705|"
+        r"montblanc (?:caliber )?mb (?:24\.|25\.|29\.20)|"
+        r"junghans (?:caliber )?j(?:830|880|890)|"
+        r"oris (?:caliber )?oris (?:400|713|733|743|761|771|781)|"
+        r"parmigiani.*(?:caliber )?pf(?:331|332|333)|"
+        r"glashutte original (?:caliber )?(?:36-01|39-11|49-01|100-14)|"
+        r"patek philippe (?:caliber )?(?:240|324|330|350|390|595)|"
+        r"vacheron constantin (?:caliber )?(?:2460|2450|5100|5200)|"
+        r"jaeger-lecoultre (?:caliber )?(?:770|899|900|956|978)|"
+        r"piaget (?:caliber )?(?:880p|1200p|1205p|1270p)|"
+        r"breguet (?:caliber )?(?:777|581|591|777a))",
+        caliber,
+    ):
+        return "automatyczny", "caliberType"
+
     return None, None
 
 

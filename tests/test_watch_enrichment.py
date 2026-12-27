@@ -112,3 +112,26 @@ class WatchEnrichmentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WatchMovementSecondStageTests(unittest.TestCase):
+    def test_curated_caliber_families_fill_movement(self) -> None:
+        examples = {
+            "Grand Seiko caliber 9R65 Hours, Minutes, Seconds": "automatyczny",
+            "Grand Seiko caliber 9F82 Hours, Minutes, Seconds": "kwarc",
+            "ETA caliber 2801-2 Hours, Minutes, Seconds": "mechaniczny",
+            "Hamilton caliber H-10 Hours, Minutes, Seconds": "automatyczny",
+            "Piaget caliber 430P Hours, Minutes": "mechaniczny",
+            "Omega caliber 1456 Hours, Minutes": "kwarc",
+        }
+        for caliber, expected in examples.items():
+            with self.subTest(caliber=caliber):
+                enriched = enrich_watch_record(
+                    {
+                        "id": "example",
+                        "brand": "Example",
+                        "model": "Example",
+                        "caliberType": caliber,
+                    }
+                )
+                self.assertEqual(enriched["movement"], expected)
