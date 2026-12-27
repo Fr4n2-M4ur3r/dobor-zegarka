@@ -16,8 +16,10 @@ from urllib.parse import urlparse, urljoin
 from urllib.request import Request, urlopen
 
 try:
+    from .watch_enrichment import enrich_watches
     from .watch_imports import accept_staged_records, stage_import_records
 except ImportError:
+    from watch_enrichment import enrich_watches
     from watch_imports import accept_staged_records, stage_import_records
 
 
@@ -57,6 +59,7 @@ INDEX_FIELDS = (
     "priceType",
     "priceUpdatedAt",
     "priceEstimate",
+    "dataCompleteness",
 )
 
 
@@ -744,8 +747,10 @@ def build_export(
     if not 1 <= chunk_size <= MAX_CHUNK_SIZE:
         raise ValueError(f"Rozmiar porcji musi mieścić się w zakresie 1-{MAX_CHUNK_SIZE}.")
 
+    watches, enrichment_report = enrich_watches(watches)
     brands = brand_document["brands"]
     report: dict[str, Any] = {
+        "enrichmentReport": enrichment_report,
         "watchCount": len(watches),
         "brandCount": len(brands),
         "chunkSizeLimit": MAX_CHUNK_SIZE,

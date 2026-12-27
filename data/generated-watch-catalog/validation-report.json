@@ -1,4 +1,143 @@
 {
+  "enrichmentReport": {
+    "watchCount": 6656,
+    "fieldCoverageBefore": {
+      "brand": {
+        "count": 6656,
+        "percent": 100.0
+      },
+      "model": {
+        "count": 6656,
+        "percent": 100.0
+      },
+      "ref": {
+        "count": 5905,
+        "percent": 88.7
+      },
+      "category": {
+        "count": 918,
+        "percent": 13.8
+      },
+      "movement": {
+        "count": 918,
+        "percent": 13.8
+      },
+      "color": {
+        "count": 918,
+        "percent": 13.8
+      },
+      "strap": {
+        "count": 918,
+        "percent": 13.8
+      },
+      "condition": {
+        "count": 918,
+        "percent": 13.8
+      },
+      "desc": {
+        "count": 918,
+        "percent": 13.8
+      },
+      "diameterMm": {
+        "count": 6543,
+        "percent": 98.3
+      },
+      "thicknessMm": {
+        "count": 846,
+        "percent": 12.7
+      },
+      "waterResistanceM": {
+        "count": 6192,
+        "percent": 93.0
+      },
+      "pricePln": {
+        "count": 918,
+        "percent": 13.8
+      }
+    },
+    "fieldCoverageAfter": {
+      "brand": {
+        "count": 6656,
+        "percent": 100.0
+      },
+      "model": {
+        "count": 6656,
+        "percent": 100.0
+      },
+      "ref": {
+        "count": 5905,
+        "percent": 88.7
+      },
+      "category": {
+        "count": 4507,
+        "percent": 67.7
+      },
+      "movement": {
+        "count": 3683,
+        "percent": 55.3
+      },
+      "color": {
+        "count": 4105,
+        "percent": 61.7
+      },
+      "strap": {
+        "count": 2301,
+        "percent": 34.6
+      },
+      "condition": {
+        "count": 953,
+        "percent": 14.3
+      },
+      "desc": {
+        "count": 6656,
+        "percent": 100.0
+      },
+      "diameterMm": {
+        "count": 6543,
+        "percent": 98.3
+      },
+      "thicknessMm": {
+        "count": 846,
+        "percent": 12.7
+      },
+      "waterResistanceM": {
+        "count": 6192,
+        "percent": 93.0
+      },
+      "pricePln": {
+        "count": 918,
+        "percent": 13.8
+      }
+    },
+    "derivedFieldCounts": {
+      "category": 3589,
+      "color": 3187,
+      "condition": 35,
+      "desc": 5738,
+      "isMicrobrand": 193,
+      "isVintage": 3535,
+      "movement": 2765,
+      "strap": 1383
+    },
+    "categoryCounts": {
+      "chronograf": 1083,
+      "codzienny": 71,
+      "diver": 677,
+      "field": 22,
+      "gada": 710,
+      "garniturowy": 1145,
+      "gmt": 267,
+      "luksusowy": 4,
+      "pilot": 138,
+      "sportowy": 390
+    },
+    "movementCounts": {
+      "automatyczny": 2930,
+      "kwarc": 424,
+      "kwarc_solarny": 41,
+      "mechaniczny": 288
+    }
+  },
   "watchCount": 6656,
   "brandCount": 282,
   "chunkSizeLimit": 500,
@@ -529,49 +668,134 @@
   ],
   "priceSnapshotReport": {
     "enabled": true,
-    "snapshotCount": 4,
-    "matchedWatches": 2,
-    "matchedById": 2,
-    "matchedByBrandRef": 0,
-    "matchedByModelCode": 0,
-    "skippedMissingRef": 0,
-    "nonPlnSkipped": 1,
-    "needsReview": [
+    "snapshotCount": 5,
+    "acceptedObservationCount": 0,
+    "matchedWatches": 0,
+    "skippedNonPln": [],
+    "rejectedObservations": [
       {
-        "index": 4,
-        "watchId": "longines-l4-209-4-11-6",
-        "brand": "Longines",
-        "ref": "L4.209.4.11.6",
-        "currency": "EUR",
-        "reason": "currency_not_pln"
+        "index": 0,
+        "watchId": "casio-f91w-1",
+        "brand": "Casio",
+        "ref": "F-91W-1YER",
+        "currency": "PLN",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": "https://example.com/casio-f-91w-1yer",
+        "checkedAt": "2026-12-23",
+        "reason": "example_url_rejected"
+      },
+      {
+        "index": 1,
+        "watchId": "omega-seamaster-300m",
+        "brand": "Omega",
+        "ref": "210.30.42.20.01.001",
+        "currency": "PLN",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": "https://example.com/omega-smp",
+        "checkedAt": "2026-12-23",
+        "reason": "example_url_rejected"
       },
       {
         "index": 2,
         "watchId": "seiko-5-sports-srpd55k1",
         "brand": "Seiko",
         "ref": "SRPD55K1",
-        "reason": "unmatched_snapshot"
+        "currency": "PLN",
+        "priceType": "retail",
+        "source": "authorized_dealer",
+        "url": "https://example.com/seiko-5",
+        "checkedAt": "2026-12-23",
+        "reason": "example_url_rejected"
       },
       {
         "index": 3,
         "watchId": "tissot-needs-review",
         "brand": "Tissot",
-        "ref": "",
-        "reason": "unmatched_snapshot"
+        "ref": null,
+        "currency": "PLN",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": null,
+        "checkedAt": "2026-12-23",
+        "reason": "missing_ref"
       }
     ],
-    "unusedSnapshots": [
+    "needsReview": [
+      {
+        "index": 0,
+        "watchId": "casio-f91w-1",
+        "brand": "Casio",
+        "ref": "F-91W-1YER",
+        "currency": "PLN",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": "https://example.com/casio-f-91w-1yer",
+        "checkedAt": "2026-12-23",
+        "reason": "example_url_rejected"
+      },
+      {
+        "index": 1,
+        "watchId": "omega-seamaster-300m",
+        "brand": "Omega",
+        "ref": "210.30.42.20.01.001",
+        "currency": "PLN",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": "https://example.com/omega-smp",
+        "checkedAt": "2026-12-23",
+        "reason": "example_url_rejected"
+      },
       {
         "index": 2,
         "watchId": "seiko-5-sports-srpd55k1",
         "brand": "Seiko",
-        "ref": "SRPD55K1"
+        "ref": "SRPD55K1",
+        "currency": "PLN",
+        "priceType": "retail",
+        "source": "authorized_dealer",
+        "url": "https://example.com/seiko-5",
+        "checkedAt": "2026-12-23",
+        "reason": "example_url_rejected"
       },
       {
         "index": 3,
         "watchId": "tissot-needs-review",
         "brand": "Tissot",
-        "ref": ""
+        "ref": null,
+        "currency": "PLN",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": null,
+        "checkedAt": "2026-12-23",
+        "reason": "missing_ref"
+      },
+      {
+        "index": 4,
+        "watchId": "longines-l4-209-4-11-6",
+        "brand": "Longines",
+        "ref": "L4.209.4.11.6",
+        "currency": "EUR",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": null,
+        "checkedAt": "2026-12-23",
+        "reason": "unmatched_watch_id"
+      }
+    ],
+    "unusedSnapshots": [
+      {
+        "index": 4,
+        "watchId": "longines-l4-209-4-11-6",
+        "brand": "Longines",
+        "ref": "L4.209.4.11.6",
+        "currency": "EUR",
+        "priceType": "msrp",
+        "source": "manufacturer",
+        "url": null,
+        "checkedAt": "2026-12-23",
+        "reason": "unmatched_watch_id"
       }
     ]
   }
