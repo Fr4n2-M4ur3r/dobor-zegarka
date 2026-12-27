@@ -1,0 +1,56 @@
+diff --git a/tests/test_price_estimate.py b/tests/test_price_estimate.py
+index f706cca..854b311 100644
+--- a/tests/test_price_estimate.py
++++ b/tests/test_price_estimate.py
+@@ -116,6 +116,10 @@ class PriceEstimateTests(unittest.TestCase):
+                         "source": "shop-a",
+                         "priceType": "retail",
+                         "amount": 1290,
++                        "originalAmount": 1290,
++                        "originalCurrency": "PLN",
++                        "ratePln": None,
++                        "rateDate": None,
+                         "url": "https://shop-a.example.org/srpd55k1",
+                         "checkedAt": "2026-12-22",
+                         "condition": "nowy",
+@@ -125,6 +129,10 @@ class PriceEstimateTests(unittest.TestCase):
+                         "source": "dealer-b",
+                         "priceType": "dealer",
+                         "amount": 1420,
++                        "originalAmount": 1420,
++                        "originalCurrency": "PLN",
++                        "ratePln": None,
++                        "rateDate": None,
+                         "url": "https://dealer-b.example.org/srpd55k1",
+                         "checkedAt": "2026-12-24",
+                         "condition": "nowy",
+@@ -286,7 +294,7 @@ class PriceEstimateTests(unittest.TestCase):
+         self.assertIn("missing_ref", reasons)
+         self.assertTrue(all("priceEstimate" not in w for w in updated))
+ 
+-    def test_skips_eur_for_price_estimate_and_exports_field(self) -> None:
++    def test_converts_eur_with_nbp_rate_and_exports_field(self) -> None:
+         watches = _sample_watches()
+         prices_doc = {
+             "schemaVersion": 1,
+@@ -308,12 +316,14 @@ class PriceEstimateTests(unittest.TestCase):
+         updated, report = apply_price_snapshots(watches, prices_doc)
+         longines = next(w for w in updated if w["id"] == "longines-la-grande")
+ 
+-        self.assertNotIn("priceEstimate", longines)
+-        self.assertEqual(len(report["skippedNonPln"]), 1)
+-        self.assertEqual(
+-            report["skippedNonPln"][0]["reason"],
+-            "currency_skipped_for_price_estimate",
+-        )
++        self.assertIn("priceEstimate", longines)
++        self.assertEqual(longines["priceEstimate"]["min"], 6436)
++        source = longines["priceEstimate"]["sources"][0]
++        self.assertEqual(source["originalAmount"], 1450)
++        self.assertEqual(source["originalCurrency"], "EUR")
++        self.assertEqual(source["ratePln"], 4.4388)
++        self.assertEqual(source["rateDate"], "2026-12-23")
++        self.assertEqual(report["skippedNonPln"], [])
+ 
+         export = build_export(updated, SAMPLE_BRANDS, chunk_size=500)
+         self.assertEqual(export["report"]["watchCount"], len(watches))
