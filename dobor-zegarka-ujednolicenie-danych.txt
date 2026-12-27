@@ -1,0 +1,688 @@
+diff --git a/scripts/build_watch_catalog.py b/scripts/build_watch_catalog.py
+index 2183e5a..c3f2234 100644
+--- a/scripts/build_watch_catalog.py
++++ b/scripts/build_watch_catalog.py
+@@ -16,8 +16,10 @@ from urllib.parse import urlparse, urljoin
+ from urllib.request import Request, urlopen
+ 
+ try:
++    from .watch_enrichment import enrich_watches
+     from .watch_imports import accept_staged_records, stage_import_records
+ except ImportError:
++    from watch_enrichment import enrich_watches
+     from watch_imports import accept_staged_records, stage_import_records
+ 
+ 
+@@ -57,6 +59,7 @@ INDEX_FIELDS = (
+     "priceType",
+     "priceUpdatedAt",
+     "priceEstimate",
++    "dataCompleteness",
+ )
+ 
+ 
+@@ -744,8 +747,10 @@ def build_export(
+     if not 1 <= chunk_size <= MAX_CHUNK_SIZE:
+         raise ValueError(f"Rozmiar porcji musi mieścić się w zakresie 1-{MAX_CHUNK_SIZE}.")
+ 
++    watches, enrichment_report = enrich_watches(watches)
+     brands = brand_document["brands"]
+     report: dict[str, Any] = {
++        "enrichmentReport": enrichment_report,
+         "watchCount": len(watches),
+         "brandCount": len(brands),
+         "chunkSizeLimit": MAX_CHUNK_SIZE,
+diff --git a/scripts/watch_enrichment.py b/scripts/watch_enrichment.py
+new file mode 100644
+index 0000000..3486e7e
+--- /dev/null
++++ b/scripts/watch_enrichment.py
+@@ -0,0 +1,528 @@
++#!/usr/bin/env python3
++"""Deterministic, provenance-aware enrichment of watch catalog records.
++
++The functions in this module only fill missing canonical fields from data that
++is already present in a record (caliber, collection, model name, dimensions,
++production year).  They deliberately do not invent prices, thickness or other
++facts that cannot be derived safely.  Every derived field is recorded in
++``dataProvenance`` so the UI and future imports can distinguish source data
++from a rule-based derivation.
++"""
++from __future__ import annotations
++
++import re
++import unicodedata
++from collections import Counter
++from typing import Any
++
++
++CANONICAL_MOVEMENTS = {
++    "manualny": "mechaniczny",
++    "manual": "mechaniczny",
++    "hand-wound": "mechaniczny",
++    "handwound": "mechaniczny",
++    "solarny": "kwarc_solarny",
++    "solar": "kwarc_solarny",
++    "quartz": "kwarc",
++    "automatic": "automatyczny",
++}
++
++CANONICAL_CATEGORIES = {
++    "sport": "sportowy",
++    "sports": "sportowy",
++    "dress": "garniturowy",
++    "everyday": "codzienny",
++}
++
++# Brands already marked as microbrands in the curated part of the catalog.
++MICROBRANDS = {
++    "anordain",
++    "autodromo",
++    "baltic",
++    "balticus",
++    "blonie",
++    "brew",
++    "christopher ward",
++    "dan henry",
++    "direnzo",
++    "echo neutra",
++    "farer",
++    "formex",
++    "furlan marri",
++    "g gerlach",
++    "halios",
++    "henry archer",
++    "holthinrichs",
++    "kurono tokyo",
++    "laventure",
++    "lorier",
++    "maen",
++    "ming",
++    "monta",
++    "nodus",
++    "oak oscar",
++    "out of order",
++    "rze",
++    "sartory billard",
++    "serica",
++    "spinnaker",
++    "sternglas",
++    "studio underdog",
++    "traska",
++    "unimatic",
++    "venezianico",
++    "vero",
++    "vratislavia conceptum",
++    "xicorr",
++    "yema",
++    "zelos",
++}
++
++COMPLETENESS_FIELDS = (
++    "brand",
++    "model",
++    "ref",
++    "category",
++    "movement",
++    "color",
++    "strap",
++    "condition",
++    "desc",
++    "diameterMm",
++    "thicknessMm",
++    "waterResistanceM",
++    "pricePln",
++)
++
++
++def _fold(value: Any) -> str:
++    text = unicodedata.normalize("NFD", str(value or ""))
++    text = "".join(char for char in text if unicodedata.category(char) != "Mn")
++    return re.sub(r"\s+", " ", text.lower()).strip()
++
++
++def _is_missing(value: Any) -> bool:
++    return value is None or (isinstance(value, str) and not value.strip()) or value == []
++
++
++def _set_derived(
++    record: dict[str, Any],
++    field: str,
++    value: Any,
++    basis: str,
++    confidence: str = "high",
++) -> bool:
++    if value is None or not _is_missing(record.get(field)):
++        return False
++    record[field] = value
++    provenance = record.setdefault("dataProvenance", {})
++    if isinstance(provenance, dict):
++        provenance[field] = {
++            "source": "derived",
++            "basis": basis,
++            "confidence": confidence,
++        }
++    return True
++
++
++def _canonicalize(record: dict[str, Any]) -> None:
++    movement = _fold(record.get("movement")).replace(" ", "_")
++    if movement in CANONICAL_MOVEMENTS:
++        record["movement"] = CANONICAL_MOVEMENTS[movement]
++    category = _fold(record.get("category"))
++    if category in CANONICAL_CATEGORIES:
++        record["category"] = CANONICAL_CATEGORIES[category]
++
++
++def derive_movement(record: dict[str, Any]) -> tuple[str | None, str | None]:
++    """Return (movement, basis) using only high-confidence caliber signals."""
++    brand = _fold(record.get("brand"))
++    collection = _fold(record.get("collectionFamily"))
++    model = _fold(record.get("model"))
++    caliber = _fold(record.get("caliberType"))
++    text = " ".join((brand, collection, model, caliber))
++
++    if re.search(r"\b(eco-drive|tough solar|solar)\b", text):
++        return "kwarc_solarny", "caliberType/model"
++    if re.search(r"\b(quartz|kwarc)\b", caliber):
++        return "kwarc", "caliberType"
++    if brand in {"casio", "g-shock"} or "g-shock" in text:
++        return "kwarc", "brand/collectionFamily"
++    if re.search(
++        r"\b(ronda|eta (?:caliber )?(?:g10|f0[468]|e01)|"
++        r"miyota (?:caliber )?(?:0s|1l|2\d{3}|gl|js|6s)|"
++        r"seiko (?:caliber )?(?:7t|v1|4t|6t)|casio caliber|"
++        r"time module (?:caliber )?(?:vk|vd)|eta (?:caliber )?980|"
++        r"frederique constant (?:caliber )?fc-200)",
++        caliber,
++    ):
++        return "kwarc", "caliberType"
++
++    if re.search(r"\b(manual|hand[- ]wound|handwound)\b", caliber):
++        return "mechaniczny", "caliberType"
++    if re.search(
++        r"(eta (?:caliber )?(?:649[78]|7001)|unitas|peseux 7001|"
++        r"sellita (?:caliber )?sw210|nomos.*\balpha\b|\balpha caliber\b|"
++        r"seagull st36|\bst36\b|miyota (?:caliber )?8n24|"
++        r"la joux-perret (?:caliber )?l121|sellita (?:caliber )?sw261)",
++        caliber,
++    ):
++        return "mechaniczny", "caliberType"
++
++    if re.search(r"\bautomatic\b", caliber):
++        return "automatyczny", "caliberType"
++    if re.search(
++        r"(eta (?:caliber )?(?:2824|283[46]|289[24]|775[013]|c07|a31)|"
++        r"valjoux 775|sellita (?:caliber )?sw(?:200|220|240|260|288|300|330|500)|"
++        r"miyota (?:caliber )?(?:82|83|90|91)|sistem51|powermatic|co-axial|"
++        r"soprod (?:caliber )?p024|la joux-perret (?:caliber )?g100|"
++        r"oris (?:caliber )?oris 400|el primero|"
++        r"(?:caliber|calibre) (?:nh3[589]|nh7[02]|4r3[569]|6r[13][59]|8l35)|"
++        r"time module (?:caliber )?nh|seiko (?:caliber )?(?:4r|6r|8l)|"
++        r"rolex (?:caliber )?(?:3135|3235|4130|9001)|"
++        r"breitling (?:caliber )?caliber 13|tag heuer (?:caliber )?calibre heuer 0[12]|"
++        r"hublot (?:caliber )?hub12|iwc (?:caliber )?80110|"
++        r"blancpain (?:caliber )?1315|bvl 138|gp03300|un-118|"
++        r"sw ?200|eta (?:caliber )?(?:2893|2671)|sellita (?:caliber )?sw510|"
++        r"longines (?:caliber )?l888|nomos.*duw 3001|rolex (?:caliber )?3130|"
++        r"cartier (?:caliber )?049|audemars piguet (?:caliber )?ap (?:2121|4302)|"
++        r"bell & ross (?:caliber )?br-cal\.302|bremont (?:caliber )?be-\d+ae|"
++        r"pequignet (?:caliber )?calibre royal|jaquet droz (?:caliber )?2663|"
++        r"corum (?:caliber )?co ?082)",
++        caliber,
++    ):
++        return "automatyczny", "caliberType"
++
++    return None, None
++
++
++_CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
++    # category, confidence, pattern matched against brand+collection+model+caliber
++    ("gmt", "high", r"\b(gmt|dual time|world ?timer|world time|travel time)\b"),
++    (
++        "chronograf",
++        "high",
++        r"\b(chronograph|chronographe|speedmaster|daytona|el primero)\b|"
++        r"\bchrono\b(?!master)|chronograph",
++    ),
++    (
++        "diver",
++        "high",
++        r"\b(diver|divers|diving|fifty fathoms|submariner|seamaster diver|"
++        r"aquaracer|superocean|hydroconquest|prospex divers|turtle|samurai|"
++        r"skx|marine master|pelagos|black bay|aquis|doxa sub|sinn u(?:1|50)|"
++        r"ocean star|promaster dive|ecozilla)\b",
++    ),
++    (
++        "pilot",
++        "high",
++        r"\b(pilot|flieger|aviator|aviation|big pilot|type 20|mark (?:xviii|xx|20)|"
++        r"navitimer|br-0[123])\b",
++    ),
++    (
++        "field",
++        "high",
++        r"\b(field|khaki field|expedition|alpinist|venture|bertuc+ci|"
++        r"mechanical field|field watch)\b",
++    ),
++    (
++        "garniturowy",
++        "high",
++        r"\b(tangente|saxonia|patrimony|calatrava|classique|tank|reverso|"
++        r"portofino|cellini|clifton|master ultra thin|senator|"
++        r"ultra thin|dress watch|bambino|max bill)\b",
++    ),
++    (
++        "diver",
++        "medium",
++        r"\b(super antarctic|captain cook|marine|sub 300|diving watches)\b",
++    ),
++    (
++        "garniturowy",
++        "medium",
++        r"\b(l\.u\.c|altiplano|classique|excellence|artelier|jazzmaster|"
++        r"ballon blue|ballon bleu|grande seconde|tonda|senator|"
++        r"master ultra thin|three-hand models|classic)\b",
++    ),
++    (
++        "gada",
++        "medium",
++        r"\b(octo|laureato|code 11\.59|overseas|royal oak|nautilus|"
++        r"essence|conquest|ballon|odysseus)\b",
++    ),
++    (
++        "sportowy",
++        "medium",
++        r"\b(5 sports|sports|adventure|legacy machines)\b",
++    ),
++    (
++        "gada",
++        "medium",
++        r"\b(aqua terra|datejust|oyster perpetual|explorer|santos|constellation|"
++        r"spirit|the twelve|prx|tsuyosa|presage|seamaster|railmaster|"
++        r"khaki automatic|field automatic)\b",
++    ),
++    (
++        "codzienny",
++        "medium",
++        r"\b(g-shock|digital|weekender|easy reader|swatch|f-91|a168|"
++        r"calculator watch)\b",
++    ),
++)
++
++
++def derive_category(record: dict[str, Any]) -> tuple[str | None, str | None, str]:
++    text = " ".join(
++        _fold(record.get(field))
++        for field in ("brand", "collectionFamily", "model", "caliberType")
++    )
++    for category, confidence, pattern in _CATEGORY_RULES:
++        if re.search(pattern, text):
++            return category, "collectionFamily/model/caliberType", confidence
++
++    water = record.get("waterResistanceM")
++    if isinstance(water, (int, float)) and water >= 300:
++        return "diver", "waterResistanceM>=300", "medium"
++    return None, None, "high"
++
++
++_COLOR_WORDS = {
++    "black": "czarny",
++    "blue": "niebieski",
++    "white": "bialy",
++    "silver": "srebrny",
++    "green": "zielony",
++    "grey": "szary",
++    "gray": "szary",
++    "red": "czerwony",
++    "gold": "zloty",
++    "beige": "bezowy",
++    "cream": "bezowy",
++    "orange": "pomaranczowy",
++    "brown": "brazowy",
++    "burgundy": "burgundowy",
++    "pink": "rozowy",
++    "purple": "fioletowy",
++    "yellow": "zolty",
++    "turquoise": "turkusowy",
++    "salmon": "rozowy",
++    "champagne": "zloty",
++}
++
++_MATERIAL_COLOR_PHRASES = (
++    "white gold",
++    "rose gold",
++    "yellow gold",
++    "pink gold",
++    "red gold",
++    "black bay",
++    "black ceramic",
++    "white ceramic",
++)
++
++
++def derive_color(record: dict[str, Any]) -> tuple[str | None, str | None]:
++    # Model names from the import often look like
++    # "Odysseus Honey Gold / Brown / Bracelet": segments after a slash tend to
++    # describe dial/strap, while material phrases must not become dial color.
++    model = _fold(record.get("model"))
++    for phrase in _MATERIAL_COLOR_PHRASES:
++        model = model.replace(phrase, " ")
++    # In "Model / Brown / Bracelet" the middle segment is the dial color,
++    # even when the first segment contains a case-material color such as
++    # "Honey Gold".
++    segments = [segment.strip() for segment in model.split("/") if segment.strip()]
++    candidate_segments = segments[1:-1] if len(segments) >= 3 else segments
++    for segment in candidate_segments:
++        segment_colors = []
++        for word in re.findall(r"[a-z]+", segment):
++            color = _COLOR_WORDS.get(word)
++            if color and color not in segment_colors:
++                segment_colors.append(color)
++        if len(segment_colors) == 1:
++            return segment_colors[0], "model"
++    found: list[str] = []
++    for word in re.findall(r"[a-z]+", model):
++        color = _COLOR_WORDS.get(word)
++        if color and color not in found:
++            found.append(color)
++    if len(found) == 1:
++        return found[0], "model"
++    return None, None
++
++
++def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
++    text = _fold(record.get("model"))
++    if re.search(r"\b(nato)\b", text):
++        return "nato", "model"
++    if re.search(r"\b(bracelet|mesh|milanese)\b", text):
++        return "bransoleta", "model"
++    if re.search(r"\b(leather|alligator|crocodile|calfskin|suede|nubuck)\b", text):
++        return "skora", "model"
++    if re.search(r"\b(rubber|silicone|caoutchouc)\b", text):
++        return "guma", "model"
++    return None, None
++
++
++def _production_years(record: dict[str, Any]) -> list[int]:
++    return [int(year) for year in re.findall(r"\b(19\d{2}|20\d{2})\b", str(record.get("productionYear") or ""))]
++
++
++_MATERIAL_PL = {
++    "stainless steel": "stal nierdzewna",
++    "titanium": "tytan",
++    "white gold": "białe złoto",
++    "rose gold": "różowe złoto",
++    "pink gold": "różowe złoto",
++    "yellow gold": "żółte złoto",
++    "red gold": "czerwone złoto",
++    "platinum": "platyna",
++    "ceramic": "ceramika",
++    "bronze": "brąz",
++    "resin": "żywica",
++    "plastic": "tworzywo",
++    "silver": "srebro",
++}
++
++
++def _format_number(value: Any) -> str:
++    if isinstance(value, float) and value.is_integer():
++        return str(int(value))
++    return str(value).replace(".", ",")
++
++
++def derive_description(record: dict[str, Any]) -> str | None:
++    parts: list[str] = []
++    collection = str(record.get("collectionFamily") or "").strip()
++    if collection:
++        parts.append(f"Model z kolekcji {collection}.")
++    details: list[str] = []
++    material = _fold(record.get("caseMaterial"))
++    if material:
++        details.append(f"koperta: {_MATERIAL_PL.get(material, str(record.get('caseMaterial')).strip())}")
++    diameter = record.get("diameterMm") or record.get("caseDiameterMm")
++    if isinstance(diameter, (int, float)):
++        details.append(f"średnica {_format_number(diameter)} mm")
++    water = record.get("waterResistanceM")
++    if isinstance(water, (int, float)):
++        details.append(f"wodoszczelność {_format_number(water)} m")
++    if details:
++        parts.append(", ".join(details).capitalize() + ".")
++    years = _production_years(record)
++    if years:
++        parts.append(f"Rok produkcji: {record.get('productionYear')}.")
++    return " ".join(parts) or None
++
++
++def completeness_score(record: dict[str, Any]) -> int:
++    present = sum(not _is_missing(record.get(field)) for field in COMPLETENESS_FIELDS)
++    return round(present / len(COMPLETENESS_FIELDS) * 100)
++
++
++def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
++    enriched = dict(record)
++    if isinstance(enriched.get("dataProvenance"), dict):
++        enriched["dataProvenance"] = dict(enriched["dataProvenance"])
++    _canonicalize(enriched)
++
++    movement, movement_basis = derive_movement(enriched)
++    if movement_basis:
++        _set_derived(enriched, "movement", movement, movement_basis)
++
++    category, category_basis, category_confidence = derive_category(enriched)
++    if category_basis:
++        _set_derived(
++            enriched, "category", category, category_basis, category_confidence
++        )
++
++    color, color_basis = derive_color(enriched)
++    if color_basis:
++        _set_derived(enriched, "color", color, color_basis)
++
++    strap, strap_basis = derive_strap(enriched)
++    if strap_basis:
++        _set_derived(enriched, "strap", strap, strap_basis)
++
++    years = _production_years(enriched)
++    if years:
++        if max(years) <= 1995:
++            _set_derived(enriched, "isVintage", True, "productionYear")
++            _set_derived(
++                enriched, "condition", ["uzywany", "vintage"], "productionYear"
++            )
++        elif min(years) >= 2010:
++            _set_derived(enriched, "isVintage", False, "productionYear")
++
++    brand_key = re.sub(r"[^a-z0-9]+", " ", _fold(enriched.get("brand"))).strip()
++    brand_key = brand_key.replace("ł", "l")
++    if brand_key in MICROBRANDS:
++        _set_derived(enriched, "isMicrobrand", True, "brand")
++
++    description = derive_description(enriched)
++    if description:
++        _set_derived(enriched, "desc", description, "collectionFamily/caliberType/specs")
++
++    enriched["dataCompleteness"] = completeness_score(enriched)
++    return enriched
++
++
++def enrich_watches(
++    watches: list[Any],
++) -> tuple[list[Any], dict[str, Any]]:
++    before: Counter[str] = Counter()
++    after: Counter[str] = Counter()
++    derived: Counter[str] = Counter()
++    enriched_watches: list[Any] = []
++
++    for watch in watches:
++        if not isinstance(watch, dict):
++            enriched_watches.append(watch)
++            continue
++        for field in COMPLETENESS_FIELDS:
++            if not _is_missing(watch.get(field)):
++                before[field] += 1
++        enriched = enrich_watch_record(watch)
++        for field in COMPLETENESS_FIELDS:
++            if not _is_missing(enriched.get(field)):
++                after[field] += 1
++        provenance = enriched.get("dataProvenance")
++        if isinstance(provenance, dict):
++            for field, entry in provenance.items():
++                if isinstance(entry, dict) and entry.get("source") == "derived":
++                    # Only count fields that were actually missing before.
++                    if _is_missing(watch.get(field)):
++                        derived[field] += 1
++        enriched_watches.append(enriched)
++
++    total = sum(1 for watch in watches if isinstance(watch, dict))
++    report = {
++        "watchCount": total,
++        "fieldCoverageBefore": {
++            field: {"count": before[field], "percent": round(before[field] / total * 100, 1) if total else 0}
++            for field in COMPLETENESS_FIELDS
++        },
++        "fieldCoverageAfter": {
++            field: {"count": after[field], "percent": round(after[field] / total * 100, 1) if total else 0}
++            for field in COMPLETENESS_FIELDS
++        },
++        "derivedFieldCounts": dict(sorted(derived.items())),
++        "categoryCounts": dict(
++            sorted(
++                Counter(
++                    str(watch.get("category"))
++                    for watch in enriched_watches
++                    if isinstance(watch, dict) and watch.get("category")
++                ).items()
++            )
++        ),
++        "movementCounts": dict(
++            sorted(
++                Counter(
++                    str(watch.get("movement"))
++                    for watch in enriched_watches
++                    if isinstance(watch, dict) and watch.get("movement")
++                ).items()
++            )
++        ),
++    }
++    return enriched_watches, report
+diff --git a/tests/test_watch_enrichment.py b/tests/test_watch_enrichment.py
+new file mode 100644
+index 0000000..0938f6b
+--- /dev/null
++++ b/tests/test_watch_enrichment.py
+@@ -0,0 +1,114 @@
++from __future__ import annotations
++
++import unittest
++
++from scripts.watch_enrichment import enrich_watch_record, enrich_watches
++
++
++class WatchEnrichmentTests(unittest.TestCase):
++    def test_imported_record_gets_canonical_fields_with_provenance(self) -> None:
++        record = {
++            "id": "timepiecepedia-example",
++            "brand": "Example",
++            "model": "Prospex Divers Blue / Bracelet",
++            "ref": "EX-1",
++            "caliberType": "Seiko caliber 4R36 Hours, Minutes, Seconds | Date, Day",
++            "caseMaterial": "Stainless Steel",
++            "diameterMm": 42,
++            "waterResistanceM": 200,
++            "productionYear": "2024",
++            "collectionFamily": "Prospex Divers",
++        }
++
++        enriched = enrich_watch_record(record)
++
++        self.assertEqual(enriched["movement"], "automatyczny")
++        self.assertEqual(enriched["category"], "diver")
++        self.assertEqual(enriched["color"], "niebieski")
++        self.assertEqual(enriched["strap"], "bransoleta")
++        self.assertFalse(enriched["isVintage"])
++        self.assertIn("Model z kolekcji Prospex Divers", enriched["desc"])
++        self.assertEqual(
++            enriched["dataProvenance"]["movement"]["source"], "derived"
++        )
++        self.assertGreater(enriched["dataCompleteness"], 50)
++        self.assertNotIn("movement", record)
++
++    def test_existing_curated_fields_are_not_overwritten(self) -> None:
++        record = {
++            "id": "curated",
++            "brand": "Example",
++            "model": "Blue Chronograph",
++            "category": "gada",
++            "movement": "kwarc",
++            "color": "czarny",
++            "desc": "Opis redakcyjny.",
++        }
++
++        enriched = enrich_watch_record(record)
++
++        self.assertEqual(enriched["category"], "gada")
++        self.assertEqual(enriched["movement"], "kwarc")
++        self.assertEqual(enriched["color"], "czarny")
++        self.assertEqual(enriched["desc"], "Opis redakcyjny.")
++
++    def test_legacy_movement_and_category_values_are_canonicalized(self) -> None:
++        enriched = enrich_watch_record(
++            {
++                "id": "legacy",
++                "brand": "Example",
++                "model": "Legacy",
++                "category": "sport",
++                "movement": "solarny",
++            }
++        )
++
++        self.assertEqual(enriched["category"], "sportowy")
++        self.assertEqual(enriched["movement"], "kwarc_solarny")
++
++    def test_material_color_is_not_used_as_dial_color(self) -> None:
++        enriched = enrich_watch_record(
++            {
++                "id": "material-color",
++                "brand": "Example",
++                "model": "Odysseus Honey Gold / Brown / Bracelet",
++                "collectionFamily": "Odysseus",
++            }
++        )
++
++        self.assertEqual(enriched["color"], "brazowy")
++        self.assertEqual(enriched["strap"], "bransoleta")
++
++    def test_unknown_movement_and_price_are_not_invented(self) -> None:
++        enriched = enrich_watch_record(
++            {
++                "id": "unknown",
++                "brand": "Example",
++                "model": "Mystery",
++                "caliberType": "Example caliber X1 Hours, Minutes",
++            }
++        )
++
++        self.assertNotIn("movement", enriched)
++        self.assertNotIn("pricePln", enriched)
++
++    def test_report_counts_coverage_before_and_after(self) -> None:
++        _, report = enrich_watches(
++            [
++                {
++                    "id": "one",
++                    "brand": "Casio",
++                    "model": "G-Shock Black",
++                    "collectionFamily": "G-Shock",
++                },
++                {"id": "two", "brand": "Example", "model": "Plain"},
++            ]
++        )
++
++        self.assertEqual(report["fieldCoverageBefore"]["movement"]["count"], 0)
++        self.assertEqual(report["fieldCoverageAfter"]["movement"]["count"], 1)
++        self.assertEqual(report["derivedFieldCounts"]["movement"], 1)
++
++
++if __name__ == "__main__":
++    unittest.main()
