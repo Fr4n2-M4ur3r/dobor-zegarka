@@ -1,0 +1,42 @@
+diff --git a/app.js b/app.js
+index 1b99976..709e23d 100644
+--- a/app.js
++++ b/app.js
+@@ -390,6 +390,7 @@ function matchesPurposeFilter(w, purpose) {
+ function matchesStrapFilter(w, strap) {
+   if (!strap || strap === 'any') return true;
+   if (strap === 'unknown') return !w.strap;
++  if (strap === 'pasek-inny') return w.strap === 'pasek';
+   if (strap === 'pasek') return ['pasek', 'skora', 'guma', 'nato'].includes(w.strap);
+   return w.strap === strap;
+ }
+diff --git a/index.html b/index.html
+index ee6bac9..f7e9df3 100644
+--- a/index.html
++++ b/index.html
+@@ -333,6 +333,7 @@
+             <option value="skora">Pasek skórzany</option>
+             <option value="guma">Pasek gumowy</option>
+             <option value="nato">Pasek NATO</option>
++            <option value="pasek-inny">Pasek (inny/nieokreślony)</option>
+             <option value="bransoleta">Na bransolecie</option>
+             <option value="unknown">Brak danych o pasku</option>
+           </select>
+diff --git a/scripts/watch_enrichment.py b/scripts/watch_enrichment.py
+index 6b0f791..758c86c 100644
+--- a/scripts/watch_enrichment.py
++++ b/scripts/watch_enrichment.py
+@@ -344,6 +344,13 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
+         r"spirit|the twelve|prx|tsuyosa|presage|seamaster|railmaster|"
+         r"khaki automatic|field automatic)\b",
+     ),
++    ("chronograf","medium",r"\b(chronograph|chrono|tachymeter)\b"),
++    ("diver","medium",r"\b(diver|dive watch|submariner|seamaster 300|planet ocean)\b"),
++    ("gmt","medium",r"\b(gmt|worldtimer|dual time)\b"),
++    ("pilot","medium",r"\b(pilot|flieger|aviator)\b"),
++    ("field","medium",r"\b(field|expedition|scout)\b"),
++    ("garniturowy","medium",r"\b(classic|dress|elegance|heritage|tradition)\b"),
++    ("gada","medium",r"\b(automatic|three hand|time only)\b"),
+     (
+         "codzienny",
+         "medium",
