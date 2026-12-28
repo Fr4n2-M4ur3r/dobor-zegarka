@@ -228,6 +228,7 @@ function normalizeBrandKey(name) {
   const raw = String(name || '').trim();
   const aliased = BRAND_ALIASES[raw] || raw;
   return aliased
+    .replace(/ł/g, 'l').replace(/Ł/g, 'L')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
@@ -449,6 +450,7 @@ function populateFilterCounts() {
 
 function normalizeSearchQuery(value) {
   return String(value || '')
+    .replace(/ł/g, 'l').replace(/Ł/g, 'L')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
