@@ -16679,8 +16679,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -16712,6 +16717,7 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "color": "niebieski",
     "strap": "bransoleta",
     "isVintage": false,
@@ -16720,7 +16726,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Airman. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2021.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "brand": "Graham",
@@ -16734,8 +16740,13 @@
     "collectionFamily": "Chronofighter",
     "sourceUrl": "https://timepiecepedia.com/graham/chronofighter/2ccbk-b15a",
     "id": "timepiecepedia-graham-2ccbk-b15a",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -16757,13 +16768,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chronofighter. Koperta: carbon, średnica 47 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "brand": "Grand Seiko",
@@ -18019,8 +18031,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18037,12 +18054,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Escale. Koperta: yellow gold, white gold, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2026.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "brand": "Lundis Bleus",
@@ -18283,8 +18301,13 @@
     "collectionFamily": "Horological Machines",
     "sourceUrl": "https://timepiecepedia.com/mb-f/horological-machines/hm10-ow",
     "id": "timepiecepedia-mb-f-hm10-ow",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18301,12 +18324,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machines. Koperta: titanium, stainless steel, średnica 45 mm, wodoszczelność 50 m. Rok produkcji: 2021.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "brand": "MeisterSinger",

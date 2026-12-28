@@ -1608,8 +1608,13 @@
     "productionYear": "2013",
     "collectionFamily": "Senator",
     "sourceUrl": "https://timepiecepedia.com/glashutte-original/senator/100-03-32-45-01",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1641,6 +1646,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "srebrny",
     "strap": "skora",
     "isVintage": false,
@@ -1649,7 +1655,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: czerwone złoto, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-glycine-gl0063",
@@ -1768,8 +1774,13 @@
     },
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1791,13 +1802,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "color": "czarny",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chronofighter. Koperta: ceramic, carbon, stainless steel, średnica 47 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-grand-seiko-sbga241",
@@ -2310,8 +2322,13 @@
     "productionYear": null,
     "collectionFamily": "Max Bill",
     "sourceUrl": "https://timepiecepedia.com/junghans/max-bill/027-3501-00",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2333,13 +2350,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "srebrny",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-junghans-max-bill-027-4700-00",
@@ -2895,8 +2913,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2913,12 +2936,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Escale. Koperta: pink gold, platinum, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-maurice-lacroix-pt6008-ss001-330",
@@ -3652,11 +3676,13 @@
     "productionYear": null,
     "collectionFamily": "Safari",
     "sourceUrl": "https://timepiecepedia.com/ralph-lauren/safari/rlr0250702",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3668,8 +3694,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Safari. Koperta: stal nierdzewna, średnica 38,7 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-reservoir-rsv01-lb-630-17",
@@ -3683,8 +3713,13 @@
     "productionYear": "2019",
     "collectionFamily": "Cars",
     "sourceUrl": "https://timepiecepedia.com/reservoir/cars/rsv01-lb-630-17",
-    "color": "czarny",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -3706,13 +3741,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Cars. Koperta: różowe złoto, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-ressence-type-3b",
@@ -3757,8 +3793,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -3780,13 +3821,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Type 3. Koperta: tytan, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rolex-114200-0024",
@@ -3972,8 +4014,13 @@
     "productionYear": "2019",
     "collectionFamily": "Special Editions",
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/special-editions/wcf20tjsarb21aa",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3990,12 +4037,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special Editions. Koperta: jasper, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-seiko-sla017j1-aka-sla017",
@@ -4827,8 +4875,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4855,6 +4908,7 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "color": "zielony",
     "isVintage": false,
     "condition": [
@@ -4862,7 +4916,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Compax. Koperta: rose gold, sapphire, średnica 39,5 mm, wodoszczelność 100 m. Rok produkcji: 2026.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1110u-000p-b653",
@@ -7259,8 +7313,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7292,6 +7351,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "srebrny",
     "strap": "skora",
     "isVintage": false,
@@ -7300,7 +7360,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: czerwone złoto, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-glycine-3938-19-lb9b",
@@ -8176,8 +8236,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "niebieski",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -8199,13 +8264,14 @@
         "confidence": "high"
       }
     },
+    "color": "niebieski",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Escale. Koperta: pink gold, platinum, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-mb-f-03-wl-fr",
@@ -8926,11 +8992,13 @@
     "productionYear": null,
     "collectionFamily": "Safari",
     "sourceUrl": "https://timepiecepedia.com/ralph-lauren/safari/rlr0250703",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8942,8 +9010,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Safari. Koperta: stal nierdzewna, średnica 38,7 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-reservoir-rsv01-lb-730-36",
@@ -8957,8 +9029,13 @@
     "productionYear": "2019",
     "collectionFamily": "Cars",
     "sourceUrl": "https://timepiecepedia.com/reservoir/cars/rsv01-lb-730-36",
-    "color": "niebieski",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -8980,13 +9057,14 @@
         "confidence": "high"
       }
     },
+    "color": "niebieski",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Cars. Koperta: palladium, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-ressence-type-3bb",
@@ -9000,8 +9078,13 @@
     "productionYear": "2013",
     "collectionFamily": "Type 3",
     "sourceUrl": "https://timepiecepedia.com/ressence/type-3/type-3bb",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -9023,13 +9106,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Type 3. Koperta: tytan, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-rolex-114270-0001",
@@ -9191,8 +9275,13 @@
     "productionYear": "2019",
     "collectionFamily": "Special Editions",
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/special-editions/wcf20tjsunrb21aa",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9209,12 +9298,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special Editions. Koperta: jasper, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-seiko-snkn01",
@@ -10101,8 +10191,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10124,13 +10219,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Compax. Koperta: rose gold, sapphire, średnica 39,5 mm, wodoszczelność 100 m. Rok produkcji: 2026.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1110u-000r-b085",
@@ -12372,8 +12468,13 @@
     "productionYear": null,
     "collectionFamily": "Chronofighter",
     "sourceUrl": "https://timepiecepedia.com/graham/chronofighter/2ccau-b12a-k93n",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12390,12 +12491,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chronofighter. Koperta: ceramic, carbon, stainless steel, średnica 47 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-h-moser-cie-6200-1200",
@@ -13364,8 +13466,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -13382,12 +13489,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Escale. Koperta: pink gold, platinum, diamond, średnica 40,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-maurice-lacroix-pt6158-ss002-130",
@@ -14324,8 +14432,13 @@
     "productionYear": null,
     "collectionFamily": "Safari",
     "sourceUrl": "https://timepiecepedia.com/ralph-lauren/safari/rlr0250900",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -14342,12 +14455,13 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Safari. Koperta: stal nierdzewna, średnica 38,7 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-ressence-type-3n",
@@ -14361,8 +14475,13 @@
     "productionYear": "2013",
     "collectionFamily": "Type 3",
     "sourceUrl": "https://timepiecepedia.com/ressence/type-3/type-3n",
-    "color": "niebieski",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -14384,13 +14503,14 @@
         "confidence": "high"
       }
     },
+    "color": "niebieski",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Type 3. Koperta: tytan, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-rolex-114300-0001",
@@ -14564,8 +14684,13 @@
     "productionYear": "2019",
     "collectionFamily": "Special Editions",
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/special-editions/wcf20tjthrb21aa",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14582,12 +14707,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special Editions. Koperta: jasper, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-seiko-spb051j1",
@@ -15467,8 +15593,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -15490,13 +15621,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Signature. Koperta: różowe złoto, średnica 37 mm, wodoszczelność 100 m. Rok produkcji: 2026.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1205v-000r-b592",
@@ -17585,8 +17717,13 @@
     "productionYear": "2015",
     "collectionFamily": "Senator",
     "sourceUrl": "https://timepiecepedia.com/glashutte-original/senator/100-04-05-12-01",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17618,6 +17755,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "niebieski",
     "strap": "skora",
     "isVintage": false,
@@ -17626,7 +17764,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-graham-2ccau-g01a",
@@ -17640,8 +17778,13 @@
     "productionYear": null,
     "collectionFamily": "Chronofighter",
     "sourceUrl": "https://timepiecepedia.com/graham/chronofighter/2ccau-g01a",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17663,13 +17806,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "color": "zielony",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chronofighter. Koperta: ceramic, carbon, stainless steel, średnica 47 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-grand-seiko-sbga275",
@@ -20068,8 +20212,13 @@
     },
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20101,6 +20250,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "niebieski",
     "strap": "skora",
     "isVintage": false,
@@ -20109,7 +20259,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-grand-seiko-sbga279",
@@ -22036,8 +22186,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -22059,13 +22214,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Type 3. Koperta: tytan, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rolex-114300-0002",
@@ -22245,8 +22401,13 @@
     "productionYear": "2019",
     "collectionFamily": "Special Editions",
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/special-editions/wcf20tjturb21aa",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22263,12 +22424,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special Editions. Koperta: agate, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-seiko-spb053j1",
@@ -23149,8 +23311,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "niebieski",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -23172,13 +23339,14 @@
         "confidence": "high"
       }
     },
+    "color": "niebieski",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Signature. Koperta: stal nierdzewna, średnica 37 mm, wodoszczelność 100 m. Rok produkcji: 2026.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1205v-100a-b590",
@@ -25631,8 +25799,13 @@
     "productionYear": null,
     "collectionFamily": "Max Bill",
     "sourceUrl": "https://timepiecepedia.com/junghans/max-bill/027-4002-44",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25659,6 +25832,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "srebrny",
     "strap": "bransoleta",
     "condition": [
@@ -25666,7 +25840,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-laco-862105",
@@ -26953,8 +27127,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -26976,13 +27155,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Type 5. Koperta: tytan, średnica 46 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rolex-114300-0003",
@@ -27162,8 +27342,13 @@
     "productionYear": "2019",
     "collectionFamily": "Special Editions",
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/special-editions/wcf20tjwewg01aa",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -27180,12 +27365,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special Editions. Koperta: jasper, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-seiko-spb151",
@@ -27961,8 +28147,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "color": "czarny",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -27984,13 +28175,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Polerouter. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2026.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1205v-100a-b591",
