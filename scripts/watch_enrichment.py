@@ -344,6 +344,13 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
         r"spirit|the twelve|prx|tsuyosa|presage|seamaster|railmaster|"
         r"khaki automatic|field automatic)\b",
     ),
+    ("chronograf","medium",r"\b(chronograph|chrono|tachymeter)\b"),
+    ("diver","medium",r"\b(diver|dive watch|submariner|seamaster 300|planet ocean)\b"),
+    ("gmt","medium",r"\b(gmt|worldtimer|dual time)\b"),
+    ("pilot","medium",r"\b(pilot|flieger|aviator)\b"),
+    ("field","medium",r"\b(field|expedition|scout)\b"),
+    ("garniturowy","medium",r"\b(classic|dress|elegance|heritage|tradition)\b"),
+    ("gada","medium",r"\b(automatic|three hand|time only)\b"),
     (
         "codzienny",
         "medium",

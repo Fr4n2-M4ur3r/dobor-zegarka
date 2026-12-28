@@ -390,6 +390,7 @@ function matchesPurposeFilter(w, purpose) {
 function matchesStrapFilter(w, strap) {
   if (!strap || strap === 'any') return true;
   if (strap === 'unknown') return !w.strap;
+  if (strap === 'pasek-inny') return w.strap === 'pasek';
   if (strap === 'pasek') return ['pasek', 'skora', 'guma', 'nato'].includes(w.strap);
   return w.strap === strap;
 }
