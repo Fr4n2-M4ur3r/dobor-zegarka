@@ -363,3 +363,19 @@ test('snapshot price labels, date and budget range overlap', () => {
   assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
   assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), true);
 });
+
+test('search matches compact references and card price meta wraps', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+  const watch = { brand: 'Casio', model: 'World Time', ref: 'AE1200WH-1A', searchText: 'casio ae1200wh 1a' };
+  assert.equal(page.context.matchesWatchSearch(watch, page.context.normalizeSearchQuery('AE-1200')), true);
+  assert.equal(page.context.matchesWatchSearch(watch, page.context.normalizeSearchQuery('Casio World Time')), true);
+  assert.match(page.context.formatPriceSummary({ pricePln: 1234 }), /1.234 zł/);
+  const html = page.context.renderWatchCards([{ id: 'x', brand: 'Steeldive', model: 'SD1953', pricePln: 744, priceType: 'retail' }]);
+  assert.doesNotMatch(html, /whitespace-nowrap/);
+  assert.match(html, /break-words/);
+});

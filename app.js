@@ -435,9 +435,14 @@ function normalizeSearchQuery(value) {
 function matchesWatchSearch(watch, query) {
   if (!query) return true;
   const searchText = normalizeSearchQuery(
-    watch.searchText || `${watch.brand} ${watch.model} ${watch.ref || ''}`
+    [watch.searchText, watch.brand, watch.model, watch.ref, watch.desc, watch.category]
+      .filter(Boolean)
+      .join(' ')
   );
-  return query.split(/\s+/).every((term) => searchText.includes(term));
+  const compactText = searchText.replace(/\s+/g, '');
+  return query
+    .split(/\s+/)
+    .every((term) => searchText.includes(term) || compactText.includes(term));
 }
 
 function getWatchDiameter(w) {
@@ -549,7 +554,7 @@ function formatLugToLugBadge(w) {
 }
 
 function formatPrice(val) {
-  return new Intl.NumberFormat('pl-PL').format(val) + ' zł';
+  return new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(val) + ' zł';
 }
 
 function formatUpdatedAt(value) {
@@ -567,7 +572,7 @@ function formatPriceSummary(w) {
   const max = w.priceRange?.max;
 
   if (typeof min === 'number' && typeof max === 'number' && min > 0 && max > 0) {
-    return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL').format(min)}–${formatPrice(max)}`;
+    return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(min)}–${formatPrice(max)}`;
   }
   return price > 0 ? formatPrice(price) : 'cena nie została podana';
 }
@@ -596,7 +601,7 @@ function ensureDetailPriceMetaElement() {
   if (!metaEl) {
     metaEl = document.createElement('p');
     metaEl.id = 'detailPriceMeta';
-    metaEl.className = 'text-xs text-slate-400 mt-0.5';
+    metaEl.className = 'text-xs text-slate-400 mt-0.5 break-words';
     priceEl.insertAdjacentElement('afterend', metaEl);
   }
   return metaEl;
@@ -761,15 +766,15 @@ function renderWatchCards(list) {
           ${renderWatchPlaceholder(w)}
           <div>
             <div class="flex items-start justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
-                <h3 class="text-base font-bold leading-snug">${w.model}</h3>
+                <h3 class="text-base font-bold leading-snug break-words">${w.model}</h3>
               </div>
-              <div class="text-right">
-                <span class="block text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPriceSummary(w)}</span>
-                <span class="block text-[10px] text-slate-400 whitespace-nowrap">${formatPriceMeta(w)}</span>
+              <div class="text-right shrink-0 max-w-[45%]">
+                <span class="block text-sm font-semibold text-emerald-400 break-words">${formatPriceSummary(w)}</span>
               </div>
             </div>
+            <p class="text-[10px] text-slate-400 mt-1 break-words">${formatPriceMeta(w)}</p>
             <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
               ${CATEGORY_LABELS[w.category] ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category]}</span>` : ''}
               ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
@@ -1222,7 +1227,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=38').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=39').catch(() => {});
   }
 }
 
