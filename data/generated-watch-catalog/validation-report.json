@@ -1,119 +1,119 @@
 {
   "enrichmentReport": {
-    "watchCount": 6657,
+    "watchCount": 6632,
     "fieldCoverageBefore": {
       "brand": {
-        "count": 6657,
+        "count": 6632,
         "percent": 100.0
       },
       "model": {
-        "count": 6657,
+        "count": 6632,
         "percent": 100.0
       },
       "ref": {
-        "count": 5906,
-        "percent": 88.7
+        "count": 5902,
+        "percent": 89.0
       },
       "category": {
-        "count": 919,
-        "percent": 13.8
+        "count": 898,
+        "percent": 13.5
       },
       "movement": {
-        "count": 919,
-        "percent": 13.8
+        "count": 898,
+        "percent": 13.5
       },
       "color": {
-        "count": 919,
-        "percent": 13.8
+        "count": 898,
+        "percent": 13.5
       },
       "strap": {
-        "count": 919,
-        "percent": 13.8
+        "count": 898,
+        "percent": 13.5
       },
       "condition": {
-        "count": 919,
-        "percent": 13.8
+        "count": 898,
+        "percent": 13.5
       },
       "desc": {
-        "count": 919,
-        "percent": 13.8
+        "count": 898,
+        "percent": 13.5
       },
       "diameterMm": {
-        "count": 6544,
+        "count": 6519,
         "percent": 98.3
       },
       "thicknessMm": {
-        "count": 847,
-        "percent": 12.7
+        "count": 826,
+        "percent": 12.5
       },
       "waterResistanceM": {
-        "count": 6193,
+        "count": 6171,
         "percent": 93.0
       },
       "pricePln": {
-        "count": 2910,
-        "percent": 43.7
+        "count": 2888,
+        "percent": 43.5
       }
     },
     "fieldCoverageAfter": {
       "brand": {
-        "count": 6657,
+        "count": 6632,
         "percent": 100.0
       },
       "model": {
-        "count": 6657,
+        "count": 6632,
         "percent": 100.0
       },
       "ref": {
-        "count": 5906,
-        "percent": 88.7
+        "count": 5902,
+        "percent": 89.0
       },
       "category": {
-        "count": 4508,
+        "count": 4487,
         "percent": 67.7
       },
       "movement": {
-        "count": 4808,
+        "count": 4787,
         "percent": 72.2
       },
       "color": {
-        "count": 4106,
-        "percent": 61.7
+        "count": 4085,
+        "percent": 61.6
       },
       "strap": {
-        "count": 2302,
-        "percent": 34.6
+        "count": 2281,
+        "percent": 34.4
       },
       "condition": {
-        "count": 6657,
+        "count": 6632,
         "percent": 100.0
       },
       "desc": {
-        "count": 6657,
+        "count": 6632,
         "percent": 100.0
       },
       "diameterMm": {
-        "count": 6544,
+        "count": 6519,
         "percent": 98.3
       },
       "thicknessMm": {
-        "count": 847,
-        "percent": 12.7
+        "count": 826,
+        "percent": 12.5
       },
       "waterResistanceM": {
-        "count": 6193,
+        "count": 6171,
         "percent": 93.0
       },
       "pricePln": {
-        "count": 2910,
-        "percent": 43.7
+        "count": 2888,
+        "percent": 43.5
       }
     },
     "derivedFieldCounts": {
       "category": 3589,
       "color": 3187,
-      "condition": 5738,
-      "desc": 5738,
+      "condition": 5734,
+      "desc": 5734,
       "isMicrobrand": 193,
       "isVintage": 3535,
       "movement": 3889,
@@ -121,36 +121,36 @@
     },
     "categoryCounts": {
       "chronograf": 1083,
-      "codzienny": 71,
+      "codzienny": 65,
       "diver": 677,
       "field": 22,
-      "gada": 710,
-      "garniturowy": 1145,
-      "gmt": 267,
+      "gada": 702,
+      "garniturowy": 1141,
+      "gmt": 268,
       "luksusowy": 4,
       "pilot": 138,
-      "sportowy": 391
+      "sportowy": 387
     },
     "movementCounts": {
-      "automatyczny": 3702,
+      "automatyczny": 3682,
       "kwarc": 500,
       "kwarc_solarny": 41,
-      "mechaniczny": 565
+      "mechaniczny": 564
     }
   },
-  "watchCount": 6657,
+  "watchCount": 6632,
   "brandCount": 282,
   "chunkSizeLimit": 500,
   "missingFieldCounts": {
-    "caliberType": 922,
-    "caseDiameterMm": 6570,
+    "caliberType": 901,
+    "caseDiameterMm": 6545,
     "diameterMm": 113,
-    "imageUrl": 6650,
-    "lugToLugEstimatedMm": 5763,
-    "lugToLugMm": 6632,
-    "lugToLugSource": 5763,
-    "ref": 751,
-    "thicknessMm": 5810
+    "imageUrl": 6625,
+    "lugToLugEstimatedMm": 5759,
+    "lugToLugMm": 6607,
+    "lugToLugSource": 5759,
+    "ref": 730,
+    "thicknessMm": 5806
   },
   "errors": [],
   "warnings": [
@@ -187,37 +187,6 @@
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Tissot",
-      "model": "Gentleman Powermatic 80 Silicium",
-      "watchIds": [
-        "tissot-gentleman-pm80",
-        "tissot-gentleman-p80",
-        "tissot-gentleman-powermatic-80-silicium"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Tissot",
-      "model": "Seastar 1000 Powermatic 80",
-      "watchIds": [
-        "tissot-seastar-1000-pm80",
-        "tissot-seastar-1000-p80"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Citizen",
-      "model": "Series 8 831 Mechanical",
-      "watchIds": [
-        "citizen-series8-831",
-        "citizen-series-8-nb6050-51e"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
       "brand": "Frederique Constant",
       "model": "Highlife Automatic COSC",
       "watchIds": [
@@ -238,51 +207,11 @@
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Sinn",
-      "model": "556 I",
-      "watchIds": [
-        "sinn-556i",
-        "sinn-556-i"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Sinn",
-      "model": "104 St Sa I",
-      "watchIds": [
-        "sinn-104-st-sa",
-        "sinn-104-st-sa-i"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Christopher Ward",
-      "model": "The Twelve 40mm",
-      "watchIds": [
-        "christopher-ward-the-twelve",
-        "christopher-ward-twelve-40"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
       "brand": "Farer",
       "model": "Lander IV GMT",
       "watchIds": [
         "farer-lander-iv",
         "farer-lander-iv-gmt"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Formex",
-      "model": "Essence ThirtyNine COSC",
-      "watchIds": [
-        "formex-essence-39",
-        "formex-essence-39-cosc"
       ]
     },
     {
@@ -298,71 +227,11 @@
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Mühle Glashütte",
-      "model": "29er Big",
-      "watchIds": [
-        "muhle-glashutte-29er-big",
-        "muhle-29er-big"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Doxa",
-      "model": "SUB 300T Professional",
-      "watchIds": [
-        "doxa-sub-300t",
-        "doxa-sub-300t-professional"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
       "brand": "anOrdain",
       "model": "Model 1 Fumé Enamel",
       "watchIds": [
         "anordain-model-1",
         "anordain-model-1-fume"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Rolex",
-      "model": "Explorer 36 (124270)",
-      "watchIds": [
-        "rolex-explorer-36",
-        "rolex-explorer-124270"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Grand Seiko",
-      "model": "Elegance SBGW231",
-      "watchIds": [
-        "grand-seiko-sbgw231-new",
-        "grand-seiko-sbgw231"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Cartier",
-      "model": "Santos de Cartier Medium",
-      "watchIds": [
-        "cartier-santos-medium",
-        "cartier-santos-de-cartier-medium"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "IWC",
-      "model": "Pilot's Watch Mark XX",
-      "watchIds": [
-        "iwc-mark-xx",
-        "iwc-pilots-mark-xx"
       ]
     },
     {
@@ -398,26 +267,6 @@
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Lorus",
-      "model": "Classic Automatic RL427AX9",
-      "watchIds": [
-        "lorus-rl427ax9",
-        "lorus-automatic-rl427ax9"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Tissot",
-      "model": "PRX Powermatic 80",
-      "watchIds": [
-        "tissot-prx-powermatic80",
-        "tissot-prx-powermatic-80-40"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
       "brand": "Hamilton",
       "model": "Intra-Matic Auto Chrono",
       "watchIds": [
@@ -428,31 +277,11 @@
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Christopher Ward",
-      "model": "C60 Trident Pro 300 40mm",
-      "watchIds": [
-        "christopher-ward-c60-trident-300",
-        "christopher-ward-c60-trident-pro-300"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
       "brand": "Traska",
       "model": "Freediver",
       "watchIds": [
         "traska-freediver",
         "traska-freediver-v6"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Serica",
-      "model": "6190 Field Chronometer",
-      "watchIds": [
-        "serica-6190",
-        "serica-6190-field-cosc"
       ]
     },
     {
@@ -478,51 +307,11 @@
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Tutima",
-      "model": "Flieger Automatic",
-      "watchIds": [
-        "tutima-flieger-610",
-        "tutima-flieger-automatic"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
       "brand": "Vacheron Constantin",
       "model": "Overseas Selfwinding 4520V",
       "watchIds": [
         "vc-overseas-4520v",
         "vacheron-constantin-overseas-4520v-blue"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Vacheron Constantin",
-      "model": "Patrimony Self-Winding",
-      "watchIds": [
-        "vc-patrimony-85180",
-        "vacheron-constantin-patrimony-self-winding"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Vacheron Constantin",
-      "model": "Fiftysix Self-Winding",
-      "watchIds": [
-        "vc-fiftysix-selfwinding",
-        "vacheron-constantin-fifty-six-self-winding"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Kari Voutilainen",
-      "model": "Vingt-8",
-      "watchIds": [
-        "kari-voutilainen-vingt-8",
-        "timepiecepedia-voutilainen-28"
       ]
     },
     {
@@ -556,36 +345,6 @@
       ]
     },
     {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Kari Voutilainen",
-      "model": "Vingt-8 ISO",
-      "watchIds": [
-        "timepiecepedia-voutilainen-28-iso",
-        "timepiecepedia-kari-voutilainen-vingt-8"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Kari Voutilainen",
-      "model": "Tourbillon-6",
-      "watchIds": [
-        "timepiecepedia-voutilainen-tourbillon-6",
-        "timepiecepedia-kari-voutilainen-tourbillon-6"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Kari Voutilainen",
-      "model": "Masterpiece 1",
-      "watchIds": [
-        "timepiecepedia-voutilainen-masterpiece-1",
-        "timepiecepedia-kari-voutilainen-masterpiece-1"
-      ]
-    },
-    {
       "code": "price_outside_range",
       "message": "Cena pricePln znajduje się poza podanym priceRange.",
       "watchIds": [
@@ -596,7 +355,7 @@
     }
   ],
   "brandAliasConflicts": [],
-  "uniqueWatchIdCount": 6657,
+  "uniqueWatchIdCount": 6632,
   "unmatchedBrandLabels": {},
   "chunkCount": 14,
   "chunks": [
@@ -654,17 +413,43 @@
     },
     {
       "file": "watches-014.json",
-      "count": 157
+      "count": 132
     }
   ],
   "priceSnapshotReport": {
     "enabled": true,
     "snapshotCount": 2126,
-    "acceptedObservationCount": 2126,
-    "matchedWatches": 2096,
+    "acceptedObservationCount": 2125,
+    "matchedWatches": 2095,
     "skippedNonPln": [],
     "rejectedObservations": [],
-    "needsReview": [],
-    "unusedSnapshots": []
+    "needsReview": [
+      {
+        "index": 655,
+        "watchId": "timepiecepedia-voutilainen-28",
+        "brand": "Kari Voutilainen",
+        "ref": "28",
+        "currency": "GBP",
+        "priceType": "secondary",
+        "source": "A Collected Man",
+        "url": "https://www.acollectedman.com/products/voutilainen-vingt-8-platinum-watch",
+        "checkedAt": "2026-12-27",
+        "reason": "unmatched_watch_id"
+      }
+    ],
+    "unusedSnapshots": [
+      {
+        "index": 655,
+        "watchId": "timepiecepedia-voutilainen-28",
+        "brand": "Kari Voutilainen",
+        "ref": "28",
+        "currency": "GBP",
+        "priceType": "secondary",
+        "source": "A Collected Man",
+        "url": "https://www.acollectedman.com/products/voutilainen-vingt-8-platinum-watch",
+        "checkedAt": "2026-12-27",
+        "reason": "unmatched_watch_id"
+      }
+    ]
   }
 }
