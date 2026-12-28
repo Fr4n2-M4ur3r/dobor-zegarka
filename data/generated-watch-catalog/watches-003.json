@@ -12,8 +12,13 @@
     "collectionFamily": "Génie 02",
     "sourceUrl": "https://timepiecepedia.com/breva/genie-02/genie-02-air",
     "thicknessMm": 16.1,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30,12 +35,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Génie 02. Koperta: sapphire, średnica 44,7 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-bulgari-100995",
@@ -177,8 +183,13 @@
     "sourceUrl": "https://timepiecepedia.com/carl-f-bucherer/heritage/00-10802-02-13-01",
     "color": "srebrny",
     "thicknessMm": 119.0,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -195,12 +206,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: różowe złoto, średnica 42,5 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-cartier-hpi00635",
@@ -1128,8 +1140,13 @@
     "sourceUrl": "https://timepiecepedia.com/eberhard/1887/31081-01-cp",
     "color": "bezowy",
     "thicknessMm": 13.9,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1151,13 +1168,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-elka-watch-co-d01-0804",
@@ -1440,8 +1458,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1463,13 +1486,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Novonaut. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-285b5b6",
@@ -2097,11 +2121,13 @@
     "sourceUrl": "https://timepiecepedia.com/hautlence/atelier/tourb01",
     "color": "czarny",
     "thicknessMm": 12.4,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -2113,8 +2139,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Atelier. Koperta: pink gold, titanium, średnica 44 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-helson-sd40",
@@ -3367,8 +3397,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3390,13 +3425,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Steelracer. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 100 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-longines-3-430-4-90-9",
@@ -4122,11 +4158,13 @@
     "collectionFamily": "Villeret",
     "sourceUrl": "https://timepiecepedia.com/montblanc/villeret/103842",
     "thicknessMm": 14.8,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4138,8 +4176,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Villeret. Koperta: białe złoto, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2008.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-montegrappa-idptwasg",
@@ -4543,8 +4585,13 @@
     "collectionFamily": "Artelier",
     "sourceUrl": "https://timepiecepedia.com/oris/artelier/01-110-7700-4081-set-ls",
     "color": "srebrny",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4566,13 +4613,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-panerai-5218-201-a",
@@ -5043,8 +5091,13 @@
     "color": "niebieski",
     "thicknessMm": 11.5,
     "strap": "bransoleta",
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5066,13 +5119,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sporting. Koperta: stal nierdzewna, średnica 44,8 mm, wodoszczelność 100 m. Rok produkcji: 2012.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-reservoir-rsv01-bf-230-62",
@@ -5270,8 +5324,13 @@
     "productionYear": "2021",
     "collectionFamily": "Excalibur",
     "sourceUrl": "https://timepiecepedia.com/roger-dubuis/excalibur/dbex0819",
-    "color": "szary",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -5293,13 +5352,14 @@
         "confidence": "high"
       }
     },
+    "color": "szary",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Excalibur. Koperta: białe złoto, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2021.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-rolex-1019-001",
@@ -7865,8 +7925,13 @@
     "collectionFamily": "Royal Collection",
     "sourceUrl": "https://timepiecepedia.com/arnold-son/royal-collection/1ctags01ac113g",
     "color": "srebrny",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7883,12 +7948,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Collection. Koperta: palladium, średnica 44 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ball-watch-cm3090c-l1j-wh",
@@ -8358,8 +8424,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8381,13 +8452,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-a1036012-ba91-154a",
@@ -8528,8 +8600,13 @@
     "collectionFamily": "Génie 03",
     "sourceUrl": "https://timepiecepedia.com/breva/genie-03/genie-03-sailing",
     "thicknessMm": 17.5,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8546,12 +8623,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Génie 03. Koperta: sapphire, średnica 44,7 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-bulgari-101882-aka-bgo45bscldchqr",
@@ -8598,8 +8676,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8621,13 +8704,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Octo. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2010.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-carl-f-bucherer-00-10802-03-13-01",
@@ -8643,8 +8727,13 @@
     "sourceUrl": "https://timepiecepedia.com/carl-f-bucherer/heritage/00-10802-03-13-01",
     "color": "srebrny",
     "thicknessMm": 119.0,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8661,12 +8750,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: różowe złoto, średnica 42,5 mm, wodoszczelność 30 m. Rok produkcji: 2019.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-cartier-hpi00636",
@@ -9505,8 +9595,13 @@
     "sourceUrl": "https://timepiecepedia.com/eberhard/1887/31081-02-cp",
     "color": "czarny",
     "thicknessMm": 13.9,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9528,13 +9623,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-eterna-1273-41-46-1364",
@@ -9733,8 +9829,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9756,13 +9857,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Novonaut. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-285b5b6b",
@@ -11426,8 +11528,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -11449,13 +11556,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Steelracer. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 100 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-longines-l1-611-4-70-4-aka-l16114704",
@@ -12188,8 +12296,13 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/villeret/106168",
     "color": "czarny",
     "thicknessMm": 15.8,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12211,13 +12324,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Villeret. Koperta: srebro, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2010.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-08-01-mb",
@@ -12489,8 +12603,13 @@
     },
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12512,13 +12631,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-panerai-5218-202-a",
@@ -12585,8 +12705,13 @@
     "color": "niebieski",
     "thicknessMm": 14.0,
     "strap": "skora",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12608,13 +12733,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Kalpa. Koperta: różowe złoto, średnica 40,9 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-patek-philippe-3700-1a",
@@ -13087,8 +13213,13 @@
     "sourceUrl": "https://timepiecepedia.com/ralph-lauren/sporting/rlr0210700",
     "color": "niebieski",
     "thicknessMm": 11.5,
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -13110,13 +13241,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sporting. Koperta: stal nierdzewna, średnica 44,8 mm, wodoszczelność 100 m. Rok produkcji: 2012.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-reservoir-rsv01-lb-130-12s",
@@ -13289,8 +13421,13 @@
     "productionYear": "2021",
     "collectionFamily": "Excalibur",
     "sourceUrl": "https://timepiecepedia.com/roger-dubuis/excalibur/dbex0822",
-    "color": "szary",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -13312,13 +13449,14 @@
         "confidence": "high"
       }
     },
+    "color": "szary",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Excalibur. Koperta: różowe złoto, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2021.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-rolex-114060-0002-aka-sub-no-date",
@@ -15990,11 +16128,13 @@
     "collectionFamily": "Le Brassus",
     "sourceUrl": "https://timepiecepedia.com/blancpain/le-brassus/00225-3434-53b",
     "thicknessMm": 14.0,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16006,8 +16146,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Le Brassus. Koperta: platyna, średnica 43,5 mm, wodoszczelność 100 m. Rok produkcji: 2008.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-breguet-3357ba-12-986",
@@ -16023,8 +16167,13 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique-complications/3357ba-12-986",
     "color": "srebrny",
     "thicknessMm": 9.15,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -16046,13 +16195,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Classique Complications. Koperta: żółte złoto, średnica 35 mm, wodoszczelność 30 m. Rok produkcji: 1991.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breitling-a1036012-ba91-435x-a20ba-1",
@@ -16156,8 +16306,13 @@
     "sourceUrl": "https://timepiecepedia.com/bulgari/octo/102103",
     "color": "czarny",
     "rawBrand": "Bulgari",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -16179,13 +16334,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Octo. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-carl-f-bucherer-00-10803-07-42-01",
@@ -16252,8 +16408,13 @@
     "sourceUrl": "https://timepiecepedia.com/cartier/rotonde-de-cartier/hpi00639",
     "color": "niebieski",
     "thicknessMm": 16.65,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16270,12 +16431,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Rotonde de Cartier. Koperta: lapis lazuli, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2013 - 2016.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-casio-dw-6900cr-7",
@@ -17034,8 +17196,13 @@
     "collectionFamily": "1887",
     "sourceUrl": "https://timepiecepedia.com/eberhard/1887/31081-03-cp",
     "thicknessMm": 13.9,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17057,13 +17224,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-elka-watch-co-d01-0901",
@@ -17309,8 +17477,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17332,13 +17505,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Novonaut. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-285s5b6",
@@ -17988,8 +18162,13 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3201-01",
     "color": "brazowy",
     "thicknessMm": 12.6,
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18006,12 +18185,13 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: platyna, średnica 44 mm, wodoszczelność 60 m. Rok produkcji: 2007 - 2008.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-1232511-aka-q1232511",
@@ -18799,8 +18979,13 @@
     "sourceUrl": "https://timepiecepedia.com/lobner/steelracer/l62233",
     "color": "czarny",
     "thicknessMm": 14.3,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18822,13 +19007,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Steelracer. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 100 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-longines-l1-611-4-92-2-aka-l16114922",
@@ -19429,8 +19615,13 @@
     "collectionFamily": "Villeret",
     "sourceUrl": "https://timepiecepedia.com/montblanc/villeret/106494",
     "thicknessMm": 15.0,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19447,12 +19638,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Villeret. Koperta: białe złoto, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2011.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-08-11-lb",
@@ -20254,8 +20446,13 @@
     "sourceUrl": "https://timepiecepedia.com/ralph-lauren/sporting/rlr0211700",
     "color": "srebrny",
     "thicknessMm": 11.5,
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20272,12 +20469,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sporting. Koperta: różowe złoto, średnica 44,8 mm, wodoszczelność 100 m. Rok produkcji: 2009.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-ressence-type-1g",
@@ -22308,8 +22506,13 @@
     "collectionFamily": "Gravity",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/gravity/rg14-tf-m-90",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22326,12 +22529,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Gravity. Koperta: stal nierdzewna, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-audemars-piguet-15202ba-oo-1240ba-01",
@@ -22626,8 +22830,13 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/villeret/00888-3431-55b",
     "color": "bialy",
     "thicknessMm": 15.0,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22644,12 +22853,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Villeret. Koperta: enamel, średnica 45 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-breguet-3357bb-12-986",
@@ -22665,8 +22875,13 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique-complications/3357bb-12-986",
     "color": "srebrny",
     "thicknessMm": 9.15,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -22688,13 +22903,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Classique Complications. Koperta: żółte złoto, średnica 35 mm, wodoszczelność 30 m. Rok produkcji: 1991.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breitling-a1036012-ba91-743p-a20ba-1",
@@ -23214,11 +23430,13 @@
     "sourceUrl": "https://timepiecepedia.com/a-lange-sohne/lange-1/111-021",
     "color": "szampanski",
     "thicknessMm": 10.0,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23230,8 +23448,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Lange 1. Koperta: żółte złoto, średnica 36,1 mm, wodoszczelność 30 m. Rok produkcji: 1998 - 1999.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-anonimo-am-1002-07-005-a07",
@@ -23285,8 +23507,13 @@
     "collectionFamily": "Skeleton",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/skeleton/rg15-pf-5n",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23303,12 +23530,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Skeleton. Koperta: stal nierdzewna, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-audemars-piguet-15202ba-oo-1240ba-02",
@@ -23583,8 +23811,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23601,12 +23834,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Villeret. Koperta: enamel, średnica 45 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-3357br-12-986",
@@ -23622,8 +23856,13 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique-complications/3357br-12-986",
     "color": "srebrny",
     "thicknessMm": 9.15,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -23645,13 +23884,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Classique Complications. Koperta: żółte złoto, średnica 35 mm, wodoszczelność 30 m. Rok produkcji: 1991.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breitling-a1036012-g721-154a",
@@ -24828,8 +25068,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24851,13 +25096,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Novonaut. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-285s5b6b",
@@ -25572,8 +25818,13 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3201-03",
     "color": "brazowy",
     "thicknessMm": 12.6,
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25590,12 +25841,13 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: platyna, średnica 44 mm, wodoszczelność 60 m. Rok produkcji: 2007 - 2008.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-1242501-aka-q1242501",
@@ -26087,11 +26339,13 @@
     "sourceUrl": "https://timepiecepedia.com/leroy/osmior-range/l200al-only-watch",
     "color": "srebrny",
     "thicknessMm": 10.5,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26103,8 +26357,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Osmior Range. Koperta: aluminium, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ligure-lwt21003",
@@ -26292,8 +26550,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26315,13 +26578,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Steelracer. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-longines-l1-611-63-04-aka-l16116304",

@@ -272,6 +272,9 @@ def derive_movement(record: dict[str, Any]) -> tuple[str | None, str | None]:
         return "automatyczny", "caliberType"
     if re.search(r"(landeron 21|moritz grossmann.*100\.1|piaget.*830p|fp journe.*1300|a\. lange.*l911|reservoir.*res\.124|frederique constant.*fc-235)", caliber):
         return "mechaniczny", "caliberType"
+    # Description signals: complications that only mechanical movements have.
+    if re.search(r"(tourbillon|column wheel|power reserve indicator|minute repeater|perpetual calendar|moonphase|equation of time|sonnerie|fusée|fusee)", caliber):
+        return "mechaniczny", "caliberType"
     return None, None
 
 
