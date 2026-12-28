@@ -531,10 +531,19 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
     # Każdy model ma oznaczenie stanu: współczesny można kupić nowy
     # i używany, a vintage wyłącznie używany.
     if enriched.get("isVintage"):
-        if not enriched.get("condition"):
-            _set_derived(
-                enriched, "condition", ["uzywany", "vintage"], "isVintage"
-            )
+        condition = list(enriched.get("condition") or [])
+        for value in ("uzywany", "vintage"):
+            if value not in condition:
+                condition.append(value)
+        if condition != enriched.get("condition"):
+            enriched["condition"] = condition
+            provenance = enriched.setdefault("dataProvenance", {})
+            if isinstance(provenance, dict):
+                provenance["condition"] = {
+                    "source": "derived",
+                    "basis": "isVintage",
+                    "confidence": "high",
+                }
     elif not enriched.get("condition"):
         _set_derived(
             enriched, "condition", ["nowy", "uzywany"], "defaultCondition"
