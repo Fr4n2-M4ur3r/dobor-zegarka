@@ -9,11 +9,11 @@
       title: "Jaki masz budżet?",
       subtitle: "Wybierz orientacyjny przedział cenowy (w PLN).",
       options: [
-        { value: "up_to_2500", label: "Do 2 500 zł", test: (w) => getPrice(w) > 0 && getPrice(w) <= 2500 },
-        { value: "2500_6000", label: "2 500 – 6 000 zł", test: (w) => getPrice(w) > 2500 && getPrice(w) <= 6000 },
-        { value: "6000_15000", label: "6 000 – 15 000 zł", test: (w) => getPrice(w) > 6000 && getPrice(w) <= 15000 },
-        { value: "15000_40000", label: "15 000 – 40 000 zł", test: (w) => getPrice(w) > 15000 && getPrice(w) <= 40000 },
-        { value: "over_40000", label: "Powyżej 40 000 zł", test: (w) => getPrice(w) > 40000 },
+        { value: "up_to_2500", label: "Do 2 500 zł", test: (w) => priceRangeWithin(w, 0, 2500) },
+        { value: "2500_6000", label: "2 500 – 6 000 zł", test: (w) => priceRangeWithin(w, 2500, 6000) },
+        { value: "6000_15000", label: "6 000 – 15 000 zł", test: (w) => priceRangeWithin(w, 6000, 15000) },
+        { value: "15000_40000", label: "15 000 – 40 000 zł", test: (w) => priceRangeWithin(w, 15000, 40000) },
+        { value: "over_40000", label: "Powyżej 40 000 zł", test: (w) => priceRangeWithin(w, 40000, Infinity) },
         { value: "any", label: "Bez znaczenia", test: () => true },
       ],
     },
@@ -79,6 +79,15 @@
 
   function getPrice(w) {
     return toNum(w.pricePln ?? w.price_pln ?? w.price ?? w.cena);
+  }
+
+  // Jak w filtrze budżetu: cały zakres ceny musi mieścić się w przedziale.
+  function priceRangeWithin(w, min, max) {
+    const price = getPrice(w);
+    if (price <= 0) return false;
+    const rangeMin = toNum(w.priceRange?.min) || price;
+    const rangeMax = toNum(w.priceRange?.max) || price;
+    return rangeMin > min && rangeMax <= max;
   }
 
   function getDiameter(w) {
