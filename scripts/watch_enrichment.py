@@ -528,6 +528,18 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
         elif min(years) >= 2010:
             _set_derived(enriched, "isVintage", False, "productionYear")
 
+    # Każdy model ma oznaczenie stanu: współczesny można kupić nowy
+    # i używany, a vintage wyłącznie używany.
+    if enriched.get("isVintage"):
+        if not enriched.get("condition"):
+            _set_derived(
+                enriched, "condition", ["uzywany", "vintage"], "isVintage"
+            )
+    elif not enriched.get("condition"):
+        _set_derived(
+            enriched, "condition", ["nowy", "uzywany"], "defaultCondition"
+        )
+
     brand_key = re.sub(r"[^a-z0-9]+", " ", _fold(enriched.get("brand"))).strip()
     brand_key = brand_key.replace("ł", "l")
     if brand_key in MICROBRANDS:

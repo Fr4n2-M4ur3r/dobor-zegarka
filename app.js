@@ -399,11 +399,17 @@ function matchesKnownOrUnknownFilter(value, selected) {
   return value === selected;
 }
 
+function matchesConditionFilter(w, cond) {
+  if (!cond || cond === 'any') return true;
+  if (cond === 'nowy') return !w.isVintage && (w.condition || []).includes('nowy');
+  if (cond === 'vintage') return Boolean(w.isVintage) || (w.condition || []).includes('vintage');
+  return (w.condition || []).includes(cond);
+}
+
 function populateFilterCounts() {
   const counters = {
     budget: (w, value) => matchesBudgetFilter(w, BUDGET_RANGES.find((b) => b.id === value)),
-    condition: (w, value) => value === 'any'
-      || (value === 'nowy' ? !w.isVintage && (w.condition || []).includes('nowy') : (w.condition || []).includes(value)),
+    condition: (w, value) => matchesConditionFilter(w, value),
     purpose: (w, value) => matchesPurposeFilter(w, value),
     movement: (w, value) => matchesKnownOrUnknownFilter(w.movement, value),
     size: (w, value) => matchesSizeFilter(w, value),
@@ -435,14 +441,16 @@ function normalizeSearchQuery(value) {
 function matchesWatchSearch(watch, query) {
   if (!query) return true;
   const searchText = normalizeSearchQuery(
-    [watch.searchText, watch.brand, watch.model, watch.ref, watch.desc, watch.category]
+    [watch.searchText, watch.brand, watch.model, watch.ref]
       .filter(Boolean)
       .join(' ')
   );
   const compactText = searchText.replace(/\s+/g, '');
-  return query
-    .split(/\s+/)
-    .every((term) => searchText.includes(term) || compactText.includes(term));
+  const compactQuery = query.replace(/\s+/g, '');
+  return (
+    compactText.includes(compactQuery) ||
+    query.split(/\s+/).every((term) => searchText.includes(term))
+  );
 }
 
 function getWatchDiameter(w) {
@@ -620,7 +628,7 @@ function getSelectedBudget() {
 
 function buildOfferLinks(w, conditionFilter) {
   const q = encodeURIComponent(`${w.brand} ${w.model}`);
-  const isUsed = conditionFilter === 'uzywany' || w.isVintage;
+  const isUsed = conditionFilter === 'uzywany' || conditionFilter === 'vintage' || w.isVintage;
 
   if (isUsed) {
     return [
@@ -662,8 +670,7 @@ function updateBrandDropdown() {
 
   const eligible = WATCHES.filter((w) => {
     if (!matchesBudgetFilter(w, budget)) return false;
-    if (cond === 'nowy' && w.isVintage) return false;
-    if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
+    if (!matchesConditionFilter(w, cond)) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
   });
@@ -919,8 +926,7 @@ function renderResults() {
 
     if (!matchesWatchSearch(w, searchQuery)) return false;
     if (!matchesBudgetFilter(w, budget)) return false;
-    if (cond === 'nowy' && w.isVintage) return false;
-    if (cond !== 'any' && !(w.condition || []).includes(cond)) return false;
+    if (!matchesConditionFilter(w, cond)) return false;
     if (brand !== 'any' && w.brand !== brand) return false;
     if (!matchesPurposeFilter(w, purpose)) return false;
     if (!matchesKnownOrUnknownFilter(w.movement, movement)) return false;
@@ -1227,7 +1233,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=39').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=40').catch(() => {});
   }
 }
 
