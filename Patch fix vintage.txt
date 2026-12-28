@@ -1,0 +1,51 @@
+diff --git a/app.js b/app.js
+index 430d744..5d0941b 100644
+--- a/app.js
++++ b/app.js
+@@ -1233,7 +1233,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=40').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
+   }
+ }
+ 
+diff --git a/scripts/watch_enrichment.py b/scripts/watch_enrichment.py
+index 859ab23..ddcf64f 100644
+--- a/scripts/watch_enrichment.py
++++ b/scripts/watch_enrichment.py
+@@ -531,10 +531,19 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
+     # Każdy model ma oznaczenie stanu: współczesny można kupić nowy
+     # i używany, a vintage wyłącznie używany.
+     if enriched.get("isVintage"):
+-        if not enriched.get("condition"):
+-            _set_derived(
+-                enriched, "condition", ["uzywany", "vintage"], "isVintage"
+-            )
++        condition = list(enriched.get("condition") or [])
++        for value in ("uzywany", "vintage"):
++            if value not in condition:
++                condition.append(value)
++        if condition != enriched.get("condition"):
++            enriched["condition"] = condition
++            provenance = enriched.setdefault("dataProvenance", {})
++            if isinstance(provenance, dict):
++                provenance["condition"] = {
++                    "source": "derived",
++                    "basis": "isVintage",
++                    "confidence": "high",
++                }
+     elif not enriched.get("condition"):
+         _set_derived(
+             enriched, "condition", ["nowy", "uzywany"], "defaultCondition"
+diff --git a/sw.js b/sw.js
+index 34a4b5e..513d28a 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v40';
++const CACHE_NAME = 'watch-finder-v41';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
