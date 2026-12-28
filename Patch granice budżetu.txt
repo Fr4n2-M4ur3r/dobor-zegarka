@@ -1,0 +1,54 @@
+diff --git a/app.js b/app.js
+index 5d0941b..3ef8e8d 100644
+--- a/app.js
++++ b/app.js
+@@ -374,7 +374,7 @@ function matchesBudgetFilter(w, budget) {
+   if (price <= 0) return false;
+   const min = isFiniteNumber(w.priceRange?.min) ? w.priceRange.min : price;
+   const max = isFiniteNumber(w.priceRange?.max) ? w.priceRange.max : price;
+-  return max >= budget.min && min <= budget.max;
++  return min >= budget.min && max <= budget.max;
+ }
+ 
+ function matchesPurposeFilter(w, purpose) {
+@@ -1233,7 +1233,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=42').catch(() => {});
+   }
+ }
+ 
+diff --git a/sw.js b/sw.js
+index 513d28a..b537199 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v41';
++const CACHE_NAME = 'watch-finder-v42';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index b55c855..5fdc3d2 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -347,7 +347,7 @@ test('purpose, strap and unknown-data filters cover all catalog values', () => {
+   assert.equal(page.context.matchesBudgetFilter({}, { id: 'no-price', min: 0, max: 0 }), true);
+ });
+ 
+-test('snapshot price labels, date and budget range overlap', () => {
++test('snapshot price labels, date and budget range containment', () => {
+   const page = createPageContext();
+   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+@@ -361,7 +361,7 @@ test('snapshot price labels, date and budget range overlap', () => {
+     priceEstimate: { offerCount: 2, checkedAt: '2026-12-27' },
+   };
+   assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
+-  assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), true);
++  assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), false);
+ });
+ 
+ test('search matches compact references and card price meta wraps', () => {
