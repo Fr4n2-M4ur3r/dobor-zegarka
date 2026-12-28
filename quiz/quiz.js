@@ -292,7 +292,8 @@
         close(true);
 
         if (typeof onApply === "function") {
-          onApply(answers, result.items, result);
+          const summary = QUIZ_STEPS.map((step) => getOption(step, answers).label).join(" · ");
+          onApply(answers, result.items, { ...result, summary });
         } else {
           window.dispatchEvent(new CustomEvent("watch-quiz:apply", { detail: { answers, ...result } }));
         }

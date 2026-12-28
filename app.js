@@ -849,9 +849,10 @@ function updateResultsCountLabel(meta) {
     : 'Znaleziono modeli';
 
   el('resultsCount').textContent =
-    total > shown
+    (total > shown
       ? `${prefix}: pokazano ${shown} z ${total}`
-      : `${prefix}: ${total}`;
+      : `${prefix}: ${total}`) +
+    (meta?.fromQuiz && meta?.summary ? ` — Twoje odpowiedzi: ${meta.summary}` : '');
 }
 
 function renderPaginationControls(meta) {
