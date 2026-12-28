@@ -1,0 +1,125 @@
+diff --git a/app.js b/app.js
+index 46543c2..434295e 100644
+--- a/app.js
++++ b/app.js
+@@ -435,9 +435,14 @@ function normalizeSearchQuery(value) {
+ function matchesWatchSearch(watch, query) {
+   if (!query) return true;
+   const searchText = normalizeSearchQuery(
+-    watch.searchText || `${watch.brand} ${watch.model} ${watch.ref || ''}`
++    [watch.searchText, watch.brand, watch.model, watch.ref, watch.desc, watch.category]
++      .filter(Boolean)
++      .join(' ')
+   );
+-  return query.split(/\s+/).every((term) => searchText.includes(term));
++  const compactText = searchText.replace(/\s+/g, '');
++  return query
++    .split(/\s+/)
++    .every((term) => searchText.includes(term) || compactText.includes(term));
+ }
+ 
+ function getWatchDiameter(w) {
+@@ -549,7 +554,7 @@ function formatLugToLugBadge(w) {
+ }
+ 
+ function formatPrice(val) {
+-  return new Intl.NumberFormat('pl-PL').format(val) + ' zł';
++  return new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(val) + ' zł';
+ }
+ 
+ function formatUpdatedAt(value) {
+@@ -567,7 +572,7 @@ function formatPriceSummary(w) {
+   const max = w.priceRange?.max;
+ 
+   if (typeof min === 'number' && typeof max === 'number' && min > 0 && max > 0) {
+-    return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL').format(min)}–${formatPrice(max)}`;
++    return min === max ? formatPrice(min) : `${new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(min)}–${formatPrice(max)}`;
+   }
+   return price > 0 ? formatPrice(price) : 'cena nie została podana';
+ }
+@@ -596,7 +601,7 @@ function ensureDetailPriceMetaElement() {
+   if (!metaEl) {
+     metaEl = document.createElement('p');
+     metaEl.id = 'detailPriceMeta';
+-    metaEl.className = 'text-xs text-slate-400 mt-0.5';
++    metaEl.className = 'text-xs text-slate-400 mt-0.5 break-words';
+     priceEl.insertAdjacentElement('afterend', metaEl);
+   }
+   return metaEl;
+@@ -761,15 +766,15 @@ function renderWatchCards(list) {
+           ${renderWatchPlaceholder(w)}
+           <div>
+             <div class="flex items-start justify-between gap-2">
+-              <div>
++              <div class="min-w-0">
+                 <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
+-                <h3 class="text-base font-bold leading-snug">${w.model}</h3>
++                <h3 class="text-base font-bold leading-snug break-words">${w.model}</h3>
+               </div>
+-              <div class="text-right">
+-                <span class="block text-sm font-semibold whitespace-nowrap text-emerald-400">${formatPriceSummary(w)}</span>
+-                <span class="block text-[10px] text-slate-400 whitespace-nowrap">${formatPriceMeta(w)}</span>
++              <div class="text-right shrink-0 max-w-[45%]">
++                <span class="block text-sm font-semibold text-emerald-400 break-words">${formatPriceSummary(w)}</span>
+               </div>
+             </div>
++            <p class="text-[10px] text-slate-400 mt-1 break-words">${formatPriceMeta(w)}</p>
+             <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+               ${CATEGORY_LABELS[w.category] ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category]}</span>` : ''}
+               ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
+@@ -1222,7 +1227,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=38').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=39').catch(() => {});
+   }
+ }
+ 
+diff --git a/index.html b/index.html
+index c45ed8c..6a3e768 100644
+--- a/index.html
++++ b/index.html
+@@ -406,7 +406,7 @@
+ 
+   <!-- Modal szczegółów modelu -->
+   <div id="detailModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6">
++    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 break-words">
+       <div class="flex items-start justify-between gap-4 mb-4">
+         <div>
+           <p id="detailBrand" class="text-xs uppercase tracking-wider text-indigo-400 font-semibold"></p>
+diff --git a/sw.js b/sw.js
+index 112a560..7818e64 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v38';
++const CACHE_NAME = 'watch-finder-v39';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 8c68156..b55c855 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -363,3 +363,19 @@ test('snapshot price labels, date and budget range overlap', () => {
+   assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
+   assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), true);
+ });
++
++test('search matches compact references and card price meta wraps', () => {
++  const page = createPageContext();
++  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
++    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
++      filename: file,
++    });
++  }
++  const watch = { brand: 'Casio', model: 'World Time', ref: 'AE1200WH-1A', searchText: 'casio ae1200wh 1a' };
++  assert.equal(page.context.matchesWatchSearch(watch, page.context.normalizeSearchQuery('AE-1200')), true);
++  assert.equal(page.context.matchesWatchSearch(watch, page.context.normalizeSearchQuery('Casio World Time')), true);
++  assert.match(page.context.formatPriceSummary({ pricePln: 1234 }), /1.234 zł/);
++  const html = page.context.renderWatchCards([{ id: 'x', brand: 'Steeldive', model: 'SD1953', pricePln: 744, priceType: 'retail' }]);
++  assert.doesNotMatch(html, /whitespace-nowrap/);
++  assert.match(html, /break-words/);
++});
