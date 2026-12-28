@@ -1,0 +1,265 @@
+diff --git a/app.js b/app.js
+index b6e6558..f1c0091 100644
+--- a/app.js
++++ b/app.js
+@@ -1233,7 +1233,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=43').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=44').catch(() => {});
+   }
+ }
+ 
+diff --git a/data/prices.json b/data/prices.json
+index 12faaef..ad0ec97 100644
+--- a/data/prices.json
++++ b/data/prices.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "updatedAt": "2026-12-27",
++  "updatedAt": "2026-12-28",
+   "prices": [
+     {
+       "watchId": "blancpain-fifty-fathoms-bathyscaphe-43",
+@@ -27418,6 +27418,227 @@
+       "checkedAt": "2026-12-28",
+       "condition": "nowy",
+       "note": "Cena promocyjna; produkt oznaczony jako niedostępny w momencie sprawdzenia."
++    },
++    {
++      "watchId": "timepiecepedia-berneron-m38s",
++      "brand": "Berneron",
++      "amount": 72500,
++      "currency": "CHF",
++      "priceType": "msrp",
++      "source": "Berneron",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Cena producenta bez VAT; 24 szt. rocznie, wszystkie alokowane.",
++      "ref": "M38S",
++      "url": "https://www.berneron.ch/mirage-38-sienna"
++    },
++    {
++      "watchId": "timepiecepedia-berneron-m34ll",
++      "brand": "Berneron",
++      "amount": 58500,
++      "currency": "CHF",
++      "priceType": "msrp",
++      "source": "Berneron",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Cena producenta bez VAT; alokacja na zamówienie.",
++      "ref": "M34LL",
++      "url": "https://www.berneron.ch/mirage-34-lapis-lazuli"
++    },
++    {
++      "watchId": "timepiecepedia-berneron-m34te",
++      "brand": "Berneron",
++      "amount": 58500,
++      "currency": "CHF",
++      "priceType": "msrp",
++      "source": "Berneron",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Cena producenta bez VAT; alokacja na zamówienie.",
++      "ref": "M34TE",
++      "url": "https://www.berneron.ch/mirage-34-tiger-eye"
++    },
++    {
++      "watchId": "timepiecepedia-berneron-m38pb",
++      "brand": "Berneron",
++      "amount": 72500,
++      "currency": "CHF",
++      "priceType": "msrp",
++      "source": "Berneron",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Cena producenta bez VAT; 24 szt. rocznie, wszystkie alokowane.",
++      "ref": "M38PB",
++      "url": "https://www.berneron.ch/mirage-38-prussian-blue"
++    },
++    {
++      "watchId": "timepiecepedia-formex-0330-1-6321-910",
++      "brand": "Formex",
++      "amount": 1725,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Formex",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Cena producenta; model wycofany, niedostępny (sold out).",
++      "ref": "0330.1.6321.910",
++      "url": "https://formexwatch.com/watches/essence-automatic-chronometer-black/?sku=0330.1.6321.910"
++    },
++    {
++      "watchId": "timepiecepedia-stowa-flieger-baumuster-b",
++      "brand": "Stowa",
++      "amount": 1350,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Stowa",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Flieger Classic 40 Baumuster B automatic top grade bez daty; cena bazowa konfiguratora na oficjalnej stronie producenta.",
++      "ref": "Flieger Baumuster B",
++      "url": "https://www.stowa.de/flieger-classic-40-baumuster-b-automatic-top-grade-without-date-pilot-strap-in-old-style-black"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861971",
++      "brand": "Laco",
++      "amount": 350,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "861971",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-special-models/basel/861971"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861972",
++      "brand": "Laco",
++      "amount": 410,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "861972",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-special-models/luzern/861972"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861973",
++      "brand": "Laco",
++      "amount": 410,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "861973",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-special-models/st-gallen/861973"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861974",
++      "brand": "Laco",
++      "amount": 460,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "861974",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-special-models/bern/861974"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861975",
++      "brand": "Laco",
++      "amount": 520,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "861975",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-special-models/lausanne/861975"
++    },
++    {
++      "watchId": "timepiecepedia-laco-862021",
++      "brand": "Laco",
++      "amount": 1190,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "862021",
++      "url": "https://www.laco-watches.com/en/watches/navy-watches/palm-springs/862021"
++    },
++    {
++      "watchId": "timepiecepedia-laco-862079",
++      "brand": "Laco",
++      "amount": 720,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "862079",
++      "url": "https://www.laco-watches.com/en/watches/editions/goldstadt-watch/862079"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861909",
++      "brand": "Laco",
++      "amount": 650,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "861909",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-special-models/spirit-of-st-louis/861909"
++    },
++    {
++      "watchId": "timepiecepedia-laco-862088",
++      "brand": "Laco",
++      "amount": 2250,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja; model oznaczony jako wycofany/niedostępny, cena nadal wyświetlana.",
++      "ref": "862088",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watch-original/dortmund-bronze/862088"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861936",
++      "brand": "Laco",
++      "amount": 2350,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja.",
++      "ref": "861936",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watch-original/leipzig-erbstueck/861936"
++    },
++    {
++      "watchId": "timepiecepedia-laco-861747",
++      "brand": "Laco",
++      "amount": 1190,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "checkedAt": "2026-12-28",
++      "condition": "nowy",
++      "note": "Oficjalna strona producenta, dokładna referencja.",
++      "ref": "861747",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watch-original/leipzig/861747"
+     }
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/sw.js b/sw.js
+index 1c880b5..b6f38aa 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v43';
++const CACHE_NAME = 'watch-finder-v44';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
