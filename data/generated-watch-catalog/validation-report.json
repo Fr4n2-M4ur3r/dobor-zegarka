@@ -1,112 +1,112 @@
 {
   "enrichmentReport": {
-    "watchCount": 6632,
+    "watchCount": 6616,
     "fieldCoverageBefore": {
       "brand": {
-        "count": 6632,
+        "count": 6616,
         "percent": 100.0
       },
       "model": {
-        "count": 6632,
+        "count": 6616,
         "percent": 100.0
       },
       "ref": {
-        "count": 5902,
-        "percent": 89.0
+        "count": 5900,
+        "percent": 89.2
       },
       "category": {
-        "count": 898,
-        "percent": 13.5
+        "count": 882,
+        "percent": 13.3
       },
       "movement": {
-        "count": 898,
-        "percent": 13.5
+        "count": 882,
+        "percent": 13.3
       },
       "color": {
-        "count": 898,
-        "percent": 13.5
+        "count": 882,
+        "percent": 13.3
       },
       "strap": {
-        "count": 898,
-        "percent": 13.5
+        "count": 882,
+        "percent": 13.3
       },
       "condition": {
-        "count": 898,
-        "percent": 13.5
+        "count": 882,
+        "percent": 13.3
       },
       "desc": {
-        "count": 898,
-        "percent": 13.5
+        "count": 882,
+        "percent": 13.3
       },
       "diameterMm": {
-        "count": 6519,
+        "count": 6504,
         "percent": 98.3
       },
       "thicknessMm": {
-        "count": 826,
-        "percent": 12.5
+        "count": 811,
+        "percent": 12.3
       },
       "waterResistanceM": {
-        "count": 6171,
+        "count": 6155,
         "percent": 93.0
       },
       "pricePln": {
-        "count": 2888,
-        "percent": 43.5
+        "count": 2872,
+        "percent": 43.4
       }
     },
     "fieldCoverageAfter": {
       "brand": {
-        "count": 6632,
+        "count": 6616,
         "percent": 100.0
       },
       "model": {
-        "count": 6632,
+        "count": 6616,
         "percent": 100.0
       },
       "ref": {
-        "count": 5902,
-        "percent": 89.0
+        "count": 5900,
+        "percent": 89.2
       },
       "category": {
-        "count": 4487,
-        "percent": 67.7
+        "count": 4471,
+        "percent": 67.6
       },
       "movement": {
-        "count": 5047,
-        "percent": 76.1
+        "count": 5031,
+        "percent": 76.0
       },
       "color": {
-        "count": 4085,
-        "percent": 61.6
+        "count": 4069,
+        "percent": 61.5
       },
       "strap": {
-        "count": 2281,
-        "percent": 34.4
+        "count": 2265,
+        "percent": 34.2
       },
       "condition": {
-        "count": 6632,
+        "count": 6616,
         "percent": 100.0
       },
       "desc": {
-        "count": 6632,
+        "count": 6616,
         "percent": 100.0
       },
       "diameterMm": {
-        "count": 6519,
+        "count": 6504,
         "percent": 98.3
       },
       "thicknessMm": {
-        "count": 826,
-        "percent": 12.5
+        "count": 811,
+        "percent": 12.3
       },
       "waterResistanceM": {
-        "count": 6171,
+        "count": 6155,
         "percent": 93.0
       },
       "pricePln": {
-        "count": 2888,
-        "percent": 43.5
+        "count": 2872,
+        "percent": 43.4
       }
     },
     "derivedFieldCounts": {
@@ -122,88 +122,38 @@
     "categoryCounts": {
       "chronograf": 1083,
       "codzienny": 65,
-      "diver": 677,
+      "diver": 675,
       "field": 22,
-      "gada": 702,
-      "garniturowy": 1141,
+      "gada": 697,
+      "garniturowy": 1137,
       "gmt": 268,
       "luksusowy": 4,
       "pilot": 138,
-      "sportowy": 387
+      "sportowy": 382
     },
     "movementCounts": {
-      "automatyczny": 3886,
-      "kwarc": 500,
+      "automatyczny": 3873,
+      "kwarc": 499,
       "kwarc_solarny": 41,
-      "mechaniczny": 620
+      "mechaniczny": 618
     }
   },
-  "watchCount": 6632,
+  "watchCount": 6616,
   "brandCount": 282,
   "chunkSizeLimit": 500,
   "missingFieldCounts": {
-    "caliberType": 901,
-    "caseDiameterMm": 6545,
-    "diameterMm": 113,
-    "imageUrl": 6625,
+    "caliberType": 885,
+    "caseDiameterMm": 6530,
+    "diameterMm": 112,
+    "imageUrl": 6609,
     "lugToLugEstimatedMm": 5759,
-    "lugToLugMm": 6607,
+    "lugToLugMm": 6591,
     "lugToLugSource": 5759,
-    "ref": 730,
-    "thicknessMm": 5806
+    "ref": 716,
+    "thicknessMm": 5805
   },
   "errors": [],
   "warnings": [
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Swatch",
-      "model": "Sistem51 Irony",
-      "watchIds": [
-        "swatch-system51",
-        "swatch-sistem51"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Hamilton",
-      "model": "Khaki Field Mechanical 38mm",
-      "watchIds": [
-        "hamilton-khaki-field-mech",
-        "hamilton-khaki-field-mech-38"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Atlantic",
-      "model": "Seabase 60342.41.21",
-      "watchIds": [
-        "atlantic-seabase-quartz",
-        "atlantic-seabase-60342"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Frederique Constant",
-      "model": "Highlife Automatic COSC",
-      "watchIds": [
-        "frederique-constant-highlife-auto",
-        "frederique-constant-highlife-auto-cosc"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Rado",
-      "model": "Coupole Classic Automatic",
-      "watchIds": [
-        "rado-coupe-classic",
-        "rado-coupole-classic"
-      ]
-    },
     {
       "code": "possible_duplicate_group",
       "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
@@ -212,106 +162,6 @@
       "watchIds": [
         "farer-lander-iv",
         "farer-lander-iv-gmt"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Oris",
-      "model": "Big Crown Pointer Date 40mm",
-      "watchIds": [
-        "oris-big-crown-pointer-date-new",
-        "oris-big-crown-pointer-date"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "anOrdain",
-      "model": "Model 1 Fumé Enamel",
-      "watchIds": [
-        "anordain-model-1",
-        "anordain-model-1-fume"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Breitling",
-      "model": "Premier B09 Chronograph 40",
-      "watchIds": [
-        "breitling-premier-b09-pistachio",
-        "breitling-premier-b09"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Audemars Piguet",
-      "model": "Royal Oak 'Jumbo' Extra-Thin (16202ST)",
-      "watchIds": [
-        "ap-royal-oak-jumbo-16202st",
-        "ap-royal-oak-16202st"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Czapek",
-      "model": "Antarctique Passage de Drake",
-      "watchIds": [
-        "czapek-antarctique-passage-de-drake",
-        "czapek-antarctique-passage"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Hamilton",
-      "model": "Intra-Matic Auto Chrono",
-      "watchIds": [
-        "hamilton-intra-matic-chrono",
-        "hamilton-intra-matic-auto-chrono-40"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Traska",
-      "model": "Freediver",
-      "watchIds": [
-        "traska-freediver",
-        "traska-freediver-v6"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Yema",
-      "model": "Navygraf Marine Nationale",
-      "watchIds": [
-        "yema-navygraph-marine",
-        "yema-navygraf-marine-nationale"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "TAG Heuer",
-      "model": "Aquaracer Professional 300",
-      "watchIds": [
-        "tag-heuer-aquaracer-300",
-        "tag-heuer-aquaracer-pro-300"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Vacheron Constantin",
-      "model": "Overseas Selfwinding 4520V",
-      "watchIds": [
-        "vc-overseas-4520v",
-        "vacheron-constantin-overseas-4520v-blue"
       ]
     },
     {
@@ -335,16 +185,6 @@
       ]
     },
     {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Maen",
-      "model": "Hudson 38 MK4",
-      "watchIds": [
-        "maen-hudson-38",
-        "maen-hudson-38-mk4"
-      ]
-    },
-    {
       "code": "price_outside_range",
       "message": "Cena pricePln znajduje się poza podanym priceRange.",
       "watchIds": [
@@ -355,7 +195,7 @@
     }
   ],
   "brandAliasConflicts": [],
-  "uniqueWatchIdCount": 6632,
+  "uniqueWatchIdCount": 6616,
   "unmatchedBrandLabels": {},
   "chunkCount": 14,
   "chunks": [
@@ -413,7 +253,7 @@
     },
     {
       "file": "watches-014.json",
-      "count": 132
+      "count": 116
     }
   ],
   "priceSnapshotReport": {
