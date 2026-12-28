@@ -374,7 +374,7 @@ function matchesBudgetFilter(w, budget) {
   if (price <= 0) return false;
   const min = isFiniteNumber(w.priceRange?.min) ? w.priceRange.min : price;
   const max = isFiniteNumber(w.priceRange?.max) ? w.priceRange.max : price;
-  return max >= budget.min && min <= budget.max;
+  return min >= budget.min && max <= budget.max;
 }
 
 function matchesPurposeFilter(w, purpose) {
@@ -1233,7 +1233,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=42').catch(() => {});
   }
 }
 

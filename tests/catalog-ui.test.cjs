@@ -347,7 +347,7 @@ test('purpose, strap and unknown-data filters cover all catalog values', () => {
   assert.equal(page.context.matchesBudgetFilter({}, { id: 'no-price', min: 0, max: 0 }), true);
 });
 
-test('snapshot price labels, date and budget range overlap', () => {
+test('snapshot price labels, date and budget range containment', () => {
   const page = createPageContext();
   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
@@ -361,7 +361,7 @@ test('snapshot price labels, date and budget range overlap', () => {
     priceEstimate: { offerCount: 2, checkedAt: '2026-12-27' },
   };
   assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
-  assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), true);
+  assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), false);
 });
 
 test('search matches compact references and card price meta wraps', () => {
