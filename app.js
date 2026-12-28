@@ -760,13 +760,14 @@ function renderWatchPlaceholder(watch) {
   const kicker = kickerParts.length
     ? `<span class="watch-placeholder-kicker">${escapeHtml(kickerParts.join(' · '))}</span>`
     : '';
+  const movementBadge = { automatyczny: 'AUTO', mechaniczny: 'MANUAL', kwarc: 'QUARTZ', kwarc_solarny: 'SOLAR' }[watch.movement] || '';
   const note = kickerParts.length
     ? ''
     : '<span class="watch-placeholder-note">Zdjęcia modelu w Google Grafika</span>';
 
   return `
-    <div class="watch-card-media" style="aspect-ratio: 4 / 3">
-      <div class="watch-card-placeholder placeholder-theme-${theme}" role="img" aria-label="${accessibleName}">
+    <div class="watch-card-media" style="aspect-ratio: 16 / 10">
+      <div class="watch-card-placeholder placeholder-theme-${theme} placeholder-movement-${watch.movement || 'unknown'}" role="img" aria-label="${accessibleName}">
         ${kicker}
         <svg class="watch-placeholder-clock" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <circle cx="32" cy="32" r="27"></circle>
@@ -774,6 +775,7 @@ function renderWatchPlaceholder(watch) {
           <line x1="32" y1="32" x2="40" y2="17"></line>
           <circle class="clock-center" cx="32" cy="32" r="2.5"></circle>
         </svg>
+        ${movementBadge ? `<span class="watch-placeholder-badge">${movementBadge}</span>` : ''}
         <span class="watch-placeholder-brand">${brand}</span>
         <span class="watch-placeholder-model">${model}</span>
         <span class="watch-placeholder-ref">Ref. ${reference}</span>

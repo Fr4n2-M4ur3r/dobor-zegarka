@@ -127,6 +127,19 @@
       fill: currentColor;
       stroke: none;
     }
+    .placeholder-movement-automatyczny { --placeholder-ring-width: 6px; }
+    .placeholder-movement-mechaniczny { --placeholder-ring-width: 2px; }
+    .placeholder-movement-kwarc .watch-placeholder-clock circle,
+    .placeholder-movement-kwarc_solarny .watch-placeholder-clock circle { stroke-dasharray: 4 3; }
+    .watch-placeholder-badge {
+      border: 1px solid var(--placeholder-accent);
+      border-radius: 999px;
+      color: var(--placeholder-accent);
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 0.1rem 0.45rem;
+    }
     .watch-placeholder-brand {
       color: var(--placeholder-accent);
       font-size: 0.6875rem;

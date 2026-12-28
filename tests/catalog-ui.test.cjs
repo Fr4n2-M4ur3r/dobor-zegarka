@@ -252,7 +252,7 @@ test('watch cards always use typographic placeholders instead of model photos', 
   };
   const placeholderCard = page.context.renderWatchCards([baseWatch]);
 
-  assert.match(placeholderCard, /style="aspect-ratio: 4 \/ 3"/);
+  assert.match(placeholderCard, /style="aspect-ratio: 16 \/ 10"/);
   assert.match(placeholderCard, /placeholder-theme-sportowy/);
   assert.match(placeholderCard, /Sportowy · Automatyczny/);
   assert.match(placeholderCard, /Example &amp; Co/);
