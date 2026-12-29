@@ -1144,11 +1144,14 @@
     "collectionFamily": "Emperador",
     "sourceUrl": "https://timepiecepedia.com/piaget/emperador/g0a33076",
     "thicknessMm": 9.6,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.piaget.com/us-en/movement/534p-mechanical-automatic-movement",
+        "evidence": "Piaget: 534P self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1160,8 +1163,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Emperador. Koperta: różowe złoto, średnica 36 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-rado-r32505208-aka-01-763-0505-3-520",
@@ -2412,8 +2419,14 @@
     "productionYear": "2016",
     "collectionFamily": "BR-03",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/br-03/br0392-sc-sca",
-    "category": "pilot",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://bellross.com/en-eur/products/br-03-92-aero-gt",
+        "evidence": "Producent: Movement: BR-CAL.318. Mechanical automatic skeleton.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2435,13 +2448,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-blancpain-5008-1130-b52a",
@@ -3287,8 +3301,14 @@
     "sourceUrl": "https://timepiecepedia.com/eterna/adventure/7740-41-41-0280",
     "color": "czarny",
     "strap": "bransoleta",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eterna/adventure/7740-40-11-1289",
+        "evidence": "WatchBase: housing the self-winding caliber 3945A",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3310,13 +3330,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Adventure. Koperta: stal nierdzewna, średnica 42,3 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-200whdc25",
@@ -6269,8 +6290,14 @@
     "collectionFamily": "Adventure",
     "sourceUrl": "https://timepiecepedia.com/eterna/adventure/7740-43-41-1289",
     "color": "czarny",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eterna/adventure/7740-40-11-1289",
+        "evidence": "WatchBase: housing the self-winding caliber 3945A",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -6292,13 +6319,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Adventure. Koperta: stal nierdzewna, średnica 42,3 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-200whdc26",
@@ -15885,8 +15913,14 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/code-11-59/15210bc-oo-a349kb-01",
     "color": "niebieski",
     "thicknessMm": 10.7,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.audemarspiguet.com/en/watch-collection/code-1159/15210BA.OO.A407KB.01",
+        "evidence": "Producent: Calibre 4309 Mechanism Selfwinding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15908,13 +15942,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: sodalite, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2026.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-baume-mercier-10278-aka-moa10278-m0a10278",
@@ -17972,6 +18007,25 @@
     "sourceUrl": "https://timepiecepedia.com/piaget/polo/g0a34011",
     "color": "czarny",
     "thicknessMm": 10.6,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.piaget.com/movement/1110pblue-automatic-movement",
+        "evidence": "Piaget: 1110P evolution of actual self-winding mechanical 800P",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -18007,20 +18061,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Polo. Koperta: titanium, stainless steel, średnica 45 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-rado-r15329103",
@@ -22576,8 +22618,14 @@
     "collectionFamily": "CODE 11.59",
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/code-11-59/15210bc-zz-d013ve-01",
     "thicknessMm": 10.7,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.audemarspiguet.com/en/watch-collection/code-1159/15210BA.OO.A407KB.01",
+        "evidence": "Producent: Calibre 4309 Mechanism Selfwinding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -22599,13 +22647,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: white gold, diamond, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2022.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-baume-mercier-10280-aka-moa10280-m0a10280",
@@ -28157,11 +28206,14 @@
     "sourceUrl": "https://timepiecepedia.com/piaget/emperador/g0a34128",
     "thicknessMm": 9.6,
     "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.piaget.com/ww-en/movement/530p-mechanical-automatic-movement",
+        "evidence": "Piaget: 530P self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28173,8 +28225,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Emperador. Koperta: białe złoto, średnica 32 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rado-r15378159",

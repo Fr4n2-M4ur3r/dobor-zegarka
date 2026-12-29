@@ -2389,8 +2389,14 @@
     "productionYear": "2009-2015",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q10130",
-    "category": "luksusowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.worldtempus.com/article/watches/trends-and-style/louis-vuitton-the-tambour-collection-19840.html",
+        "evidence": "LV80 self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2407,12 +2413,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: białe złoto, średnica 44 mm. Rok produkcji: 2009-2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-maurice-lacroix-mp6528-ss001-130",
@@ -6324,6 +6331,35 @@
     "productionYear": null,
     "collectionFamily": "Master Collection",
     "sourceUrl": "https://timepiecepedia.com/longines/master-collection/l2-631-4-70-3",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/master-collection/l2-631-4-70-3",
+        "evidence": "WatchBase: incorporating the L635 self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -6356,35 +6392,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "color": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "color": "srebrny",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Collection. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-louis-vuitton-q1321",
@@ -6398,8 +6412,14 @@
     "productionYear": "2012-2014",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q1321",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hodinkee.com/articles/video-louis-vuitton-steps-up-their-game-builds-a-tambour-min",
+        "evidence": "Tambour Minute Repeater manually wound (LV120)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -6421,13 +6441,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: platyna, średnica 44 mm. Rok produkcji: 2012-2014.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-maurice-lacroix-mp6607-ss001-112",
@@ -10299,8 +10320,14 @@
     "productionYear": "2011-2013",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q132k",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2019/02/20/3-new-complicated-timepieces-at-miami-watches-wonders-2019-from-louis-vuitton-girard-perregaux-and-ulysse-nardin/",
+        "evidence": "LV100 manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10322,13 +10349,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: białe złoto, średnica 44 mm. Rok produkcji: 2011-2013.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-maximilian-busser-hm9-road-edition",
@@ -14110,6 +14138,25 @@
     "sourceUrl": "https://timepiecepedia.com/longines/master-collection/l2-755-4-78-3",
     "color": "srebrny",
     "strap": "skora",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/caliber/l636",
+        "evidence": "WatchBase: L636 Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -14145,20 +14192,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Master Collection. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-louis-vuitton-q1311",
@@ -14172,8 +14207,14 @@
     "productionYear": "2016",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q1311",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.worldtempus.com/article/watches/trends-and-style/louis-vuitton-tambour-voyagez-ii-12850.html",
+        "evidence": "LV168 automatic calibre",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14190,12 +14231,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-maximilian-busser-hm8-can-am",
@@ -17087,8 +17129,14 @@
     "productionYear": "1995-2002",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/3080-cc-at",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://franckmuller-usa.com/cintree_curvex_men_casablanca/8880CDTACB_Cintrée_Curvex_Casablanca",
+        "evidence": "Producent (Franck Muller USA) reference guide: SC / AT = Automatic; ref zawiera AT",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17105,12 +17153,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: białe złoto, średnica 35 mm. Rok produkcji: 1995-2002.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-frederique-constant-fc710n4s4",
@@ -17980,6 +18029,30 @@
     "collectionFamily": "Master Collection",
     "sourceUrl": "https://timepiecepedia.com/longines/master-collection/l2-693-4-78-6",
     "color": "bezowy",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/master-collection/l2-693-4-51-7",
+        "evidence": "WatchBase model page L683.2 chronograph; opis automatic movement (uwaga: opis wymienia L696)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -18012,29 +18085,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Collection. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-louis-vuitton-q8d30",
@@ -18048,8 +18104,14 @@
     "productionYear": "2014-2016",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q8d30",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hodinkee.com/articles/introducing-the-louis-vuitton-escale-worldtime-a-hand-painted-travel-watch-",
+        "evidence": "LV106 automatic; uwaga: nazwa modelu w katalogu niezgodna z kalibrem worldtime",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18071,13 +18133,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: titanium and carbon, średnica 45 mm. Rok produkcji: 2014-2016.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-maximilian-busser-hm7-aquapod",
@@ -21712,8 +21775,14 @@
     "productionYear": "2021",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q1132",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://revolutionwatch.com/introducing-louis-vuitton-novelties-watches-wonders-2021/",
+        "evidence": "LV525 manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21730,12 +21799,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: białe złoto, średnica 46 mm. Rok produkcji: 2021.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-maximilian-busser-lm-split-escapement",
@@ -25525,6 +25595,35 @@
     "sourceUrl": "https://timepiecepedia.com/longines/master-collection/l2-844-6-71-2",
     "color": "srebrny",
     "thicknessMm": 10.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/caliber/l844-4",
+        "evidence": "WatchBase: L844.4 Movement: Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -25557,35 +25656,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Collection. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-louis-vuitton-q1062",
@@ -25599,8 +25676,14 @@
     "productionYear": "2017-2019",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q1062",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2024/03/louis-vuitton-voyager-flying-tourbillon-plique-a-jour.html?amp=1",
+        "evidence": "LV104 manual-wind",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25622,13 +25705,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: białe złoto, średnica 42 mm. Rok produkcji: 2017-2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mb-f-hmx",
@@ -27587,8 +27671,14 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/code-11-59/77410or-oo-a402ve-01",
     "color": "srebrny",
     "thicknessMm": 9.6,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.audemarspiguet.com/en/watch-collection/code-1159/77410OR.OO.A402VE.01",
+        "evidence": "Producent: Calibre 5900 Mechanism Selfwinding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -27610,13 +27700,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: różowe złoto, średnica 38 mm, wodoszczelność 30 m. Rok produkcji: 2026.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-baume-mercier-8688-aka-moa8688-moa08688-m0a8688-m0a08688",

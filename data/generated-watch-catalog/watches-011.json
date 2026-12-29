@@ -5691,8 +5691,14 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/royal-oak/15300ba-oo-d088cr-01",
     "color": "srebrny",
     "thicknessMm": 9.4,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://apchronicles.audemarspiguet.com/en/article/royal-oak-bracelets",
+        "evidence": "AP Chronicles: Selfwinding Calibre 3120",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5714,13 +5720,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "strap": "pasek",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Oak. Koperta: żółte złoto, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2007 - 2012.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10011-aka-moa10011-m0a10011",
@@ -5775,8 +5782,14 @@
     "collectionFamily": "Instruments",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/aviation/brs-bl-cem",
     "color": "czarny",
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://bellross.com/en-eur/products/brs-heritage-ceramic",
+        "evidence": "Producent: Movement: BR-CAL.102. Quartz.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5793,12 +5806,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Instruments. Koperta: ceramika, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-blancpain-5025-5230-52a",
@@ -8454,6 +8468,35 @@
     "collectionFamily": "Royal Oak",
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/royal-oak/15300or-oo-d002cr-01",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://apchronicles.audemarspiguet.com/en/article/royal-oak-bracelets",
+        "evidence": "AP Chronicles: Selfwinding Calibre 3120",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -8486,35 +8529,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Oak. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2005 - 2011.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10013-aka-moa10013-m0a10013",
@@ -8568,11 +8589,14 @@
     "collectionFamily": "Instruments",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/aviation/brsblceramicsrb",
     "color": "czarny",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/e61-511",
+        "evidence": "WatchBase: ETA E61.511 Movement: Quartz.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8584,8 +8608,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Instruments. Koperta: ceramika, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2008 - 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-blancpain-5025-6230-52a",
@@ -10998,6 +11026,35 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/royal-oak/15300or-oo-d088cr-02",
     "color": "srebrny",
     "thicknessMm": 9.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://apchronicles.audemarspiguet.com/en/article/royal-oak-bracelets",
+        "evidence": "AP Chronicles: Selfwinding Calibre 3120",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -11030,35 +11087,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Oak. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2005 - 2011.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-baume-mercier-10014-aka-moa10014-m0a10014",
@@ -11143,8 +11178,14 @@
     "collectionFamily": "Instruments",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/aviation/brs-camo-st",
     "color": "szary",
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://bellross.com/en-eur/products/brs-heritage-ceramic",
+        "evidence": "Producent: Movement: BR-CAL.102. Quartz.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11161,12 +11202,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Instruments. Koperta: mother of pearl, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-breguet-5517ti-g2-9zu",
@@ -12290,6 +12332,35 @@
     "collectionFamily": "Conquest Classic",
     "sourceUrl": "https://timepiecepedia.com/longines/conquest-classic/l2-285-0-57-6",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/caliber/l595",
+        "evidence": "WatchBase: Longines caliber L595, Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -12322,35 +12393,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Conquest Classic. Koperta: stal nierdzewna, średnica 29,5 mm, wodoszczelność 50 m. Rok produkcji: 2015 - 2020.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-mb-f-11-tl-bl-c",
@@ -13729,6 +13778,30 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/royal-oak/15300st-oo-1220st-01",
     "color": "srebrny",
     "thicknessMm": 9.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://apchronicles.audemarspiguet.com/en/article/royal-oak-bracelets",
+        "evidence": "AP Chronicles: Selfwinding Calibre 3120",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -13761,29 +13834,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Oak. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2005 - 2012.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10015-aka-moa10015-m0a10015",
@@ -13837,6 +13893,35 @@
     "collectionFamily": "Instruments",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/aviation/brs-heri-cem",
     "color": "czarny",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://bellross.com/en-eur/products/brs-heritage-ceramic",
+        "evidence": "Producent: Movement: BR-CAL.102. Quartz.",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -13869,35 +13954,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Instruments. Koperta: ceramika, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-5517ti-g2-tz0",
@@ -15145,8 +15208,14 @@
     "collectionFamily": "Conquest Classic",
     "sourceUrl": "https://timepiecepedia.com/longines/conquest-classic/l2-285-0-87-6",
     "color": "bialy",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/caliber/l595",
+        "evidence": "WatchBase: Longines caliber L595, Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15168,13 +15237,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Conquest Classic. Koperta: mother of pearl, średnica 29,5 mm, wodoszczelność 50 m. Rok produkcji: 2015 - 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-mb-f-11-tl-rg-c",
@@ -16496,6 +16566,30 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/royal-oak/15300st-oo-1220st-02",
     "color": "niebieski",
     "thicknessMm": 9.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://apchronicles.audemarspiguet.com/en/article/royal-oak-bracelets",
+        "evidence": "AP Chronicles: Selfwinding Calibre 3120",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -16528,29 +16622,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Oak. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2005 - 2012.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10018-aka-moa10018-m0a10018",
@@ -16604,11 +16681,14 @@
     "collectionFamily": "Instruments",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/aviation/brswhceramicsrb",
     "color": "bialy",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/e61-511",
+        "evidence": "WatchBase: ETA E61.511 Movement: Quartz.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16620,8 +16700,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Instruments. Koperta: ceramika, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2008 - 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-blancpain-5050-12b30-b52a",
@@ -26723,11 +26807,14 @@
     "collectionFamily": "Master Collection",
     "sourceUrl": "https://timepiecepedia.com/longines/master-collection/l2-689-4-78-6",
     "color": "bezowy",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/a07-111",
+        "evidence": "WatchBase: ETA A07.111 Movement Automatic; L691.2 listed as based on A07.111",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26739,8 +26826,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Master Collection. Koperta: stal nierdzewna, średnica 47,5 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-louis-vuitton-q1211",
@@ -26754,8 +26845,14 @@
     "productionYear": "2013",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q1211",
-    "category": "luksusowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.worldtempus.com/article/louis-vuitton-tambour-mysterieuse-5650.html",
+        "evidence": "LV115 oscillating rotor (self-winding)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26777,13 +26874,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: białe złoto, średnica 42 mm. Rok produkcji: 2013.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-maurice-lacroix-mp7018-ss001-110",

@@ -1188,8 +1188,14 @@
     "collectionFamily": "Heritage",
     "sourceUrl": "https://timepiecepedia.com/eterna/heritage/7630-41-50-1186",
     "color": "czarny",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eterna/caliber/3030",
+        "evidence": "WatchBase: 3030 Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1206,12 +1212,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-formex-1100-4-3064-980",
@@ -4670,11 +4677,14 @@
     "productionYear": "2005-2009",
     "collectionFamily": "Long Island",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/long-island/8880-ch",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://franckmuller-usa.com/cintree_curvex_men_crazy_hours/8880CHACLB_Cintrée_Curvex_Crazy_Hours",
+        "evidence": "Producent: 8880 CH Crazy Hours Automatic (Self-winding), FM 2800-CHR self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4686,8 +4696,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Long Island. Koperta: stal nierdzewna. Rok produkcji: 2005-2009.",
-    "dataCompleteness": 38
+    "dataCompleteness": 46
   },
   {
     "id": "timepiecepedia-girard-perregaux-81010-52-3118-1cm",

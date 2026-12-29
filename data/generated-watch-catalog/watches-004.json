@@ -3358,8 +3358,14 @@
     "collectionFamily": "BR-01",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/br-01/br01-skull-sk-fld",
     "color": "srebrny",
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://bellross.com/en-uk/products/br01-laughing-skull",
+        "evidence": "Producent: Movement: BR-CAL.206. Manual winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3381,13 +3387,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-01. Koperta: stal nierdzewna, średnica 46 mm, wodoszczelność 100 m. Rok produkcji: 2018/3.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-blancpain-0233-3634-55b",
@@ -18508,8 +18515,14 @@
     "collectionFamily": "Conquest Heritage",
     "sourceUrl": "https://timepiecepedia.com/longines/conquest-heritage/l1-641-4-52-4",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/conquest-heritage/l1-641-8-72-4",
+        "evidence": "WatchBase: powered by the automatic L650 caliber",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18531,13 +18544,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Conquest Heritage. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-louis-erard-34238aa32-bva134",
@@ -18634,6 +18648,30 @@
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/escale/w3pg71",
     "color": "srebrny",
     "thicknessMm": 12.52,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/louis-vuitton/caliber/lft-vo15-01",
+        "evidence": "WatchBase: LFT VO15.01 self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -18666,29 +18704,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Escale. Koperta: white gold, rose gold, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2025.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-maurice-lacroix-el1118-ss001-210-1",
@@ -24546,8 +24567,14 @@
     "collectionFamily": "Conquest Heritage",
     "sourceUrl": "https://timepiecepedia.com/longines/conquest-heritage/l1-641-4-75-4",
     "color": "srebrny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/conquest-heritage/l1-641-8-72-4",
+        "evidence": "WatchBase: powered by the automatic L650 caliber",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24569,13 +24596,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Conquest Heritage. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-louis-erard-34238aa35-bva133",
