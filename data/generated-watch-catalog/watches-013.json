@@ -1793,6 +1793,30 @@
     "productionYear": "2022",
     "collectionFamily": "Chronomètre Contemporain",
     "sourceUrl": "https://timepiecepedia.com/akrivia/chronometre-contemporain/rrcc-ii",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2022/05/akrivia-rexhep-rexhepi-chronometre-contemporain-ii-rrccii.html",
+        "evidence": "Źródło wtórne: RRCC II calibre RRCC02 winding hand wind (kandydat AK-06)",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -1825,29 +1849,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chronomètre Contemporain. Koperta: stal nierdzewna, średnica 38 mm. Rok produkcji: 2022.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-a-lange-sohne-704-032",
@@ -3531,8 +3538,14 @@
     "productionYear": "2013-2017",
     "collectionFamily": "Galet Micro-Rotor",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/galet-micro-rotor/lcf013-r5-j11",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://laurentferrier.ch/products/classic-micro-rotor-silver",
+        "evidence": "Producent: calibre FBN229.01 automatic winding micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3549,12 +3562,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Micro-Rotor. Koperta: różowe złoto, średnica 40 mm. Rok produkcji: 2013-2017.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-longines-l2-648-4-78-6-aka-l26484786",
@@ -6505,12 +6519,14 @@
     "productionYear": "2008-2016",
     "collectionFamily": "1941 Gronefeld",
     "sourceUrl": "https://timepiecepedia.com/gronefeld/1941-gronefeld/gtm-06-rose-gold",
-    "rawBrand": "Gronefeld",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://docslib.org/doc/13670932/gtm-06-a-tourbillon-minute-repeater-with-a-difference",
+        "evidence": "Press release producenta (kopia): GTM-06 calibre G-01 mechanical hand-wound; nazwa modelu w kandydacie niezgodna",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -6522,8 +6538,13 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Gronefeld",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji 1941 Gronefeld. Koperta: 18k rose gold, średnica 39,5 mm. Rok produkcji: 2008-2016.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-hamilton-h32766643",
@@ -7020,8 +7041,14 @@
     "productionYear": "2014-2019",
     "collectionFamily": "Galet Micro-Rotor",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/galet-micro-rotor/lcf004-r7-j11",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://laurentferrier.ch/products/classic-micro-rotor-silver",
+        "evidence": "Producent: calibre FBN229.01 automatic winding micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7038,12 +7065,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Micro-Rotor. Koperta: stal nierdzewna, średnica 40 mm. Rok produkcji: 2014-2019.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-longines-l2-628-4-78-3-aka-l26284783",
@@ -10138,6 +10166,30 @@
     "productionYear": "2012-2018",
     "collectionFamily": "1941 Gronefeld",
     "sourceUrl": "https://timepiecepedia.com/gronefeld/1941-gronefeld/1941-remontoire",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.gronefeld.com/model/1968-red-gold",
+        "evidence": "Producent: One Hertz calibre G-02 mechanical hand-wound movement",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "rawBrand": "Gronefeld",
     "priceEstimate": {
       "basis": "retail_range",
@@ -10171,29 +10223,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1941 Gronefeld. Koperta: stal nierdzewna, średnica 40 mm. Rok produkcji: 2012-2018.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h32265801",
@@ -10358,9 +10393,14 @@
     "sourceUrl": "https://timepiecepedia.com/h-moser-cie/endeavour/1200-1204",
     "color": "szary",
     "thicknessMm": 10.3,
-    "rawBrand": "H. Moser & Cie",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://h-moser.com/en/pioneer/pioneer-centre-seconds-3200-1217",
+        "evidence": "Producent: HMC 200 Type Automatic, automatic winding system",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10377,12 +10417,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "H. Moser & Cie",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Endeavour. Koperta: stal nierdzewna, średnica 38 mm. Rok produkcji: 2019.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-hublot-542-co-1181-rx",
@@ -10795,8 +10837,14 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/heritage/112515",
     "color": "srebrny",
     "thicknessMm": 5.8,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/05/04/montblanc-heritage-chronometrie-ultra-slim-watch-red-gold-case-manual-wound-movement-ivory-graine-dial/",
+        "evidence": "MB 23.01 mechanical movement with manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10813,12 +10861,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-akrivia-ak-06",
@@ -12404,6 +12453,30 @@
     "productionYear": "2013-2016",
     "collectionFamily": "1941",
     "sourceUrl": "https://timepiecepedia.com/gronefeld/1941/1941-principia-rg",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.gronefeld.com/model/red-gold-br-with-br-cream-lacquer",
+        "evidence": "Producent: 1941 Principia Automatic, calibre G-06 self-winding (kandydat G-03)",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "rawBrand": "Gronefeld",
     "priceEstimate": {
       "basis": "retail_range",
@@ -12437,29 +12510,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1941. Koperta: różowe złoto, średnica 39,5 mm. Rok produkcji: 2013-2016.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h32616153",
@@ -12946,8 +13002,14 @@
     "productionYear": "2012-2016",
     "collectionFamily": "Galet Square",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/galet-square/lcf012-r5-e1",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://laurentferrier.ch/products/classic-micro-rotor-silver",
+        "evidence": "Producent: calibre FBN229.01 automatic winding micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12964,12 +13026,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Square. Koperta: różowe złoto, średnica 41 mm. Rok produkcji: 2012-2016.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-longines-l2-628-5-38-7-aka-l26285387",
@@ -13225,8 +13288,14 @@
     "color": "srebrny",
     "thicknessMm": 9.97,
     "strap": "bransoleta",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2017/05/16/montblanc-4810-dual-time-watch-42mm-stainless-steel-case-silvery-white-dial-automatic-movement/",
+        "evidence": "MB 29.19 mechanical movement with automatic winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -13243,12 +13312,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-moritz-grossmann-mg-000978",
@@ -14786,8 +14856,14 @@
     "productionYear": "2019-2021",
     "collectionFamily": "Tourbillon Monopusher Chronograph",
     "sourceUrl": "https://timepiecepedia.com/akrivia/tourbillon-monopusher-chronograph/ak-04",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/07/24/akrivia-tourbillon-regulator-manual-winding-watch-steel-case/",
+        "evidence": "Źródło wtórne: AK-04 calibre manually wound movement (nazwa modelu w kandydacie niezgodna)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -14809,13 +14885,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon Monopusher Chronograph. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2019-2021.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-a-lange-sohne-113-041",
@@ -16062,6 +16139,30 @@
     "productionYear": "2005-2012",
     "collectionFamily": "Quadruple Tourbillon",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/quadruple-tourbillon/quadruple-tourbillon",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.sothebys.com/en/auctions/ecatalogue/2015/important-watches-n09521/lot.187.html",
+        "evidence": "Dowód wtórny: cal. GF02 manual winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -16094,29 +16195,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "luksusowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Quadruple Tourbillon. Koperta: platyna, średnica 43,5 mm. Rok produkcji: 2005-2012.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-hamilton-h32716859",
@@ -16556,8 +16640,14 @@
     "productionYear": "2017-2020",
     "collectionFamily": "Galet Traveller",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/galet-traveller/lcf036-r7-e1",
-    "color": "niebieski",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2016/02/12/laurent-ferrier-galet-traveller-globe-night-blue-self-winding-watch-white-gold-case/",
+        "evidence": "Źródło wtórne: Galet Traveller Globe self-winding calibre LF230.01 micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -16579,13 +16669,14 @@
         "confidence": "high"
       }
     },
+    "color": "niebieski",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Traveller. Koperta: stal nierdzewna, średnica 40 mm. Rok produkcji: 2017-2020.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-longines-l2-841-4-18-5-aka-l28414185-l001150724",
@@ -19603,8 +19694,14 @@
     "productionYear": "2009",
     "collectionFamily": "Quadruple Tourbillon",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/quadruple-tourbillon/quadruple-tourbillon-secret",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hourstriker.com/database/greubel-forsey-quadruple-tourbillon-quadruple-tourbillon-gf03-pt-ca-19273",
+        "evidence": "Dowód wtórny: Quadruple Tourbillon GF03 handwound movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19621,12 +19718,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Quadruple Tourbillon. Koperta: białe złoto, średnica 43,5 mm. Rok produkcji: 2009.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h32315241",
@@ -20165,8 +20263,14 @@
     "productionYear": "2018-2021",
     "collectionFamily": "Grand Sport",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/grand-sport/lcf037-r5-r1",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://laurentferrier.ch/products/grand-sport-tourbillon-blue",
+        "evidence": "Producent: manual winding caliber LF619.01",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20193,6 +20297,7 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "color": "niebieski",
     "isVintage": false,
     "condition": [
@@ -20200,7 +20305,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Grand Sport. Koperta: różowe złoto, średnica 44 mm. Rok produkcji: 2018-2021.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-longines-l2-503-0-87-3-aka-l25030873",
@@ -21725,8 +21830,14 @@
     "productionYear": "2020",
     "collectionFamily": "Tourbillon Heure Minute",
     "sourceUrl": "https://timepiecepedia.com/akrivia/tourbillon-heure-minute/ak-06-salmon",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.rexheprexhepi.com/collections/ak-06-acier",
+        "evidence": "Producent: AK-06 manual winding movement (nazwa modelu w kandydacie niezgodna)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -21753,6 +21864,7 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "color": "rozowy",
     "isVintage": false,
     "condition": [
@@ -21760,7 +21872,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon Heure Minute. Koperta: różowe złoto, średnica 40 mm. Rok produkcji: 2020.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-a-lange-sohne-116-025b",
@@ -23239,8 +23351,14 @@
     "productionYear": "2015",
     "collectionFamily": "Double Tourbillon 30°",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/double-tourbillon-30/double-tourbillon-30-technique",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2009/08/14/greubel-forsey-tourbillon-24-secondes-incline/",
+        "evidence": "Dowód wtórny (brak typu u producenta/WatchBase): Mechanical hand-wound movement, GF Calibre 01",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -23267,6 +23385,7 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "color": "czarny",
     "isVintage": false,
     "condition": [
@@ -23274,7 +23393,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Double Tourbillon 30°. Koperta: tytan, średnica 43,5 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-hamilton-h38511133",
@@ -23759,8 +23878,14 @@
     "productionYear": "2015-2018",
     "collectionFamily": "Galet Annual Calendar",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/galet-annual-calendar/lcf005-ac-j11-1",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2018/02/hands-on-with-the-laurent-ferrier-galet-annual-calendar-montre-ecole.html",
+        "evidence": "Źródło wtórne: Galet Annual Calendar hand-wound LF126.01 (kandydat FBN 912.01)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23777,12 +23902,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Annual Calendar. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2015-2018.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-longines-l2-773-4-51-7-aka-l27734517-l001153435",
@@ -24627,8 +24753,14 @@
     "productionYear": "2019",
     "collectionFamily": "Insight Micro-Rotor",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/insight-micro-rotor/imr-sb",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://romaingauthier.com/en/services/warranty-and-user-manual/insight-micro-rotor/",
+        "evidence": "Producent: Insight Micro-Rotor powered by automatic self-winding calibre",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24645,12 +24777,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Insight Micro-Rotor. Koperta: białe złoto, średnica 39,5 mm. Rok produkcji: 2019.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-skx009k2",
@@ -26727,8 +26860,14 @@
     "productionYear": "2017",
     "collectionFamily": "Double Tourbillon 30°",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/double-tourbillon-30/double-tourbillon-30-technique-sapphire",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2009/08/14/greubel-forsey-tourbillon-24-secondes-incline/",
+        "evidence": "Dowód wtórny (brak typu u producenta/WatchBase): Mechanical hand-wound movement, GF Calibre 01",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26750,13 +26889,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Double Tourbillon 30°. Koperta: sapphire crystal case, średnica 43,5 mm. Rok produkcji: 2017.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h42615143",
@@ -27245,8 +27385,14 @@
     "productionYear": "2016",
     "collectionFamily": "Galet Annual Calendar",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/galet-annual-calendar/lcf011-ac-j11-1",
-    "color": "niebieski",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2018/02/hands-on-with-the-laurent-ferrier-galet-annual-calendar-montre-ecole.html",
+        "evidence": "Źródło wtórne: Annual Calendar hand-wound LF126.01 (kandydat FBN 912.01)",
+        "checkedAt": "2026-12-29"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -27268,13 +27414,14 @@
         "confidence": "high"
       }
     },
+    "color": "niebieski",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Annual Calendar. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-longines-l2-755-5-97-7-aka-l27555977",

@@ -4553,8 +4553,14 @@
     "sourceUrl": "https://timepiecepedia.com/eberhard/1887/31082-03-cp",
     "color": "czarny",
     "thicknessMm": 14.4,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://eberhardsito.tesecom.net/wp-content/uploads/2024/11/GAR-FBA-aut-en.pdf",
+        "evidence": "Producent: Chronographe 1887 Automatique self-winding, kaliber EB 380",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4576,13 +4582,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-elka-watch-co-d02-0805",
@@ -5268,9 +5275,14 @@
     "sourceUrl": "https://timepiecepedia.com/h-moser-cie/pioneer/3230-0901",
     "color": "rozowy",
     "thicknessMm": 15.0,
-    "rawBrand": "H. Moser & Cie",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.worldtempus.com/article/watches/trends-and-style/h-moser-et-cie-pioneer--a-new-collection-for-the-daring-gentleman-20265.html",
+        "evidence": "HMC 230 patented automatic winding mechanism",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5287,12 +5299,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "H. Moser & Cie",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pioneer. Koperta: titanium, red gold, średnica 42,8 mm, wodoszczelność 120 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-hublot-406-jx-0120-rt",
@@ -5564,8 +5578,14 @@
     "color": "srebrny",
     "thicknessMm": 9.0,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.10h09.com/journal/junghans-max-bill-quartz-vs-automatic-vs-hand-wound/",
+        "evidence": "J805.1 hand-wound, ETA 2801-2 base",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5582,12 +5602,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 34 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-kobold-kd-212441",
@@ -10878,8 +10899,14 @@
     "sourceUrl": "https://timepiecepedia.com/eberhard/1887/31082-04-cp",
     "color": "srebrny",
     "thicknessMm": 14.4,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://eberhardsito.tesecom.net/wp-content/uploads/2024/11/GAR-FBA-aut-en.pdf",
+        "evidence": "Producent: Chronographe 1887 Automatique self-winding, kaliber EB 380",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10901,13 +10928,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-eterna-1939-41-46-1298",
@@ -11541,6 +11569,30 @@
     "sourceUrl": "https://timepiecepedia.com/h-moser-cie/pioneer/3230-0902",
     "color": "szary",
     "thicknessMm": 15.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.worldtempus.com/article/watches/trends-and-style/h-moser-et-cie-pioneer--a-new-collection-for-the-daring-gentleman-20265.html",
+        "evidence": "HMC 230 patented automatic winding mechanism",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "rawBrand": "H. Moser & Cie",
     "priceEstimate": {
       "basis": "retail_range",
@@ -11574,29 +11626,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pioneer. Koperta: titanium, red gold, średnica 42,8 mm, wodoszczelność 120 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-hublot-406-om-0180-rx",
@@ -17036,6 +17071,35 @@
     "sourceUrl": "https://timepiecepedia.com/eberhard/1887/31082-06-cp",
     "color": "niebieski",
     "thicknessMm": 14.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://eberhardsito.tesecom.net/wp-content/uploads/2024/11/GAR-FBA-aut-en.pdf",
+        "evidence": "Producent: Chronographe 1887 Automatique self-winding, kaliber EB 380",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -17068,35 +17132,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-elka-watch-co-d02-0902",

@@ -9992,8 +9992,14 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/timewalker/09671",
     "color": "srebrny",
     "thicknessMm": 14.5,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://calibercorner.com/montblanc-caliber-4810-502/",
+        "evidence": "4810-502 Movement Type Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10010,12 +10016,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Timewalker. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-34-4-mb",
@@ -12606,8 +12613,14 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/timewalker/09675",
     "color": "srebrny",
     "thicknessMm": 11.2,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmis.com/montblanc/101550/",
+        "evidence": "4810/100 Movement type Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12624,12 +12637,13 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Timewalker. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-34-lb",
@@ -20671,8 +20685,14 @@
     "productionYear": null,
     "collectionFamily": "Tourbillon",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/tourbillon/double-tourbillon-30-technique",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2009/08/14/greubel-forsey-tourbillon-24-secondes-incline/",
+        "evidence": "Dowód wtórny (brak typu u producenta/WatchBase): Mechanical hand-wound movement, GF Calibre 01",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20689,12 +20709,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon. Koperta: białe złoto, średnica 43,5 mm.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-gronefeld-principia",
@@ -20708,9 +20729,14 @@
     "productionYear": "2016-2019",
     "collectionFamily": "Parallax Tourbillon",
     "sourceUrl": "https://timepiecepedia.com/gronefeld/parallax-tourbillon/principia",
-    "rawBrand": "Gronefeld",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.gronefeld.com/model/red-gold-br-limited-in-28-pieces",
+        "evidence": "Producent: Parallax Tourbillon calibre G-03 hand-wound (kandydat G-04)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20732,13 +20758,15 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Gronefeld",
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Parallax Tourbillon. Koperta: białe złoto, średnica 43,5 mm. Rok produkcji: 2016-2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h32705121",
@@ -26313,9 +26341,14 @@
     "productionYear": "2017-2019",
     "collectionFamily": "Parallax Tourbillon",
     "sourceUrl": "https://timepiecepedia.com/gronefeld/parallax-tourbillon/principia-rg",
-    "rawBrand": "Gronefeld",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.gronefeld.com/model/red-gold-br-limited-in-28-pieces",
+        "evidence": "Producent: Parallax Tourbillon RG calibre G-03 hand-wound (kandydat G-04)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26337,13 +26370,15 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Gronefeld",
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Parallax Tourbillon. Koperta: różowe złoto, średnica 43,5 mm. Rok produkcji: 2017-2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h32616553",

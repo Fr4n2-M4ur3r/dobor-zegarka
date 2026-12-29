@@ -15571,8 +15571,14 @@
     "id": "timepiecepedia-eberhard-41156-05",
     "color": "czarny",
     "thicknessMm": 11.3,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/sellita/caliber/sw290-1",
+        "evidence": "WatchBase: Sellita SW290-1 Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15594,13 +15600,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Contodat. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2025.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "brand": "Elka Watch Co.",

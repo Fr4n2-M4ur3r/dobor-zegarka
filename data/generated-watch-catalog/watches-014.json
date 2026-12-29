@@ -274,8 +274,14 @@
     "productionYear": "2016",
     "collectionFamily": "Tourbillon Regulator",
     "sourceUrl": "https://timepiecepedia.com/akrivia/tourbillon-regulator/ak-01-black-enamel",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.rexheprexhepi.com/collections/ak-01",
+        "evidence": "Producent: AK-01 manual winding movement (nazwa modelu w kandydacie niezgodna)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -302,6 +308,7 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "color": "czarny",
     "isVintage": false,
     "condition": [
@@ -309,7 +316,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon Regulator. Koperta: białe złoto, średnica 42 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-a-lange-sohne-116-050",
@@ -1603,6 +1610,30 @@
     "productionYear": "2008-2014",
     "collectionFamily": "Tourbillon 24 Secondes",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/tourbillon-24-secondes/tourbillon-24-secondes-vision",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2009/08/14/greubel-forsey-tourbillon-24-secondes-incline/",
+        "evidence": "Dowód wtórny (brak typu u producenta/WatchBase): Mechanical hand-wound movement, GF Calibre 01",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -1635,29 +1666,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "luksusowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon 24 Secondes. Koperta: platyna, średnica 43,5 mm. Rok produkcji: 2008-2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-hamilton-h42405991",
@@ -1817,6 +1831,25 @@
     "sourceUrl": "https://timepiecepedia.com/h-moser-cie/endeavour/1200-0201",
     "color": "niebieski",
     "thicknessMm": 10.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://h-moser.com/en/pioneer/pioneer-centre-seconds-3200-1217",
+        "evidence": "Producent: HMC 200 Type Automatic, automatic winding system",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "rawBrand": "H. Moser & Cie",
     "priceEstimate": {
       "basis": "secondary",
@@ -1853,20 +1886,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Endeavour. Koperta: białe złoto, średnica 40 mm.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-hublot-581-co-1480-rx",
@@ -3635,8 +3656,14 @@
     "productionYear": "2014-2015",
     "collectionFamily": "Prototype",
     "sourceUrl": "https://timepiecepedia.com/akrivia/prototype/ak-prototype",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.rexheprexhepi.com/collections/ak-01",
+        "evidence": "Producent: AK-01 manual winding movement (prototyp, kaliber kandydata AK-01 Prototype)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3658,13 +3685,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prototype. Koperta: białe złoto, średnica 42 mm. Rok produkcji: 2014-2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-a-lange-sohne-192-029-aka-192029",
@@ -4892,8 +4920,14 @@
     "productionYear": "2010-2015",
     "collectionFamily": "Tourbillon 24 Secondes",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/tourbillon-24-secondes/tourbillon-24-secondes-contemporain",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2009/08/14/greubel-forsey-tourbillon-24-secondes-incline/",
+        "evidence": "Dowód wtórny (brak typu u producenta/WatchBase): Mechanical hand-wound movement, GF Calibre 01",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4915,13 +4949,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon 24 Secondes. Koperta: czerwone złoto, średnica 43,5 mm. Rok produkcji: 2010-2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hamilton-h32696731",
@@ -5442,8 +5477,14 @@
     "productionYear": "2022",
     "collectionFamily": "Bridge One",
     "sourceUrl": "https://timepiecepedia.com/laurent-ferrier/bridge-one/lcf040-t1-j11",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://laurentferrier.ch/products/grand-sport-tourbillon-blue",
+        "evidence": "Producent: manual winding caliber LF619.01",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5465,13 +5506,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Bridge One. Koperta: tytan, średnica 44 mm. Rok produkcji: 2022.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-longines-l2-628-4-97-6",
