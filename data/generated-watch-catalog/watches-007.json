@@ -19234,8 +19234,14 @@
     "sourceUrl": "https://timepiecepedia.com/sinn/classic-timepieces/6100-010",
     "color": "srebrny",
     "thicknessMm": 10.6,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.sinn.de/en/watches/archive/6100-technik.html",
+        "evidence": "SINN Movement SZ04; Hand-wound movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19252,12 +19258,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Timepieces. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2006.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-steinhart-lm1101",
@@ -26733,8 +26740,14 @@
     "sourceUrl": "https://timepiecepedia.com/sinn/classic-timepieces/6100-015",
     "color": "czarny",
     "thicknessMm": 10.6,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.sinn.de/en/watches/archive/6100-technik.html",
+        "evidence": "SINN Movement SZ04; Hand-wound movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26751,12 +26764,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Timepieces. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2008.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-staudt-p12-072",
@@ -27914,6 +27928,35 @@
     "color": "czarny",
     "thicknessMm": 13.23,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-ultraplate-6651-3642-55b",
+        "evidence": "Caliber 1151 Automatic; self-winding caliber 1151",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -27946,35 +27989,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2017.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-breguet-5327br-1e-9v6",

@@ -536,8 +536,14 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/villeret/6615-3637-55b",
     "color": "czarny",
     "thicknessMm": 8.3,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/metiers-dart/metiers-dart-grande-decoration-6615-3631-55b",
+        "evidence": "Caliber 15B Manual",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -554,12 +560,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Villeret. Koperta: enamel, średnica 45 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-7147br-29-9wu",
@@ -3917,6 +3924,25 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/villeret/6653-3642-55b",
     "color": "srebrny",
     "thicknessMm": 10.68,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-ultraplate-6653-3642-55b",
+        "evidence": "Caliber 7663.4 Automatic (7663 family)",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -3952,20 +3978,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Villeret. Koperta: czerwone złoto, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-9088bb-52-964-dd0d",

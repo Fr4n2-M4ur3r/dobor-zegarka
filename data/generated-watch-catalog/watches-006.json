@@ -2777,8 +2777,14 @@
     "color": "szary",
     "thicknessMm": 11.1,
     "strap": "guma",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.alange-soehne.com/odysseus/",
+        "evidence": "Manufacturer: L155.1 DATOMATIC, self-winding / automatic winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2800,13 +2806,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Odysseus. Koperta: brass, średnica 40,5 mm, wodoszczelność 120 m. Rok produkcji: 2020.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-anonimo-am-1021-01-001-a02",
@@ -5273,6 +5280,30 @@
     "color": "bialy",
     "thicknessMm": 12.2,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-bracelet/",
+        "evidence": "Manufacturer: movement Automatic, SW221-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -5305,29 +5336,12 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 29er. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-86007m-blal",
@@ -6928,8 +6942,14 @@
     "color": "niebieski",
     "thicknessMm": 11.1,
     "strap": "bransoleta",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.alange-soehne.com/odysseus/",
+        "evidence": "Manufacturer: L155.1 DATOMATIC, self-winding / automatic winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -6951,13 +6971,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Odysseus. Koperta: brass, średnica 40,5 mm, wodoszczelność 120 m. Rok produkcji: 2022.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-anonimo-am-1120-01-001-a01",
@@ -9190,8 +9211,14 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/29er/m1-25-32-nb",
     "color": "bialy",
     "thicknessMm": 12.2,
-    "strap": "pasek",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-bracelet/",
+        "evidence": "Manufacturer: movement Automatic, SW221-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -9213,13 +9240,14 @@
         "confidence": "high"
       }
     },
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 29er. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-nivada-grenchen-86007m-brac",
@@ -10837,6 +10865,35 @@
     "color": "niebieski",
     "thicknessMm": 11.1,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.alange-soehne.com/odysseus/",
+        "evidence": "Manufacturer: L155.1 DATOMATIC, self-winding / automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -10869,35 +10926,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Odysseus. Koperta: brass, średnica 40,5 mm, wodoszczelność 120 m. Rok produkcji: 2019.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-anonimo-am-1120-01-002-a02",

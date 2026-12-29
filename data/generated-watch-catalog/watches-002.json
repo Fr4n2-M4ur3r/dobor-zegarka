@@ -13564,8 +13564,14 @@
     "color": "brazowy",
     "thicknessMm": 11.1,
     "strap": "bransoleta",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.alange-soehne.com/odysseus/",
+        "evidence": "Manufacturer: L155.1 DATOMATIC, self-winding / automatic winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -13587,13 +13593,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Odysseus. Koperta: brass, średnica 40,5 mm, wodoszczelność 120 m. Rok produkcji: 2025.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "brand": "Alexandre Meerson",
@@ -14328,11 +14335,14 @@
     "id": "timepiecepedia-blancpain-r10-1103-53b",
     "color": "czarny",
     "thicknessMm": 11.0,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-grande-date-6669-1127-55b",
+        "evidence": "Caliber 6950 Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -14344,8 +14354,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji L-Evolution. Koperta: carbon, średnica 43,5 mm, wodoszczelność 100 m. Rok produkcji: 2009.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "brand": "Breguet",
@@ -18229,6 +18243,35 @@
     "id": "timepiecepedia-muhle-glashutte-m1-43-26-lb",
     "color": "czarny",
     "thicknessMm": 14.2,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/lunova-day-date-suede-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW220-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -18261,35 +18304,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-27",
     "strap": "pasek",
-    "dataProvenance": {
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lunova. Koperta: tytan, średnica 42,3 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "brand": "Nivada Grenchen",

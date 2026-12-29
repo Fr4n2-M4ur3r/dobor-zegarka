@@ -711,8 +711,14 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/m-29-classic/m1-25-59-lb",
     "color": "bezowy",
     "thicknessMm": 11.3,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/lunova-day-date-suede-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW220-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -739,6 +745,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -746,7 +753,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji M 29 Classic. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32025a15",
@@ -1399,8 +1406,14 @@
     "sourceUrl": "https://timepiecepedia.com/sinn/classic-timepieces/6100-021",
     "color": "srebrny",
     "thicknessMm": 10.6,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.sinn.de/en/watches/archive/6100-technik.html",
+        "evidence": "SINN Movement SZ04; Hand-wound movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1417,12 +1430,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Timepieces. Koperta: różowe złoto, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2006.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-staudt-p21-011-a01",
@@ -2436,6 +2450,40 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/fifty-fathoms/5008-1130-b52a",
     "color": "czarny",
     "thicknessMm": 13.23,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-ultraplate-6651-3642-55b",
+        "evidence": "Caliber 1151 Automatic; self-winding caliber 1151",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -2468,33 +2516,6 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -2502,7 +2523,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2017.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-breguet-5327br-1e-rv0",
@@ -4257,8 +4278,14 @@
     "color": "bezowy",
     "thicknessMm": 11.3,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/lunova-day-date-suede-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW220-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4280,13 +4307,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji M 29 Classic. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32025a17",
@@ -5088,8 +5116,14 @@
     "sourceUrl": "https://timepiecepedia.com/sinn/classic-timepieces/6100-030",
     "color": "szary",
     "thicknessMm": 10.6,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.sinn.de/en/watches/archive/6100-technik.html",
+        "evidence": "SINN Movement SZ04; Hand-wound movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5106,12 +5140,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Timepieces. Koperta: białe złoto, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2006.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-a-lange-sohne-835-037",
@@ -7232,8 +7267,14 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/m-29-classic/m1-25-63-lb",
     "color": "czarny",
     "thicknessMm": 11.2,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-leather-rubber-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW290-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7260,6 +7301,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -7267,7 +7309,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji M 29 Classic. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32025a20",
@@ -8034,8 +8076,14 @@
     "sourceUrl": "https://timepiecepedia.com/sinn/diving-watches/613-010",
     "color": "czarny",
     "thicknessMm": 15.0,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.sinn.de/en/watches/ezm-13-1.html",
+        "evidence": "SINN Movement SZ02; Self-winding mechanism",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8057,13 +8105,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Diving Watches. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 500 m. Rok produkcji: 2012 - 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-speake-marin-pic-60013",
@@ -8937,8 +8986,14 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/fifty-fathoms/5008-11b30-naba",
     "color": "czarny",
     "thicknessMm": 13.23,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/fifty-fathoms/fifty-fathoms-mil-spec-hodinkee-5008-11b30-naba",
+        "evidence": "Caliber 1154 Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8960,13 +9015,14 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2021.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-5335br-42-rw0",
@@ -10704,6 +10760,35 @@
     "color": "czarny",
     "thicknessMm": 11.2,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-leather-rubber-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW290-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -10736,35 +10821,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji M 29 Classic. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32026a01",
@@ -12446,6 +12509,35 @@
     "color": "szary",
     "thicknessMm": 13.23,
     "strap": "nato",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/fifty-fathoms/bathyscaphe-quantieme-annuel-5071-1110-naba",
+        "evidence": "Caliber 6054.P.4 Automatic (6054 family)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -12478,35 +12570,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2018.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-breguet-5335pt-42-9w6",
@@ -14300,8 +14370,14 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/m-29-classic/m1-25-67-lb",
     "color": "bezowy",
     "thicknessMm": 11.2,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-leather-rubber-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW290-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -14328,6 +14404,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -14335,7 +14412,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji M 29 Classic. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32026a02",
@@ -15963,6 +16040,35 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/fifty-fathoms/5008b-1130-b52a",
     "color": "czarny",
     "thicknessMm": 13.23,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-ultraplate-6651-3642-55b",
+        "evidence": "Caliber 1151 Automatic; self-winding caliber 1151",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -15995,35 +16101,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2019.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breguet-5335pt-42-pw0",
@@ -17510,8 +17594,14 @@
     "color": "bezowy",
     "thicknessMm": 11.2,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-leather-rubber-strap/",
+        "evidence": "Manufacturer: movement Automatic, SW290-1 version Mühle",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17533,13 +17623,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji M 29 Classic. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32026a04",
@@ -19326,8 +19417,14 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/fifty-fathoms/5008c-1130-b64a",
     "color": "czarny",
     "thicknessMm": 13.23,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-ultraplate-6651-3642-55b",
+        "evidence": "Caliber 1151 Automatic; self-winding caliber 1151",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19349,13 +19446,14 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-5345br-1s-5xu",
@@ -20905,6 +21003,40 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/divers/m1-28-62-kb",
     "color": "niebieski",
     "thicknessMm": 12.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.muehle-glashuette.de/en/service/recommendations-for-wearing-and-caring/",
+        "evidence": "Manufacturer care page lists SW 330 among Sellita Mühle-version movements wound on both sides in a watch winder (automatic); current Seebataillon GMT SW330-2 listed Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -20937,33 +21069,6 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -20971,7 +21076,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Divers. Koperta: tytan, średnica 45 mm, wodoszczelność 300 m. Rok produkcji: 2013.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32026a15",
@@ -22642,8 +22747,14 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/fifty-fathoms/5008d-1130-b64a",
     "color": "czarny",
     "thicknessMm": 13.23,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.blancpain.com/en/villeret/villeret-ultraplate-6651-3642-55b",
+        "evidence": "Caliber 1151 Automatic; self-winding caliber 1151",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -22665,13 +22776,14 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fifty Fathoms. Koperta: stal nierdzewna, średnica 40,3 mm, wodoszczelność 300 m. Rok produkcji: 2021.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-5345pt-1s-7xu",
