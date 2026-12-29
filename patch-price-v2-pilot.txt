@@ -1,0 +1,4998 @@
+diff --git a/app.js b/app.js
+index e1933ed..7d6d862 100644
+--- a/app.js
++++ b/app.js
+@@ -1258,7 +1258,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=61').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=62').catch(() => {});
+   }
+ }
+ 
+diff --git a/data/generated-watch-catalog/search-index.json b/data/generated-watch-catalog/search-index.json
+index a0baffd..fd47936 100644
+--- a/data/generated-watch-catalog/search-index.json
++++ b/data/generated-watch-catalog/search-index.json
+@@ -3455,17 +3455,17 @@
+       "pricePln": 3272,
+       "priceRange": {
+         "min": 3272,
+-        "max": 3272
++        "max": 3939
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 3272,
+-        "max": 3272,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 3939,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Zegarek.net",
+@@ -3479,6 +3479,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "promocja -20%, produkt niedostępny, ostatnio dostępny 04/2026"
++          },
++          {
++            "source": "La Guarda Joiers",
++            "priceType": "retail",
++            "amount": 3939,
++            "originalAmount": 890,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.laguardajoiers.com/en/certina-c032-807-11-051-00-ds-action.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": ""
+           }
+         ]
+       },
+@@ -3829,20 +3842,20 @@
+       "lugToLugEstimatedMm": null,
+       "lugToLugSource": null,
+       "waterResistanceM": 200,
+-      "pricePln": 6082,
++      "pricePln": 5754,
+       "priceRange": {
+-        "min": 6082,
++        "min": 5754,
+         "max": 6082
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 6082,
++        "min": 5754,
+         "max": 6082,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watcho",
+@@ -3856,6 +3869,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer; niedostępny online"
++          },
++          {
++            "source": "SeriousWatches (autoryzowany dealer Seiko)",
++            "priceType": "retail",
++            "amount": 5754,
++            "originalAmount": 1300,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.seriouswatches.com/products/seiko-prospex-spb143j1",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "100% brand new and unworn"
+           }
+         ]
+       },
+@@ -25222,14 +25248,36 @@
+       "lugToLugEstimatedMm": 47.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 200,
+-      "pricePln": 2750,
++      "pricePln": 3173,
+       "priceRange": {
+-        "min": 2700,
+-        "max": 3300
++        "min": 3173,
++        "max": 3173
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 3173,
++        "max": 3173,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Time+Tide Watches",
++            "priceType": "dealer",
++            "amount": 3173,
++            "originalAmount": 600,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://shop.timeandtidewatches.co.uk/products/studio-underd0g-watermel0n-gen-2?currency=GBP&country=GB&variant=44756167098558&stkn=94db039fd7e6",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": ""
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -25259,14 +25307,36 @@
+       "lugToLugEstimatedMm": 44.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 4200,
++      "pricePln": 4627,
+       "priceRange": {
+-        "min": 3800,
+-        "max": 4500
++        "min": 4627,
++        "max": 4627
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 4627,
++        "max": 4627,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Studio Underd0g",
++            "priceType": "msrp",
++            "amount": 4627,
++            "originalAmount": 875,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://underd0g.com/products/02sbmi",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Aktualna generacja 02Series Steffany Blue Gen2."
++          }
++        ]
++      },
+       "dataCompleteness": 100
+     },
+     {
+@@ -25777,14 +25847,36 @@
+       "lugToLugEstimatedMm": 44.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 4200,
++      "pricePln": 5379,
+       "priceRange": {
+-        "min": 4250,
+-        "max": 5100
++        "min": 5379,
++        "max": 5379
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 5379,
++        "max": 5379,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Maen Watches",
++            "priceType": "msrp",
++            "amount": 5379,
++            "originalAmount": 1215.2,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.maenwatches.com/pages/manhattan",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Manhattan 37 Ultra-Thin, przedsprzedaż."
++          }
++        ]
++      },
+       "dataCompleteness": 100
+     },
+     {
+@@ -29761,17 +29853,17 @@
+       "pricePln": 642,
+       "priceRange": {
+         "min": 642,
+-        "max": 642
++        "max": 663
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 642,
+-        "max": 642,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 663,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Meranom",
+@@ -29785,6 +29877,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena promocyjna"
++          },
++          {
++            "source": "ScubaDudeStore",
++            "priceType": "dealer",
++            "amount": 663,
++            "originalAmount": 159.95,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://scubadudestore.com/collections/scuba-dude/products/vostok-amphibia-420059",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Oficjalny dealer Vostok; strona oznacza wyprzedane, oferta wariantu dostępna."
+           }
+         ]
+       },
+@@ -29817,14 +29922,36 @@
+       "lugToLugEstimatedMm": 49.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 200,
+-      "pricePln": 650,
++      "pricePln": 754,
+       "priceRange": {
+-        "min": 550,
+-        "max": 800
++        "min": 754,
++        "max": 754
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 754,
++        "max": 754,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "VostokAmphibia.com",
++            "priceType": "dealer",
++            "amount": 754,
++            "originalAmount": 181.99,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://vostokamphibia.com/shop/vostok-komandirskie/65-case/vostok-komandirskie-k-65-automatic-watch-2431-650541/",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Nowy, gwarancja producenta."
++          }
++        ]
+       },
+-      "priceType": "market",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -29854,14 +29981,36 @@
+       "lugToLugEstimatedMm": 49.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 600,
++      "pricePln": 663,
+       "priceRange": {
+-        "min": 500,
+-        "max": 750
++        "min": 663,
++        "max": 663
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 663,
++        "max": 663,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "ScubaDudeStore",
++            "priceType": "dealer",
++            "amount": 663,
++            "originalAmount": 159.95,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://scubadudestore.com/products/vostok-amphibia-710059?country=US&currency=USD&variant=46252246663466",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Oficjalny dealer Vostok."
++          }
++        ]
+       },
+-      "priceType": "market",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -30024,14 +30173,36 @@
+       "lugToLugEstimatedMm": 46.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 6900,
++      "pricePln": 7138,
+       "priceRange": {
+-        "min": 6300,
+-        "max": 7500
++        "min": 7138,
++        "max": 7138
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 7138,
++        "max": 7138,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Vulcain (producent)",
++            "priceType": "msrp",
++            "amount": 7138,
++            "originalAmount": 1490,
++            "originalCurrency": "CHF",
++            "ratePln": 4.7907,
++            "rateDate": "2026-12-28",
++            "url": "https://vulcain.ch/products/vulcain-diver-black",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Producent oznacza 660170A07.* - możliwa brakująca cyfra 6 w ref katalogowej; pasek Tropic Rubber, Sold out"
++          }
++        ]
++      },
+       "dataCompleteness": 85
+     },
+     {
+@@ -30098,14 +30269,36 @@
+       "lugToLugEstimatedMm": 47.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 2300,
++      "pricePln": 2199,
+       "priceRange": {
+-        "min": 2100,
+-        "max": 2550
++        "min": 2199,
++        "max": 2199
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 2199,
++        "max": 2199,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Zegaris.pl (autoryzowany sklep)",
++            "priceType": "retail",
++            "amount": 2199,
++            "originalAmount": 2199,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://www.pantiktak.pl/idz/95309",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "FSO M20.02 X0202, nowy produkt, 2199 zl brutto; sklep: zapytaj o mozliwosc zamowienia; URL przekierowania do strony produktu Zegaris zweryfikowanej przez browser.open"
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -30209,14 +30402,36 @@
+       "lugToLugEstimatedMm": 47.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 5200,
++      "pricePln": 4820,
+       "priceRange": {
+-        "min": 4700,
+-        "max": 5800
++        "min": 4820,
++        "max": 4820
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 4820,
++        "max": 4820,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Watchard.com",
++            "priceType": "dealer",
++            "amount": 4820,
++            "originalAmount": 1089,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://watchard.com/yema-superman-heritage-ysup2018a-aa2s-watch",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Wariant YSUP2018A-AA2S, cena wyświetlana, Out of stock"
++          }
++        ]
+       },
+-      "priceType": "street",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -30320,14 +30535,36 @@
+       "lugToLugEstimatedMm": 48.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 1950,
++      "pricePln": 1777,
+       "priceRange": {
+-        "min": 1750,
+-        "max": 2200
++        "min": 1777,
++        "max": 1777
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 1777,
++        "max": 1777,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Zelos Watches",
++            "priceType": "msrp",
++            "amount": 1777,
++            "originalAmount": 429,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://zeloswatches.com/products/swordfish-40mm-ti-slate-blue-launch-special",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Producent; standardowy wariant Swordfish 40mm Ti (Slate Blue), cena listowana mimo OutOfStock; inne tarcze specjalne droższe."
++          }
++        ]
++      },
+       "dataCompleteness": 85
+     },
+     {
+@@ -30357,14 +30594,36 @@
+       "lugToLugEstimatedMm": 48.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 300,
+-      "pricePln": 2650,
++      "pricePln": 2430,
+       "priceRange": {
+-        "min": 2400,
+-        "max": 2950
++        "min": 2430,
++        "max": 2430
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 2430,
++        "max": 2430,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "SeriousWatches",
++            "priceType": "dealer",
++            "amount": 2430,
++            "originalAmount": 549,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.seriouswatches.com/collections/categories/products/zelos-mako-v3-ti-storm-grey",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Model wyprzedany u dealera; cena nadal wyświetlana."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -30394,14 +30653,36 @@
+       "lugToLugEstimatedMm": 45.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 200,
+-      "pricePln": 2400,
++      "pricePln": 2545,
+       "priceRange": {
+-        "min": 2150,
+-        "max": 2700
++        "min": 2545,
++        "max": 2545
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 2545,
++        "max": 2545,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "SeriousWatches",
++            "priceType": "dealer",
++            "amount": 2545,
++            "originalAmount": 575,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.seriouswatches.com/collections/all/products/zelos-aurora-field-38mm-ti-midnight-blue",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Model wyprzedany u dealera; cena nadal wyświetlana."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -30611,17 +30892,17 @@
+       "pricePln": 1456,
+       "priceRange": {
+         "min": 1456,
+-        "max": 1456
++        "max": 1987
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 1456,
+-        "max": 1456,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 1987,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watchard",
+@@ -30635,6 +30916,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer; promocja, niedostępny"
++          },
++          {
++            "source": "Juwelier Ersay",
++            "priceType": "retail",
++            "amount": 1987,
++            "originalAmount": 449,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.juwelier-ersay.de/en/zeppelin-7060-4",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "LZ129 Hindenburg 7060-4 automatic power reserve; cena z VAT na stronie dealera, aktualnie OutOfStock"
+           }
+         ]
+       },
+@@ -30673,14 +30967,14 @@
+         "max": 1370
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 1370,
+         "max": 1370,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "SWISS",
+@@ -30694,6 +30988,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": ""
++          },
++          {
++            "source": "Media Expert",
++            "priceType": "dealer",
++            "amount": 1370,
++            "originalAmount": 1370,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://www.mediaexpert.pl/moda/zegarki/wszystkie-zegarki/zegarek-zeppelin-lz-127-graf-zeppelin-7642-5-srebrny",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Dostępny."
+           }
+         ]
+       },
+@@ -30732,14 +31039,14 @@
+         "max": 1580
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 1123.46,
+         "max": 1580,
+-        "offerCount": 2,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 3,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "EasyOffice24.pl",
+@@ -30766,6 +31073,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "dostępny; oficjalna dystrybucja"
++          },
++          {
++            "source": "Laatukoru",
++            "priceType": "retail",
++            "amount": 1545,
++            "originalAmount": 349,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://laatukoru.fi/en/products/zeppelin-100-jahre-chrono-rannekello-teras-7680-1",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer; dokładna referencja 7680-1, InStock na stronie produktu."
+           }
+         ]
+       },
+@@ -30801,17 +31121,17 @@
+       "pricePln": 4296,
+       "priceRange": {
+         "min": 4296,
+-        "max": 4296
++        "max": 6609
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 4296,
+-        "max": 4296,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 6609,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Arizona Fine Time",
+@@ -30825,6 +31145,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena promocyjna; niedostępny"
++          },
++          {
++            "source": "Right Time International Watch Center",
++            "priceType": "retail",
++            "amount": 6609,
++            "originalAmount": 1595,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.righttime.com/rt/zodiac/zo9213.htm",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Wyprzedany; możliwość wycofania modelu"
+           }
+         ]
+       },
+@@ -30916,14 +31249,36 @@
+       "lugToLugEstimatedMm": 43.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 30,
+-      "pricePln": 4900,
++      "pricePln": 4123,
+       "priceRange": {
+-        "min": 4400,
+-        "max": 5400
++        "min": 4123,
++        "max": 4123
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 4123,
++        "max": 4123,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Right Time (autoryzowany dealer Zodiac)",
++            "priceType": "dealer",
++            "amount": 4123,
++            "originalAmount": 995,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.righttime.com/rt/zodiac/zodiacwatches_a.htm",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Olympos Automatic ZO9702, champagne dial, brązowy pasek skórzany; In stock"
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -31199,17 +31554,17 @@
+       "pricePln": 1014,
+       "priceRange": {
+         "min": 1014,
+-        "max": 1014
++        "max": 1239
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 1014,
+-        "max": 1014,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 1239,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watchard",
+@@ -31223,6 +31578,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "niedostępny"
++          },
++          {
++            "source": "Right Time",
++            "priceType": "dealer",
++            "amount": 1239,
++            "originalAmount": 299,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.righttime.com/rt/sternglas/s01-na01-pr01.htm",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer."
+           }
+         ]
+       },
+@@ -31333,14 +31701,14 @@
+         "max": 3173
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 3173,
+         "max": 3173,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "James Porter & Son",
+@@ -31354,6 +31722,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "dostępny wyłącznie w butiku dealera"
++          },
++          {
++            "source": "Time+Tide Watches",
++            "priceType": "dealer",
++            "amount": 3173,
++            "originalAmount": 600,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://shop.timeandtidewatches.co.uk/products/studio-underd0g-mint-ch0c-gen-2?currency=GBP&country=GB&variant=44756384153790&stkn=94db039fd7e6&srsltid=AYCX9vKGzWToY7-qwUIJ7ErXlxev5ztStA-ulv45qii2JId3eSMVrBvt2VU",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": ""
+           }
+         ]
+       },
+@@ -31392,14 +31773,14 @@
+         "max": 1383
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "msrp",
+         "currency": "PLN",
+         "min": 1383,
+         "max": 1383,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Swatch Polska",
+@@ -31413,6 +31794,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "dostępny wyłącznie w wybranych salonach firmowych Swatch; limit 1 szt. dziennie na osobę w jednym salonie"
++          },
++          {
++            "source": "Swatch (swatch.com/pl-pl)",
++            "priceType": "msrp",
++            "amount": 1383,
++            "originalAmount": 1383,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html?gad_campaignid=23353514625",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena producenta na polskiej stronie Swatch; model dostepny wylacznie w wybranych salonach firmowych, limit 1 szt./osobe/dzien/salon."
+           }
+         ]
+       },
+@@ -31482,20 +31876,20 @@
+       "lugToLugEstimatedMm": 50.8,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 1870,
++      "pricePln": 1844,
+       "priceRange": {
+-        "min": 1870,
++        "min": 1844,
+         "max": 1870
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "msrp",
+         "currency": "PLN",
+-        "min": 1870,
++        "min": 1844,
+         "max": 1870,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Swatch Polska",
+@@ -31509,6 +31903,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "polski sklep producenta listuje wariant SO35A100D; referencja bazowa SO35A100"
++          },
++          {
++            "source": "Swatch",
++            "priceType": "msrp",
++            "amount": 1844,
++            "originalAmount": 445,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.swatch.com/en-us/atlantic-ocean-so35a100/SO35A100.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Producent (sklep US); dokładna referencja SO35A100, InStock."
+           }
+         ]
+       },
+@@ -31721,17 +32128,17 @@
+       "pricePln": 684.99,
+       "priceRange": {
+         "min": 684.99,
+-        "max": 684.99
++        "max": 1005
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 684.99,
+-        "max": 684.99,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 1005,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Morele.net",
+@@ -31745,6 +32152,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "niedostępny"
++          },
++          {
++            "source": "TH Baker",
++            "priceType": "dealer",
++            "amount": 1005,
++            "originalAmount": 190,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.thbaker.co.uk/timex-mens-marlin-strap-watch-tw2r47900",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Dostępny u dealera."
+           }
+         ]
+       },
+@@ -31899,28 +32319,28 @@
+         "min": 4094,
+         "max": 4094
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+-        "basis": "msrp",
++        "basis": "retail_range",
+         "currency": "PLN",
+         "min": 4094,
+         "max": 4094,
+         "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+-            "source": "Tissot",
+-            "priceType": "msrp",
++            "source": "Bucherer",
++            "priceType": "dealer",
+             "amount": 4094,
+             "originalAmount": 925,
+             "originalCurrency": "EUR",
+             "ratePln": 4.4261,
+             "rateDate": "2026-12-28",
+-            "url": "https://www.tissotwatches.com/en-fi/T1274071104100.html",
+-            "checkedAt": "2026-12-27",
++            "url": "https://www.bucherer.com/fr/en/watches/tissot/gentleman/1325-767-1.html",
++            "checkedAt": "2026-12-29",
+             "condition": "nowy",
+-            "note": "cena producenta, dostępny"
++            "note": ""
+           }
+         ]
+       },
+@@ -32012,14 +32432,36 @@
+       "lugToLugEstimatedMm": 45.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 2650,
++      "pricePln": 3107,
+       "priceRange": {
+-        "min": 2450,
+-        "max": 2850
++        "min": 3107,
++        "max": 3107
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 3107,
++        "max": 3107,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Traska",
++            "priceType": "msrp",
++            "amount": 3107,
++            "originalAmount": 750,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.traskawatch.com/products/commuter-38-highland-gray",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Producent oznacza model jako niedostępny; cena nadal wyświetlana."
++          }
++        ]
++      },
+       "dataCompleteness": 85
+     },
+     {
+@@ -32913,14 +33355,36 @@
+       "lugToLugEstimatedMm": 47.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 200,
+-      "pricePln": 3250,
++      "pricePln": 2523,
+       "priceRange": {
+-        "min": 2950,
+-        "max": 3550
++        "min": 2523,
++        "max": 2523
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 2523,
++        "max": 2523,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "WatchPilot",
++            "priceType": "dealer",
++            "amount": 2523,
++            "originalAmount": 477,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watchpilot.com/products/venezianico-3121501c-nereide-39-mens-green-watch",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Model oznaczony jako niedostępny; cena nadal wyświetlana."
++          }
++        ]
+       },
+-      "priceType": "street",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -32949,20 +33413,20 @@
+       "lugToLugEstimatedMm": 47.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 3625,
++      "pricePln": 3541,
+       "priceRange": {
+-        "min": 3625,
++        "min": 3541,
+         "max": 3625
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 3625,
++        "min": 3541,
+         "max": 3625,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watchard",
+@@ -32976,6 +33440,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "oficjalny sprzedawca, w magazynie; pełna referencja 6221501C"
++          },
++          {
++            "source": "Watchbandit",
++            "priceType": "retail",
++            "amount": 3541,
++            "originalAmount": 800,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://watchbandit.com/products/venezianico-arsenale-40-6221501c",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Referencja producenta 6221501C."
+           }
+         ]
+       },
+@@ -33008,14 +33485,36 @@
+       "lugToLugEstimatedMm": 48.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 3950,
++      "pricePln": 3625,
+       "priceRange": {
+-        "min": 3650,
+-        "max": 4300
++        "min": 3625,
++        "max": 3625
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 3625,
++        "max": 3625,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Vero Watch Company",
++            "priceType": "msrp",
++            "amount": 3625,
++            "originalAmount": 875,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://vero-watch.com/products/crown-point",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Wersja na bransolecie; produkt oznaczony jako wyprzedany."
++          }
++        ]
++      },
+       "dataCompleteness": 85
+     },
+     {
+@@ -33044,14 +33543,36 @@
+       "lugToLugEstimatedMm": 52.7,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 1950,
++      "pricePln": 1864,
+       "priceRange": {
+-        "min": 1800,
+-        "max": 2150
++        "min": 1864,
++        "max": 1864
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 1864,
++        "max": 1864,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "VERO Watch Company",
++            "priceType": "msrp",
++            "amount": 1864,
++            "originalAmount": 450,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://vero-watch.com/products/workhorse-canyon",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Producent; Workhorse Canyon, cena listowana mimo OutOfStock/Sold Out."
++          }
++        ]
++      },
+       "dataCompleteness": 85
+     },
+     {
+@@ -33080,14 +33601,36 @@
+       "lugToLugEstimatedMm": 45.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 2350,
++      "pricePln": 2465,
+       "priceRange": {
+-        "min": 2150,
+-        "max": 2550
++        "min": 2465,
++        "max": 2465
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 2465,
++        "max": 2465,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "VERO Watch Company (producent)",
++            "priceType": "msrp",
++            "amount": 2465,
++            "originalAmount": 595,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://vero-watch.com/products/smokey-bear-80th-green?_pos=_removed_&_sid=_removed_&_ss=_removed_",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "The Smokey Bear 80th Edition Forest Green; cena producenta, aktualnie Sold Out/OutOfStock"
++          }
++        ]
++      },
+       "dataCompleteness": 85
+     },
+     {
+@@ -33506,33 +34049,33 @@
+       "lugToLugEstimatedMm": 47.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 621,
++      "pricePln": 615,
+       "priceRange": {
+-        "min": 621,
+-        "max": 621
++        "min": 615,
++        "max": 615
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+-        "basis": "msrp",
++        "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 621,
+-        "max": 621,
++        "min": 615,
++        "max": 615,
+         "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+-            "source": "Casio",
+-            "priceType": "msrp",
+-            "amount": 621,
+-            "originalAmount": 150,
+-            "originalCurrency": "USD",
+-            "ratePln": 4.1433,
++            "source": "Helveti",
++            "priceType": "dealer",
++            "amount": 615,
++            "originalAmount": 139,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
+             "rateDate": "2026-12-28",
+-            "url": "https://www.casio.com/us/watches/edifice/product.EFB-108D-7AV",
+-            "checkedAt": "2026-12-27",
++            "url": "https://www.helveti.eu/casio-edifice-efb-108d-7avuef",
++            "checkedAt": "2026-12-29",
+             "condition": "nowy",
+-            "note": "cena producenta; niedostępny online"
++            "note": "Wariant UEF; sprzedaż zakończona, cena nadal wyświetlana."
+           }
+         ]
+       },
+@@ -33623,33 +34166,33 @@
+       "lugToLugEstimatedMm": 47.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 3939,
++      "pricePln": 3541,
+       "priceRange": {
+-        "min": 3939,
+-        "max": 3939
++        "min": 3541,
++        "max": 3541
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+-        "basis": "msrp",
++        "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 3939,
+-        "max": 3939,
++        "min": 3541,
++        "max": 3541,
+         "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+-            "source": "Citizen Italia",
+-            "priceType": "msrp",
+-            "amount": 3939,
+-            "originalAmount": 890,
++            "source": "Montredo",
++            "priceType": "retail",
++            "amount": 3541,
++            "originalAmount": 800,
+             "originalCurrency": "EUR",
+             "ratePln": 4.4261,
+             "rateDate": "2026-12-28",
+-            "url": "https://www.citizen.it/collezione/48-series-8/273-series-8-831/nb6050/nb6050-51e",
+-            "checkedAt": "2026-12-27",
++            "url": "https://www.montredo.com/watches/citizen/series-8/nb6050-51e/42076/?currency=SEK",
++            "checkedAt": "2026-12-29",
+             "condition": "nowy",
+-            "note": "cena producenta; zakup przez autoryzowanego dealera"
++            "note": ""
+           }
+         ]
+       },
+@@ -34132,14 +34675,36 @@
+       "lugToLugEstimatedMm": null,
+       "lugToLugSource": null,
+       "waterResistanceM": 200,
+-      "pricePln": 7100,
++      "pricePln": 5710,
+       "priceRange": {
+-        "min": 6500,
+-        "max": 7700
++        "min": 5710,
++        "max": 5710
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 5710,
++        "max": 5710,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Sinn Spezialuhren (producent)",
++            "priceType": "msrp",
++            "amount": 5710,
++            "originalAmount": 1290,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.sinn.de/uhren/alle-uhren/?ldtype=infogrid&_artperpage=24&listorderby=oxvarminprice&listorder=asc&pgNr=0&cl=alist&searchparam=&cnid=b0c1e06a600f13e81203779804779abf",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "556 I RS od 1290 EUR zależnie od paska"
++          }
++        ]
++      },
+       "dataCompleteness": 100
+     },
+     {
+@@ -34206,20 +34771,20 @@
+       "lugToLugEstimatedMm": 50.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 5551,
++      "pricePln": 5345,
+       "priceRange": {
+-        "min": 5551,
++        "min": 5345,
+         "max": 5551
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 5551,
++        "min": 5345,
+         "max": 5551,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Nicols",
+@@ -34233,6 +34798,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer; promocja -10%"
++          },
++          {
++            "source": "Watches of Switzerland",
++            "priceType": "dealer",
++            "amount": 5345,
++            "originalAmount": 1290,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watchesofswitzerland.com/en-int/products/doxa-sub-200-799-10-351-10-18800084",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Produkt oznaczony jako niedostępny; cena nadal widoczna."
+           }
+         ]
+       },
+@@ -35549,20 +36127,20 @@
+       "lugToLugEstimatedMm": null,
+       "lugToLugSource": null,
+       "waterResistanceM": 30,
+-      "pricePln": 1010,
++      "pricePln": 808,
+       "priceRange": {
+-        "min": 1010,
++        "min": 808,
+         "max": 1010
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 1010,
++        "min": 808,
+         "max": 1010,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Otozegarki.pl",
+@@ -35576,6 +36154,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": ""
++          },
++          {
++            "source": "CreationWatches",
++            "priceType": "dealer",
++            "amount": 808,
++            "originalAmount": 195,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.creationwatches.com/products/orient-watches-252/orient-2nd-generation-bambino-classic-automatic-fac00009w0-tac00009w0-mens-watch-9451.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Produkt niedostępny, cena nadal wyświetlana."
+           }
+         ]
+       },
+@@ -35670,17 +36261,17 @@
+       "pricePln": 2576,
+       "priceRange": {
+         "min": 2576,
+-        "max": 2576
++        "max": 3411
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 2576,
+-        "max": 2576,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 3411,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Westwatches.pl",
+@@ -35694,6 +36285,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "promocja -30%, ostatnie sztuki"
++          },
++          {
++            "source": "F.Hinds",
++            "priceType": "dealer",
++            "amount": 3411,
++            "originalAmount": 645,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.fhinds.co.uk/Orient-Star-REAU0004B00B-Automatic-Bracelet-Watch-W29145",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": ""
+           }
+         ]
+       },
+@@ -35824,17 +36428,17 @@
+       "pricePln": 1031,
+       "priceRange": {
+         "min": 1031,
+-        "max": 1031
++        "max": 1075
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 1031,
+-        "max": 1031,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 1075,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watchard",
+@@ -35848,6 +36452,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "promocja z 259 EUR; produkt oznaczony jako niedostępny"
++          },
++          {
++            "source": "Kuck.pl",
++            "priceType": "dealer",
++            "amount": 1075,
++            "originalAmount": 1075,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://kuck.pl/marki/atlantic?page_size=100&feature.collection=atlantic_seabase",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Dostępny na zamówienie."
+           }
+         ]
+       },
+@@ -35879,20 +36496,20 @@
+       "lugToLugEstimatedMm": 45.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 30,
+-      "pricePln": 898,
++      "pricePln": 632,
+       "priceRange": {
+-        "min": 898,
++        "min": 632,
+         "max": 898
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 898,
++        "min": 632,
+         "max": 898,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watchard",
+@@ -35906,6 +36523,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "produkt oznaczony jako niedostępny"
++          },
++          {
++            "source": "Zegarek.net",
++            "priceType": "dealer",
++            "amount": 632,
++            "originalAmount": 632,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://www.zegarek.net/zegarki/adriatica/zegarek_adriatica_a1246.5213q.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena promocyjna; produkt niedostępny, cena nadal wyświetlana."
+           }
+         ]
+       },
+@@ -35937,20 +36567,20 @@
+       "lugToLugEstimatedMm": 50.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 947,
++      "pricePln": 780,
+       "priceRange": {
+-        "min": 947,
++        "min": 780,
+         "max": 947
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 947,
++        "min": 780,
+         "max": 947,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watchard",
+@@ -35964,6 +36594,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "w magazynie"
++          },
++          {
++            "source": "Zegarek.net",
++            "priceType": "dealer",
++            "amount": 780,
++            "originalAmount": 780,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://www.zegarek.net/zegarki/adriatica/zegarek_adriatica_a8269.5154q.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany sprzedawca Adriatica."
+           }
+         ]
+       },
+@@ -36002,14 +36645,14 @@
+         "max": 2473.8
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 2112,
+         "max": 2473.8,
+-        "offerCount": 2,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 3,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Westwatches.pl",
+@@ -36036,6 +36679,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "promocja -16%"
++          },
++          {
++            "source": "WatchMaxx",
++            "priceType": "retail",
++            "amount": 2179,
++            "originalAmount": 526,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watchmaxx.com/bulova-watch-96b251",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": ""
+           }
+         ]
+       },
+@@ -36125,14 +36781,36 @@
+       "lugToLugEstimatedMm": 51.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 450,
++      "pricePln": 392,
+       "priceRange": {
+-        "min": 380,
+-        "max": 520
++        "min": 392,
++        "max": 392
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 392,
++        "max": 392,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Zegarek.net",
++            "priceType": "dealer",
++            "amount": 392,
++            "originalAmount": 392,
++            "originalCurrency": "PLN",
++            "ratePln": null,
++            "rateDate": null,
++            "url": "https://www.zegarek.net/zegarki-lorus/zegarek-rm339gx9",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Produkt niedostępny, cena nadal wyświetlana."
++          }
++        ]
+       },
+-      "priceType": "street",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -36161,14 +36839,36 @@
+       "lugToLugEstimatedMm": 49.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 550,
++      "pricePln": 615,
+       "priceRange": {
+-        "min": 480,
+-        "max": 650
++        "min": 615,
++        "max": 615
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 615,
++        "max": 615,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Holland Watch Group",
++            "priceType": "dealer",
++            "amount": 615,
++            "originalAmount": 139,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.hollandwatchgroup.com/historical-rl427ax9.htm",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Produkt niedostępny, cena nadal wyświetlana."
++          }
++        ]
+       },
+-      "priceType": "street",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -36380,14 +37080,14 @@
+         "max": 978
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 978,
+         "max": 978,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Right Time International Watch Center",
+@@ -36401,6 +37101,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer; promocja, dostępny"
++          },
++          {
++            "source": "Right Time",
++            "priceType": "dealer",
++            "amount": 978,
++            "originalAmount": 236,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.righttime.com/rt/citizen/bm8180-03e_a.htm",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer; cena regularna 295 USD."
+           }
+         ]
+       },
+diff --git a/data/generated-watch-catalog/validation-report.json b/data/generated-watch-catalog/validation-report.json
+index 9d4468f..3e61232 100644
+--- a/data/generated-watch-catalog/validation-report.json
++++ b/data/generated-watch-catalog/validation-report.json
+@@ -191,8 +191,7 @@
+       "message": "Cena pricePln znajduje się poza podanym priceRange.",
+       "watchIds": [
+         "breguet-classique-5177",
+-        "ulysse-nardin-diver-42",
+-        "maen-manhattan-37"
++        "ulysse-nardin-diver-42"
+       ]
+     }
+   ],
+@@ -260,9 +259,9 @@
+   ],
+   "priceSnapshotReport": {
+     "enabled": true,
+-    "snapshotCount": 2126,
+-    "acceptedObservationCount": 2125,
+-    "matchedWatches": 2095,
++    "snapshotCount": 2190,
++    "acceptedObservationCount": 2189,
++    "matchedWatches": 2115,
+     "skippedNonPln": [],
+     "rejectedObservations": [],
+     "needsReview": [
+diff --git a/data/generated-watch-catalog/watches-001.json b/data/generated-watch-catalog/watches-001.json
+index a759f9f..afc6438 100644
+--- a/data/generated-watch-catalog/watches-001.json
++++ b/data/generated-watch-catalog/watches-001.json
+@@ -1562,12 +1562,12 @@
+     "desc": "Szwajcarski nurek spełniający normę ISO 6425 w świetnych proporcjach.",
+     "waterResistanceM": 300,
+     "priceType": "retail",
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "C032.807.11.051.00",
+     "price": 3272,
+     "priceRange": {
+       "min": 3272,
+-      "max": 3272
++      "max": 3939
+     },
+     "lugToLugMm": 44.8,
+     "caseMaterial": "Stainless Steel",
+@@ -1575,9 +1575,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 3272,
+-      "max": 3272,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 3939,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Zegarek.net",
+@@ -1591,6 +1591,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "promocja -20%, produkt niedostępny, ostatnio dostępny 04/2026"
++        },
++        {
++          "source": "La Guarda Joiers",
++          "priceType": "retail",
++          "amount": 3939,
++          "originalAmount": 890,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.laguardajoiers.com/en/certina-c032-807-11-051-00-ds-action.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": ""
+         }
+       ]
+     },
+@@ -1865,7 +1878,7 @@
+     "id": "seiko-prospex-spb143",
+     "brand": "Seiko",
+     "model": "Prospex SPB143J1 (62MAS)",
+-    "pricePln": 6082,
++    "pricePln": 5754,
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -1881,21 +1894,21 @@
+     "desc": "Współczesna interpretacja pierwszego japońskiego divera Seiko z 1965 roku.",
+     "waterResistanceM": 200,
+     "priceType": "retail",
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "SPB143J1",
+-    "price": 6082,
++    "price": 5754,
+     "priceRange": {
+-      "min": 6082,
++      "min": 5754,
+       "max": 6082
+     },
+     "lugToLugMm": 47.6,
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 6082,
++      "min": 5754,
+       "max": 6082,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watcho",
+@@ -1909,6 +1922,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer; niedostępny online"
++        },
++        {
++          "source": "SeriousWatches (autoryzowany dealer Seiko)",
++          "priceType": "retail",
++          "amount": 5754,
++          "originalAmount": 1300,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.seriouswatches.com/products/seiko-prospex-spb143j1",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "100% brand new and unworn"
+         }
+       ]
+     },
+diff --git a/data/generated-watch-catalog/watches-002.json b/data/generated-watch-catalog/watches-002.json
+index bd80fe1..0bfdd28 100644
+--- a/data/generated-watch-catalog/watches-002.json
++++ b/data/generated-watch-catalog/watches-002.json
+@@ -3893,7 +3893,7 @@
+     "id": "studio-underd0g-watermel0n",
+     "brand": "Studio Underd0g",
+     "model": "01Series Watermel0n",
+-    "pricePln": 2750,
++    "pricePln": 3173,
+     "category": "sportowy",
+     "movement": "mechaniczny",
+     "diameterMm": 38.5,
+@@ -3908,24 +3908,47 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Kultowa, wielowarstwowa tarcza arbuzowa z mechanizmem Sellita SW510 M.",
+-    "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12",
++    "priceType": "retail",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "01WAT",
+     "caseDiameterMm": 38.5,
+-    "price": 2750,
++    "price": 3173,
+     "priceRange": {
+-      "min": 2700,
+-      "max": 3300
++      "min": 3173,
++      "max": 3173
+     },
+     "lugToLugEstimatedMm": 47.0,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 3173,
++      "max": 3173,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Time+Tide Watches",
++          "priceType": "dealer",
++          "amount": 3173,
++          "originalAmount": 600,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://shop.timeandtidewatches.co.uk/products/studio-underd0g-watermel0n-gen-2?currency=GBP&country=GB&variant=44756167098558&stkn=94db039fd7e6",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": ""
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+     "id": "studio-underd0g-field-02",
+     "brand": "Studio Underd0g",
+     "model": "02Series Field",
+-    "pricePln": 4200,
++    "pricePln": 4627,
+     "category": "gada",
+     "movement": "mechaniczny",
+     "diameterMm": 37,
+@@ -3941,16 +3964,39 @@
+     "isVintage": false,
+     "desc": "Tytanowy field watch z dwuwarstwową tarczą i luminescencją o świetnej głębi.",
+     "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "02STE",
+     "caseDiameterMm": 37,
+-    "price": 4200,
++    "price": 4627,
+     "priceRange": {
+-      "min": 3800,
+-      "max": 4500
++      "min": 4627,
++      "max": 4627
+     },
+     "lugToLugEstimatedMm": 44.0,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 4627,
++      "max": 4627,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Studio Underd0g",
++          "priceType": "msrp",
++          "amount": 4627,
++          "originalAmount": 875,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://underd0g.com/products/02sbmi",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Aktualna generacja 02Series Steffany Blue Gen2."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -4347,7 +4393,7 @@
+     "id": "maen-manhattan-37",
+     "brand": "Maen",
+     "model": "Manhattan 37 Ultra-Thin",
+-    "pricePln": 4200,
++    "pricePln": 5379,
+     "category": "gada",
+     "movement": "automatyczny",
+     "diameterMm": 37,
+@@ -4363,15 +4409,38 @@
+     "isVintage": false,
+     "desc": "Ultracienki zegarek ze zintegrowaną bransoletą w stylu lat 70.",
+     "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "M1.1.3",
+-    "price": 4200,
++    "price": 5379,
+     "priceRange": {
+-      "min": 4250,
+-      "max": 5100
++      "min": 5379,
++      "max": 5379
+     },
+     "lugToLugEstimatedMm": 44.0,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 5379,
++      "max": 5379,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Maen Watches",
++          "priceType": "msrp",
++          "amount": 5379,
++          "originalAmount": 1215.2,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.maenwatches.com/pages/manhattan",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Manhattan 37 Ultra-Thin, przedsprzedaż."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -7598,9 +7667,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 642,
+-      "max": 642
++      "max": 663
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -7615,9 +7684,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 642,
+-      "max": 642,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 663,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Meranom",
+@@ -7631,6 +7700,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena promocyjna"
++        },
++        {
++          "source": "ScubaDudeStore",
++          "priceType": "dealer",
++          "amount": 663,
++          "originalAmount": 159.95,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://scubadudestore.com/collections/scuba-dude/products/vostok-amphibia-420059",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Oficjalny dealer Vostok; strona oznacza wyprzedane, oferta wariantu dostępna."
+         }
+       ]
+     },
+@@ -7647,13 +7729,13 @@
+     "waterResistanceM": 200,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 650,
+-    "priceType": "market",
++    "price": 754,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 550,
+-      "max": 800
++      "min": 754,
++      "max": 754
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -7661,9 +7743,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Zegarek 24-godzinny z obracanym bezelem i wytrzymałą stalową kopertą o wodoszczelności 200 m.",
+-    "pricePln": 650,
++    "pricePln": 754,
+     "lugToLugEstimatedMm": 49.0,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 754,
++      "max": 754,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "VostokAmphibia.com",
++          "priceType": "dealer",
++          "amount": 754,
++          "originalAmount": 181.99,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://vostokamphibia.com/shop/vostok-komandirskie/65-case/vostok-komandirskie-k-65-automatic-watch-2431-650541/",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Nowy, gwarancja producenta."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -7677,13 +7782,13 @@
+     "waterResistanceM": 100,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 600,
+-    "priceType": "market",
++    "price": 663,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 500,
+-      "max": 750
++      "min": 663,
++      "max": 663
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -7691,9 +7796,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Wariant Amphibi w kopercie typu cushion (710) z uszami 22 mm, popularna baza do modyfikacji.",
+-    "pricePln": 600,
++    "pricePln": 663,
+     "lugToLugEstimatedMm": 49.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 663,
++      "max": 663,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "ScubaDudeStore",
++          "priceType": "dealer",
++          "amount": 663,
++          "originalAmount": 159.95,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://scubadudestore.com/products/vostok-amphibia-710059?country=US&currency=USD&variant=46252246663466",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Oficjalny dealer Vostok."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -7820,13 +7948,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "skora",
+-    "price": 6900,
++    "price": 7138,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 6300,
+-      "max": 7500
++      "min": 7138,
++      "max": 7138
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -7834,9 +7962,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Kompaktowy skindiver vintage o średnicy 38 mm z ceramicznym bezelem i mechanizmem ETA 2824.",
+-    "pricePln": 6900,
++    "pricePln": 7138,
+     "lugToLugEstimatedMm": 46.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 7138,
++      "max": 7138,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Vulcain (producent)",
++          "priceType": "msrp",
++          "amount": 7138,
++          "originalAmount": 1490,
++          "originalCurrency": "CHF",
++          "ratePln": 4.7907,
++          "rateDate": "2026-12-28",
++          "url": "https://vulcain.ch/products/vulcain-diver-black",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Producent oznacza 660170A07.* - możliwa brakująca cyfra 6 w ref katalogowej; pasek Tropic Rubber, Sold out"
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -7880,13 +8031,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "skora",
+-    "price": 2300,
+-    "priceType": "msrp",
++    "price": 2199,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 2100,
+-      "max": 2550
++      "min": 2199,
++      "max": 2199
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -7894,9 +8045,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Polski zegarek inspirowany deską rozdzielczą samochodu Warszawa M20 z mechanizmem Seiko NH35.",
+-    "pricePln": 2300,
++    "pricePln": 2199,
+     "lugToLugEstimatedMm": 47.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 2199,
++      "max": 2199,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Zegaris.pl (autoryzowany sklep)",
++          "priceType": "retail",
++          "amount": 2199,
++          "originalAmount": 2199,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://www.pantiktak.pl/idz/95309",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "FSO M20.02 X0202, nowy produkt, 2199 zl brutto; sklep: zapytaj o mozliwosc zamowienia; URL przekierowania do strony produktu Zegaris zweryfikowanej przez browser.open"
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -7970,13 +8144,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 5200,
+-    "priceType": "street",
++    "price": 4820,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 4700,
+-      "max": 5800
++      "min": 4820,
++      "max": 4820
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -7984,9 +8158,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Francuska ikona nurkowania z charakterystyczną blokadą bezela i wskazówką sekundową typu 'lollipop'.",
+-    "pricePln": 5200,
++    "pricePln": 4820,
+     "lugToLugEstimatedMm": 47.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 4820,
++      "max": 4820,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Watchard.com",
++          "priceType": "dealer",
++          "amount": 4820,
++          "originalAmount": 1089,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://watchard.com/yema-superman-heritage-ysup2018a-aa2s-watch",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Wariant YSUP2018A-AA2S, cena wyświetlana, Out of stock"
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -8060,13 +8257,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 1950,
++    "price": 1777,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 1750,
+-      "max": 2200
++      "min": 1777,
++      "max": 1777
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8074,9 +8271,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Tytanowy diver singapurskiego mikrobrandu z utwardzaną powłoką 1200 HV i mocną lumą C3.",
+-    "pricePln": 1950,
++    "pricePln": 1777,
+     "lugToLugEstimatedMm": 48.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 1777,
++      "max": 1777,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Zelos Watches",
++          "priceType": "msrp",
++          "amount": 1777,
++          "originalAmount": 429,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://zeloswatches.com/products/swordfish-40mm-ti-slate-blue-launch-special",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Producent; standardowy wariant Swordfish 40mm Ti (Slate Blue), cena listowana mimo OutOfStock; inne tarcze specjalne droższe."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -8090,13 +8310,13 @@
+     "waterResistanceM": 300,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 2650,
+-    "priceType": "msrp",
++    "price": 2430,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 2400,
+-      "max": 2950
++      "min": 2430,
++      "max": 2430
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8104,9 +8324,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Smukły tytanowy nurek o wodoszczelności 300 m napędzany mechanizmem Miyota 9015.",
+-    "pricePln": 2650,
++    "pricePln": 2430,
+     "lugToLugEstimatedMm": 48.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 2430,
++      "max": 2430,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "SeriousWatches",
++          "priceType": "dealer",
++          "amount": 2430,
++          "originalAmount": 549,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.seriouswatches.com/collections/categories/products/zelos-mako-v3-ti-storm-grey",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Model wyprzedany u dealera; cena nadal wyświetlana."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -8120,13 +8363,13 @@
+     "waterResistanceM": 200,
+     "color": "zielony",
+     "strap": "bransoleta",
+-    "price": 2400,
+-    "priceType": "msrp",
++    "price": 2545,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 2150,
+-      "max": 2700
++      "min": 2545,
++      "max": 2545
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8134,9 +8377,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Tytanowy field watch z antymagnetyczną osłoną (30 000 A/m) i wodoszczelnością 200 m.",
+-    "pricePln": 2400,
++    "pricePln": 2545,
+     "lugToLugEstimatedMm": 45.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 2545,
++      "max": 2545,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "SeriousWatches",
++          "priceType": "dealer",
++          "amount": 2545,
++          "originalAmount": 575,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.seriouswatches.com/collections/all/products/zelos-aurora-field-38mm-ti-midnight-blue",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Model wyprzedany u dealera; cena nadal wyświetlana."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -8316,9 +8582,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 1456,
+-      "max": 1456
++      "max": 1987
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8333,9 +8599,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 1456,
+-      "max": 1456,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 1987,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watchard",
+@@ -8349,6 +8615,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer; promocja, niedostępny"
++        },
++        {
++          "source": "Juwelier Ersay",
++          "priceType": "retail",
++          "amount": 1987,
++          "originalAmount": 449,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.juwelier-ersay.de/en/zeppelin-7060-4",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "LZ129 Hindenburg 7060-4 automatic power reserve; cena z VAT na stronie dealera, aktualnie OutOfStock"
+         }
+       ]
+     },
+@@ -8371,7 +8650,7 @@
+       "min": 1370,
+       "max": 1370
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8387,8 +8666,8 @@
+       "currency": "PLN",
+       "min": 1370,
+       "max": 1370,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "SWISS",
+@@ -8402,6 +8681,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": ""
++        },
++        {
++          "source": "Media Expert",
++          "priceType": "dealer",
++          "amount": 1370,
++          "originalAmount": 1370,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://www.mediaexpert.pl/moda/zegarki/wszystkie-zegarki/zegarek-zeppelin-lz-127-graf-zeppelin-7642-5-srebrny",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Dostępny."
+         }
+       ]
+     },
+@@ -8424,7 +8716,7 @@
+       "min": 1123.46,
+       "max": 1580
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8440,8 +8732,8 @@
+       "currency": "PLN",
+       "min": 1123.46,
+       "max": 1580,
+-      "offerCount": 2,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 3,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "EasyOffice24.pl",
+@@ -8468,6 +8760,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "dostępny; oficjalna dystrybucja"
++        },
++        {
++          "source": "Laatukoru",
++          "priceType": "retail",
++          "amount": 1545,
++          "originalAmount": 349,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://laatukoru.fi/en/products/zeppelin-100-jahre-chrono-rannekello-teras-7680-1",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer; dokładna referencja 7680-1, InStock na stronie produktu."
+         }
+       ]
+     },
+@@ -8488,9 +8793,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 4296,
+-      "max": 4296
++      "max": 6609
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8505,9 +8810,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 4296,
+-      "max": 4296,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 6609,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Arizona Fine Time",
+@@ -8521,6 +8826,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena promocyjna; niedostępny"
++        },
++        {
++          "source": "Right Time International Watch Center",
++          "priceType": "retail",
++          "amount": 6609,
++          "originalAmount": 1595,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.righttime.com/rt/zodiac/zo9213.htm",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Wyprzedany; możliwość wycofania modelu"
+         }
+       ]
+     },
+@@ -8590,13 +8908,13 @@
+     "waterResistanceM": 30,
+     "color": "niebieski",
+     "strap": "skora",
+-    "price": 4900,
+-    "priceType": "msrp",
++    "price": 4123,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 4400,
+-      "max": 5400
++      "min": 4123,
++      "max": 4123
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8604,9 +8922,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Charakterystyczna asymetryczna koperta typu 'manta ray' z lat 60. z werkiem STP 3-13.",
+-    "pricePln": 4900,
++    "pricePln": 4123,
+     "lugToLugEstimatedMm": 43.0,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 4123,
++      "max": 4123,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Right Time (autoryzowany dealer Zodiac)",
++          "priceType": "dealer",
++          "amount": 4123,
++          "originalAmount": 995,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.righttime.com/rt/zodiac/zodiacwatches_a.htm",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Olympos Automatic ZO9702, champagne dial, brązowy pasek skórzany; In stock"
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -8827,9 +9168,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 1014,
+-      "max": 1014
++      "max": 1239
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -8843,9 +9184,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 1014,
+-      "max": 1014,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 1239,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watchard",
+@@ -8859,6 +9200,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "niedostępny"
++        },
++        {
++          "source": "Right Time",
++          "priceType": "dealer",
++          "amount": 1239,
++          "originalAmount": 299,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.righttime.com/rt/sternglas/s01-na01-pr01.htm",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer."
+         }
+       ]
+     },
+@@ -8939,7 +9293,7 @@
+       "min": 3173,
+       "max": 3173
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8955,8 +9309,8 @@
+       "currency": "PLN",
+       "min": 3173,
+       "max": 3173,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "James Porter & Son",
+@@ -8970,6 +9324,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "dostępny wyłącznie w butiku dealera"
++        },
++        {
++          "source": "Time+Tide Watches",
++          "priceType": "dealer",
++          "amount": 3173,
++          "originalAmount": 600,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://shop.timeandtidewatches.co.uk/products/studio-underd0g-mint-ch0c-gen-2?currency=GBP&country=GB&variant=44756384153790&stkn=94db039fd7e6&srsltid=AYCX9vKGzWToY7-qwUIJ7ErXlxev5ztStA-ulv45qii2JId3eSMVrBvt2VU",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": ""
+         }
+       ]
+     },
+@@ -8992,7 +9359,7 @@
+       "min": 1383,
+       "max": 1383
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9010,8 +9377,8 @@
+       "currency": "PLN",
+       "min": 1383,
+       "max": 1383,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Swatch Polska",
+@@ -9025,6 +9392,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "dostępny wyłącznie w wybranych salonach firmowych Swatch; limit 1 szt. dziennie na osobę w jednym salonie"
++        },
++        {
++          "source": "Swatch (swatch.com/pl-pl)",
++          "priceType": "msrp",
++          "amount": 1383,
++          "originalAmount": 1383,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html?gad_campaignid=23353514625",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena producenta na polskiej stronie Swatch; model dostepny wylacznie w wybranych salonach firmowych, limit 1 szt./osobe/dzien/salon."
+         }
+       ]
+     },
+@@ -9073,13 +9453,13 @@
+     "waterResistanceM": 100,
+     "color": "niebieski",
+     "strap": "nato",
+-    "price": 1870,
++    "price": 1844,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 1870,
++      "min": 1844,
+       "max": 1870
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9087,7 +9467,7 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Kolaboracja z Blancpain wyposażona w automatyczny mechanizm Sistem51 i kopertę z bioceramiki.",
+-    "pricePln": 1870,
++    "pricePln": 1844,
+     "lugToLugEstimatedMm": 50.8,
+     "lugToLugSource": "estimated",
+     "caseMaterial": "Bioceramic",
+@@ -9095,10 +9475,10 @@
+     "priceEstimate": {
+       "basis": "msrp",
+       "currency": "PLN",
+-      "min": 1870,
++      "min": 1844,
+       "max": 1870,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Swatch Polska",
+@@ -9112,6 +9492,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "polski sklep producenta listuje wariant SO35A100D; referencja bazowa SO35A100"
++        },
++        {
++          "source": "Swatch",
++          "priceType": "msrp",
++          "amount": 1844,
++          "originalAmount": 445,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.swatch.com/en-us/atlantic-ocean-so35a100/SO35A100.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Producent (sklep US); dokładna referencja SO35A100, InStock."
+         }
+       ]
+     },
+@@ -9295,9 +9688,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 684.99,
+-      "max": 684.99
++      "max": 1005
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9312,9 +9705,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 684.99,
+-      "max": 684.99,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 1005,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Morele.net",
+@@ -9328,6 +9721,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "niedostępny"
++        },
++        {
++          "source": "TH Baker",
++          "priceType": "dealer",
++          "amount": 1005,
++          "originalAmount": 190,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.thbaker.co.uk/timex-mens-marlin-strap-watch-tw2r47900",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Dostępny u dealera."
+         }
+       ]
+     },
+@@ -9452,12 +9858,12 @@
+     "color": "niebieski",
+     "strap": "bransoleta",
+     "price": 4094,
+-    "priceType": "msrp",
++    "priceType": "retail",
+     "priceRange": {
+       "min": 4094,
+       "max": 4094
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9469,25 +9875,25 @@
+     "lugToLugEstimatedMm": 47.2,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+-      "basis": "msrp",
++      "basis": "retail_range",
+       "currency": "PLN",
+       "min": 4094,
+       "max": 4094,
+       "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+-          "source": "Tissot",
+-          "priceType": "msrp",
++          "source": "Bucherer",
++          "priceType": "dealer",
+           "amount": 4094,
+           "originalAmount": 925,
+           "originalCurrency": "EUR",
+           "ratePln": 4.4261,
+           "rateDate": "2026-12-28",
+-          "url": "https://www.tissotwatches.com/en-fi/T1274071104100.html",
+-          "checkedAt": "2026-12-27",
++          "url": "https://www.bucherer.com/fr/en/watches/tissot/gentleman/1325-767-1.html",
++          "checkedAt": "2026-12-29",
+           "condition": "nowy",
+-          "note": "cena producenta, dostępny"
++          "note": ""
+         }
+       ]
+     },
+@@ -9559,13 +9965,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 2650,
++    "price": 3107,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 2450,
+-      "max": 2850
++      "min": 3107,
++      "max": 3107
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9573,9 +9979,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Minimalistyczny zegarek GADA z utwardzaną stalową kopertą (1200 HV) i mechanizmem Miyota 9039.",
+-    "pricePln": 2650,
++    "pricePln": 3107,
+     "lugToLugEstimatedMm": 45.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 3107,
++      "max": 3107,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Traska",
++          "priceType": "msrp",
++          "amount": 3107,
++          "originalAmount": 750,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.traskawatch.com/products/commuter-38-highland-gray",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Producent oznacza model jako niedostępny; cena nadal wyświetlana."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -10346,13 +10775,13 @@
+     "waterResistanceM": 200,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 3250,
+-    "priceType": "street",
++    "price": 2523,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 2950,
+-      "max": 3550
++      "min": 2523,
++      "max": 2523
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10360,9 +10789,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Włoski diver 200 m z wkładką bezela z wolframu i mechanizmem Sellita SW200-1.",
+-    "pricePln": 3250,
++    "pricePln": 2523,
+     "lugToLugEstimatedMm": 47.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 2523,
++      "max": 2523,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "WatchPilot",
++          "priceType": "dealer",
++          "amount": 2523,
++          "originalAmount": 477,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watchpilot.com/products/venezianico-3121501c-nereide-39-mens-green-watch",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Model oznaczony jako niedostępny; cena nadal wyświetlana."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -10376,29 +10828,29 @@
+     "waterResistanceM": 100,
+     "color": "szary",
+     "strap": "bransoleta",
+-    "price": 3625,
++    "price": 3541,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 3625,
++      "min": 3541,
+       "max": 3625
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Smukły zegarek ze zintegrowaną bransoletą, tarczą z wzorem Côtes de Genève i werkiem Miyota 9029.",
+-    "pricePln": 3625,
++    "pricePln": 3541,
+     "lugToLugEstimatedMm": 47.2,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 3625,
++      "min": 3541,
+       "max": 3625,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watchard",
+@@ -10412,6 +10864,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "oficjalny sprzedawca, w magazynie; pełna referencja 6221501C"
++        },
++        {
++          "source": "Watchbandit",
++          "priceType": "retail",
++          "amount": 3541,
++          "originalAmount": 800,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://watchbandit.com/products/venezianico-arsenale-40-6221501c",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Referencja producenta 6221501C."
+         }
+       ]
+     },
+@@ -10428,13 +10893,13 @@
+     "waterResistanceM": 100,
+     "color": "bialy",
+     "strap": "bransoleta",
+-    "price": 3950,
++    "price": 3625,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 3650,
+-      "max": 4300
++      "min": 3625,
++      "max": 3625
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10442,9 +10907,32 @@
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Wytrzymały nurek z Portland (USA) z kopertą w powłoce DLC/Cerakote i mechanizmem Sellita SW200-1.",
+-    "pricePln": 3950,
++    "pricePln": 3625,
+     "lugToLugEstimatedMm": 48.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 3625,
++      "max": 3625,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Vero Watch Company",
++          "priceType": "msrp",
++          "amount": 3625,
++          "originalAmount": 875,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://vero-watch.com/products/crown-point",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Wersja na bransolecie; produkt oznaczony jako wyprzedany."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -10458,22 +10946,45 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "pasek",
+-    "price": 1950,
++    "price": 1864,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 1800,
+-      "max": 2150
++      "min": 1864,
++      "max": 1864
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Narzędziowy chronograf terenowy z dwoma koronkami, wewnętrznym bezelem i 10-letnią gwarancją.",
+-    "pricePln": 1950,
++    "pricePln": 1864,
+     "lugToLugEstimatedMm": 52.7,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 1864,
++      "max": 1864,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "VERO Watch Company",
++          "priceType": "msrp",
++          "amount": 1864,
++          "originalAmount": 450,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://vero-watch.com/products/workhorse-canyon",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Producent; Workhorse Canyon, cena listowana mimo OutOfStock/Sold Out."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -10487,22 +10998,45 @@
+     "waterResistanceM": 100,
+     "color": "zielony",
+     "strap": "nato",
+-    "price": 2350,
++    "price": 2465,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 2150,
+-      "max": 2550
++      "min": 2465,
++      "max": 2465
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+     "isMicrobrand": true,
+     "isVintage": false,
+     "desc": "Terenowy field watch stworzony we współpracy z US Forest Service, napędzany werkiem Seiko NH38A.",
+-    "pricePln": 2350,
++    "pricePln": 2465,
+     "lugToLugEstimatedMm": 45.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 2465,
++      "max": 2465,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "VERO Watch Company (producent)",
++          "priceType": "msrp",
++          "amount": 2465,
++          "originalAmount": 595,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://vero-watch.com/products/smokey-bear-80th-green?_pos=_removed_&_sid=_removed_&_ss=_removed_",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "The Smokey Bear 80th Edition Forest Green; cena producenta, aktualnie Sold Out/OutOfStock"
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -10867,14 +11401,14 @@
+     "waterResistanceM": 100,
+     "color": "bialy",
+     "strap": "bransoleta",
+-    "price": 621,
+-    "pricePln": 621,
+-    "priceType": "msrp",
++    "price": 615,
++    "pricePln": 615,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 621,
+-      "max": 621
++      "min": 615,
++      "max": 615
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -10884,25 +11418,25 @@
+     "lugToLugEstimatedMm": 47.2,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+-      "basis": "msrp",
++      "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 621,
+-      "max": 621,
++      "min": 615,
++      "max": 615,
+       "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+-          "source": "Casio",
+-          "priceType": "msrp",
+-          "amount": 621,
+-          "originalAmount": 150,
+-          "originalCurrency": "USD",
+-          "ratePln": 4.1433,
++          "source": "Helveti",
++          "priceType": "dealer",
++          "amount": 615,
++          "originalAmount": 139,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
+           "rateDate": "2026-12-28",
+-          "url": "https://www.casio.com/us/watches/edifice/product.EFB-108D-7AV",
+-          "checkedAt": "2026-12-27",
++          "url": "https://www.helveti.eu/casio-edifice-efb-108d-7avuef",
++          "checkedAt": "2026-12-29",
+           "condition": "nowy",
+-          "note": "cena producenta; niedostępny online"
++          "note": "Wariant UEF; sprzedaż zakończona, cena nadal wyświetlana."
+         }
+       ]
+     },
+@@ -10973,14 +11507,14 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 3939,
+-    "pricePln": 3939,
+-    "priceType": "msrp",
++    "price": 3541,
++    "pricePln": 3541,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 3939,
+-      "max": 3939
++      "min": 3541,
++      "max": 3541
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -10990,25 +11524,25 @@
+     "lugToLugEstimatedMm": 47.2,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+-      "basis": "msrp",
++      "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 3939,
+-      "max": 3939,
++      "min": 3541,
++      "max": 3541,
+       "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+-          "source": "Citizen Italia",
+-          "priceType": "msrp",
+-          "amount": 3939,
+-          "originalAmount": 890,
++          "source": "Montredo",
++          "priceType": "retail",
++          "amount": 3541,
++          "originalAmount": 800,
+           "originalCurrency": "EUR",
+           "ratePln": 4.4261,
+           "rateDate": "2026-12-28",
+-          "url": "https://www.citizen.it/collezione/48-series-8/273-series-8-831/nb6050/nb6050-51e",
+-          "checkedAt": "2026-12-27",
++          "url": "https://www.montredo.com/watches/citizen/series-8/nb6050-51e/42076/?currency=SEK",
++          "checkedAt": "2026-12-29",
+           "condition": "nowy",
+-          "note": "cena producenta; zakup przez autoryzowanego dealera"
++          "note": ""
+         }
+       ]
+     },
+@@ -11434,14 +11968,14 @@
+     "waterResistanceM": 200,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 7100,
+-    "pricePln": 7100,
++    "price": 5710,
++    "pricePln": 5710,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 6500,
+-      "max": 7700
++      "min": 5710,
++      "max": 5710
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11450,6 +11984,29 @@
+     "isVintage": false,
+     "desc": "Niemiecki tool watch z czerwoną wskazówką sekundową, wodoszczelnością 200 m i Sellitą SW200-1.",
+     "lugToLugMm": 45.5,
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 5710,
++      "max": 5710,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Sinn Spezialuhren (producent)",
++          "priceType": "msrp",
++          "amount": 5710,
++          "originalAmount": 1290,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.sinn.de/uhren/alle-uhren/?ldtype=infogrid&_artperpage=24&listorderby=oxvarminprice&listorder=asc&pgNr=0&cl=alist&searchparam=&cnid=b0c1e06a600f13e81203779804779abf",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "556 I RS od 1290 EUR zależnie od paska"
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -11495,14 +12052,14 @@
+     "waterResistanceM": 100,
+     "color": "pomaranczowy",
+     "strap": "bransoleta",
+-    "price": 5551,
+-    "pricePln": 5551,
++    "price": 5345,
++    "pricePln": 5345,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 5551,
++      "min": 5345,
+       "max": 5551
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11515,10 +12072,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 5551,
++      "min": 5345,
+       "max": 5551,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Nicols",
+@@ -11532,6 +12089,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer; promocja -10%"
++        },
++        {
++          "source": "Watches of Switzerland",
++          "priceType": "dealer",
++          "amount": 5345,
++          "originalAmount": 1290,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watchesofswitzerland.com/en-int/products/doxa-sub-200-799-10-351-10-18800084",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Produkt oznaczony jako niedostępny; cena nadal widoczna."
+         }
+       ]
+     },
+@@ -12712,14 +13282,14 @@
+     "waterResistanceM": 30,
+     "color": "bialy",
+     "strap": "skora",
+-    "price": 1010,
+-    "pricePln": 1010,
++    "price": 808,
++    "pricePln": 808,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 1010,
++      "min": 808,
+       "max": 1010
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -12731,10 +13301,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 1010,
++      "min": 808,
+       "max": 1010,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Otozegarki.pl",
+@@ -12748,6 +13318,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": ""
++        },
++        {
++          "source": "CreationWatches",
++          "priceType": "dealer",
++          "amount": 808,
++          "originalAmount": 195,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.creationwatches.com/products/orient-watches-252/orient-2nd-generation-bambino-classic-automatic-fac00009w0-tac00009w0-mens-watch-9451.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Produkt niedostępny, cena nadal wyświetlana."
+         }
+       ]
+     },
+@@ -12823,9 +13406,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 2576,
+-      "max": 2576
++      "max": 3411
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -12839,9 +13422,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 2576,
+-      "max": 2576,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 3411,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Westwatches.pl",
+@@ -12855,6 +13438,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "promocja -30%, ostatnie sztuki"
++        },
++        {
++          "source": "F.Hinds",
++          "priceType": "dealer",
++          "amount": 3411,
++          "originalAmount": 645,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.fhinds.co.uk/Orient-Star-REAU0004B00B-Automatic-Bracelet-Watch-W29145",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": ""
+         }
+       ]
+     },
+@@ -12962,9 +13558,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 1031,
+-      "max": 1031
++      "max": 1075
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -12977,9 +13573,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 1031,
+-      "max": 1031,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 1075,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watchard",
+@@ -12993,6 +13589,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "promocja z 259 EUR; produkt oznaczony jako niedostępny"
++        },
++        {
++          "source": "Kuck.pl",
++          "priceType": "dealer",
++          "amount": 1075,
++          "originalAmount": 1075,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://kuck.pl/marki/atlantic?page_size=100&feature.collection=atlantic_seabase",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Dostępny na zamówienie."
+         }
+       ]
+     },
+@@ -13010,14 +13619,14 @@
+     "waterResistanceM": 30,
+     "color": "srebrny",
+     "strap": "skora",
+-    "price": 898,
+-    "pricePln": 898,
++    "price": 632,
++    "pricePln": 632,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 898,
++      "min": 632,
+       "max": 898
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -13029,10 +13638,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 898,
++      "min": 632,
+       "max": 898,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watchard",
+@@ -13046,6 +13655,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "produkt oznaczony jako niedostępny"
++        },
++        {
++          "source": "Zegarek.net",
++          "priceType": "dealer",
++          "amount": 632,
++          "originalAmount": 632,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://www.zegarek.net/zegarki/adriatica/zegarek_adriatica_a1246.5213q.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena promocyjna; produkt niedostępny, cena nadal wyświetlana."
+         }
+       ]
+     },
+@@ -13063,14 +13685,14 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 947,
+-    "pricePln": 947,
++    "price": 780,
++    "pricePln": 780,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 947,
++      "min": 780,
+       "max": 947
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -13082,10 +13704,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 947,
++      "min": 780,
+       "max": 947,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watchard",
+@@ -13099,6 +13721,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "w magazynie"
++        },
++        {
++          "source": "Zegarek.net",
++          "priceType": "dealer",
++          "amount": 780,
++          "originalAmount": 780,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://www.zegarek.net/zegarki/adriatica/zegarek_adriatica_a8269.5154q.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany sprzedawca Adriatica."
+         }
+       ]
+     },
+@@ -13123,7 +13758,7 @@
+       "min": 2112,
+       "max": 2473.8
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -13138,8 +13773,8 @@
+       "currency": "PLN",
+       "min": 2112,
+       "max": 2473.8,
+-      "offerCount": 2,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 3,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Westwatches.pl",
+@@ -13166,6 +13801,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "promocja -16%"
++        },
++        {
++          "source": "WatchMaxx",
++          "priceType": "retail",
++          "amount": 2179,
++          "originalAmount": 526,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watchmaxx.com/bulova-watch-96b251",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": ""
+         }
+       ]
+     },
+@@ -13236,14 +13884,14 @@
+     "waterResistanceM": 100,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 450,
+-    "pricePln": 450,
+-    "priceType": "street",
++    "price": 392,
++    "pricePln": 392,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 380,
+-      "max": 520
++      "min": 392,
++      "max": 392
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -13252,6 +13900,29 @@
+     "desc": "Przystępny sportowy chronograf od submarki Seiko o wodoszczelności 100 m.",
+     "lugToLugEstimatedMm": 51.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 392,
++      "max": 392,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Zegarek.net",
++          "priceType": "dealer",
++          "amount": 392,
++          "originalAmount": 392,
++          "originalCurrency": "PLN",
++          "ratePln": null,
++          "rateDate": null,
++          "url": "https://www.zegarek.net/zegarki-lorus/zegarek-rm339gx9",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Produkt niedostępny, cena nadal wyświetlana."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -13266,14 +13937,14 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 550,
+-    "pricePln": 550,
+-    "priceType": "street",
++    "price": 615,
++    "pricePln": 615,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 480,
+-      "max": 650
++      "min": 615,
++      "max": 615
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -13282,6 +13953,29 @@
+     "desc": "Jeden z najtańszych sensownych automatów na rynku z mechanizmem Seiko Y676.",
+     "lugToLugEstimatedMm": 49.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 615,
++      "max": 615,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Holland Watch Group",
++          "priceType": "dealer",
++          "amount": 615,
++          "originalAmount": 139,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.hollandwatchgroup.com/historical-rl427ax9.htm",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Produkt niedostępny, cena nadal wyświetlana."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -13462,7 +14156,7 @@
+       "min": 978,
+       "max": 978
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy"
+     ],
+@@ -13476,8 +14170,8 @@
+       "currency": "PLN",
+       "min": 978,
+       "max": 978,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Right Time International Watch Center",
+@@ -13491,6 +14185,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer; promocja, dostępny"
++        },
++        {
++          "source": "Right Time",
++          "priceType": "dealer",
++          "amount": 978,
++          "originalAmount": 236,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.righttime.com/rt/citizen/bm8180-03e_a.htm",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer; cena regularna 295 USD."
+         }
+       ]
+     },
+diff --git a/data/prices.json b/data/prices.json
+index ad0ec97..a0c6617 100644
+--- a/data/prices.json
++++ b/data/prices.json
+@@ -27639,6 +27639,838 @@
+       "note": "Oficjalna strona producenta, dokładna referencja.",
+       "ref": "861747",
+       "url": "https://www.laco-watches.com/en/watches/pilot-watch-original/leipzig/861747"
++    },
++    {
++      "watchId": "lorus-classic-rg245nx9",
++      "brand": "Lorus",
++      "ref": "RM339GX9",
++      "amount": 392,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki-lorus/zegarek-rm339gx9",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Produkt niedostępny, cena nadal wyświetlana."
++    },
++    {
++      "watchId": "casio-edifice-efb-108d-7av",
++      "brand": "Casio",
++      "ref": "EFB-108D-7AV",
++      "amount": 139,
++      "currency": "EUR",
++      "priceType": "dealer",
++      "source": "Helveti",
++      "url": "https://www.helveti.eu/casio-edifice-efb-108d-7avuef",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Wariant UEF; sprzedaż zakończona, cena nadal wyświetlana."
++    },
++    {
++      "watchId": "vostok-amphibia-420059",
++      "brand": "Vostok",
++      "ref": "420059",
++      "amount": 159.95,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "ScubaDudeStore",
++      "url": "https://scubadudestore.com/collections/scuba-dude/products/vostok-amphibia-420059",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Oficjalny dealer Vostok; strona oznacza wyprzedane, oferta wariantu dostępna."
++    },
++    {
++      "watchId": "lorus-automatic-rl427ax9",
++      "brand": "Lorus",
++      "ref": "RL427AX9",
++      "amount": 139,
++      "currency": "EUR",
++      "priceType": "dealer",
++      "source": "Holland Watch Group",
++      "url": "https://www.hollandwatchgroup.com/historical-rl427ax9.htm",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Produkt niedostępny, cena nadal wyświetlana."
++    },
++    {
++      "watchId": "vostok-amphibia-710059",
++      "brand": "Vostok",
++      "ref": "710059",
++      "amount": 159.95,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "ScubaDudeStore",
++      "url": "https://scubadudestore.com/products/vostok-amphibia-710059?country=US&currency=USD&variant=46252246663466",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Oficjalny dealer Vostok."
++    },
++    {
++      "watchId": "vostok-komandirskie-650541",
++      "brand": "Vostok",
++      "ref": "650541",
++      "amount": 181.99,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "VostokAmphibia.com",
++      "url": "https://vostokamphibia.com/shop/vostok-komandirskie/65-case/vostok-komandirskie-k-65-automatic-watch-2431-650541/",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Nowy, gwarancja producenta."
++    },
++    {
++      "watchId": "adriatica-classic-a1246-5213q",
++      "brand": "Adriatica",
++      "ref": "A1246.5213Q",
++      "amount": 632,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki/adriatica/zegarek_adriatica_a1246.5213q.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena promocyjna; produkt niedostępny, cena nadal wyświetlana."
++    },
++    {
++      "watchId": "citizen-eco-drive-bm8180-03e",
++      "brand": "Citizen",
++      "ref": "BM8180-03E",
++      "amount": 236,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "Right Time",
++      "url": "https://www.righttime.com/rt/citizen/bm8180-03e_a.htm",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Autoryzowany dealer; cena regularna 295 USD."
++    },
++    {
++      "watchId": "timex-q-reissue-pepsi",
++      "brand": "Timex",
++      "ref": "TW2T80700",
++      "amount": 209,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Timex",
++      "url": "https://timex.eu/products/q-timex-1979-reissue-38mm-stainless-steel-bracelet-watch-TW2T80700",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena producenta."
++    },
++    {
++      "watchId": "adriatica-aviator-a8269-5154q",
++      "brand": "Adriatica",
++      "ref": "A8269.5154Q",
++      "amount": 780,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Zegarek.net",
++      "url": "https://www.zegarek.net/zegarki/adriatica/zegarek_adriatica_a8269.5154q.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Autoryzowany sprzedawca Adriatica."
++    },
++    {
++      "watchId": "timex-marlin-hand-wound-34",
++      "brand": "Timex",
++      "ref": "TW2R47900",
++      "amount": 190,
++      "currency": "GBP",
++      "priceType": "dealer",
++      "source": "TH Baker",
++      "url": "https://www.thbaker.co.uk/timex-mens-marlin-strap-watch-tw2r47900",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Dostępny u dealera."
++    },
++    {
++      "watchId": "orient-bambino-v2-fac00009w0",
++      "brand": "Orient",
++      "ref": "FAC00009W0",
++      "amount": 195,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "CreationWatches",
++      "url": "https://www.creationwatches.com/products/orient-watches-252/orient-2nd-generation-bambino-classic-automatic-fac00009w0-tac00009w0-mens-watch-9451.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Produkt niedostępny, cena nadal wyświetlana."
++    },
++    {
++      "watchId": "atlantic-seabase-60347-41-51",
++      "brand": "Atlantic",
++      "ref": "60347.41.51",
++      "amount": 1075,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Kuck.pl",
++      "url": "https://kuck.pl/marki/atlantic?page_size=100&feature.collection=atlantic_seabase",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Dostępny na zamówienie."
++    },
++    {
++      "watchId": "sternglas-naos-quartz",
++      "brand": "Sternglas",
++      "ref": "S01-NA01-PR01",
++      "amount": 299,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "Right Time",
++      "url": "https://www.righttime.com/rt/sternglas/s01-na01-pr01.htm",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Autoryzowany dealer."
++    },
++    {
++      "watchId": "zeppelin-lz127-graf-zeppelin-7642-5",
++      "brand": "Zeppelin",
++      "ref": "7642-5",
++      "amount": 1370,
++      "currency": "PLN",
++      "priceType": "dealer",
++      "source": "Media Expert",
++      "url": "https://www.mediaexpert.pl/moda/zegarki/wszystkie-zegarki/zegarek-zeppelin-lz-127-graf-zeppelin-7642-5-srebrny",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Dostępny."
++    },
++    {
++      "amount": 1383,
++      "brand": "Swatch",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "PLN",
++      "note": "Cena producenta na polskiej stronie Swatch; model dostepny wylacznie w wybranych salonach firmowych, limit 1 szt./osobe/dzien/salon.",
++      "priceType": "msrp",
++      "ref": "SO33M100",
++      "source": "Swatch (swatch.com/pl-pl)",
++      "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html?gad_campaignid=23353514625",
++      "watchId": "swatch-bioceramic-moonswatch-mission-to-the-moon"
++    },
++    {
++      "watchId": "zeppelin-100-years-7680-1",
++      "brand": "Zeppelin",
++      "ref": "7680-1",
++      "amount": 349,
++      "currency": "EUR",
++      "priceType": "retail",
++      "source": "Laatukoru",
++      "url": "https://laatukoru.fi/en/products/zeppelin-100-jahre-chrono-rannekello-teras-7680-1",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Autoryzowany dealer; dokładna referencja 7680-1, InStock na stronie produktu."
++    },
++    {
++      "watchId": "swatch-scuba-fifty-fathoms-atlantic",
++      "brand": "Swatch",
++      "ref": "SO35A100",
++      "amount": 445,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Swatch",
++      "url": "https://www.swatch.com/en-us/atlantic-ocean-so35a100/SO35A100.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Producent (sklep US); dokładna referencja SO35A100, InStock."
++    },
++    {
++      "watchId": "zelos-swordfish-40-ti",
++      "brand": "Zelos",
++      "ref": "SF40-TI",
++      "amount": 429,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Zelos Watches",
++      "url": "https://zeloswatches.com/products/swordfish-40mm-ti-slate-blue-launch-special",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Producent; standardowy wariant Swordfish 40mm Ti (Slate Blue), cena listowana mimo OutOfStock; inne tarcze specjalne droższe."
++    },
++    {
++      "watchId": "vero-workhorse-canyon",
++      "brand": "Vero",
++      "ref": "WH-CYN",
++      "amount": 450,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "VERO Watch Company",
++      "url": "https://vero-watch.com/products/workhorse-canyon",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Producent; Workhorse Canyon, cena listowana mimo OutOfStock/Sold Out."
++    },
++    {
++      "amount": 475,
++      "brand": "Seiko",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Cena USD 475.00 na oficjalnej stronie producenta dla dokładnej referencji SRPB41J1 (Presage Cocktail Time).",
++      "priceType": "msrp",
++      "ref": "SRPB41J1",
++      "source": "Seiko Watch Corporation (producent, sklep US)",
++      "url": "https://www.seikowatches.com/us-en/products/presage/SRPB41J1",
++      "watchId": "seiko-presage-cocktail-time-srpb41"
++    },
++    {
++      "amount": 390,
++      "brand": "Laco",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena 390 EUR na oficjalnej stronie producenta, Art.Nr. 861990, Aachen 39, dostępny (InStock).",
++      "priceType": "msrp",
++      "ref": "861990",
++      "source": "Laco Uhrenmanufaktur (producent)",
++      "url": "https://www.laco.de/en/watches/pilot-watches-basic/aachen-39/861990",
++      "watchId": "laco-aachen-39"
++    },
++    {
++      "amount": 2199,
++      "brand": "Xicorr",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "PLN",
++      "note": "FSO M20.02 X0202, nowy produkt, 2199 zl brutto; sklep: zapytaj o mozliwosc zamowienia; URL przekierowania do strony produktu Zegaris zweryfikowanej przez browser.open",
++      "priceType": "retail",
++      "ref": "M20-02",
++      "source": "Zegaris.pl (autoryzowany sklep)",
++      "url": "https://www.pantiktak.pl/idz/95309",
++      "watchId": "xiccor-fso-m20-warszawa"
++    },
++    {
++      "amount": 449,
++      "brand": "Zeppelin",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "LZ129 Hindenburg 7060-4 automatic power reserve; cena z VAT na stronie dealera, aktualnie OutOfStock",
++      "priceType": "retail",
++      "ref": "7060-4",
++      "source": "Juwelier Ersay",
++      "url": "https://www.juwelier-ersay.de/en/zeppelin-7060-4",
++      "watchId": "zeppelin-lz129-hindenburg-7060-4"
++    },
++    {
++      "amount": 595,
++      "brand": "Vero",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "The Smokey Bear 80th Edition Forest Green; cena producenta, aktualnie Sold Out/OutOfStock",
++      "priceType": "msrp",
++      "ref": "SB-FS",
++      "source": "VERO Watch Company (producent)",
++      "url": "https://vero-watch.com/products/smokey-bear-80th-green?_pos=_removed_&_sid=_removed_&_ss=_removed_",
++      "watchId": "vero-smokey-bear-forest"
++    },
++    {
++      "watchId": "bulova-lunar-pilot-96b251",
++      "brand": "Bulova",
++      "ref": "96B251",
++      "amount": 526,
++      "currency": "USD",
++      "priceType": "retail",
++      "source": "WatchMaxx",
++      "url": "https://www.watchmaxx.com/bulova-watch-96b251",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "zelos-aurora-field-38",
++      "brand": "Zelos",
++      "ref": "AUR-38",
++      "amount": 575,
++      "currency": "EUR",
++      "priceType": "dealer",
++      "source": "SeriousWatches",
++      "url": "https://www.seriouswatches.com/collections/all/products/zelos-aurora-field-38mm-ti-midnight-blue",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Model wyprzedany u dealera; cena nadal wyświetlana."
++    },
++    {
++      "watchId": "orient-star-classic-re-au0004b00b",
++      "brand": "Orient Star",
++      "ref": "RE-AU0004B00B",
++      "amount": 645,
++      "currency": "GBP",
++      "priceType": "dealer",
++      "source": "F.Hinds",
++      "url": "https://www.fhinds.co.uk/Orient-Star-REAU0004B00B-Automatic-Bracelet-Watch-W29145",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "unimatic-modello-due-u2-classic",
++      "brand": "Unimatic",
++      "ref": "UC2",
++      "amount": 565,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Unimatic",
++      "url": "https://www.unimaticwatches.com/products/uwk-uc2?utm_content=Facebook_UA&utm_source=facebook&variant=62876774596938",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "zelos-mako-v3-ti",
++      "brand": "Zelos",
++      "ref": "MAKO-V3",
++      "amount": 549,
++      "currency": "EUR",
++      "priceType": "dealer",
++      "source": "SeriousWatches",
++      "url": "https://www.seriouswatches.com/collections/categories/products/zelos-mako-v3-ti-storm-grey",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Model wyprzedany u dealera; cena nadal wyświetlana."
++    },
++    {
++      "watchId": "traska-commuter-38",
++      "brand": "Traska",
++      "ref": "TRK-CM38",
++      "amount": 750,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Traska",
++      "url": "https://www.traskawatch.com/products/commuter-38-highland-gray",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Producent oznacza model jako niedostępny; cena nadal wyświetlana."
++    },
++    {
++      "watchId": "studio-underd0g-watermel0n",
++      "brand": "Studio Underd0g",
++      "ref": "01WAT",
++      "amount": 600,
++      "currency": "GBP",
++      "priceType": "dealer",
++      "source": "Time+Tide Watches",
++      "url": "https://shop.timeandtidewatches.co.uk/products/studio-underd0g-watermel0n-gen-2?currency=GBP&country=GB&variant=44756167098558&stkn=94db039fd7e6",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "unimatic-modello-tre-u3-classic",
++      "brand": "Unimatic",
++      "ref": "UC3",
++      "amount": 655,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Unimatic",
++      "url": "https://www.unimaticwatches.com/products/uwk-uc3?media_type=video&variant=62876774662474",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "studio-underd0g-mint-ch0c-chip",
++      "brand": "Studio Underd0g",
++      "ref": "01MIN",
++      "amount": 600,
++      "currency": "GBP",
++      "priceType": "dealer",
++      "source": "Time+Tide Watches",
++      "url": "https://shop.timeandtidewatches.co.uk/products/studio-underd0g-mint-ch0c-gen-2?currency=GBP&country=GB&variant=44756384153790&stkn=94db039fd7e6&srsltid=AYCX9vKGzWToY7-qwUIJ7ErXlxev5ztStA-ulv45qii2JId3eSMVrBvt2VU",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "unimatic-modello-uno-u1-classic",
++      "brand": "Unimatic",
++      "ref": "UC1",
++      "amount": 655,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Unimatic",
++      "url": "https://www.unimaticwatches.com/products/uwk-uc1?afsrc=_removed_&fb_content_id=Q9-wBQGgmPlP5XdCyZrUh3SE0OjGzY14ZJVT8i1bBldVcmj6Pyff_6xNfNR4vghOCw&im_ref=_removed_&irgwc=_removed_&irpid=_removed_&sharedid=_removed_",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "laco-augsburg-39",
++      "brand": "Laco",
++      "ref": "861988",
++      "amount": 460,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Laco",
++      "url": "https://www.laco-watches.com/en/watches/pilot-watches-basic/augsburg-39/861988",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "traska-summiteer-38",
++      "brand": "Traska",
++      "ref": "TRK-SM38",
++      "amount": 750,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Traska",
++      "url": "https://www.traskawatch.com/products/summiteer-38-charcoal-black?pr_prod_strat=e5_desc&pr_rec_id=dc3ce3975&pr_rec_pid=8119133733087&pr_ref_pid=8119154114783&pr_seq=uniform",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Producent oznacza model jako niedostępny; cena nadal wyświetlana."
++    },
++    {
++      "watchId": "tissot-prx-powermatic-80-40",
++      "brand": "Tissot",
++      "ref": "T137.407.11.041.00",
++      "amount": 775,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Tissot",
++      "url": "https://www.tissotwatches.com/en-fi/T1374071104100.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "venezianico-nereide-39",
++      "brand": "Venezianico",
++      "ref": "3121501C",
++      "amount": 477,
++      "currency": "GBP",
++      "priceType": "dealer",
++      "source": "WatchPilot",
++      "url": "https://www.watchpilot.com/products/venezianico-3121501c-nereide-39-mens-green-watch",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Model oznaczony jako niedostępny; cena nadal wyświetlana."
++    },
++    {
++      "watchId": "tissot-seastar-1000-powermatic-80-40",
++      "brand": "Tissot",
++      "ref": "T120.807.11.051.00",
++      "amount": 3500,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Tissot Polska",
++      "url": "https://www.tissotwatches.com/pl-pl/T1208071105100.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "certina-ds-ph200m-powermatic",
++      "brand": "Certina",
++      "ref": "C036.407.16.050.00",
++      "amount": 730,
++      "currency": "CHF",
++      "priceType": "msrp",
++      "source": "Certina",
++      "url": "https://www.certina.com/ch-en/watch/ds-ph200m-powermatic-80/c0364071605000",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Model oznaczony u producenta jako niedostępny; cena nadal widoczna."
++    },
++    {
++      "watchId": "venezianico-arsenale-40",
++      "brand": "Venezianico",
++      "ref": "6221501",
++      "amount": 800,
++      "currency": "EUR",
++      "priceType": "retail",
++      "source": "Watchbandit",
++      "url": "https://watchbandit.com/products/venezianico-arsenale-40-6221501c",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Referencja producenta 6221501C."
++    },
++    {
++      "watchId": "tissot-gentleman-powermatic-80-silicium",
++      "brand": "Tissot",
++      "ref": "T127.407.11.041.00",
++      "amount": 925,
++      "currency": "EUR",
++      "priceType": "dealer",
++      "source": "Bucherer",
++      "url": "https://www.bucherer.com/fr/en/watches/tissot/gentleman/1325-767-1.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "certina-ds-action-diver-38",
++      "brand": "Certina",
++      "ref": "C032.807.11.051.00",
++      "amount": 890,
++      "currency": "EUR",
++      "priceType": "retail",
++      "source": "La Guarda Joiers",
++      "url": "https://www.laguardajoiers.com/en/certina-c032-807-11-051-00-ds-action.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "vero-open-water-crown-point",
++      "brand": "Vero",
++      "ref": "OW-CP",
++      "amount": 875,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Vero Watch Company",
++      "url": "https://vero-watch.com/products/crown-point",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Wersja na bransolecie; produkt oznaczony jako wyprzedany."
++    },
++    {
++      "watchId": "studio-underd0g-field-02",
++      "brand": "Studio Underd0g",
++      "ref": "02STE",
++      "amount": 875,
++      "currency": "GBP",
++      "priceType": "msrp",
++      "source": "Studio Underd0g",
++      "url": "https://underd0g.com/products/02sbmi",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Aktualna generacja 02Series Steffany Blue Gen2."
++    },
++    {
++      "watchId": "maen-manhattan-37",
++      "brand": "Maen",
++      "ref": "M1.1.3",
++      "amount": 1215.2,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Maen Watches",
++      "url": "https://www.maenwatches.com/pages/manhattan",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Manhattan 37 Ultra-Thin, przedsprzedaż."
++    },
++    {
++      "watchId": "hamilton-khaki-field-murph-38",
++      "brand": "Hamilton",
++      "ref": "H70405730",
++      "amount": 995,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Hamilton",
++      "url": "https://www.hamiltonwatch.com/en-gr/collection/khaki-field.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "citizen-series-8-nb6050-51e",
++      "brand": "Citizen",
++      "ref": "NB6050-51E",
++      "amount": 800,
++      "currency": "EUR",
++      "priceType": "retail",
++      "source": "Montredo",
++      "url": "https://www.montredo.com/watches/citizen/series-8/nb6050-51e/42076/?currency=SEK",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "stowa-marine-classic-36",
++      "brand": "Stowa",
++      "ref": "MARINE-36",
++      "amount": 990,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Stowa",
++      "url": "https://www.stowa.de/marine-classic-36-arabic-blue-lume-automatic-top-grade-without-date-leather-strap-black-n",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Marine Classic 36 arabic, cena od."
++    },
++    {
++      "watchId": "mido-ocean-star-tribute",
++      "brand": "Mido",
++      "ref": "M026.830.11.041.00",
++      "amount": 1360,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Mido",
++      "url": "https://www.midowatches.com/us/ocean-star-tribute-m0268301104100.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Produkt oznaczony jako niedostępny online; cena nadal widoczna."
++    },
++    {
++      "watchId": "doxa-sub-200-professional",
++      "brand": "Doxa",
++      "ref": "799.10.351.10",
++      "amount": 1290,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "Watches of Switzerland",
++      "url": "https://www.watchesofswitzerland.com/en-int/products/doxa-sub-200-799-10-351-10-18800084",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Produkt oznaczony jako niedostępny; cena nadal widoczna."
++    },
++    {
++      "watchId": "frederique-constant-classics-index-auto",
++      "brand": "Frederique Constant",
++      "ref": "FC-303NN5B6B",
++      "amount": 1250,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Frederique Constant",
++      "url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-automatic/fc-303nn5b6b/?wcpbc-manual-country=NL&v=a76e0799a17a",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": ""
++    },
++    {
++      "watchId": "zodiac-olypos-automatic-37",
++      "brand": "Zodiac",
++      "ref": "ZO9702",
++      "amount": 995,
++      "currency": "USD",
++      "priceType": "dealer",
++      "source": "Right Time (autoryzowany dealer Zodiac)",
++      "url": "https://www.righttime.com/rt/zodiac/zodiacwatches_a.htm",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Olympos Automatic ZO9702, champagne dial, brązowy pasek skórzany; In stock"
++    },
++    {
++      "watchId": "yema-superman-heritage-39",
++      "brand": "Yema",
++      "ref": "YSUP2018A",
++      "amount": 1089,
++      "currency": "EUR",
++      "priceType": "dealer",
++      "source": "Watchard.com",
++      "url": "https://watchard.com/yema-superman-heritage-ysup2018a-aa2s-watch",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Wariant YSUP2018A-AA2S, cena wyświetlana, Out of stock"
++    },
++    {
++      "watchId": "seiko-prospex-spb143",
++      "brand": "Seiko",
++      "ref": "SPB143J1",
++      "amount": 1300,
++      "currency": "EUR",
++      "priceType": "retail",
++      "source": "SeriousWatches (autoryzowany dealer Seiko)",
++      "url": "https://www.seriouswatches.com/products/seiko-prospex-spb143j1",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "100% brand new and unworn"
++    },
++    {
++      "watchId": "mido-multifort-tv-big-date",
++      "brand": "Mido",
++      "ref": "M049.526.11.041.00",
++      "amount": 1040,
++      "currency": "GBP",
++      "priceType": "msrp",
++      "source": "Mido (producent, UK)",
++      "url": "https://www.midowatches.com/uk/multifort-tv-big-date-m0495261104100.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Recommended retail price incl. VAT, InStock"
++    },
++    {
++      "watchId": "stowa-flieger-classic-40",
++      "brand": "Stowa",
++      "ref": "FLIEGER-40-A",
++      "amount": 1350,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Stowa (producent)",
++      "url": "https://www.stowa.de/flieger-classic-40_6",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Flieger Classic 40 typ A, automat, pasek pilot; producent nie pokazuje kodu FLIEGER-40-A"
++    },
++    {
++      "watchId": "stowa-antea-klassik-390",
++      "brand": "Stowa",
++      "ref": "ANTEA-390",
++      "amount": 1350,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Stowa (producent)",
++      "url": "https://www.stowa.de/antea-classic-390-automatic-top-grade-leather-strap-black-hand-stitched_2",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Antea Classic 390 automatic top grade, czarny pasek skórzany"
++    },
++    {
++      "watchId": "junghans-max-bill-automatic",
++      "brand": "Junghans",
++      "ref": "27/3500.02",
++      "amount": 1445,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Junghans (producent)",
++      "url": "https://junghans.de/shop/uhren/junghans-max-bill/max-bill-automatic/max-bill-automatic-10/",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Art.-Nr. 27/3500.02, z VAT, dostępny"
++    },
++    {
++      "watchId": "vulcain-skindiver-nautique-38",
++      "brand": "Vulcain",
++      "ref": "600170A07",
++      "amount": 1490,
++      "currency": "CHF",
++      "priceType": "msrp",
++      "source": "Vulcain (producent)",
++      "url": "https://vulcain.ch/products/vulcain-diver-black",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Producent oznacza 660170A07.* - możliwa brakująca cyfra 6 w ref katalogowej; pasek Tropic Rubber, Sold out"
++    },
++    {
++      "watchId": "zodiac-super-sea-wolf-53-skin",
++      "brand": "Zodiac",
++      "ref": "ZO9213",
++      "amount": 1595,
++      "currency": "USD",
++      "priceType": "retail",
++      "source": "Right Time International Watch Center",
++      "url": "https://www.righttime.com/rt/zodiac/zo9213.htm",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Wyprzedany; możliwość wycofania modelu"
++    },
++    {
++      "watchId": "farer-lander-iv-gmt",
++      "brand": "Farer",
++      "ref": "FAR-LND4",
++      "amount": 1675,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Farer EU (producent)",
++      "url": "https://eur.farer.com/products/lander?variant=58365755228541",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Lander IV GMT na pasku skórzanym, z VAT; wysyłka połowa lutego 2027"
++    },
++    {
++      "watchId": "sinn-556-i-rs",
++      "brand": "Sinn",
++      "ref": "556.0108",
++      "amount": 1290,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "Sinn Spezialuhren (producent)",
++      "url": "https://www.sinn.de/uhren/alle-uhren/?ldtype=infogrid&_artperpage=24&listorderby=oxvarminprice&listorder=asc&pgNr=0&cl=alist&searchparam=&cnid=b0c1e06a600f13e81203779804779abf",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "556 I RS od 1290 EUR zależnie od paska"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/sw.js b/sw.js
+index 2d0b0ef..29bcd49 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v61';
++const CACHE_NAME = 'watch-finder-v62';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
