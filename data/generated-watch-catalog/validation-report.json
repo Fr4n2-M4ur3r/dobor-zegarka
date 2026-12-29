@@ -11,8 +11,8 @@
         "percent": 100.0
       },
       "ref": {
-        "count": 6267,
-        "percent": 94.7
+        "count": 6322,
+        "percent": 95.6
       },
       "category": {
         "count": 899,
@@ -65,8 +65,8 @@
         "percent": 100.0
       },
       "ref": {
-        "count": 6267,
-        "percent": 94.7
+        "count": 6322,
+        "percent": 95.6
       },
       "category": {
         "count": 5173,
@@ -151,7 +151,7 @@
     "lugToLugEstimatedMm": 5759,
     "lugToLugMm": 6591,
     "lugToLugSource": 5759,
-    "ref": 349,
+    "ref": 294,
     "thicknessMm": 1700
   },
   "errors": [],
@@ -251,11 +251,25 @@
   ],
   "priceSnapshotReport": {
     "enabled": true,
-    "snapshotCount": 2601,
-    "acceptedObservationCount": 2600,
-    "matchedWatches": 2491,
+    "snapshotCount": 2656,
+    "acceptedObservationCount": 2654,
+    "matchedWatches": 2545,
     "skippedNonPln": [],
-    "rejectedObservations": [],
+    "rejectedObservations": [
+      {
+        "index": 2627,
+        "watchId": "czapek-faubourg-de-cracovie",
+        "brand": "Czapek & Cie.",
+        "ref": "FaubourgDeCracovie-CrossroadsS",
+        "currency": "CHF",
+        "priceType": "retail",
+        "source": "Bucherer",
+        "url": "https://www.bucherer.com/ch/en/watches/czapek-cie/faubourg-de-cracovie/1427-087-0.html",
+        "checkedAt": "2026-12-29",
+        "expectedBrand": "Czapek",
+        "reason": "brand_mismatch"
+      }
+    ],
     "needsReview": [
       {
         "index": 655,
@@ -268,6 +282,19 @@
         "url": "https://www.acollectedman.com/products/voutilainen-vingt-8-platinum-watch",
         "checkedAt": "2026-12-27",
         "reason": "unmatched_watch_id"
+      },
+      {
+        "index": 2627,
+        "watchId": "czapek-faubourg-de-cracovie",
+        "brand": "Czapek & Cie.",
+        "ref": "FaubourgDeCracovie-CrossroadsS",
+        "currency": "CHF",
+        "priceType": "retail",
+        "source": "Bucherer",
+        "url": "https://www.bucherer.com/ch/en/watches/czapek-cie/faubourg-de-cracovie/1427-087-0.html",
+        "checkedAt": "2026-12-29",
+        "expectedBrand": "Czapek",
+        "reason": "brand_mismatch"
       }
     ],
     "unusedSnapshots": [
