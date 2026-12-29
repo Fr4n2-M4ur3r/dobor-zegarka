@@ -3405,8 +3405,14 @@
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/reverso/216279",
     "color": "srebrny",
     "thicknessMm": 11.0,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "http://people.timezone.com/msandler/JLC/JLC-calibres.pdf",
+        "evidence": "849 Manual",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3423,12 +3429,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Reverso. Koperta: różowe złoto, średnica 26 mm, wodoszczelność 30 m. Rok produkcji: 2015 - 2008.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-laco-861933",
@@ -9936,6 +9943,25 @@
     "productionYear": "2002-2008",
     "collectionFamily": "Master Banker",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/master-banker/7880-mb",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.essential-watches.com/Franck-Muller/Master-Banker",
+        "evidence": "Master Banker 6850/7880 MB automatic FM2800",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -9971,20 +9997,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Master Banker. Koperta: stal nierdzewna, średnica 42 mm. Rok produkcji: 2002-2008.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-girard-perregaux-81040-11-631-bb6a",
@@ -10485,8 +10499,14 @@
     "color": "srebrny",
     "thicknessMm": 9.6,
     "strap": "skora",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/jaeger-lecoultre/caliber/968a",
+        "evidence": "WatchBase: Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10503,12 +10523,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Reverso. Koperta: stal nierdzewna, średnica 24,4 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-laco-861806",
@@ -11440,6 +11461,35 @@
     "sourceUrl": "https://timepiecepedia.com/cartier/ballon-blue-de-cartier/w6920054",
     "color": "srebrny",
     "thicknessMm": 7.05,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://int.cartier.com/en/collections/watches/cartier-watchmaking/innovation-and-know-how/movements.html",
+        "evidence": "Cartier producent: 430 MC extra-thin mechanical movement with manual winding; WatchBase Handwound",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -11472,35 +11522,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ballon Blue de Cartier. Koperta: różowe złoto, średnica 46 mm, wodoszczelność 30 m. Rok produkcji: 2011.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-casio-gd-x6900pm-1",
@@ -11995,6 +12023,25 @@
     "productionYear": "2004",
     "collectionFamily": "Master Banker",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/master-banker/6850-mb",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.essential-watches.com/Franck-Muller/Master-Banker",
+        "evidence": "Master Banker 6850/7880 MB automatic FM2800",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -12030,20 +12077,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Master Banker. Koperta: różowe złoto, średnica 38 mm. Rok produkcji: 2004.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-girard-perregaux-81060-21-492-fh3a",
@@ -12757,8 +12792,14 @@
     "color": "srebrny",
     "thicknessMm": 9.6,
     "strap": "skora",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/jaeger-lecoultre/caliber/968a",
+        "evidence": "WatchBase: Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12775,12 +12816,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Reverso. Koperta: różowe złoto, średnica 24,4 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-laco-861991",
@@ -19232,6 +19274,30 @@
     "collectionFamily": "Manufacture",
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/manufacture/fc718wm4h6b",
     "color": "srebrny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/frederique-constant/caliber/fc-718",
+        "evidence": "WatchBase/producent: FC-718 Automatic self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -19264,29 +19330,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manufacture. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-girard-perregaux-81020-11-631-bb6a",
@@ -23522,8 +23571,14 @@
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/reverso/326858j",
     "color": "niebieski",
     "thicknessMm": 7.6,
-    "category": "garniturowy",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "http://people.timezone.com/msandler/JLC/JLC-calibres.pdf",
+        "evidence": "657 Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -23545,13 +23600,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Reverso. Koperta: stal nierdzewna, średnica 16,3 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-laco-861938",
@@ -26022,6 +26078,35 @@
     "sourceUrl": "https://timepiecepedia.com/chopard/l-u-c/161971-5001",
     "color": "srebrny",
     "thicknessMm": 9.78,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.chopard.com/en-intl/watch/161993-1001.html",
+        "evidence": "Chopard producent: hand-wound L.U.C Calibre 98.02-L",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -26054,35 +26139,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji L.U.C. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-damasko-dk201",

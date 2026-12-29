@@ -191,6 +191,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-2/p2dw-ls",
     "color": "bialy",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -223,29 +247,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Type 2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-doxa-821-10-241-10",
@@ -4591,8 +4598,14 @@
     "collectionFamily": "Gravity",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/gravity/st14-de-90",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://arminstrom.com/calibre/add14/",
+        "evidence": "Producent: Calibre ADD14 automatic micro-rotor, winding-mechanism automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4609,12 +4622,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Gravity. Koperta: stal nierdzewna, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-arnold-son-1h6ap-d05a-c60b",
@@ -5785,6 +5799,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-2/p2nb-lb",
     "color": "niebieski",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -5817,29 +5855,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Type 2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-doxa-821-10-241-25",
@@ -6185,6 +6206,35 @@
     "collectionFamily": "Manufacture",
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/manufacture/fc-718grwm4h6",
     "color": "zielony",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/frederique-constant/caliber/fc-718",
+        "evidence": "WatchBase/producent: FC-718 Automatic self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -6217,35 +6267,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manufacture. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-furlan-marri-1072-a",
@@ -9779,8 +9807,14 @@
     "collectionFamily": "Gravity",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/gravity/st14-dw-50",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://arminstrom.com/calibre/add14/",
+        "evidence": "Producent: Calibre ADD14 automatic micro-rotor, winding-mechanism automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9797,12 +9831,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Gravity. Koperta: stal nierdzewna, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-ball-watch-cm2092c-s-gy",
@@ -10800,6 +10835,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-2/p2ns-ls",
     "color": "czarny",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -10832,29 +10891,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Type 2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-doxa-821-10-351-10",
@@ -11227,6 +11269,35 @@
     "collectionFamily": "Manufacture",
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/manufacture/fc-718nwm4h6",
     "color": "niebieski",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/frederique-constant/caliber/fc-718",
+        "evidence": "WatchBase/producent: FC-718 Automatic self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -11259,35 +11330,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manufacture. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-furlan-marri-1085-a",
@@ -18433,8 +18482,14 @@
     "color": "czarny",
     "thicknessMm": 11.0,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/chopard/classic-racing/158565-3001",
+        "evidence": "WatchBase: chronometer-certified self-winding movement 01.01-C",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18456,13 +18511,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Racing. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-corum-l082-02999-aka-082-310-98-0371-ch01",
@@ -28042,8 +28098,14 @@
     "color": "srebrny",
     "thicknessMm": 14.1,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/a07-111",
+        "evidence": "WatchBase: ETA A07.111 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28065,13 +28127,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Racing. Koperta: titanium, stainless steel, średnica 44,5 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-code41-an01-ca-st-alig-bk",

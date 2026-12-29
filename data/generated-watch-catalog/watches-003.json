@@ -234,8 +234,14 @@
     "sourceUrl": "https://timepiecepedia.com/cartier/rotonde-de-cartier/hpi00635",
     "color": "srebrny",
     "thicknessMm": 11.6,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.tatlerasia.com/style/watches/face-to-watch-cartier-rotonde-de-cartier-mysterious-hours",
+        "evidence": "manual-winding caliber 9981 MC",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -252,12 +258,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Rotonde de Cartier. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-casio-dw-6900cr-1",
@@ -880,6 +887,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-1/p1db-lb",
     "color": "niebieski",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -912,29 +943,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Typ 1. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-dietrich-ot2ukw",
@@ -1528,6 +1542,30 @@
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/horological-smartwatch/fc-285b5b6",
     "color": "czarny",
     "strap": "skora",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/11/13/frederique-constant-horological-smartwatch-reference-fc-285n5b4-baselworld-2016-preview/",
+        "evidence": "MMT-285 quartz caliber",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -1560,29 +1598,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Smartwatch. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-furlan-marri-1009-a",
@@ -7398,9 +7419,14 @@
     "sourceUrl": "https://timepiecepedia.com/universal-geneve/polerouter/au6910101g1x1",
     "color": "srebrny",
     "thicknessMm": 9.95,
-    "rawBrand": "Universal Geneve",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.europastar.com/time-keeper/1004114759-universal-geneve-announces-three-tribute.html",
+        "evidence": "Europastar/UG press specs: Caliber 1-69 winder self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7417,12 +7443,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Universal Geneve",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Polerouter. Koperta: stal nierdzewna, średnica 35 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-urwerk-ur-105m",
@@ -8079,8 +8107,14 @@
     "collectionFamily": "Gravity",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/gravity/rg13-gf-90",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://arminstrom.com/calibre/amr13/",
+        "evidence": "Producent: Calibre AMR13 automatic micro-rotor, winding-mechanism automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8097,12 +8131,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Gravity. Koperta: różowe złoto, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-arnold-son-1ctag-s01a-c113g",
@@ -8982,8 +9017,14 @@
     "collectionFamily": "Rotonde de Cartier",
     "sourceUrl": "https://timepiecepedia.com/cartier/rotonde-de-cartier/hpi00636",
     "thicknessMm": 11.6,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.tatlerasia.com/style/watches/face-to-watch-cartier-rotonde-de-cartier-mysterious-hours",
+        "evidence": "manual-winding caliber 9981 MC",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9000,12 +9041,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Rotonde de Cartier. Koperta: białe złoto, średnica 42 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-casio-dw-6900cr-3",
@@ -9586,6 +9628,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-1/p1ds-ls",
     "color": "czarny",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -9618,29 +9684,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Typ 1. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-dietrich-otcao1",
@@ -10110,6 +10159,30 @@
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/horological-smartwatch/fc-285b5b6b",
     "color": "czarny",
     "strap": "bransoleta",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/11/13/frederique-constant-horological-smartwatch-reference-fc-285n5b4-baselworld-2016-preview/",
+        "evidence": "MMT-285 quartz caliber",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -10142,29 +10215,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Smartwatch. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-furlan-marri-1011-a",
@@ -15421,9 +15477,14 @@
     "color": "niebieski",
     "thicknessMm": 9.95,
     "strap": "bransoleta",
-    "rawBrand": "Universal Geneve",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.europastar.com/time-keeper/1004114759-universal-geneve-announces-three-tribute.html",
+        "evidence": "Europastar/UG press specs: Caliber 1-69 winder self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15440,12 +15501,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Universal Geneve",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Polerouter. Koperta: białe złoto, średnica 35 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1100s-000g-b734",
@@ -16036,8 +16099,14 @@
     "collectionFamily": "Gravity",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/gravity/rg14-df-90",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://arminstrom.com/calibre/add14/",
+        "evidence": "Producent: Calibre ADD14 automatic micro-rotor, winding-mechanism automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16054,12 +16123,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Gravity. Koperta: różowe złoto, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-audemars-piguet-15161sn-oo-d002cr-01",
@@ -17348,6 +17418,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-1/p1dw-ls",
     "color": "bialy",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -17380,29 +17474,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Typ 1. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-dietrich-otcao13",
@@ -17918,6 +17995,35 @@
     "collectionFamily": "Horological Smartwatch",
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/horological-smartwatch/fc-285s5b6",
     "color": "srebrny",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/11/13/frederique-constant-horological-smartwatch-reference-fc-285n5b4-baselworld-2016-preview/",
+        "evidence": "MMT-285 quartz caliber",
+        "checkedAt": "2026-12-29"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -17950,35 +18056,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "strap": "pasek",
-    "dataProvenance": {
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Smartwatch. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-furlan-marri-1022-a",
@@ -22375,9 +22459,14 @@
     "sourceUrl": "https://timepiecepedia.com/universal-geneve/polerouter/ru6910101b1x1",
     "color": "czarny",
     "thicknessMm": 9.95,
-    "rawBrand": "Universal Geneve",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.europastar.com/time-keeper/1004114759-universal-geneve-announces-three-tribute.html",
+        "evidence": "Europastar/UG press specs: Caliber 1-69 winder self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22394,12 +22483,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Universal Geneve",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Polerouter. Koperta: czerwone złoto, średnica 35 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-urwerk-ur-110-ebony",
@@ -23639,8 +23730,14 @@
     "collectionFamily": "Rotonde de Cartier",
     "sourceUrl": "https://timepiecepedia.com/cartier/rotonde-de-cartier/hpi00889",
     "thicknessMm": 11.75,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.tatlerasia.com/style/watches/face-to-watch-cartier-rotonde-de-cartier-mysterious-hours",
+        "evidence": "manual-winding caliber 9981 MC",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23657,12 +23754,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Rotonde de Cartier. Koperta: białe złoto, średnica 43,5 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-casio-dw-6900mf-1",
@@ -24763,8 +24861,14 @@
     "color": "czarny",
     "thicknessMm": 14.56,
     "strap": "bransoleta",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/a07-211",
+        "evidence": "WatchBase: ETA A07.211 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24786,13 +24890,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Racing. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-corum-l082-02424-aka-082-301-98-0062-fg30",
@@ -25216,6 +25321,30 @@
     "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-1/p1nb-lb",
     "color": "niebieski",
     "thicknessMm": 10.95,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dug-glashuette.com/pages/ai",
+        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -25248,29 +25377,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Typ 1. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-dietrich-otcao2",
@@ -25708,6 +25820,30 @@
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/horological-smartwatch/fc-285s5b6b",
     "color": "srebrny",
     "strap": "bransoleta",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/11/13/frederique-constant-horological-smartwatch-reference-fc-285n5b4-baselworld-2016-preview/",
+        "evidence": "MMT-285 quartz caliber",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -25740,29 +25876,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Smartwatch. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-furlan-marri-1022-b",

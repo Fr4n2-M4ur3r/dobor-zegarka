@@ -682,8 +682,14 @@
     "collectionFamily": "Santos de Cartier",
     "sourceUrl": "https://timepiecepedia.com/cartier/santos-de-cartier/w2sa0027",
     "color": "rozowy",
-    "category": "gada",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://int.cartier.com/en/collections/watches/cartier-watchmaking/innovation-and-know-how/movements.html",
+        "evidence": "Cartier producent: 430 MC extra-thin mechanical movement with manual winding; WatchBase Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -705,13 +711,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Santos de Cartier. Koperta: pink gold, stainless steel, średnica 31,4 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-casio-dw-6900nb-7-aka-i-need-a-doctor",
