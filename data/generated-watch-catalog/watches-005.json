@@ -8507,6 +8507,35 @@
     "collectionFamily": "Recraft",
     "sourceUrl": "https://timepiecepedia.com/seiko/recraft/snkn01",
     "color": "szary",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.seikowatches.com/us-en/products/discovermore/snkm97p9",
+        "evidence": "Producent Seiko: caliber 7S26 Movement Type Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -8539,35 +8568,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "strap": "pasek",
-    "dataProvenance": {
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Recraft. Koperta: stal nierdzewna, średnica 43,5 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-sevenfriday-p1-03",
@@ -9021,8 +9028,14 @@
     "sourceUrl": "https://timepiecepedia.com/tissot/couturier/t0354281603101",
     "color": "czarny",
     "thicknessMm": 11.95,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://calibercorner.com/eta-caliber-2825-2/",
+        "evidence": "ETA 2825-2 automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9049,6 +9062,7 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -9056,7 +9070,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Couturier. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-tudor-21010-0010-aka-m21010-0010",

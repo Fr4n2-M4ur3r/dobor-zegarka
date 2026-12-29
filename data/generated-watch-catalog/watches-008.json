@@ -18483,8 +18483,14 @@
     "sourceUrl": "https://timepiecepedia.com/steinhart/pilot/p0905",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://montre24.com/news/2013-03-03/2740/",
+        "evidence": "ST.1 Premium manual winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18501,12 +18507,13 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-swatch-so35b400",
@@ -20038,6 +20045,35 @@
     "sourceUrl": "https://timepiecepedia.com/certina/heritage-collection/c024-462-18-041-00",
     "color": "niebieski",
     "thicknessMm": 15.25,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://monochrome-watches.com/2023-certina-ds-2-chronograph-automatic-hands-on-review-specs-price/",
+        "evidence": "ETA A05.231 automatic chronograph",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -20070,35 +20106,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage Collection. Koperta: stal nierdzewna, średnica 43,36 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-chopard-161296-5002",
@@ -22083,8 +22097,14 @@
     "sourceUrl": "https://timepiecepedia.com/steinhart/pilot/p0906",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://montre24.com/news/2013-03-03/2740/",
+        "evidence": "ST.1 Premium manual winding base UNITAS 6497 (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -22101,12 +22121,13 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-swatch-so35g100",
@@ -23432,8 +23453,14 @@
     "sourceUrl": "https://timepiecepedia.com/certina/heritage-collection/c024-462-36-091-00",
     "color": "zielony",
     "thicknessMm": 15.25,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://monochrome-watches.com/2023-certina-ds-2-chronograph-automatic-hands-on-review-specs-price/",
+        "evidence": "ETA A05.231 automatic, ref C024.462.36.091.00",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -23455,13 +23482,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage Collection. Koperta: stal nierdzewna, średnica 43,36 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-chopard-161896-5003",
@@ -25493,8 +25521,14 @@
     "sourceUrl": "https://timepiecepedia.com/steinhart/pilot/p0907",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://tockory.com/watch-steinhart-nav-b-uhr.html",
+        "evidence": "Steinhart ST.1 hand-wound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25511,12 +25545,13 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-swatch-so35i100",
@@ -28675,8 +28710,14 @@
     "sourceUrl": "https://timepiecepedia.com/steinhart/pilot/p0908",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "category": "pilot",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://montre24.com/news/2013-03-03/2740/",
+        "evidence": "Nav B-Uhr 47 ST1 Premium manual winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28693,12 +28734,13 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 47 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-sye-mcfe-si-sb",

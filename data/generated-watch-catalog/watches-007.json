@@ -1264,6 +1264,25 @@
     "sourceUrl": "https://timepiecepedia.com/ball-watch/engineer-ii/nm2026c-lcj-bk",
     "color": "czarny",
     "thicknessMm": 13.15,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.ballwatch.com/en/StarLight_Bronze-DM3070B-LC-BR?search=Bronze",
+        "evidence": "Producent: Automatic caliber BALL RR1102-C",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -1299,20 +1318,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Engineer II. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bell-ross-br0392-desert-ce",

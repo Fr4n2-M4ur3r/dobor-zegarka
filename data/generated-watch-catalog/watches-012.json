@@ -4680,8 +4680,14 @@
     "color": "czarny",
     "thicknessMm": 12.2,
     "strap": "guma",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.breitling.com/au-en/watches/avenger/avenger-automatic-gmt-44-my23/A32320101C1X1/",
+        "evidence": "Producent: Breitling 32 self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4703,13 +4709,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Avenger. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 300 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bremont-alt1wtbk",
@@ -8929,8 +8936,14 @@
     "productionYear": "2012-2015",
     "collectionFamily": "Octo",
     "sourceUrl": "https://timepiecepedia.com/bvlgari/octo/bgo-41-c-3-vxt",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://reference.grail-watch.com/movement/bvl-262/",
+        "evidence": "BVL 262 automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8952,13 +8965,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Octo. Koperta: tytan, średnica 41 mm. Rok produkcji: 2012-2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-cartier-hpi00683",
@@ -11322,8 +11336,14 @@
     "productionYear": "2017",
     "collectionFamily": "Series 2",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series-2/gphg-2017",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2022/05/07/behind-the-lens-roger-smith-series-2-reprise-2/",
+        "evidence": "Series 2 manually wound caliber (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11340,12 +11360,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Series 2. Koperta: 18k white gold, średnica 38 mm. Rok produkcji: 2017.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-rolex-50525-0011",
@@ -11414,6 +11435,30 @@
     "color": "niebieski",
     "thicknessMm": 13.2,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.theseikoguy.com/movements/7s36",
+        "evidence": "Seiko 7S36 automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -11446,29 +11491,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "sportowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 5 Sports. Średnica 41,5 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-sinn-403-031",
@@ -11740,6 +11768,30 @@
     "color": "zielony",
     "thicknessMm": 8.25,
     "strap": "bransoleta",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/f05-115",
+        "evidence": "WatchBase: ETA F05.115 Movement Quartz, ref wymieniona",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -11772,29 +11824,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ballade. Koperta: stal nierdzewna, średnica 34 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-tudor-91650-0004-aka-m91650-0004",
@@ -12151,6 +12186,30 @@
     "productionYear": "1998-2008",
     "collectionFamily": "Antiqua",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/antiqua/atc-2000",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2010/03/09/vianney-halter-futur-anterieur-antiqua-automatic-perpetual-calendar-watch-in-yellow-or-rose-gold-case/",
+        "evidence": "Antiqua automatic caliber VH198 (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -12183,29 +12242,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "luksusowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Antiqua. Koperta: 18k white gold, yellow gold, or platinum, średnica 42 mm. Rok produkcji: 1998-2008.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-voutilainen-n-a",
@@ -15427,8 +15469,14 @@
     "productionYear": "2014-2016",
     "collectionFamily": "Logical One",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/logical-one/rg003-001-1",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://romaingauthier.com/en/services/warranty-and-user-manual/logical-one/",
+        "evidence": "Producent: Logical One Secret is a manual winding timepiece",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15445,12 +15493,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Logical One. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2014-2016.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-srpd71k2",
@@ -16875,8 +16924,14 @@
     "sourceUrl": "https://timepiecepedia.com/certina/ds-podium/c0252171605700",
     "color": "czarny",
     "thicknessMm": 10.5,
-    "category": "chronograf",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/g15-211",
+        "evidence": "WatchBase: ETA G15.211 Movement Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -16893,12 +16948,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DS Podium. Koperta: stal nierdzewna, średnica 34,5 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-chopard-171936-1001",
@@ -19259,8 +19315,14 @@
     "productionYear": "2015",
     "collectionFamily": "Logical One",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/logical-one/lo-pvd",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.montredo.com/blogs/magazine/romain-gauthier-video",
+        "evidence": "Logical One manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19277,12 +19339,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Logical One. Koperta: red gold with pvd treatment, średnica 43 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-srpd85k1-aka-srpd85",
@@ -23635,6 +23698,35 @@
     "productionYear": "2010-2018",
     "collectionFamily": "Classic",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/classic/classic",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2010/04/20/vianney-halter-futur-anterieur-classic-automatic-watch-with-movement-based-on-lemania-caliber-8810/",
+        "evidence": "Classic automatic caliber VH100 (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -23667,35 +23759,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic. Koperta: stainless steel or 18k gold, średnica 42 mm. Rok produkcji: 2010-2018.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-zenith-03-2400-4046-21-c721",
@@ -24250,8 +24320,14 @@
     "color": "bialy",
     "thicknessMm": 22.0,
     "strap": "bransoleta",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.breitling.com/aw-en/about/madebybreitling/",
+        "evidence": "Breitling Caliber 32 automatic (producent)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24273,13 +24349,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Avenger. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 3000 m. Rok produkcji: 2021.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bremont-alt1wtbl",
@@ -26912,8 +26989,14 @@
     "productionYear": "2023-present",
     "collectionFamily": "Great Britain",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/great-britain/great-britain-ii",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2014/01/15/roger-w-smith-the-great-britain-watch/",
+        "evidence": "GREAT Britain manually wound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26930,12 +27013,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Great Britain. Koperta: stal nierdzewna, średnica 40 mm. Rok produkcji: 2023-present.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-rolex-50529-0006",
@@ -28257,8 +28341,14 @@
     "sourceUrl": "https://timepiecepedia.com/breitling/avenger/a3239011-g778-433x-a20ba-1",
     "color": "srebrny",
     "thicknessMm": 12.2,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.breitling.com/aw-en/about/madebybreitling/",
+        "evidence": "Breitling Caliber 32 automatic (producent)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28285,6 +28375,7 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "strap": "skora",
     "isVintage": false,
     "condition": [
@@ -28292,7 +28383,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Avenger. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 300 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bremont-alt1cgnbr",
@@ -28429,8 +28520,14 @@
     "productionYear": "1991-1994",
     "collectionFamily": "Bulgari Bulgari",
     "sourceUrl": "https://timepiecepedia.com/bvlgari/bulgari-bulgari/bb-26-gl",
-    "isVintage": true,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watchfinder.ca/products/bvlgari-bvlgari-bulgari-ladies-quartz-watch-bb-26-gl-18k-gold-1",
+        "evidence": "BB 26 GL quartz (dowod wtorny, caliberType kandydata niezgodny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28447,12 +28544,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Bulgari Bulgari. Koperta: żółte złoto, średnica 26 mm. Rok produkcji: 1991-1994.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-cartier-we900651",

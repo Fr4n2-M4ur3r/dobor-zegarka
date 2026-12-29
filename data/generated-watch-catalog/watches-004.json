@@ -2619,8 +2619,14 @@
     "sourceUrl": "https://timepiecepedia.com/urwerk/ur-110/ur-110-red-ebony",
     "color": "czarny",
     "thicknessMm": 16.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dialist.com/marketplace/watches/urwerk",
+        "evidence": "UR-110 automatic UR-9.01",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2637,12 +2643,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji UR-110. Koperta: tytan, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-vacheron-constantin-110u-000g-b906",
@@ -2846,8 +2853,14 @@
     "sourceUrl": "https://timepiecepedia.com/wempe-glashutte-i-sa/iron-walker/wi000004",
     "color": "srebrny",
     "thicknessMm": 9.75,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.wempe.com/en-int/watches/wempe-glashuette-i-sa/iron-walker/iron-walker-quartz-40-wi000004?c=17888",
+        "evidence": "Producent: quartz movement ETA E64.111, ref WI000004",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2864,12 +2877,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Iron Walker. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-081-black",
@@ -5559,8 +5573,14 @@
     "sourceUrl": "https://timepiecepedia.com/jeanrichard/aeroscope/60650-21i613-fk3a",
     "color": "czarny",
     "thicknessMm": 12.67,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.prnewswire.com/news-releases/jeanrichards-arsenal-special-editions-strike-in-red-253357091.html",
+        "evidence": "Movement JR66 self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5577,12 +5597,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Aeroscope. Koperta: tytan, średnica 44 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-junghans-027-3004-44",
@@ -9070,6 +9091,30 @@
     "sourceUrl": "https://timepiecepedia.com/urwerk/ur-110/ur-110-rg",
     "color": "czarny",
     "thicknessMm": 16.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://urwerk.com/sites/default/files/press/docs/ur-110rg_eng.pdf",
+        "evidence": "Producent: UR 9.01 automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -9102,29 +9147,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji UR-110. Koperta: titanium, red gold, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2012.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1110c-000r-b612",
@@ -9285,8 +9313,14 @@
     "sourceUrl": "https://timepiecepedia.com/wempe-glashutte-i-sa/iron-walker/wi000005",
     "color": "czarny",
     "thicknessMm": 9.75,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watchtime.com/brands/wempe/wempe-glashutte-debuts-new-integrated-bracelet-iron-walker-collection",
+        "evidence": "Iron Walker quartz ETA E64.111",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9303,12 +9337,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Iron Walker. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-081-blue",
@@ -15317,6 +15352,30 @@
     "sourceUrl": "https://timepiecepedia.com/urwerk/ur-210/ur-210-rg",
     "color": "czarny",
     "thicknessMm": 16.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://urwerk.com/sites/default/files/press/docs/ur-110rg_eng.pdf",
+        "evidence": "UR 9.01 automatic winding (ten sam kaliber co UR-110)",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -15349,29 +15408,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji UR-210. Koperta: titanium, red gold, średnica 43,6 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1110u-000g-b086",
@@ -15533,8 +15575,14 @@
     "sourceUrl": "https://timepiecepedia.com/wempe-glashutte-i-sa/iron-walker/wi000006",
     "color": "niebieski",
     "thicknessMm": 9.75,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.wempe.com/media/pdf/wempe-pm-iron-walker-uk-neu.pdf",
+        "evidence": "Producent: Iron Walker Quartz ETA E64.111 quartz",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15551,12 +15599,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Iron Walker. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-081-rhodium",
@@ -21743,8 +21792,14 @@
     "sourceUrl": "https://timepiecepedia.com/alexandre-meerson/altitude-premiere/101pbir",
     "color": "srebrny",
     "thicknessMm": 8.6,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.meerson.com/catalogue/altitude-officier",
+        "evidence": "Producent: AM-4808 self-winding Manufacture calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -21766,13 +21821,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altitude Premiere. Koperta: różowe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-archimede-ua4929-a3-41",
@@ -26746,8 +26802,14 @@
     "sourceUrl": "https://timepiecepedia.com/tissot/le-locle/t006-428-36-058-02",
     "color": "czarny",
     "thicknessMm": 11.6,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/2825-2",
+        "evidence": "WatchBase: ETA 2825-2 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26764,12 +26826,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Le Locle. Koperta: stal nierdzewna, średnica 39,3 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-tudor-21010-0005-aka-m21010-0005",
@@ -27441,8 +27504,14 @@
     "sourceUrl": "https://timepiecepedia.com/alexandre-meerson/altitude-premiere/101pbjr",
     "color": "srebrny",
     "thicknessMm": 8.6,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.meerson.com/catalogue/altitude-officier",
+        "evidence": "Producent: AM-4808 self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -27459,12 +27528,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altitude Premiere. Koperta: różowe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-anonimo-am-1002-12-007-a17",

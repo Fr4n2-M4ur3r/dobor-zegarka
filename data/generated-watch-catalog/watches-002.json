@@ -13616,8 +13616,14 @@
     "id": "timepiecepedia-alexandre-meerson-101pekv",
     "color": "szary",
     "thicknessMm": 8.6,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://loupelab.com/calibers/alexandre-meerson-am-4808-b",
+        "evidence": "AM-4808-B automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -13634,12 +13640,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altitude Premiere. Koperta: tytan, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "brand": "Amida",
@@ -13866,6 +13873,35 @@
     "id": "timepiecepedia-ball-watch-dc3036c-sa-bk",
     "color": "czarny",
     "thicknessMm": 18.3,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://wiki.grail-watch.com/index.php/Ball_calibres",
+        "evidence": "RR1404 automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -13898,35 +13934,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Engineer Hydrocarbon. Koperta: tytan, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "brand": "Bastian Antoni",
@@ -16845,8 +16859,14 @@
     "id": "timepiecepedia-jeanrichard-60330-11-133-hb20",
     "color": "srebrny",
     "thicknessMm": 11.27,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/calibers/jeanrichard/jr1090",
+        "evidence": "JR1090 automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16863,12 +16883,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1681. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "brand": "Junghans",
@@ -17232,8 +17253,14 @@
     "id": "timepiecepedia-lang-1943-l4300106",
     "color": "srebrny",
     "thicknessMm": 8.4,
-    "category": "field",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2022/06/lang-1943-field-watch.html",
+        "evidence": "L43.1 manual wind",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17255,13 +17282,14 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Field Watch. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "brand": "Leroy",
@@ -19356,8 +19384,14 @@
     "sourceUrl": "https://timepiecepedia.com/alexandre-meerson/altitude-officer/101obiw",
     "color": "srebrny",
     "thicknessMm": 8.6,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.meerson.com/catalogue/altitude-officier",
+        "evidence": "AM-4808 self-winding (producent)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19379,13 +19413,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altitude Officer. Koperta: różowe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-anonimo-am-1002-01-001-a11",

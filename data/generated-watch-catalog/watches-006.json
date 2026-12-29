@@ -7305,8 +7305,14 @@
     "sourceUrl": "https://timepiecepedia.com/ball-watch/engineer-ii/dg2022a-paj-bk-t2",
     "color": "czarny",
     "thicknessMm": 15.5,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.ballwatch.com/en/ball-watches/EMII/diver-worldtime-DG2232A-SC-GRBK-42mm",
+        "evidence": "Producent: Automatic caliber BALL RR1501-C",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7323,12 +7329,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Engineer II. Koperta: stal nierdzewna, średnica 47,6 mm, wodoszczelność 300 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-baume-mercier-10063-aka-moa10063-m0a10063",
@@ -15769,8 +15776,14 @@
     "sourceUrl": "https://timepiecepedia.com/certina/heritage-collection/c024-207-11-111-00",
     "color": "bialy",
     "thicknessMm": 12.65,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.certina.com/gb/watch/c0242071111100",
+        "evidence": "Producent Certina: Type Automatic, POWERMATIC 48.111",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15797,6 +15810,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "strap": "bransoleta",
     "isVintage": false,
     "condition": [
@@ -15804,7 +15818,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage Collection. Koperta: mother of pearl, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-chopard-158992-3005",
@@ -19357,6 +19371,35 @@
     "sourceUrl": "https://timepiecepedia.com/carl-f-bucherer/heritage/00-10805-03-13-01",
     "color": "srebrny",
     "thicknessMm": 10.25,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmatic.com/blogs/guide/watch-winder-for-carl-f-bucherer-watches",
+        "evidence": "CFB A2020 automatic peripheral rotor (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -19389,35 +19432,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w1556240",
@@ -19523,8 +19544,14 @@
     "sourceUrl": "https://timepiecepedia.com/certina/heritage-collection/c024-207-33-111-00",
     "color": "bialy",
     "thicknessMm": 12.65,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.certina.co.uk/watch-sheet/85236",
+        "evidence": "Producent: DS-2 Lady Automatic, POWERMATIC 48.111, Type Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19551,6 +19578,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "strap": "bransoleta",
     "isVintage": false,
     "condition": [
@@ -19558,7 +19586,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage Collection. Koperta: mother of pearl, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-chopard-158992-3006",
@@ -22782,6 +22810,25 @@
     "sourceUrl": "https://timepiecepedia.com/ball-watch/official-railroad-watch/gm2086c-l2-bk",
     "color": "czarny",
     "thicknessMm": 13.3,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://wiki.grail-watch.com/index.php/RR1301",
+        "evidence": "RR1301 automatic self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -22817,20 +22864,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Official Railroad Watch. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-baume-mercier-10067-aka-moa10067-m0a10067",
@@ -23382,8 +23417,14 @@
     "sourceUrl": "https://timepiecepedia.com/certina/heritage-collection/c024-207-36-111-00",
     "color": "bialy",
     "thicknessMm": 12.65,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.certina.com/ie/watch-sheet/85235",
+        "evidence": "Certina DS-2 Lady Automatic POWERMATIC 48.111 (producent)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -23405,13 +23446,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage Collection. Koperta: mother of pearl, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-chopard-158997-3001",

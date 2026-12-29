@@ -852,6 +852,35 @@
     "sourceUrl": "https://timepiecepedia.com/patek-philippe/aquanaut/5269r-001",
     "color": "niebieski",
     "thicknessMm": 8.77,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.patek.com/en/collection/aquanaut/5269r-001",
+        "evidence": "Producent: E23-250 S FUS 24H Quartz",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -884,35 +913,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Aquanaut. Koperta: różowe złoto, średnica 38,8 mm, wodoszczelność 60 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-piaget-g0a40613",
@@ -2227,8 +2234,14 @@
     "sourceUrl": "https://timepiecepedia.com/breitling/avenger/a24315101c1x2",
     "color": "niebieski",
     "thicknessMm": 16.4,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/breitling/caliber/caliber-24",
+        "evidence": "WatchBase: Caliber 24 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2255,6 +2268,7 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -2262,7 +2276,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Avenger. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 300 m. Rok produkcji: 2022.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bremont-alt1wtwh",
@@ -8052,8 +8066,14 @@
     "productionYear": "2015",
     "collectionFamily": "Prestige HMS",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/prestige-hms/rg004-001-1",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.montredo.com/blogs/magazine/romain-gauthier-video",
+        "evidence": "Prestige HMS manual winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8070,12 +8090,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prestige HMS. Koperta: stal nierdzewna, średnica 43 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-skx007k2-aka-skx007",
@@ -8091,8 +8112,14 @@
     "sourceUrl": "https://timepiecepedia.com/seiko/mechanical/skx007k2",
     "color": "czarny",
     "thicknessMm": 13.0,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://atlas.watchmuseum.org/movements?compare=seiko-7s26%2Cseiko-4r36",
+        "evidence": "Seiko 7S26 Type Automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -8109,12 +8136,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanical. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-sinn-403-060",
@@ -9387,6 +9415,30 @@
     "sourceUrl": "https://timepiecepedia.com/bulgari/octo/102138",
     "color": "czarny",
     "thicknessMm": 5.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.bulgari.com/en-co/104248.html",
+        "evidence": "Producent: BVL 268 manual winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "rawBrand": "Bulgari",
     "priceEstimate": {
       "basis": "msrp",
@@ -9420,29 +9472,12 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Octo. Koperta: platyna, średnica 40 mm.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-cartier-w6920042",
@@ -13846,6 +13881,30 @@
     "sourceUrl": "https://timepiecepedia.com/patek-philippe/aquanaut/5267-200a-001",
     "color": "czarny",
     "thicknessMm": 7.9,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.patek.com/en/collection/aquanaut/5267-200a-001",
+        "evidence": "Producent: E23-250 S C Quartz",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -13878,29 +13937,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Aquanaut. Koperta: stal nierdzewna, średnica 38,8 mm, wodoszczelność 120 m. Rok produkcji: 2021.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-piaget-g0a40609",
@@ -13959,11 +14001,14 @@
     "productionYear": "2000-2005",
     "collectionFamily": "Series",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series/series-1",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hodinkee.com/articles/roger-smith-auctioning-off-a-special-edition-series-1",
+        "evidence": "Series 1 hand wound movement",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13975,8 +14020,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Series. Koperta: 18k gold, średnica 38 mm. Rok produkcji: 2000-2005.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-rolex-50509-0022",
@@ -14042,8 +14091,14 @@
     "productionYear": "2018-2020",
     "collectionFamily": "Prestige HMS",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/prestige-hms/hms-ti",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://romaingauthier.com/en/our-brand/calibres/prestige-hm-hms-calibres/",
+        "evidence": "Producent: Prestige HM/HMS manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14060,12 +14115,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prestige HMS. Koperta: tytan, średnica 43 mm. Rok produkcji: 2018-2020.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-sarb035",
@@ -14763,6 +14819,30 @@
     "productionYear": "2019-present",
     "collectionFamily": "Deep Space",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/deep-space/deep-space-resonance",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2021/08/25/vianney-halter-deep-space-resonance-prototype/",
+        "evidence": "manually wound VH113",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -14795,29 +14875,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Deep Space. Koperta: grade 5 titanium, średnica 50 mm. Rok produkcji: 2019-present.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-zenith-03-2040-400-21-m2040",
@@ -17551,6 +17614,25 @@
     "productionYear": "2005-2010",
     "collectionFamily": "Series",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series/series-2",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2022/05/07/behind-the-lens-roger-smith-series-2-reprise-2/",
+        "evidence": "Series 2 manually wound caliber (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -17586,20 +17668,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Series. Koperta: 18k gold, średnica 38 mm. Rok produkcji: 2005-2010.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-rolex-50515-0008",
@@ -17696,8 +17766,14 @@
     "productionYear": "2016",
     "collectionFamily": "Prestige HMS",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/prestige-hms/hms-nac",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.montredo.com/blogs/magazine/romain-gauthier-video",
+        "evidence": "Prestige HMS manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17714,12 +17790,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prestige HMS. Koperta: white gold with mother-of-pearl dial, średnica 43 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-sarb033",
@@ -18762,8 +18839,14 @@
     "sourceUrl": "https://timepiecepedia.com/breitling/avenger/a7339010-b905",
     "color": "czarny",
     "thicknessMm": 18.0,
-    "category": "chronograf",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/calibers/breitling/caliber-b73",
+        "evidence": "Breitling B73 quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18780,12 +18863,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Avenger. Koperta: stal nierdzewna, średnica 45,4 mm, wodoszczelność 1000 m. Rok produkcji: 2008 - 2011.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bremont-alt1cgn",
@@ -21045,8 +21129,14 @@
     "productionYear": "2010-2015",
     "collectionFamily": "Series",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series/series-3",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/11/14/roger-w-smith-british-range-of-watches/",
+        "evidence": "Series 3 manually wound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21063,12 +21153,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Series. Koperta: 18k gold, średnica 38 mm. Rok produkcji: 2010-2015.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-rolex-50525-0008",
@@ -21137,8 +21228,14 @@
     "color": "czarny",
     "thicknessMm": 13.0,
     "strap": "guma",
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.seikowatches.com/us-en/products/discovermore/snkm97p9",
+        "evidence": "Producent Seiko: caliber 7S26 Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -21155,12 +21252,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanical. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-sinn-6060-010",
@@ -21759,6 +21857,25 @@
     "productionYear": "2007-2015",
     "collectionFamily": "Trio",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/trio/trio",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2010/05/17/vianney-halter-futur-anterieur-collection-the-trio-grande-date-in-rectangular-case/",
+        "evidence": "Trio VH205 Winding Automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -21794,20 +21911,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Trio. Koperta: 18k white gold or rose gold, średnica 46 mm. Rok produkcji: 2007-2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-zenith-03-2530-4047-78-m2530",
@@ -24653,8 +24758,14 @@
     "sourceUrl": "https://timepiecepedia.com/patek-philippe/aquanaut/5067a-023",
     "color": "brazowy",
     "thicknessMm": 7.7,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://static.patek.com/pdf/pressreleases/ru/2021_PatekPhilippe_New_Aquanaut_Models.pdf",
+        "evidence": "E23-250 S C quartz (producent)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24671,12 +24782,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Aquanaut. Koperta: stal nierdzewna, średnica 35,6 mm, wodoszczelność 120 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-piaget-g0a40610",
@@ -24735,8 +24847,14 @@
     "productionYear": "2015-2020",
     "collectionFamily": "Series",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series/series-4",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2015/11/27/roger-smith-series-4-triple-calendar-excellence-in-hand-crafted-english-watchmaking/",
+        "evidence": "Series 4 manually wound (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24753,12 +24871,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Series. Koperta: 18k gold or platinum, średnica 38 mm. Rok produkcji: 2015-2020.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-rolex-5442-5-0001-aka-m5442-5-0001-54425",
@@ -24862,6 +24981,30 @@
     "sourceUrl": "https://timepiecepedia.com/seiko/mechanical/skx009k2",
     "color": "czarny",
     "thicknessMm": 13.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://atlas.watchmuseum.org/movements?compare=seiko-7s26%2Cseiko-4r36",
+        "evidence": "Seiko 7S26 Type Automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "waterResistanceM>=200",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -24894,29 +25037,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanical. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-sinn-6000-040",
@@ -25473,8 +25599,14 @@
     "productionYear": "2022-present",
     "collectionFamily": "GV Janvier",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/gv-janvier/janvier",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2010/03/02/vianney-halter-futur-anterieur-classic-janvier-lune-et-soleil-moon-and-sun-equation-of-time-and-lunar-cycle-platinum-edition/",
+        "evidence": "Classic Janvier vh110 Winding Automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25491,12 +25623,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji GV Janvier. Koperta: stainless steel or titanium, średnica 43 mm. Rok produkcji: 2022-present.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-voutilainen-gphg-2007",
@@ -25973,8 +26106,14 @@
     "color": "niebieski",
     "thicknessMm": 12.2,
     "strap": "guma",
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.breitling.com/au-en/watches/avenger/avenger-automatic-gmt-44-my23/A32320101C1X1/",
+        "evidence": "Producent: Breitling 32 self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25996,13 +26135,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Avenger. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 300 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bremont-alt1canbr",
@@ -26095,9 +26235,14 @@
     "sourceUrl": "https://timepiecepedia.com/bulgari/octo/103244",
     "color": "czarny",
     "thicknessMm": 5.0,
-    "rawBrand": "Bulgari",
-    "category": "gada",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.bulgari.com/en-co/104248.html",
+        "evidence": "Producent: BVL 268 manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26119,13 +26264,15 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Bulgari",
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Octo. Koperta: carbon, średnica 40 mm. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-bvlgari-aap48g",
@@ -28274,6 +28421,25 @@
     "productionYear": "2007-2010",
     "collectionFamily": "Series",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series/open-dial-series-2",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.fratellowatches.com/a-rare-roger-w-smith-series-2-goes-up-for-sale-in-hong-kong/",
+        "evidence": "Series 2 Open Dial hand-wound (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -28309,20 +28475,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Series. Koperta: 18k gold, średnica 38 mm. Rok produkcji: 2007-2010.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-rolex-50609rbr-0007",
@@ -28661,6 +28815,30 @@
     "color": "niebieski",
     "thicknessMm": 8.25,
     "strap": "bransoleta",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watchtraderhub.com/movements/eta-f05-115",
+        "evidence": "ETA F05.115 quartz",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -28693,29 +28871,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ballade. Koperta: stal nierdzewna, średnica 34 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-tudor-91350-0006-aka-m91350-0006",

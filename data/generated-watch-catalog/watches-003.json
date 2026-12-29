@@ -2747,8 +2747,14 @@
     "sourceUrl": "https://timepiecepedia.com/jeanrichard/aquascope/60400-11b401-11a",
     "color": "niebieski",
     "thicknessMm": 13.05,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2013/04/29/jeanrichard-aquascope-new-models/",
+        "evidence": "JR60 self-winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -2765,12 +2771,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Aquascope. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 300 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-junghans-027-4730-00",
@@ -3115,8 +3122,14 @@
     "sourceUrl": "https://timepiecepedia.com/lang-1943/field-watch/l4300102",
     "color": "szary",
     "thicknessMm": 8.4,
-    "category": "field",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchranker.com/introducing-the-lang-1943-field-watch-edition-one-and-what-langs-return-means/",
+        "evidence": "L43.1 manual-winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3138,13 +3151,14 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Field Watch. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lebois-co-112-422",
@@ -4889,8 +4903,14 @@
     "sourceUrl": "https://timepiecepedia.com/patek-philippe/nautilus/010-1r-013",
     "color": "fioletowy",
     "thicknessMm": 6.9,
-    "category": "gada",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://relaxwatchesvip.com/pages/patek-philippe-nautilus-quartz-bench-diagnostics-maintenance-xrbd2",
+        "evidence": "E23-250 S C quartz caliber, ref 7010 (dowod wtorny; ref kandydata 010/1R-013 wyglada na uciete 7010/1R-013)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4912,13 +4932,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Nautilus. Koperta: różowe złoto, średnica 32 mm, wodoszczelność 60 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-pequignet-9000443cn",
@@ -7543,6 +7564,30 @@
     "sourceUrl": "https://timepiecepedia.com/urwerk/ur-105m/ur-105m",
     "color": "czarny",
     "thicknessMm": 16.65,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.urwerk.com/sites/default/files/press/docs/ur105m_eng.pdf",
+        "evidence": "UR 5.01 manual-winding (producent)",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7575,29 +7620,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji UR-105M. Koperta: titanium, stainless steel, średnica 39,5 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1100a-000p-b026",
@@ -7827,8 +7855,14 @@
     "sourceUrl": "https://timepiecepedia.com/wempe-glashutte-i-sa/iron-walker/wi000001",
     "color": "srebrny",
     "thicknessMm": 9.75,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.wempe.com/en-int/watches/wempe-glashuette-i-sa/iron-walker/iron-walker-quartz-36-wi000001?shopCookieLocale=en_INT",
+        "evidence": "Producent: quartz movement ETA E64.111, ref WI000001",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7845,12 +7879,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Iron Walker. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-082-egf",
@@ -11219,11 +11254,14 @@
     "sourceUrl": "https://timepiecepedia.com/jeanrichard/terrascope/60500-11-206-hde0",
     "color": "fioletowy",
     "thicknessMm": 12.6,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.prnewswire.com/news-releases/jeanrichards-arsenal-special-editions-strike-in-red-253357091.html",
+        "evidence": "Movement JR60 self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -11235,8 +11273,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Terrascope. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-junghans-027-4731-00",
@@ -11587,8 +11629,14 @@
     "sourceUrl": "https://timepiecepedia.com/lang-1943/field-watch/l4300103",
     "color": "czarny",
     "thicknessMm": 8.4,
-    "category": "field",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchranker.com/introducing-the-lang-1943-field-watch-edition-one-and-what-langs-return-means/",
+        "evidence": "L43.1 manual-winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -11610,13 +11658,14 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Field Watch. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lebois-co-241-435",
@@ -13191,6 +13240,35 @@
     "sourceUrl": "https://timepiecepedia.com/patek-philippe/nautilus/3700-1a",
     "color": "niebieski",
     "thicknessMm": 7.6,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://phillips.com/detail/patek-philippe/121804",
+        "evidence": "cal. 28-255C automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -13223,35 +13301,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Nautilus. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 120 m. Rok produkcji: 1976 - 1982.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-pequignet-9001438cg",
@@ -15878,8 +15934,14 @@
     "sourceUrl": "https://timepiecepedia.com/wempe-glashutte-i-sa/iron-walker/wi000002",
     "color": "czarny",
     "thicknessMm": 9.75,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watchtime.com/brands/wempe/wempe-glashutte-debuts-new-integrated-bracelet-iron-walker-collection",
+        "evidence": "Iron Walker quartz ETA E64.111",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15896,12 +15958,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Iron Walker. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-032-black",
@@ -16054,8 +16117,14 @@
     "sourceUrl": "https://timepiecepedia.com/alexandre-meerson/altitude-officer/101objw",
     "color": "srebrny",
     "thicknessMm": 8.6,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.meerson.com/catalogue/altitude-officier",
+        "evidence": "Producent: AM-4808 self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16072,12 +16141,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altitude Officer. Koperta: różowe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-anonimo-am-1002-05-003-a05",
@@ -18988,11 +19058,14 @@
     "sourceUrl": "https://timepiecepedia.com/jeanrichard/terrascope/60500-11-d01-fk7a",
     "color": "fioletowy",
     "thicknessMm": 12.6,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2013/04/29/jeanrichard-aquascope-new-models/",
+        "evidence": "JR60 self-winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -19004,8 +19077,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Terrascope. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-junghans-027-4734-00",
@@ -19325,8 +19402,14 @@
     "sourceUrl": "https://timepiecepedia.com/lang-1943/field-watch/l4300104",
     "color": "niebieski",
     "thicknessMm": 8.4,
-    "category": "field",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2022/06/lang-1943-field-watch.html",
+        "evidence": "L43.1 manual wind",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19348,13 +19431,14 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Field Watch. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lebois-co-112-412",
@@ -21597,8 +21681,14 @@
     "sourceUrl": "https://timepiecepedia.com/seiko/prospex-divers/sbbn035",
     "color": "czarny",
     "thicknessMm": 14.7,
-    "category": "diver",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchexchange.sg/blog/seiko-divers-watch/",
+        "evidence": "Seiko 7C46 quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -21620,13 +21710,14 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prospex Divers. Koperta: stal nierdzewna, średnica 47,7 mm, wodoszczelność 300 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-sevenfriday-m1-03",
@@ -22702,6 +22793,30 @@
     "sourceUrl": "https://timepiecepedia.com/urwerk/ur-110/ur-110-ebony",
     "color": "czarny",
     "thicknessMm": 16.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/urwerk/caliber/ur-9-01",
+        "evidence": "WatchBase: UR 9.01 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -22734,29 +22849,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji UR-110. Koperta: titanium, red gold, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-1100s-000r-b430",
@@ -22986,8 +23084,14 @@
     "sourceUrl": "https://timepiecepedia.com/wempe-glashutte-i-sa/iron-walker/wi000003",
     "color": "czarny",
     "thicknessMm": 9.75,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.wempe.com/media/pdf/wempe-pm-iron-walker-uk-neu.pdf",
+        "evidence": "Producent: ETA E64.111 quartz",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23004,12 +23108,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Iron Walker. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-032-silver",
@@ -26926,8 +27031,14 @@
     "sourceUrl": "https://timepiecepedia.com/jeanrichard/terrascope/60520-11-601-fb6a",
     "color": "czarny",
     "thicknessMm": 12.6,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/calibers/jeanrichard/jr62",
+        "evidence": "JR62 automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26944,12 +27055,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Terrascope. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-junghans-027-4735-00",
@@ -27189,8 +27301,14 @@
     "sourceUrl": "https://timepiecepedia.com/lang-1943/field-watch/l4300105",
     "color": "srebrny",
     "thicknessMm": 8.4,
-    "category": "field",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2022/06/lang-1943-field-watch.html",
+        "evidence": "L43.1 manual-wind (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -27212,13 +27330,14 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Field Watch. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lebois-co-112-433",

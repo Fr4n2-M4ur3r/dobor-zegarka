@@ -161,11 +161,14 @@
     "productionYear": "2003",
     "collectionFamily": "Harry Winston Opus",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/harry-winston-opus/opus-3",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2020/08/13/a-short-history-of-vianney-halter-and-his-watches-a-wild-ride-thats-not-over-yet/",
+        "evidence": "Opus 3 manually wound movement (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -177,8 +180,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Harry Winston Opus. Koperta: platinum or 18k white gold, średnica 44 mm. Rok produkcji: 2003.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-voutilainen-simple-one",
@@ -880,8 +887,14 @@
     "productionYear": "2016",
     "collectionFamily": "Octo Finissimo",
     "sourceUrl": "https://timepiecepedia.com/bvlgari/octo-finissimo/102713",
-    "category": "gada",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchintyme.com/index.php?threads/bvlgari-high-jewellery-watches-in-depth-the-bvlgari-octo-finissimo-perpetual-calendar-the-seventh-world-record-for-thinness.734078/",
+        "evidence": "BVL362 manual winding minute repeater",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -903,13 +916,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Octo Finissimo. Koperta: tytan, średnica 40 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-cartier-wjbb0007",
@@ -2905,8 +2919,14 @@
     "productionYear": "2020-2023",
     "collectionFamily": "Series",
     "sourceUrl": "https://timepiecepedia.com/roger-w-smith/series/series-5",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.jpendulum.com/product/roger-w-smith-series-5-open-dial-platinum-40mm/",
+        "evidence": "Series 5 in-house manual-winding (dowod wtorny, brak producenta/WatchBase)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2923,12 +2943,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Series. Koperta: 18k gold or platinum, średnica 38 mm. Rok produkcji: 2020-2023.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-rolex-50505-0008",
@@ -2994,11 +3015,14 @@
     "productionYear": "2007-2010",
     "collectionFamily": "Prestige HM",
     "sourceUrl": "https://timepiecepedia.com/romain-gauthier/prestige-hm/rg001-001-1",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://romaingauthier.com/en/our-brand/calibres/prestige-hm-hms-calibres/",
+        "evidence": "Producent: Prestige HM/HMS manual winding (kaliber w danych 2005, producent HM2206)",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3010,8 +3034,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Prestige HM. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2007-2010.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-ssc489p1",
