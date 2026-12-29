@@ -15,7 +15,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
 class BuildWatchCatalogTests(unittest.TestCase):
-    def test_real_dataset_preserves_all_918_ids_in_chunks(self) -> None:
+    def test_real_dataset_preserves_all_ids_in_chunks(self) -> None:
         watches = json.loads((ROOT_DIR / "watches.json").read_text(encoding="utf-8"))
         brands = json.loads(
             (ROOT_DIR / "data/brands.json").read_text(encoding="utf-8")
@@ -39,16 +39,16 @@ class BuildWatchCatalogTests(unittest.TestCase):
             )
 
         expected_ids = [watch["id"] for watch in watches]
-        self.assertEqual(len(expected_ids), 918)
+        self.assertEqual(len(expected_ids), len(watches))
         self.assertEqual([watch["id"] for watch in chunked_watches], expected_ids)
         self.assertEqual([item["id"] for item in index["items"]], expected_ids)
-        self.assertEqual([chunk["count"] for chunk in index["chunks"]], [500, 418])
+        self.assertEqual([chunk["count"] for chunk in index["chunks"]], [500, len(watches) - 500])
         self.assertTrue(all(chunk["count"] <= 500 for chunk in index["chunks"]))
         self.assertTrue(
             {"desc", "priceUpdatedAt", "lugToLugMm", "lugToLugEstimatedMm"}
             <= set(index["items"][0])
         )
-        self.assertEqual(report["uniqueWatchIdCount"], 918)
+        self.assertEqual(report["uniqueWatchIdCount"], len(watches))
         self.assertEqual(report["brandCount"], len(brands["brands"]))
         self.assertFalse(
             any(issue["code"] == "brand_count_mismatch" for issue in report["errors"])

@@ -413,7 +413,7 @@ function matchesOtherFilters(w, exceptId) {
   if (exceptId !== 'budget' && !matchesBudgetFilter(w, budget)) return false;
   if (exceptId !== 'condition' && !matchesConditionFilter(w, el('condition')?.value || 'any')) return false;
   const brand = el('brand')?.value || 'any';
-  if (brand !== 'any' && w.brand !== brand) return false;
+  if (exceptId !== 'brand' && brand !== 'any' && w.brand !== brand) return false;
   if (exceptId !== 'purpose' && !matchesPurposeFilter(w, el('purpose')?.value || 'any')) return false;
   if (exceptId !== 'movement' && !matchesKnownOrUnknownFilter(w.movement, el('movement')?.value || 'any')) return false;
   if (exceptId !== 'size' && !matchesSizeFilter(w, el('size')?.value || 'any')) return false;
@@ -684,17 +684,8 @@ function populateBudgets() {
 }
 
 function updateBrandDropdown() {
-  const budget = getSelectedBudget();
-  const cond = el('condition').value;
-  const microOnly = el('microOnly').checked;
   const prevBrand = el('brand').value;
-
-  const eligible = WATCHES.filter((w) => {
-    if (!matchesBudgetFilter(w, budget)) return false;
-    if (!matchesConditionFilter(w, cond)) return false;
-    if (microOnly && !w.isMicrobrand) return false;
-    return true;
-  });
+  const eligible = WATCHES.filter((w) => matchesOtherFilters(w, 'brand'));
 
   const counts = {};
   eligible.forEach((w) => {
@@ -707,7 +698,7 @@ function updateBrandDropdown() {
     brands.map((b) => `<option value="${b}">${b} (${counts[b]})</option>`).join('');
 
   el('brand').value = counts[prevBrand] ? prevBrand : 'any';
-  el('brandHint').textContent = `Dostępne marki w tym budżecie: ${brands.length}`;
+  el('brandHint').textContent = `Dostępne marki przy bieżących filtrach: ${brands.length}`;
   const microCount = WATCHES.filter((w) => w.isMicrobrand).length;
   const microLabel = el('microOnlyLabel');
   if (microLabel) microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
@@ -964,6 +955,7 @@ function renderResults() {
     return true;
   });
 
+  updateBrandDropdown();
   populateFilterCounts();
   const sorted = sortWatches(filtered);
   renderPaginatedList(sorted, { fromQuiz: false });
@@ -1262,7 +1254,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=44').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=45').catch(() => {});
   }
 }
 

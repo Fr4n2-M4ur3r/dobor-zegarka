@@ -350,6 +350,8 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
     ("pilot","medium",r"\b(pilot|flieger|aviator)\b"),
     ("field","medium",r"\b(field|expedition|scout)\b"),
     ("garniturowy","medium",r"\b(classic|dress|elegance|heritage|tradition)\b"),
+    ("luksusowy","medium",r"\b(tourbillon|minute repeater|perpetual calendar|grande complication)\b"),
+    ("garniturowy","medium",r"\b(moonphase|skeleton|ultra-thin|slim)\b"),
     ("gada","medium",r"\b(automatic|three hand|time only)\b"),
     (
         "codzienny",
@@ -370,8 +372,8 @@ def derive_category(record: dict[str, Any]) -> tuple[str | None, str | None, str
             return category, "collectionFamily/model/caliberType", confidence
 
     water = record.get("waterResistanceM")
-    if isinstance(water, (int, float)) and water >= 300:
-        return "diver", "waterResistanceM>=300", "medium"
+    if isinstance(water, (int, float)) and water >= 200:
+        return "diver", "waterResistanceM>=200", "medium"
     return None, None, "high"
 
 
@@ -396,6 +398,11 @@ _COLOR_WORDS = {
     "turquoise": "turkusowy",
     "salmon": "rozowy",
     "champagne": "zloty",
+    "ivory": "bezowy",
+    "creme": "bezowy",
+    "navy": "niebieski",
+    "olive": "zielony",
+    "anthracite": "szary",
 }
 
 _MATERIAL_COLOR_PHRASES = (
@@ -446,10 +453,12 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
         return "nato", "model"
     if re.search(r"\b(bracelet|mesh|milanese)\b", text):
         return "bransoleta", "model"
-    if re.search(r"\b(leather|alligator|crocodile|calfskin|suede|nubuck)\b", text):
+    if re.search(r"\b(leather|alligator|crocodile|calfskin|calf|suede|nubuck)\b", text):
         return "skora", "model"
     if re.search(r"\b(rubber|silicone|caoutchouc)\b", text):
         return "guma", "model"
+    if re.search(r"\b(strap|fabric|canvas|textile|cordura)\b", text):
+        return "pasek", "model"
     return None, None
 
 

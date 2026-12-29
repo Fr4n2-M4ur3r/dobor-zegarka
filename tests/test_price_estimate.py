@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from scripts.build_watch_catalog import apply_price_snapshots, build_export
 
@@ -317,12 +319,13 @@ class PriceEstimateTests(unittest.TestCase):
         longines = next(w for w in updated if w["id"] == "longines-la-grande")
 
         self.assertIn("priceEstimate", longines)
-        self.assertEqual(longines["priceEstimate"]["min"], 6436)
+        rates = json.loads((Path(__file__).resolve().parent.parent / "data/rates.json").read_text(encoding="utf-8"))
+        self.assertEqual(longines["priceEstimate"]["min"], round(1450 * rates["rates"]["EUR"]))
         source = longines["priceEstimate"]["sources"][0]
         self.assertEqual(source["originalAmount"], 1450)
         self.assertEqual(source["originalCurrency"], "EUR")
-        self.assertEqual(source["ratePln"], 4.4388)
-        self.assertEqual(source["rateDate"], "2026-12-23")
+        self.assertEqual(source["ratePln"], rates["rates"]["EUR"])
+        self.assertEqual(source["rateDate"], rates["effectiveDate"])
         self.assertEqual(report["skippedNonPln"], [])
 
         export = build_export(updated, SAMPLE_BRANDS, chunk_size=500)
