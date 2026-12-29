@@ -14004,6 +14004,40 @@
     "id": "timepiecepedia-baume-mercier-10519",
     "color": "bialy",
     "thicknessMm": 11.1,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.baume-et-mercier.com/en/collections/clifton-men/watch-clifton-10467-date.html?priceCountry=PL",
+        "evidence": "Manufacturer page for Clifton 10467 (same BM13-1975 COSC caliber group): Automatic, self-winding watch; manufacture automatic calibre Baumatic.",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -14036,33 +14070,6 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -14070,7 +14077,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: red gold, stainless steel, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2020.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "brand": "Bausele",

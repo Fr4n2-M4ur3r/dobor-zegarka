@@ -2753,8 +2753,14 @@
     "sourceUrl": "https://timepiecepedia.com/piaget/altiplano/g0a39107",
     "color": "srebrny",
     "thicknessMm": 6.3,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.piaget.com/ww-en/movement/450p-ultra-thin-mechanical-movement",
+        "evidence": "Movement type: Hand-wound mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2771,12 +2777,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altiplano. Koperta: różowe złoto, średnica 34 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-roger-w-smith-series-5",
@@ -5108,6 +5115,30 @@
     "color": "srebrny",
     "thicknessMm": 7.4,
     "strap": "skora",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.jaeger-lecoultre.com/eu-en/watches/reverso/reverso-classic/reverso-classic-duetto-q2668143",
+        "evidence": "JLC: Calibre 844, MOVEMENT TYPE Manual winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -5140,29 +5171,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Reverso. Koperta: stal nierdzewna, średnica 21 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-kari-voutilainen-masterpiece-6",
@@ -6193,8 +6207,14 @@
     "collectionFamily": "Altiplano",
     "sourceUrl": "https://timepiecepedia.com/piaget/altiplano/g0a38132",
     "thicknessMm": 5.34,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.piaget.com/ww-en/movement/1200s-ultra-thin-skeleton-movement",
+        "evidence": "Movement type: Self-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -6211,11 +6231,12 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altiplano. Koperta: różowe złoto, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   }
 ]

@@ -7696,6 +7696,30 @@
     "sourceUrl": "https://timepiecepedia.com/piaget/altiplano/g0a33112",
     "color": "srebrny",
     "thicknessMm": 6.6,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.piaget.com/bh-en/movement/838p-ultra-thin-mechanical-movement",
+        "evidence": "Movement type: Hand-wound mechanical",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -7728,29 +7752,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altiplano. Koperta: białe złoto, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-rado-r32505313-aka-01-763-0505-3-031",
@@ -8584,8 +8591,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2010c-000g-b684",
     "thicknessMm": 12.37,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers-the-singing-birds/?lang=eng",
+        "evidence": "in-house self-winding 1120 AT calibre; Calibre 1120 AT, Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8607,13 +8620,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: enamel, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-a-lange-sohne-801-030",
@@ -10135,6 +10149,35 @@
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/master-ultra-thin/1332511",
     "color": "bezowy",
     "thicknessMm": 7.5,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.jaeger-lecoultre.com/eu-en/watches/rendez-vous/rendez-vous-classic/rendez-vous-night-and-day-stainless-steel-q3448431",
+        "evidence": "JLC: automatic-winding Calibre 898, MOVEMENT TYPE Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -10167,35 +10210,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Ultra Thin. Koperta: różowe złoto, średnica 41 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-jaquet-droz-j027035240",
@@ -11942,8 +11963,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2010c-000r-b681",
     "thicknessMm": 12.37,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers-the-singing-birds/?lang=eng",
+        "evidence": "in-house self-winding 1120 AT calibre; Calibre 1120 AT, Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -11965,13 +11992,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: enamel, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zenith-03-2040-4061-69-c802",
@@ -13738,6 +13766,35 @@
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/master-ultra-thin/1338421",
     "color": "srebrny",
     "thicknessMm": 7.5,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.jaeger-lecoultre.com/eu-en/watches/rendez-vous/rendez-vous-classic/rendez-vous-night-and-day-stainless-steel-q3448431",
+        "evidence": "JLC: automatic-winding Calibre 898, MOVEMENT TYPE Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -13770,35 +13827,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Ultra Thin. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-junghans-047-4252-00",
@@ -15409,8 +15444,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2010c-000r-b682",
     "thicknessMm": 12.37,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers-the-singing-birds/?lang=eng",
+        "evidence": "in-house self-winding 1120 AT calibre; Calibre 1120 AT, Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15437,6 +15478,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "niebieski",
     "isVintage": false,
     "condition": [
@@ -15444,7 +15486,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: enamel, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-zenith-03-2040-4061-69-m2040",
@@ -17601,8 +17643,14 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00030",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2006/pam00253-luminor-1950-flyback-regatta---44mm.html",
+        "evidence": "Automatic mechanical, Panerai OP XIX calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17619,12 +17667,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2009.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc128-0001400-x01402",
@@ -18721,8 +18770,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2010c-000r-b683",
     "thicknessMm": 12.37,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers-the-singing-birds/?lang=eng",
+        "evidence": "in-house self-winding 1120 AT calibre; Calibre 1120 AT, Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18749,6 +18804,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "niebieski",
     "isVintage": false,
     "condition": [
@@ -18756,7 +18812,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: enamel, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-zenith-03-2040-4061-69-r576",
@@ -24597,8 +24653,14 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00038",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2003/pam00168-luminor-chrono-regatta-2003---40mm.html",
+        "evidence": "Automatic mechanical, Panerai OP XII calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24615,12 +24677,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2009 - 2009.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-patek-philippe-4937g-001",
@@ -24767,6 +24830,30 @@
     "sourceUrl": "https://timepiecepedia.com/piaget/altiplano/g0a34113",
     "color": "srebrny",
     "thicknessMm": 6.6,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.piaget.com/bh-en/movement/838p-ultra-thin-mechanical-movement",
+        "evidence": "Movement type: Hand-wound mechanical",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -24799,29 +24886,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Altiplano. Koperta: różowe złoto, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-rolex-116201-0075",
@@ -27602,6 +27672,30 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00000",
     "color": "czarny",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2011/pam00390-luminor-base---44mm.html",
+        "evidence": "Hand-wound mechanical, Panerai OP I calibre",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "waterResistanceM>=200",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -27634,29 +27728,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Luminor. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 300 m. Rok produkcji: 2004 - 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc128-1001400-ha1441",

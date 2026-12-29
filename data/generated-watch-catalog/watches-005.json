@@ -1355,6 +1355,35 @@
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/master-ultra-thin/1272510",
     "color": "bezowy",
     "thicknessMm": 7.6,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.jaeger-lecoultre.com/eu-en/watches/master-ultra-thin/master-ultra-thin-small-seconds-pink-gold-q1212510",
+        "evidence": "JLC: Caliber 896, mechanical self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -1387,35 +1416,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Ultra Thin. Koperta: różowe złoto, średnica 38,5 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-jaquet-droz-j003033363",
@@ -6745,6 +6752,35 @@
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/master-ultra-thin/1278420",
     "color": "srebrny",
     "thicknessMm": 7.6,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.jaeger-lecoultre.com/eu-en/watches/master-ultra-thin/master-ultra-thin-small-seconds-pink-gold-q1212510",
+        "evidence": "JLC: Caliber 896, mechanical self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -6777,35 +6813,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Ultra Thin. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-jaquet-droz-j003033414",
@@ -14578,8 +14592,14 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/overseas/1205v-000r-b592",
     "color": "srebrny",
     "thicknessMm": 9.02,
-    "category": "gada",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/overseas-quartz-a-new-feminine-take-on-sporty-chic/?lang=eng",
+        "evidence": "Reference 1225V/000R-H014; Calibre 1207, Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -14601,13 +14621,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Overseas. Koperta: różowe złoto, średnica 33 mm, wodoszczelność 150 m. Rok produkcji: 2020.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vostok-960",
@@ -20659,6 +20680,30 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00003",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2005/pam00228-luminor-gmt-firenze---44mm.html",
+        "evidence": "Automatic mechanical, Panerai OP VIII calibre",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -20691,29 +20736,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2006 - 2009.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc274-0001401-b33002",
@@ -22144,8 +22172,14 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/overseas/1205v-100a-b590",
     "color": "niebieski",
     "thicknessMm": 9.02,
-    "category": "gada",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/overseas-quartz-a-new-feminine-take-on-sporty-chic/?lang=eng",
+        "evidence": "Reference 1225V/000R-H014; Calibre 1207, Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -22167,13 +22201,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Overseas. Koperta: stal nierdzewna, średnica 33 mm, wodoszczelność 150 m. Rok produkcji: 2020.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-wempe-glashutte-i-sa-wi300001",
@@ -25553,8 +25588,14 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00004",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2003/pam00168-luminor-chrono-regatta-2003---40mm.html",
+        "evidence": "Automatic mechanical, Panerai OP XII calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25571,12 +25612,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2006 - 2009.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc274-0001401-he1442",
@@ -26914,8 +26956,14 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/overseas/1205v-100a-b591",
     "color": "czarny",
     "thicknessMm": 9.02,
-    "category": "gada",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/overseas-quartz-a-new-feminine-take-on-sporty-chic/?lang=eng",
+        "evidence": "Reference 1225V/000R-H014; Calibre 1207, Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26937,13 +26985,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Overseas. Koperta: stal nierdzewna, średnica 33 mm, wodoszczelność 150 m. Rok produkcji: 2020.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-wempe-glashutte-i-sa-wi300002",

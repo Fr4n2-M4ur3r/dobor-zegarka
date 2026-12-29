@@ -3512,6 +3512,30 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00013",
     "color": "czerwony",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2003/pam00168-luminor-chrono-regatta-2003---40mm.html",
+        "evidence": "Automatic mechanical, Panerai OP XII calibre",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -3544,29 +3568,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2007 - 2009.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc288-1062500-ha1421",
@@ -7551,6 +7558,30 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00014",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2006/pam00253-luminor-1950-flyback-regatta---44mm.html",
+        "evidence": "Automatic mechanical, Panerai OP XIX calibre",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7583,29 +7614,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: carbon, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2007 - 2009.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfh187-1001400-ha1442",
@@ -8690,6 +8704,35 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/patrimony/1410u-000g-h017",
     "color": "srebrny",
     "thicknessMm": 7.72,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/patrimony-manual-winding-patrimony-moon-phase-retrograde-date-two-decades-of-minimalist-modernity/?lang=eng",
+        "evidence": "References 1410U/000G-H017, 1410U/000R-H018; Calibre 1440; Mechanical, manual-winding (candidate caliberType wrongly says Omega)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -8722,35 +8765,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Patrimony. Koperta: białe złoto, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-zeitwinkel-273-black",
@@ -12150,6 +12171,35 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/patrimony/1410u-000r-h018",
     "color": "srebrny",
     "thicknessMm": 7.72,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/patrimony-manual-winding-patrimony-moon-phase-retrograde-date-two-decades-of-minimalist-modernity/?lang=eng",
+        "evidence": "References 1410U/000G-H017, 1410U/000R-H018; Calibre 1440; Mechanical, manual-winding (candidate caliberType wrongly says Omega)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -12182,35 +12232,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Patrimony. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-zeitwinkel-273-blue",
@@ -15884,8 +15912,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2000c-000g-106c",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers--memorable-places/",
+        "evidence": "Calibre 1120; Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15907,13 +15941,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-273-sf",
@@ -19747,8 +19782,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2000c-000r-103c",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers--memorable-places/",
+        "evidence": "Calibre 1120; Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19770,13 +19811,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-273-silver",
@@ -23433,8 +23475,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2000c-000r-104c",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers--memorable-places/",
+        "evidence": "Calibre 1120; Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -23456,13 +23504,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-312-black",
@@ -27314,8 +27363,14 @@
     "collectionFamily": "Artelier Cabinotiers Special Order",
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/artelier-cabinotiers-special-order/2000c-000r-105c",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presslounge.vacheron-constantin.com/les-cabinotiers--memorable-places/",
+        "evidence": "Calibre 1120; Mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -27337,13 +27392,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier Cabinotiers Special Order. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-312-silver",
