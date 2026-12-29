@@ -1107,8 +1107,14 @@
     "sourceUrl": "https://timepiecepedia.com/damasko/three-hand-models/dk10.black",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/calibers/damasko/a35-1",
+        "evidence": "A35-1 automatic self-winding; dowód wtórny",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1125,12 +1131,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Three-hand Models. Koperta: stal nierdzewna, średnica 42,8 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-de-bethune-db25lws1v1",
@@ -2483,6 +2490,30 @@
     "productionYear": "2010",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm4-thunderbolt",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.mbandf.com/machines/mbf-machines/past-machines/hm4",
+        "evidence": "Producent: Manual winding",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -2515,29 +2546,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machine. Koperta: tytan, średnica 54 mm. Rok produkcji: 2010.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mb-f-hm4",
@@ -5282,8 +5296,14 @@
     "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25tds3v4",
     "color": "niebieski",
     "thicknessMm": 10.6,
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.debethune.ch/collections/db25/gmt-starry-varius/",
+        "evidence": "Producent: DB2507 mechanical manual-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5305,13 +5325,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DB25. Koperta: tytan, średnica 44 mm. Rok produkcji: 2019.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-eterna-2947-50-61-0285",
@@ -6540,6 +6561,30 @@
     "productionYear": "2014-2017",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm6-space-pirate",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://monochrome-watches.com/mbandf-hm6-final-edition-steel-sihh-2019-price/",
+        "evidence": "HM6 automatic winding rotor",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -6572,29 +6617,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machine. Koperta: tytan, średnica 49 mm. Rok produkcji: 2014-2017.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mb-f-hm6",
@@ -7812,6 +7840,30 @@
     "color": "niebieski",
     "thicknessMm": 12.7,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://calibercorner.com/tag-heuer-caliber-th31-02/",
+        "evidence": "TH31-02 Automatic self-winding; dowód wtórny",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7844,29 +7896,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Carrera. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 100 m. Rok produkcji: 2025.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-tissot-t97-1-183-31-aka-t97118331",
@@ -9169,8 +9204,14 @@
     "sourceUrl": "https://timepiecepedia.com/damasko/three-hand-models/dk11",
     "color": "bialy",
     "thicknessMm": 14.2,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/calibers/damasko/a35-1",
+        "evidence": "A35-1 automatic self-winding; dowód wtórny",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9187,12 +9228,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Three-hand Models. Koperta: stal nierdzewna, średnica 42,8 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-de-bethune-db25vgtis3",
@@ -9208,8 +9250,14 @@
     "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25vgtis3",
     "color": "niebieski",
     "thicknessMm": 11.8,
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2021/06/de-bethune-db25gmt-starry-varius.html",
+        "evidence": "DB2507 manual-wind, hand-wound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9231,13 +9279,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DB25. Koperta: tytan, średnica 42 mm. Rok produkcji: 2021.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-eterna-2947-41-61-1292",
@@ -10433,8 +10482,14 @@
     "productionYear": "2018-2020",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm9-road-edition",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.mbandf.com/machines/mbf-machines/horological-machines/hm9",
+        "evidence": "MB&F HM9 Manual-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10451,12 +10506,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machine. Koperta: titanium/gold, średnica 57 mm. Rok produkcji: 2018-2020.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-mb-f-lm1",
@@ -10642,8 +10698,14 @@
     "sourceUrl": "https://timepiecepedia.com/moritz-grossmann/atum/mg-000703",
     "color": "srebrny",
     "thicknessMm": 11.65,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/moritz-grossmann/caliber/201-1",
+        "evidence": "WatchBase: 201.1/201.0 Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10660,12 +10722,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Atum. Koperta: stal nierdzewna, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-37-mb",
@@ -13127,11 +13190,14 @@
     "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25svws1",
     "color": "srebrny",
     "thicknessMm": 8.5,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.debethune.ch/wp-content/uploads/2025/05/DeBethune_DB25StarryVarius_RoseGold_ENG.pdf",
+        "evidence": "De Bethune DB2005 Mechanical manual-winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13143,8 +13209,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji DB25. Koperta: białe złoto, średnica 40 mm.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-eterna-2947-50-61-1292",
@@ -14342,6 +14412,30 @@
     "productionYear": "2016",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm8-can-am",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://aurenvault.com/blogs/guide/mbf-watches-tpd-guide",
+        "evidence": "HM8 automatic GP-based",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -14374,29 +14468,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machine. Koperta: tytan, średnica 49 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mb-f-lm2",
@@ -17014,6 +17091,30 @@
     "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25vrs3",
     "color": "niebieski",
     "thicknessMm": 8.8,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.debethune.ch/collections/db25/starry-varius/",
+        "evidence": "Producent: DB2005 mechanical manual-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -17046,29 +17147,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DB25. Koperta: tytan, średnica 42 mm. Rok produkcji: 2018.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-eterna-2947-41-61-1293",
@@ -18294,8 +18378,14 @@
     "productionYear": "2017",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm7-aquapod",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2017/03/hands-on-with-the-mbf-hm7-aquapod-the-avant-garde-aquatic-wristwatch.html",
+        "evidence": "HM3 Frog/HM7 Aquapod automatic; dowód wtórny, caliberType to nazwisko konstruktora",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18312,12 +18402,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machine. Koperta: titanium/gold, średnica 53 mm. Rok produkcji: 2017.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-mb-f-lm-perpetual",
@@ -18408,6 +18499,25 @@
     "color": "bialy",
     "thicknessMm": 9.1,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/c26-111",
+        "evidence": "WatchBase: Movement Automatic self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -18443,20 +18553,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Baroncelli. Koperta: stal nierdzewna, średnica 25 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-montblanc-112520",
@@ -21973,6 +22071,30 @@
     "productionYear": "2017-2021",
     "collectionFamily": "Legacy Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/legacy-machine/lm-split-escapement",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.luxuryabode.com/blog/mbf-maximilimilian-busser-friends-introduces-the-lm-split-escapement-evo/artid1768",
+        "evidence": "LM Split Escapement manual-winding movement; dowód wtórny",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -22005,29 +22127,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Legacy Machine. Koperta: platinum/white gold, średnica 44 mm. Rok produkcji: 2017-2021.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mb-f-lm-se",
@@ -22177,8 +22282,14 @@
     "sourceUrl": "https://timepiecepedia.com/moritz-grossmann/atum/mg-001116",
     "color": "srebrny",
     "thicknessMm": 11.65,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/moritz-grossmann/caliber/201-1",
+        "evidence": "WatchBase: 201.1 Handwound, base 201.0 hand-wound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22195,12 +22306,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Atum. Koperta: stal nierdzewna, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-74-mb",
@@ -25954,6 +26066,25 @@
     "color": "srebrny",
     "thicknessMm": 9.0,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/c26-111",
+        "evidence": "WatchBase: Movement Automatic self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -25989,20 +26120,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Baroncelli. Koperta: stal nierdzewna, średnica 30 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-montblanc-111623",
@@ -26064,8 +26183,14 @@
     "sourceUrl": "https://timepiecepedia.com/moritz-grossmann/atum/mg-001122",
     "color": "srebrny",
     "thicknessMm": 11.65,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/moritz-grossmann/caliber/201-1",
+        "evidence": "WatchBase: 201.1/201.0 Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26082,12 +26207,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Atum. Koperta: stal nierdzewna, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-87-lb",

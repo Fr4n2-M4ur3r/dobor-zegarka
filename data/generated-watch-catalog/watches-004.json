@@ -1393,8 +1393,14 @@
     "productionYear": null,
     "collectionFamily": "Heritage",
     "sourceUrl": "https://timepiecepedia.com/sea-gull/heritage/heritage-moon-phase",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://wristhomage.com/guides/sugess",
+        "evidence": "ST2528 automatic moonphase (zrodlo wtorne)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1411,12 +1417,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-seiko-sbdb015",
@@ -1521,8 +1528,14 @@
     "productionYear": null,
     "collectionFamily": "The Canfield",
     "sourceUrl": "https://timepiecepedia.com/shinola/canfield/canfield-chrono",
-    "category": "chronograf",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.ebth.com/items/6741486-shinola-argonite-5030-stainless-steel-wristwatch",
+        "evidence": "Argonite 5030 Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1539,12 +1552,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji The Canfield. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-sinn-1011-010",
@@ -2090,6 +2104,35 @@
     "collectionFamily": "Monaco",
     "sourceUrl": "https://timepiecepedia.com/tag-heuer/monaco/1533g",
     "color": "szary",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://wiki.grail-watch.com/index.php/Heuer_12",
+        "evidence": "Chronomatic calibre 12/15 automatic chronograph; dowód wtórny",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -2122,35 +2165,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Monaco. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 1972.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-tag-heuer-connected-sbr8a10-ba0646",
@@ -7191,6 +7212,25 @@
     "sourceUrl": "https://timepiecepedia.com/perrelet/turbine/a1050-1",
     "color": "czarny",
     "thicknessMm": 14.3,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://perrelet.com/en-GB/automatic-caliber-p331",
+        "evidence": "Producent: P-331/P-381 mechanical automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7226,20 +7266,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Turbine. Koperta: titanium, stainless steel, średnica 48 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-piaget-g0a29109",
@@ -7800,8 +7828,14 @@
     "productionYear": null,
     "collectionFamily": "Heritage",
     "sourceUrl": "https://timepiecepedia.com/sea-gull/heritage/heritage-power-reserve",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.seagullwatch.com/products/small-second-movement-ty2705-st1700?utm_content=Facebook_UA&utm_source=facebook&variant=51783272235287",
+        "evidence": "Producent: ST1700 Winding Mode Manual Winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7818,12 +7852,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-seiko-sbdc039",
@@ -7934,11 +7969,14 @@
     "productionYear": null,
     "collectionFamily": "The Gomelsky",
     "sourceUrl": "https://timepiecepedia.com/shinola/gomelsky/gomelsky-36mm",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.shinola.com/products/bronze-runwell-watch-black",
+        "evidence": "Producent: Argonite 1069 quartz movement",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7950,8 +7988,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji The Gomelsky. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-sinn-1011-020",
@@ -14004,8 +14046,14 @@
     "productionYear": null,
     "collectionFamily": "Heritage",
     "sourceUrl": "https://timepiecepedia.com/sea-gull/heritage/heritage-bauhaus",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://en.seagullwatch.com/products/small-second-movement-ty2705-st1700?utm_content=Facebook_UA&utm_source=facebook&variant=51783272235287",
+        "evidence": "Producent: ST1700 Winding Mode Manual Winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -14022,12 +14070,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-seiko-sbdc047",
@@ -14169,6 +14218,25 @@
     "productionYear": null,
     "collectionFamily": "The Canfield",
     "sourceUrl": "https://timepiecepedia.com/shinola/canfield/canfield-43mm",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.shinola.com/products/runwell-watch-cream",
+        "evidence": "Producent: Argonite 1069 Quartz",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -14204,20 +14272,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji The Canfield. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-sinn-1011-021",
@@ -20253,6 +20309,25 @@
     "productionYear": null,
     "collectionFamily": "1963",
     "sourceUrl": "https://timepiecepedia.com/sea-gull/1963/1963-38mm-sapphire",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://atlas.watchmuseum.org/movements/seagull-st19",
+        "evidence": "ST19 hand-wound chronograph",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -20288,20 +20363,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji 1963. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-seiko-sbdc181",
@@ -20411,11 +20474,14 @@
     "productionYear": null,
     "collectionFamily": "The Vinton",
     "sourceUrl": "https://timepiecepedia.com/shinola/vinton/vinton-38mm",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.shinola.com/products/bronze-runwell-watch-black",
+        "evidence": "Shinola: Argonite 1069 quartz movement",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20427,8 +20493,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji The Vinton. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-sinn-1011-030",
@@ -20496,8 +20566,14 @@
     "sourceUrl": "https://timepiecepedia.com/speake-marin/j-class/psm-ow2015",
     "color": "bialy",
     "thicknessMm": 12.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://vauchermanufacture.ch/wp-content/uploads/2022/07/SEED-VMF-3002-EN.pdf",
+        "evidence": "Vaucher: SEED VMF 3002 AUTOMATIC",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20514,12 +20590,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji J-Class. Koperta: enamel, średnica 38 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-steeldive-sd1977",
@@ -26377,11 +26454,14 @@
     "sourceUrl": "https://timepiecepedia.com/speake-marin/j-class/pic-10001-01",
     "color": "bialy",
     "thicknessMm": 12.0,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmis.com/brands/speake-marin/",
+        "evidence": "VMF 3002 Automatic; dowód wtórny",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26393,8 +26473,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji J-Class. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-steeldive-sd1978",

@@ -15686,6 +15686,35 @@
     "sourceUrl": "https://timepiecepedia.com/omega/constellation/131-10-25-60-02-001",
     "color": "srebrny",
     "thicknessMm": 8.14,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/omega/constellation/131-25-28-60-60-001",
+        "evidence": "WatchBase: caliber 4061 quartz movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -15718,35 +15747,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Constellation. Koperta: stal nierdzewna, średnica 25 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-oris-01-400-7777-7155-set",
@@ -18342,6 +18349,35 @@
     "sourceUrl": "https://timepiecepedia.com/omega/constellation/131-10-25-60-02-002",
     "color": "srebrny",
     "thicknessMm": 8.14,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/omega/constellation/131-25-28-60-60-001",
+        "evidence": "caliber 4061 quartz movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -18374,35 +18410,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Constellation. Koperta: stal nierdzewna, średnica 25 mm, wodoszczelność 30 m. Rok produkcji: 2025.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-oris-01-400-7778-7116-set",
@@ -20003,8 +20017,14 @@
     "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25vrdjs3",
     "color": "niebieski",
     "thicknessMm": 8.8,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.debethune.ch/wp-content/uploads/2025/05/DeBethune_DB25StarryVarius_RoseGold_ENG.pdf",
+        "evidence": "De Bethune DB2005 Mechanical manual-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20021,12 +20041,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DB25. Koperta: tytan, średnica 42 mm. Rok produkcji: 2018.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-dornbluth-sohn-n-a",
@@ -21814,11 +21835,14 @@
     "productionYear": "2008",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm2-sv",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.mbandf.com/machines/mbf-machines/past-machines/hm2",
+        "evidence": "MB&F HM2 automatic winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21830,8 +21854,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Horological Machine. Koperta: sapphire crystal case, średnica 48 mm. Rok produkcji: 2008.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-mb-f-hm1",
@@ -22017,8 +22045,14 @@
     "sourceUrl": "https://timepiecepedia.com/moritz-grossmann/atum/mg-001097",
     "color": "srebrny",
     "thicknessMm": 11.65,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/moritz-grossmann/caliber/201-1",
+        "evidence": "WatchBase: 201.1/201.0 Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22035,12 +22069,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Atum. Koperta: stal nierdzewna, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-74-lb",
@@ -23201,11 +23236,14 @@
     "productionYear": null,
     "collectionFamily": "1963",
     "sourceUrl": "https://timepiecepedia.com/sea-gull/1963/1963-panda",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.uhren-nerd.de/en/watch-glossary/seagull-st19/",
+        "evidence": "ST19 manual-winding chronograph",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23217,8 +23255,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji 1963. Koperta: stal nierdzewna, średnica 38 mm.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-seiko-srpd75k1-aka-srpd75",
@@ -23382,11 +23424,14 @@
     "productionYear": null,
     "collectionFamily": "Runwell",
     "sourceUrl": "https://timepiecepedia.com/shinola/runwell/runwell-moonphase",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.shinola.com/products/runwell-watch-cream",
+        "evidence": "Producent: Argonite 1069 Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23398,8 +23443,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Runwell. Koperta: stal nierdzewna, średnica 41 mm.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-sinn-6200-020",
@@ -27036,8 +27085,14 @@
     "productionYear": "2010-2014",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/horological-machine/hm3-frog",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2017/03/hands-on-with-the-mbf-hm7-aquapod-the-avant-garde-aquatic-wristwatch.html",
+        "evidence": "HM3 Frog/HM7 Aquapod automatic; dowód wtórny, caliberType to nazwisko konstruktora",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -27054,12 +27109,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machine. Koperta: titanium/gold, średnica 47 mm. Rok produkcji: 2010-2014.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-mb-f-hm3",
@@ -28048,8 +28104,14 @@
     "sourceUrl": "https://timepiecepedia.com/tag-heuer/carrera/wda2116-ba0043",
     "color": "czarny",
     "thicknessMm": 12.6,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.tagheuer.com/pl/en/timepieces/collections/tag-heuer-carrera/41-mm-th31-02/WDA2113.BA0043.html",
+        "evidence": "TAG Heuer: TH31-02 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28066,12 +28128,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Carrera. Koperta: mother of pearl, średnica 41 mm, wodoszczelność 100 m. Rok produkcji: 2026.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-tissot-t031-410-11-033-00-aka-t0314101103300",
