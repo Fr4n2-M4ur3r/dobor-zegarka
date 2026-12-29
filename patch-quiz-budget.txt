@@ -1,0 +1,134 @@
+diff --git a/app.js b/app.js
+index bc9d399..9297bac 100644
+--- a/app.js
++++ b/app.js
+@@ -7,7 +7,8 @@ const BUDGET_RANGES = [
+   { id: '7500-10000', label: '7 500 – 10 000 zł', min: 7500, max: 10000 },
+   { id: '10000-20000', label: '10 000 – 20 000 zł', min: 10000, max: 20000 },
+   { id: '20000-50000', label: '20 000 – 50 000 zł', min: 20000, max: 50000 },
+-  { id: '50000+', label: '50 000 zł+', min: 50000, max: Infinity },
++  { id: '50000-100000', label: '50 000 – 100 000 zł', min: 50000, max: 100000 },
++  { id: '100000+', label: '100 000 zł+', min: 100000, max: Infinity },
+   { id: 'no-price', label: 'Cena nie została podana', min: 0, max: 0 }
+ ];
+ 
+@@ -1258,7 +1259,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=71').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=72').catch(() => {});
+   }
+ }
+ 
+diff --git a/quiz/quiz.js b/quiz/quiz.js
+index 9373e67..305f375 100644
+--- a/quiz/quiz.js
++++ b/quiz/quiz.js
+@@ -9,11 +9,15 @@
+       title: "Jaki masz budżet?",
+       subtitle: "Wybierz orientacyjny przedział cenowy (w PLN).",
+       options: [
+-        { value: "up_to_2500", label: "Do 2 500 zł", test: (w) => priceRangeWithin(w, 0, 2500) },
+-        { value: "2500_6000", label: "2 500 – 6 000 zł", test: (w) => priceRangeWithin(w, 2500, 6000) },
+-        { value: "6000_15000", label: "6 000 – 15 000 zł", test: (w) => priceRangeWithin(w, 6000, 15000) },
+-        { value: "15000_40000", label: "15 000 – 40 000 zł", test: (w) => priceRangeWithin(w, 15000, 40000) },
+-        { value: "over_40000", label: "Powyżej 40 000 zł", test: (w) => priceRangeWithin(w, 40000, Infinity) },
++        { value: "0_1000", label: "Do 1 000 zł", test: (w) => priceRangeWithin(w, 0, 1000) },
++        { value: "1000_3000", label: "1 000 – 3 000 zł", test: (w) => priceRangeWithin(w, 1000, 3000) },
++        { value: "3000_5000", label: "3 000 – 5 000 zł", test: (w) => priceRangeWithin(w, 3000, 5000) },
++        { value: "5000_7500", label: "5 000 – 7 500 zł", test: (w) => priceRangeWithin(w, 5000, 7500) },
++        { value: "7500_10000", label: "7 500 – 10 000 zł", test: (w) => priceRangeWithin(w, 7500, 10000) },
++        { value: "10000_20000", label: "10 000 – 20 000 zł", test: (w) => priceRangeWithin(w, 10000, 20000) },
++        { value: "20000_50000", label: "20 000 – 50 000 zł", test: (w) => priceRangeWithin(w, 20000, 50000) },
++        { value: "50000_100000", label: "50 000 – 100 000 zł", test: (w) => priceRangeWithin(w, 50000, 100000) },
++        { value: "over_100000", label: "Powyżej 100 000 zł", test: (w) => priceRangeWithin(w, 100000, Infinity) },
+         { value: "any", label: "Bez znaczenia", test: () => true },
+       ],
+     },
+diff --git a/quiz/quiz.test.mjs b/quiz/quiz.test.mjs
+index 43ae8c7..c9de1e4 100644
+--- a/quiz/quiz.test.mjs
++++ b/quiz/quiz.test.mjs
+@@ -48,7 +48,7 @@ function loadFilterOrRankWatches() {
+ 
+ const filterOrRankWatches = loadFilterOrRankWatches();
+ 
+-test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani innego mechanizmu", () => {
++test("fallback dla over_100000 + automatyczny nie zwraca modeli <= 100 000 zł ani innego mechanizmu", () => {
+   const watches = [
+     {
+       id: "henry-archer-vesterhav",
+@@ -62,7 +62,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
+     {
+       id: "lux-auto-diver",
+       name: "Lux Auto Diver",
+-      pricePln: 45000,
++      pricePln: 145000,
+       category: "sportowy",
+       movement: "automatyczny",
+       diameterMm: 40,
+@@ -71,7 +71,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
+     {
+       id: "lux-quartz-gada",
+       name: "Lux Quartz GADA",
+-      pricePln: 52000,
++      pricePln: 152000,
+       category: "gada",
+       movement: "kwarcowy",
+       diameterMm: 40,
+@@ -80,7 +80,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
+   ];
+ 
+   const answers = {
+-    budget: "over_40000",
++    budget: "over_100000",
+     category: "gada",
+     movement: "automatyczny",
+     diameter: "medium",
+@@ -91,7 +91,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
+ 
+   assert.equal(result.fallback, true);
+   assert.ok(result.items.length > 0, "Powinien zostać zwrócony model spełniający twarde ograniczenia");
+-  assert.ok(result.items.every((w) => w.pricePln > 40000));
++  assert.ok(result.items.every((w) => w.pricePln > 100000));
+   assert.ok(result.items.every((w) => w.movement.toLowerCase().includes("automat")));
+   assert.ok(!result.items.some((w) => w.name === "Henry Archer Vesterhav"));
+   assert.equal(result.items[0].id, "lux-auto-diver");
+@@ -102,7 +102,7 @@ test("ścisłe dopasowanie nadal zwraca wyniki bez fallbacku", () => {
+     {
+       id: "exact-match",
+       name: "Exact GADA Auto",
+-      pricePln: 48000,
++      pricePln: 148000,
+       category: "gada",
+       movement: "automatyczny",
+       diameterMm: 39,
+@@ -120,7 +120,7 @@ test("ścisłe dopasowanie nadal zwraca wyniki bez fallbacku", () => {
+   ];
+ 
+   const answers = {
+-    budget: "over_40000",
++    budget: "over_100000",
+     category: "gada",
+     movement: "automatyczny",
+     diameter: "medium",
+@@ -148,7 +148,7 @@ test("brak modeli spełniających twarde ograniczenia zwraca pustą listę", ()
+   ];
+ 
+   const answers = {
+-    budget: "over_40000",
++    budget: "over_100000",
+     category: "gada",
+     movement: "automatyczny",
+     diameter: "medium",
+diff --git a/sw.js b/sw.js
+index 8d18b5e..ff5ace6 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v71';
++const CACHE_NAME = 'watch-finder-v72';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
