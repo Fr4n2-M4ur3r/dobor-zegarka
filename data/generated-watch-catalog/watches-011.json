@@ -305,8 +305,14 @@
     "sourceUrl": "https://timepiecepedia.com/bremont/special-limited/victoryss",
     "color": "czarny",
     "thicknessMm": 16.0,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.bremont.com/products/codebreaker-ss",
+        "evidence": "Producent/WatchBase: automatic movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -328,13 +334,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special & Limited. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bulgari-103443",
@@ -3288,8 +3295,14 @@
     "sourceUrl": "https://timepiecepedia.com/bremont/special-limited/wrightflyerrg",
     "color": "srebrny",
     "thicknessMm": 16.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/bremont/caliber/bwc-01",
+        "evidence": "Producent/WatchBase: automatic movement",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3306,12 +3319,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special & Limited. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-bulgari-103464",
@@ -5962,6 +5976,30 @@
     "sourceUrl": "https://timepiecepedia.com/bremont/special-limited/wrightflyerss",
     "color": "czarny",
     "thicknessMm": 16.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/bremont/caliber/bwc-01",
+        "evidence": "Producent/WatchBase: automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -5994,29 +6032,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special & Limited. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bulgari-103467",
@@ -8763,8 +8784,14 @@
     "sourceUrl": "https://timepiecepedia.com/bremont/special-limited/wrightflyerwg",
     "color": "srebrny",
     "thicknessMm": 16.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/bremont/caliber/bwc-01",
+        "evidence": "Producent/WatchBase: automatic movement",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8781,12 +8808,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special & Limited. Koperta: białe złoto, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-bulgari-103506",
@@ -22349,6 +22377,30 @@
     "collectionFamily": "Artelier",
     "sourceUrl": "https://timepiecepedia.com/oris/artelier/01-396-7580-4054-07-5-21-06",
     "color": "czarny",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.prestigetime.com/Oris-Artelier-Hand-Winding-Small-Second-01-396-7580-4054-07-5-21-06.html",
+        "evidence": "Oris 396 manual wind (brak producenta/WatchBase, dowód wtórny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -22381,29 +22433,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Artelier. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-panerai-pam00048-aka-pam48-pam-48",

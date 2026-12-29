@@ -11531,8 +11531,14 @@
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/roma/wro15ma25ss01aa",
     "color": "srebrny",
     "thicknessMm": 12.13,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/schwarz-etienne/caliber/ase-100-00",
+        "evidence": "WatchBase: ASE 100.00 Automatic micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -11554,13 +11560,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Roma. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-seiko-srp787-aka-srp787k1-batman",
@@ -15349,8 +15356,14 @@
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/roma/wro15ma27rb21aa",
     "color": "srebrny",
     "thicknessMm": 12.13,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/schwarz-etienne/caliber/ase-100-00",
+        "evidence": "WatchBase: ASE 100.00 Automatic micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15372,13 +15385,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Roma. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-seiko-srp789-aka-srp789k1",
@@ -19217,8 +19231,14 @@
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/roma/wro15ms24ss01aa",
     "color": "srebrny",
     "thicknessMm": 12.13,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/schwarz-etienne/caliber/mse-100-00",
+        "evidence": "WatchBase: MSE 100.00 Handwound, manual",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19235,12 +19255,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Roma. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-seiko-srpa19-aka-srpa19k1",
@@ -22977,8 +22998,14 @@
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/roma/wro15ms26ss01aa",
     "color": "czarny",
     "thicknessMm": 12.13,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/schwarz-etienne/caliber/ase-100-00",
+        "evidence": "WatchBase: ASE 100.00 Automatic micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22995,12 +23022,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Roma. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-seiko-srpa21-aka-srpa21k1",
@@ -26772,6 +26800,30 @@
     "sourceUrl": "https://timepiecepedia.com/schwarz-etienne/roma/wro15ms27rb21aa",
     "color": "srebrny",
     "thicknessMm": 12.13,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/schwarz-etienne/caliber/mse-100-00",
+        "evidence": "WatchBase: MSE 100.00 Handwound, manual",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -26804,29 +26856,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Roma. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-seiko-srpa29",
@@ -27999,11 +28034,14 @@
     "collectionFamily": "Royal Collection",
     "sourceUrl": "https://timepiecepedia.com/arnold-son/royal-collection/1lcaw-s08a-c111w",
     "color": "bialy",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.arnoldandson.com/collections/hm/hm-steel-pietersite-1lcds-z02a-c1506s/",
+        "evidence": "Arnold & Son: A&S1001 manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28015,8 +28053,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Royal Collection. Koperta: białe złoto, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-audemars-piguet-15210bc-oo-a002kb-02",
@@ -28350,6 +28392,35 @@
     "sourceUrl": "https://timepiecepedia.com/bremont/special-limited/codebreakerrg",
     "color": "czarny",
     "thicknessMm": 16.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.bremont.com/products/codebreaker-ss",
+        "evidence": "Producent/WatchBase: automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -28382,35 +28453,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Special & Limited. Koperta: rose gold, stainless steel, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-carl-f-bucherer-00-10912-08-13-01",

@@ -658,8 +658,14 @@
     "sourceUrl": "https://timepiecepedia.com/cuervo-y-sobrinos/historiador/3195-1tr-c",
     "thicknessMm": 10.1,
     "strap": "skora",
-    "color": "rozowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/cuervo-y-sobrinos/caliber/cys-5102",
+        "evidence": "WatchBase: CYS 5102 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -681,13 +687,14 @@
         "confidence": "high"
       }
     },
+    "color": "rozowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Historiador. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-czapek-qdb1",
@@ -1707,8 +1714,14 @@
     "sourceUrl": "https://timepiecepedia.com/gerald-charles/maestro/gc19-00a",
     "color": "czarny",
     "thicknessMm": 11.7,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2020/04/19/gerald-charles-maestro-anniversary-collection/",
+        "evidence": "Movement Automatic GCA131-9391 (zrodlo wtorne)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1725,12 +1738,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Maestro. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2019.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-girard-perregaux-49525-52-133-bb60",
@@ -4668,8 +4682,14 @@
     "productionYear": null,
     "collectionFamily": "Mako",
     "sourceUrl": "https://timepiecepedia.com/orient/mako/mako-ii-black",
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://orient-watch.com/en/orient/collection/contemporary/others/RA-AA0C04B/",
+        "evidence": "Producent: Calibre Code F6922, Automatic Yes",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -4686,12 +4706,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mako. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-oris-01-110-7700-4081-set-ls",
@@ -9380,6 +9401,25 @@
     "color": "srebrny",
     "thicknessMm": 6.2,
     "strap": "skora",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/cuervo-y-sobrinos/caliber/cys-2052",
+        "evidence": "WatchBase: CYS 2052 Movement Handwound",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -9415,20 +9455,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Historiador. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-czapek-qdb11",
@@ -10293,8 +10321,14 @@
     "sourceUrl": "https://timepiecepedia.com/gerald-charles/maestro/gc19-00zz",
     "color": "czarny",
     "thicknessMm": 11.7,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2020/04/19/gerald-charles-maestro-anniversary-collection/",
+        "evidence": "Movement Automatic GCA131-9391 (zrodlo wtorne)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10311,12 +10345,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Maestro. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-girard-perregaux-49525d52a1a1-52a",
@@ -12857,8 +12892,14 @@
     "productionYear": null,
     "collectionFamily": "Ray",
     "sourceUrl": "https://timepiecepedia.com/orient/ray/ray-raven-ii",
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://orient-watch.com/en/orient/collection/contemporary/others/RA-AA0C04B/",
+        "evidence": "Producent: Calibre Code F6922, Automatic Yes",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -12875,12 +12916,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ray. Koperta: stainless steel pvd, średnica 41,5 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-oris-01-110-7700-6081-set-ls",
@@ -18135,6 +18177,35 @@
     "sourceUrl": "https://timepiecepedia.com/gerald-charles/maestro/gc2-0-a-00",
     "color": "czarny",
     "thicknessMm": 11.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2022/07/03/gerald-charles-maestro-gc2-0-rg-ultra-thin-and-maestro-gc3-0-rg-chronograph/",
+        "evidence": "GCA3002 automatic, GCA3022/12 automatic chronograph (zrodlo wtorne, brak producenta/WatchBase)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -18167,35 +18238,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Maestro. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-girard-perregaux-49525d52a1a1-bk6a",
@@ -20458,6 +20507,30 @@
     "productionYear": null,
     "collectionFamily": "Ray",
     "sourceUrl": "https://timepiecepedia.com/orient/ray/ray-ii-black",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://orient-watch.com/en/orient/collection/contemporary/others/RA-AA0C04B/",
+        "evidence": "Producent: Calibre Code F6922, Automatic Yes",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "waterResistanceM>=200",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -20490,29 +20563,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ray. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-oris-01-111-7700-3085-set",
@@ -24002,11 +24058,14 @@
     "color": "srebrny",
     "thicknessMm": 6.2,
     "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/cuervo-y-sobrinos/caliber/cys-2052",
+        "evidence": "WatchBase: CYS 2052 Movement Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24018,8 +24077,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Historiador. Koperta: różowe złoto, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-czapek-qdb23",
@@ -25073,11 +25136,14 @@
     "color": "niebieski",
     "thicknessMm": 6.2,
     "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/cuervo-y-sobrinos/caliber/cys-2052",
+        "evidence": "WatchBase: CYS 2052 Movement Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25089,8 +25155,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Historiador. Koperta: różowe złoto, średnica 40 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-czapek-qdb25",
@@ -25954,8 +26024,14 @@
     "sourceUrl": "https://timepiecepedia.com/gerald-charles/maestro/gc20-a-01",
     "color": "niebieski",
     "thicknessMm": 11.7,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2020/04/19/gerald-charles-maestro-anniversary-collection/",
+        "evidence": "Movement Automatic GCA131-9391 (zrodlo wtorne)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25972,12 +26048,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Maestro. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2020.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-girard-perregaux-49527-52-131-bk6a",
