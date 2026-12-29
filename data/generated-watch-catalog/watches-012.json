@@ -1253,8 +1253,14 @@
     "collectionFamily": "Skull",
     "sourceUrl": "https://timepiecepedia.com/fiona-kruger/skull/fkst",
     "thicknessMm": 10.3,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2014/01/30/fiona-kruger-skull-watch-stainless-steel-case-manual-wound-movement/",
+        "evidence": "Skull: mechanical manual wind TT718 (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1271,12 +1277,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Skull. Koperta: stal nierdzewna, średnica 41,3 mm. Rok produkcji: 2014 - 2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-formex-1100-6-7022-213",
@@ -5156,6 +5163,25 @@
     "collectionFamily": "Astronomical Masterpieces",
     "sourceUrl": "https://timepiecepedia.com/christiaan-van-der-klaauw/astronomical-masterpieces/ckpt1124",
     "color": "srebrny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2021/06/17/christiaan-van-der-klaauw-masterpiece-planetarium-new-generation/",
+        "evidence": "MasterHorologer CVDK7386: automatic winding.",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -5191,20 +5217,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Astronomical Masterpieces. Koperta: różowe złoto, średnica 40 mm.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-credor-gbcz999",
@@ -5264,8 +5278,14 @@
     "sourceUrl": "https://timepiecepedia.com/damasko/three-hand-models/dk15.black",
     "color": "bialy",
     "thicknessMm": 14.2,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.damasko-watches.com/en/Company-Technologies/Movements-Manufacture-caliber/Inhouse-Movement-A35-1/",
+        "evidence": "Producent: A35-1 self-winding, first in-house automatic movement; DK14/DK15 używają A35-1.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5282,12 +5302,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Three-hand Models. Koperta: stal nierdzewna, średnica 42,8 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-de-bethune-db25tds3v4",
@@ -5639,6 +5660,35 @@
     "color": "szary",
     "thicknessMm": 12.2,
     "strap": "skora",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchranker.com/glashutte-original-panorama-date-how-it-works-and-what-to-know/",
+        "evidence": "producent wg zrodla: Calibre 36-03 in-house automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -5671,35 +5721,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-grand-seiko-sbgr309",
@@ -11229,11 +11257,14 @@
     "productionYear": "2000-2022",
     "collectionFamily": "Simplicity",
     "sourceUrl": "https://timepiecepedia.com/philippe-dufour/simplicity/00-gs-01",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://decalibre.com/analyse/dufour-simplicity?lang=en",
+        "evidence": "Decalibre Dufour Simplicity: movement is hand-wound; Revolution: Manual winding.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -11245,8 +11276,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Simplicity. Koperta: platyna, średnica 37 mm. Rok produkcji: 2000-2022.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-piaget-g0a38139",
@@ -12155,11 +12190,14 @@
     "collectionFamily": "Gents",
     "sourceUrl": "https://timepiecepedia.com/van-der-gang-watches/gents/20015",
     "color": "srebrny",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/watches/van-der-gang-watches/gents/20015",
+        "evidence": "Dowód wtórny: 20015 Soprod TT651, movement type Automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -12171,8 +12209,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Gents. Koperta: różowe złoto, średnica 41 mm.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-vianney-halter-atc-2000",
@@ -21495,8 +21537,14 @@
     "productionYear": "2011-2016",
     "collectionFamily": "GMT",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/gmt/gmt",
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watchtraderhub.com/movements/greubel-forsey-gf04",
+        "evidence": "GF04 manual-winding (źródło wtórne)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -21523,6 +21571,7 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "color": "czarny",
     "isVintage": false,
     "condition": [
@@ -21530,7 +21579,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji GMT. Koperta: tytan, średnica 43,5 mm. Rok produkcji: 2011-2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-hamilton-h42565131",
@@ -25321,8 +25370,14 @@
     "productionYear": "2012",
     "collectionFamily": "GMT",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/gmt/gmt-earth",
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hodinkee.com/articles/greubel-forsey-gmt-earth-introducing",
+        "evidence": "GMT Earth Winding: Manual (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -25344,13 +25399,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji GMT. Koperta: białe złoto, średnica 43,5 mm. Rok produkcji: 2012.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-gronefeld-1941-principia-wg",
@@ -26907,8 +26963,14 @@
     "productionYear": "2020",
     "collectionFamily": "Simplicity",
     "sourceUrl": "https://timepiecepedia.com/philippe-dufour/simplicity/simplicity-20th-anniversary",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.phillips.com/detail/philippe-dufour/147960",
+        "evidence": "Simplicity 20th Anniversary Calibre Manual",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26925,12 +26987,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Simplicity. Koperta: platyna, średnica 37 mm. Rok produkcji: 2020.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-piaget-g0a40020",
@@ -27437,6 +27500,30 @@
     "collectionFamily": "1926",
     "sourceUrl": "https://timepiecepedia.com/tudor/1926/91350-0002",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/tudor/caliber/t201",
+        "evidence": "WatchBase Tudor T201: Movement Automatic, wymienia 91350-0002; producent Tudor PDF: Self-winding, Calibre T201.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -27469,29 +27556,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1926. Koperta: stal nierdzewna, średnica 28 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-unimatic-u2s-t-mp",
@@ -28867,8 +28937,14 @@
     "sourceUrl": "https://timepiecepedia.com/damasko/three-hand-models/dk14.black",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.damasko-watches.com/en/Company-Technologies/Movements-Manufacture-caliber/Inhouse-Movement-A35-1/",
+        "evidence": "Producent: A35-1 self-winding automatic; DK14/DK15 używają A35-1.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28885,12 +28961,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Three-hand Models. Koperta: stal nierdzewna, średnica 42,8 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-de-bethune-db25sjws1",

@@ -831,6 +831,35 @@
     "sourceUrl": "https://timepiecepedia.com/glycine/airman/gl0063",
     "color": "niebieski",
     "thicknessMm": 12.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://swisstimehq.com.au/uploads/Glycine_Catalogue_Oz_V21.pdf",
+        "evidence": "katalog Glycine: GL0063 Caliber GL224 Swiss automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -863,35 +892,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Airman. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2021.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-graham-2ccau-b02a",
@@ -6553,8 +6560,14 @@
     "sourceUrl": "https://timepiecepedia.com/glycine/airman/3938-19-lb9b",
     "color": "czarny",
     "thicknessMm": 12.7,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://superwatchman.com/glycine/glycine-airman-double-twelve-black-stainless-steel/",
+        "evidence": "Superwatchman ref 3938.19.LB9B: Movement Automatic, Calibre GL224; Monochrome: GL224 derived from ETA 2824 automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -6571,12 +6584,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Airman. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-grand-seiko-sbga259",
@@ -7803,9 +7817,14 @@
     "sourceUrl": "https://timepiecepedia.com/nomos-glashutte/tangente/107",
     "color": "bialy",
     "thicknessMm": 6.6,
-    "rawBrand": "Nomos Glashütte",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watch-wiki.net/doku.php?do=export_raw&id=nomos_beta",
+        "evidence": "Dowód wtórny: NOMOS Beta manual winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7822,12 +7841,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Nomos Glashütte",
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tangente. Koperta: stal nierdzewna, średnica 35 mm, wodoszczelność 30 m. Rok produkcji: 2002.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-omega-111-20-23-60-55-001-aka-11120236055001",
@@ -8692,11 +8713,14 @@
     "sourceUrl": "https://timepiecepedia.com/staudt/praeludium-hand-wound/p11-011-a01",
     "color": "niebieski",
     "thicknessMm": 11.9,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://superwatchman.com/staudt/praeludium-hand-wound/",
+        "evidence": "dokladna ref: Praeludium Hand Wound, IP 12 handwound/manual winding (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8708,8 +8732,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Praeludium Hand Wound. Koperta: brass, średnica 42,5 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-steeldive-sd1980",
@@ -23877,8 +23905,14 @@
     "collectionFamily": "Quai des Bergues",
     "sourceUrl": "https://timepiecepedia.com/czapek/quai-des-bergues/qdb5",
     "color": "bialy",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.thewatchpages.com/watches/czapek-quai-des-bergues-lady-no-5",
+        "evidence": "Dowód wtórny: Quai des Bergues Lady N°5, kaliber SXH1 manual; producent dla kolekcji podaje MANUAL WINDING.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23895,12 +23929,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Quai des Bergues. Koperta: mother of pearl, średnica 38 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-damasko-da36-black",
@@ -27032,8 +27067,14 @@
     "productionYear": null,
     "collectionFamily": "Military",
     "sourceUrl": "https://timepiecepedia.com/tutima/military/military-chronograph-steel",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/lemania/caliber/5100",
+        "evidence": "WatchBase: Lemania 5100 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -27050,12 +27091,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Military. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-ulysse-nardin-1183-310-7m-42-bq",

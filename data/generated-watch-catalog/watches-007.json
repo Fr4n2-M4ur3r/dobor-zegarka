@@ -866,8 +866,14 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/traditionnelle/1405t-000r-h009",
     "color": "zielony",
     "thicknessMm": 7.7,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.vacheron-constantin.com/kr/en/collections/traditionnelle/1405t-000r-h009.html",
+        "evidence": "producent: Energy Manual-winding, calibre 1440 (nie Omega)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -884,12 +890,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Traditionnelle. Koperta: różowe złoto, średnica 33 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-188-rhodium",
@@ -1692,6 +1699,35 @@
     "sourceUrl": "https://timepiecepedia.com/carl-f-bucherer/heritage/00-10805-08-33-01",
     "color": "czarny",
     "thicknessMm": 10.25,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.carl-f-bucherer.com/en/watches/heritage-worldtimer-00-10805-08-13-21",
+        "evidence": "Producent Carl F. Bucherer Heritage Worldtimer: Movement Automatic, CFB A2020. Uwaga: strona wariantu 00.10805.08.13.21, ten sam kaliber.",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -1724,35 +1760,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w1556244",
@@ -4726,8 +4740,14 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/traditionnelle/1405t-000r-h061",
     "color": "bialy",
     "thicknessMm": 7.7,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.vacheron-constantin.com/us/en/collections/traditionnelle/1405t-000r-h061.html",
+        "evidence": "Producent: Energy Manual-winding, kaliber 1440/270.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4744,12 +4764,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Traditionnelle. Koperta: mother of pearl, średnica 33 mm, wodoszczelność 30 m. Rok produkcji: 2022.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-zeitwinkel-188-silver",
@@ -5519,6 +5540,35 @@
     "color": "czarny",
     "thicknessMm": 10.25,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.carl-f-bucherer.com/en/watches/heritage-worldtimer-00-10805-08-33-21",
+        "evidence": "producent, dokladna ref: Movement Automatic, CFB A2020",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -5551,35 +5601,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-cartier-w1556249",
@@ -23152,8 +23180,14 @@
     "sourceUrl": "https://timepiecepedia.com/sevenfriday/m-series/m2-02",
     "color": "szary",
     "thicknessMm": 13.0,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.sevenfriday.com/products/m2-02",
+        "evidence": "producent: Miyota 8215 automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23170,12 +23204,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji M-Series. Koperta: stal nierdzewna, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-speake-marin-pic-20003-61",
@@ -27083,11 +27118,14 @@
     "sourceUrl": "https://timepiecepedia.com/staudt/praeludium-hand-wound/p12-072",
     "color": "srebrny",
     "thicknessMm": 11.9,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmis.com/brands/staudt/collections/praeludium-hand-wound/",
+        "evidence": "WatchMis Praeludium Hand Wound: Manual Winding IP 12, wymienia P12.072 Praeludium Guilloche.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -27099,8 +27137,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Praeludium Hand Wound. Koperta: srebro, średnica 42,5 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-steinhart-m0506",

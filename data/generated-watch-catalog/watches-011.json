@@ -7717,6 +7717,25 @@
     "collectionFamily": "Oval",
     "sourceUrl": "https://timepiecepedia.com/rado/oval/r15943103",
     "color": "bialy",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://calibercorner.com/eta-caliber-f07-111/",
+        "evidence": "Caliber Corner ETA F07.111: Type Quartz, battery-powered.",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7752,20 +7771,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Oval. Koperta: cermet, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rolex-116203-0131",
@@ -11977,8 +11984,14 @@
     "color": "bialy",
     "thicknessMm": 7.5,
     "strap": "skora",
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.glashuette-original.com/en/watches/serenade/pavonina-1-03-02-05-02-30",
+        "evidence": "Producent: 03-02 quartz calibre. Uwaga: ref zaczyna się 1-03-01 (03-01 kwarc z datą), caliberType podaje 03-02 (kwarc bez daty); oba kwarcowe.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11995,12 +12008,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pavonina. Koperta: red gold, stainless steel, średnica 31 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-grand-seiko-sbgj201-aka-mount-iwate",
@@ -18004,6 +18018,30 @@
     "sourceUrl": "https://timepiecepedia.com/mb-f/horological-machines/55-rl-b",
     "color": "czarny",
     "thicknessMm": 22.5,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/mb-f/caliber/hm5",
+        "evidence": "WatchBase: MB&F caliber HM5 Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -18036,29 +18074,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Horological Machines. Koperta: titanium, red gold, średnica 51,5 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-mido-m026-830-21-051-00",
@@ -20213,6 +20234,30 @@
     "collectionFamily": "Skull",
     "sourceUrl": "https://timepiecepedia.com/fiona-kruger/skull/fkst-a",
     "thicknessMm": 10.9,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2015/10/16/fiona-kruger-celebration-skull-watch-stainless-steel-case-automatic-movement/",
+        "evidence": "Mechanical Automatic movement TT738",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -20245,29 +20290,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Skull. Koperta: stal nierdzewna, średnica 41,3 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-fiyta-n-a",
@@ -21484,11 +21512,14 @@
     "collectionFamily": "Friedrich August 1.",
     "sourceUrl": "https://timepiecepedia.com/lang-heyne/friedrich-august-1/fa1-variation-2",
     "color": "bialy",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.lang-und-heyne.de/en/modelle/friedrich-august-i/",
+        "evidence": "Producent Lang & Heyne Friedrich August I: hand-wound Caliber I, Manual winding.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21500,8 +21531,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Friedrich August 1.. Koperta: enamel, średnica 43,5 mm.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-laurent-ferrier-n-a",
@@ -22416,8 +22451,14 @@
     "sourceUrl": "https://timepiecepedia.com/ophion/oph-960/oph960-a",
     "color": "szary",
     "thicknessMm": 10.35,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchesbysjx.com/2016/01/hands-on-with-the-ophion-oph-960-an-affordable-five-day-power-reserve-gents-watch.html",
+        "evidence": "Dowód wtórny: OPH 960 hand-wound, Technotime TT 718.00.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22434,12 +22475,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji OPH 960. Koperta: stal nierdzewna, średnica 42,9 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-oris-01-396-7580-4054-07-5-21-06",
@@ -23970,6 +24012,30 @@
     "collectionFamily": "Freak",
     "sourceUrl": "https://timepiecepedia.com/ulysse-nardin/freak/2303-270-carb",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.ulysse-nardin.com/en-ch/watches/freak/2303-270-03",
+        "evidence": "producent: Caliber UN-230 Self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -24002,29 +24068,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Freak. Koperta: titanium, carbon. Rok produkcji: 2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-unimatic-u5s-ta",
@@ -24453,11 +24502,14 @@
     "productionYear": null,
     "collectionFamily": "American Artisan Series",
     "sourceUrl": "https://timepiecepedia.com/vortic/american-artisan-series/elgin-military-conversion",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watchtraderhub.com/movements/elgin-pocket-watch-generic",
+        "evidence": "WatchTraderHub Elgin Pocket Watch Movements: Manual Winding, uzywane w Vortic Military Edition.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24469,8 +24521,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji American Artisan Series. Koperta: stal nierdzewna, średnica 44 mm.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-vostok-n-a",
@@ -24570,11 +24626,14 @@
     "productionYear": null,
     "collectionFamily": "Standard Issue",
     "sourceUrl": "https://timepiecepedia.com/weiss/standard-issue/standard-issue-field-watch",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hourstriker.com/database/shinola-standard-issue-standard-issue-field-watch-standard-issue-field-watch-34594",
+        "evidence": "Dowód wtórny: Standard Issue Caliber 1003 manual; producent opisuje manualny Standard Issue na stronie serwisu.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24586,8 +24645,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Standard Issue. Koperta: stal nierdzewna, średnica 42 mm.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-wyler-geneve-100-2-00-bb1-rba",
@@ -25965,8 +26028,14 @@
     "collectionFamily": "Skull",
     "sourceUrl": "https://timepiecepedia.com/fiona-kruger/skull/fkst-bl",
     "thicknessMm": 10.3,
-    "color": "czarny",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2014/07/16/fiona-kruger-black-skull-watch-black-pvd-stainless-steel-case-manual-wound-movement/",
+        "evidence": "Black Skull: mechanical manual-wind TT718 (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -25988,13 +26057,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Skull. Koperta: stal nierdzewna, średnica 41,3 mm. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-formex-1100-4-3084-110",
@@ -27858,6 +27928,25 @@
     "sourceUrl": "https://timepiecepedia.com/rado/hyperchrome/r32260702",
     "color": "czarny",
     "thicknessMm": 10.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://reference.grail-watch.com/movement/eta-2681/",
+        "evidence": "Grail Watch ETA 2681: Winding Automatic.",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -27893,20 +27982,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji HyperChrome. Koperta: ceramic, stainless steel, średnica 36 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-seiko-srpd77k1-aka-srpd77",
@@ -28305,6 +28382,30 @@
     "collectionFamily": "Freak",
     "sourceUrl": "https://timepiecepedia.com/ulysse-nardin/freak/2305-270",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.ulysse-nardin.com/en-ch/watches/freak/2305-270-2-02",
+        "evidence": "Producent: Freak X Rose Gold 2305-270, in-house UN-230 self-winding movement.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -28337,29 +28438,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Freak. Koperta: titanium, red gold, średnica 43 mm. Rok produkcji: 2019.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-unimatic-u5s-an",

@@ -2335,8 +2335,14 @@
     "collectionFamily": "Military",
     "sourceUrl": "https://timepiecepedia.com/tutima/military/nato-chronograph",
     "strap": "nato",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchvaultvintage.com/references/tutima-798",
+        "evidence": "798 Lemania 5100 automatic; uwaga: kaliber w danych 521 też automatyczny (Valjoux 7750 base)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2353,12 +2359,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Military. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 200 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ulysse-nardin-1183-310-7m-43",
@@ -11211,6 +11218,30 @@
     "collectionFamily": "Manual",
     "sourceUrl": "https://timepiecepedia.com/armin-strom/manual/ti11-ma-11",
     "thicknessMm": 13.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://arminstrom.com/calibre/amw11/",
+        "evidence": "Producent Armin Strom Calibre AMW11: Winding-mechanism Manual.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -11243,29 +11274,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manual. Koperta: tytan, średnica 43,4 mm, wodoszczelność 50 m. Rok produkcji: 2011.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-arnold-son-1lcap-b04a-c111a",
@@ -20006,8 +20020,14 @@
     "collectionFamily": "Chronograph Flyback",
     "sourceUrl": "https://timepiecepedia.com/furlan-marri/chronograph-flyback/3177-a",
     "thicknessMm": 10.9,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hodinkee.com/articles/intro-furlan-marri-revolution-auro-montanari",
+        "evidence": "Dowód wtórny: AMT5100 manual flyback chronograph.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20034,6 +20054,7 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -20041,7 +20062,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Chronograph Flyback. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-girard-perregaux-80189d11a131-cb6a",
@@ -23251,6 +23272,35 @@
     "sourceUrl": "https://timepiecepedia.com/carl-f-bucherer/heritage/00-10805-08-13-01",
     "color": "srebrny",
     "thicknessMm": 10.25,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://escapementmagazine.com/articles/carl-f-bucherer-heritage-worldtimer-watch-review/",
+        "evidence": "CFB A2020 automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -23283,35 +23333,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w1556241",
@@ -23878,6 +23906,45 @@
     "collectionFamily": "Chronograph Flyback",
     "sourceUrl": "https://timepiecepedia.com/furlan-marri/chronograph-flyback/3188-a",
     "thicknessMm": 10.9,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2023/12/09/furlan-marri-x-auro-x-revo-flyback-chronographs/",
+        "evidence": "Sellita AMT5100 manually wound",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "isMicrobrand": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -23910,38 +23977,6 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "color": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "isMicrobrand": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "color": "rozowy",
     "isVintage": false,
     "condition": [
@@ -23950,7 +23985,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Chronograph Flyback. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 50 m. Rok produkcji: 2023 - 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-girard-perregaux-80189d11a231-11a",
@@ -26387,6 +26422,30 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/traditionnelle/1405t-000r-b636",
     "color": "bialy",
     "thicknessMm": 7.7,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://presslounge.vacheron-constantin.com/traditionnelle-manual-winding/",
+        "evidence": "Producent Vacheron press lounge ref 1405T/000R-B636: Calibre 1440, Mechanical, manual-winding. Uwaga: caliberType w danych blednie Omega caliber 1440.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -26419,29 +26478,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Traditionnelle. Koperta: mother of pearl, średnica 33 mm, wodoszczelność 30 m. Rok produkcji: 2022.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-zeitwinkel-188-blue",
@@ -27346,6 +27388,35 @@
     "color": "srebrny",
     "thicknessMm": 10.25,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.carl-f-bucherer.com/en/watches/heritage-worldtimer-00-10805-08-13-21",
+        "evidence": "Producent: CFB A2020 automatic.",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -27378,35 +27449,13 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-cartier-w1556243",
@@ -28012,6 +28061,40 @@
     "sourceUrl": "https://timepiecepedia.com/furlan-marri/chronograph-flyback/3199-a",
     "color": "niebieski",
     "thicknessMm": 10.9,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2023/12/09/furlan-marri-x-auro-x-revo-flyback-chronographs/",
+        "evidence": "Sellita AMT5100 manually wound (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "isMicrobrand": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -28044,33 +28127,6 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "isMicrobrand": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
@@ -28078,7 +28134,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Chronograph Flyback. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-girard-perregaux-80189d11a231-cb6a",

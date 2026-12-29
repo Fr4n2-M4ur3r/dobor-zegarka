@@ -3673,8 +3673,14 @@
     "productionYear": "2017",
     "collectionFamily": "Tambour",
     "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/q8d10",
-    "category": "chronograf",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.hourstriker.com/database/louis-vuitton-tambour-moonstar-gm-q8d10-50975",
+        "evidence": "Dowód wtórny: dokładna ref Q8D10 quartz movement (źródła nazywają model Tambour Moonstar GM, kandydat Tambour Regatta).",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3696,13 +3702,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tambour. Koperta: tytan, średnica 44 mm. Rok produkcji: 2017.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mb-f-hm7",
@@ -6392,6 +6399,35 @@
     "color": "srebrny",
     "thicknessMm": 12.2,
     "strap": "skora",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchranker.com/glashutte-original-panorama-date-how-it-works-and-what-to-know/",
+        "evidence": "producent wg zrodla: Calibre 36-03 in-house automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -6424,35 +6460,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-grand-seiko-sbgj219",
@@ -9824,12 +9838,14 @@
     "collectionFamily": "99.1",
     "sourceUrl": "https://timepiecepedia.com/d-dornblueth-sohn/99-1/99-1-7-st",
     "color": "srebrny",
-    "rawBrand": "D. Dornblueth & Sohn",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2023/10/31/why-i-upgraded-my-d-dornbluth-sohn-99-1-watch-with-a-handmade-ceramic-dial-reprise-3/",
+        "evidence": "manually wound Caliber 99.1",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9841,8 +9857,13 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "D. Dornblueth & Sohn",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji 99.1. Koperta: srebro, średnica 42 mm.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-de-bethune-db25sjws3",
@@ -12472,8 +12493,14 @@
     "productionYear": "2013",
     "collectionFamily": "Art Piece",
     "sourceUrl": "https://timepiecepedia.com/greubel-forsey/art-piece/art-piece-1",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://gphg.tick-ticker.com/watch/greubel-forsey-art-piece-1-2014",
+        "evidence": "GPHG Index Art Piece 1: Movement Manual-winding mechanical. Uwaga: wczesniejsza rozbieznosc GF04/GF05 w caliberType, typ jednoznacznie manualny.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12490,12 +12517,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Art Piece. Koperta: white gold with hand-engraved gold, średnica 43,5 mm. Rok produkcji: 2013.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-gronefeld-1941-principia-rg",
@@ -21054,11 +21082,14 @@
     "productionYear": "1996-2000",
     "collectionFamily": "Duality",
     "sourceUrl": "https://timepiecepedia.com/philippe-dufour/duality/00-as-01",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.phillips.com/detail/philippe-dufour/206317",
+        "evidence": "Duality Calibre Manual cal. 10",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21070,8 +21101,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Duality. Koperta: platyna, średnica 36 mm. Rok produkcji: 1996-2000.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-piaget-g0a40576",
@@ -25305,6 +25340,30 @@
     "collectionFamily": "1926",
     "sourceUrl": "https://timepiecepedia.com/tudor/1926/91351-0002",
     "color": "srebrny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.beaverbrooks.co.uk/0113545/TUDOR-1926-28mm-Diamond-Automatic-Ladies-Watch/p",
+        "evidence": "Dowód wtórny: M91351-0002 self-winding Calibre T201, movement Automatic.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -25337,29 +25396,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1926. Koperta: rose gold, stainless steel, średnica 28 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-unimatic-u4s-hg",
@@ -26574,11 +26616,14 @@
     "sourceUrl": "https://timepiecepedia.com/damasko/sporty-elegant-line/dk201",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/damasko/caliber/a35-2",
+        "evidence": "WatchBase: Damasko A35-2 Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26590,8 +26635,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Sporty Elegant Line. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-de-bethune-db25qpaps2",
@@ -28891,8 +28940,14 @@
     "collectionFamily": "1926",
     "sourceUrl": "https://timepiecepedia.com/tudor/1926/91350-0006",
     "color": "srebrny",
-    "strap": "pasek",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.watch.co/tudor/1926/m91351-0004",
+        "evidence": "Dowód wtórny: Tudor 1926 kaliber T201 automatic (specyfikacja producenta dla linii 1926/T201).",
+        "checkedAt": "2026-12-29"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -28914,12 +28969,13 @@
         "confidence": "high"
       }
     },
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1926. Koperta: stal nierdzewna, średnica 28 mm, wodoszczelność 100 m. Rok produkcji: 2021.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   }
 ]

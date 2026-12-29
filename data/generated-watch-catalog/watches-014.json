@@ -1126,11 +1126,14 @@
     "sourceUrl": "https://timepiecepedia.com/damasko/sporty-elegant-line/dk200",
     "color": "czarny",
     "thicknessMm": 14.2,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/damasko/caliber/a35-2",
+        "evidence": "WatchBase: Damasko A35-2 Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1142,8 +1145,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Sporty Elegant Line. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-de-bethune-db25qpaws1",
@@ -3265,8 +3272,14 @@
     "collectionFamily": "1926",
     "sourceUrl": "https://timepiecepedia.com/tudor/1926/91350-0009",
     "color": "czarny",
-    "strap": "pasek",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/tudor/caliber/t201",
+        "evidence": "WatchBase Tudor T201: Movement Automatic; producent Tudor PDF: Self-winding, Calibre T201.",
+        "checkedAt": "2026-12-29"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -3288,13 +3301,14 @@
         "confidence": "high"
       }
     },
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1926. Koperta: stal nierdzewna, średnica 28 mm, wodoszczelność 100 m. Rok produkcji: 2021.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-unimatic-u4s-hs",
@@ -4874,8 +4888,14 @@
     "color": "srebrny",
     "thicknessMm": 12.2,
     "strap": "nato",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchranker.com/glashutte-original-panorama-date-how-it-works-and-what-to-know/",
+        "evidence": "producent wg zrodla: Calibre 36-03 in-house automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4897,13 +4917,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Senator. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2021.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-grand-seiko-sbgr259",
@@ -5652,6 +5673,25 @@
     "productionYear": "2008",
     "collectionFamily": "Horological Machine",
     "sourceUrl": "https://timepiecepedia.com/mb-and-f/horological-machine/hm2-sv",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.mbandf.com/machines/mbf-machines/past-machines/hm2",
+        "evidence": "producent: HM2 automatic winding, HM2-SV",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -5687,20 +5727,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Horological Machine. Koperta: sapphire crystal case, średnica 50 mm. Rok produkcji: 2008.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-mido-m7600-3-64-8",
@@ -6401,8 +6429,14 @@
     "productionYear": "1992-present",
     "collectionFamily": "Grande et Petite Sonnerie",
     "sourceUrl": "https://timepiecepedia.com/philippe-dufour/grande-et-petite-sonnerie/grande-sonnerie",
-    "isVintage": true,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://quillandpad.com/2021/10/31/first-full-set-of-philippe-dufour-watches-at-historical-phillips-geneva-watch-auction-xiv-grande-et-petite-sonnerie-wristwatch-and-pocket-watch-duality-and-simplicity/",
+        "evidence": "Quill & Pad / Phillips Grande et Petite Sonnerie Wristwatch No.1: Movement manual wound handmade caliber.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -6419,12 +6453,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Grande et Petite Sonnerie. Koperta: platyna, średnica 42 mm. Rok produkcji: 1992-present.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-piaget-g0a38132",

@@ -434,8 +434,14 @@
     "sourceUrl": "https://timepiecepedia.com/chronotheory-co/av-98/ctw-027-black",
     "color": "czarny",
     "thicknessMm": 9.1,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.swissandvintage.com/2026/09/chronotheory-av-98-review.html",
+        "evidence": "ETA 6498-1 CT Edition manual/hand-wound (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -452,12 +458,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji AV-98. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 60 m. Rok produkcji: 2025.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-code41-an01-bk-st-alig-bk",
@@ -2918,8 +2925,14 @@
     "collectionFamily": "Ichimonji",
     "sourceUrl": "https://timepiecepedia.com/kikuchi-nakagawa/ichimonji/ich-001",
     "color": "czarny",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://kikuchi-nakagawa.com/en/watches/murakumo/",
+        "evidence": "producent: KN001 Function Automatic, single direction rotating automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2936,12 +2949,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ichimonji. Koperta: stal nierdzewna, średnica 36,8 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-kobold-kd-030779",
@@ -2957,8 +2971,14 @@
     "sourceUrl": "https://timepiecepedia.com/kobold/soarway/kd-030779",
     "color": "bialy",
     "thicknessMm": 12.5,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eta/caliber/2094",
+        "evidence": "WatchBase ETA 2094: Movement Automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2975,12 +2995,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Soarway. Koperta: czerwone złoto, średnica 36 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-laarvee-pea001-ss-nn",
@@ -3258,8 +3279,14 @@
     "collectionFamily": "Osmior Range",
     "sourceUrl": "https://timepiecepedia.com/leroy/osmior-range/ll100-1",
     "color": "srebrny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2016/03/26/leroy-osmior-chronographe-monopoussoir-automatique-automatic-single-push-button-chronograph-pink-or-white-gold-case-engine-turned-dial-silver-black-or-champagne-gold-dial-version/",
+        "evidence": "Dowód wtórny: Osmior monopoussoir automatique, kaliber L411.1.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3281,13 +3308,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Osmior Range. Koperta: żółte złoto, średnica 41 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ligure-lwt21001",
@@ -3435,11 +3463,14 @@
     "collectionFamily": "Spido",
     "sourceUrl": "https://timepiecepedia.com/linde-werdelin/spido/spidolite-anthracite-dlc",
     "thicknessMm": 15.0,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://monochrome-watches.com/linde-werdelin-spidolite-titanium-arktis-blue-summit-green-introducing-price/",
+        "evidence": "LW04 automatic by Concepto (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3451,8 +3482,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Spido. Koperta: tytan, średnica 44 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-l-jr-s1301",
@@ -4630,8 +4665,14 @@
     "sourceUrl": "https://timepiecepedia.com/ollech-wajs/aviation/ow-p-101",
     "color": "czarny",
     "thicknessMm": 12.5,
-    "category": "pilot",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2020/06/11/ollech-wajs-ow-p-104/",
+        "evidence": "ten sam kaliber OW3P automatic ETA 2824-2 co P-104",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4653,13 +4694,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Aviation. Koperta: stal nierdzewna, średnica 39,56 mm, wodoszczelność 300 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-omega-1102-10-00",
@@ -5205,11 +5247,14 @@
     "sourceUrl": "https://timepiecepedia.com/prim/sport/105-005-487-00-1",
     "color": "czarny",
     "strap": "guma",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.helveti.eu/prim-orlik-38-105-001-487-00-1",
+        "evidence": "Helveti Orlik 38: PRIM calibre 105.00 with automatic winding, Movement Automatic. Uwaga: zrodlo dla ref 105-001-487-00-1, ten sam kaliber 105.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5221,8 +5266,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Sport. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rado-r32105103-aka-01-763-6105-3-010",
@@ -5491,11 +5540,14 @@
     "sourceUrl": "https://timepiecepedia.com/robot-watch/graphic/1901st07",
     "color": "zielony",
     "thicknessMm": 12.0,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://dials.co/calibers/eterna/3909a",
+        "evidence": "Dowód wtórny: Eterna 3909A automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5507,8 +5559,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Graphic. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-roger-dubuis-dbex0819-aka-rddbex0819",
@@ -6030,6 +6086,35 @@
     "sourceUrl": "https://timepiecepedia.com/sherpa/compressor/001-02-01",
     "color": "czarny",
     "thicknessMm": 13.5,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://sherpawatches.com/ops/",
+        "evidence": "producent: Mantramatic MM01 based on Sellita SW200-1 automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "waterResistanceM>=200",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -6062,35 +6147,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Compressor. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-shinola-s0100032",
@@ -6974,8 +7037,14 @@
     "collectionFamily": "Chateau Nouvelle",
     "sourceUrl": "https://timepiecepedia.com/takano/chateau-nouvelle/pwt-001c",
     "color": "czarny",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://loupelab.com/calibers/takano-90t",
+        "evidence": "LoupeLab Takano 90T: Type Automatic, wymienia PWT-001C; Monochrome: calibre 90T automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -6992,12 +7061,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chateau Nouvelle. Koperta: stal nierdzewna, średnica 37 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-tissot-t006-207-11-036-01",
@@ -7095,6 +7165,30 @@
     "sourceUrl": "https://timepiecepedia.com/toledano-chan/b-1/b-1-1",
     "color": "niebieski",
     "thicknessMm": 10.4,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://toledanoandchan.com/products/the-b-1?customer_posted=true",
+        "evidence": "Producent: Sellita SW100 automatic.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7127,29 +7221,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji B/1. Koperta: lapis lazuli, średnica 33,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-tudor-20551n-0001-aka-m20551n-0001",
@@ -7946,6 +8023,35 @@
     "sourceUrl": "https://timepiecepedia.com/zenith/pilot/03-1930-681-21-c723",
     "color": "czarny",
     "thicknessMm": 11.8,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2013/05/02/zenith-pilot-montre-daeronef-type-20-40mm-stainless-steel-case-matt-black-dial-elite-681-automatic-movement-small-seconds/",
+        "evidence": "dokladna ref: Elite 681 automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -7978,35 +8084,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "pilot",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-a-lange-sohne-105-022",
@@ -8541,8 +8625,14 @@
     "collectionFamily": "Numbers",
     "sourceUrl": "https://timepiecepedia.com/bereve/numbers/a1-bv02-02-x-w1",
     "thicknessMm": 14.41,
-    "color": "zloty",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://bereve.ch/wp-content/uploads/2019/05/brochure_web.pdf",
+        "evidence": "producent: Vaucher 3002 based, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -8564,13 +8654,14 @@
         "confidence": "high"
       }
     },
+    "color": "zloty",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Numbers. Koperta: enamel, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-berneron-m34te",
@@ -8586,6 +8677,30 @@
     "sourceUrl": "https://timepiecepedia.com/berneron/mirage/m34te",
     "color": "zielony",
     "thicknessMm": 7.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.berneron.ch/mirage-34-lapis-lazuli",
+        "evidence": "Producent Berneron Mirage 34: Calibre 215, Proprietary hand-wound movement.",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -8618,29 +8733,12 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mirage. Koperta: tiger's eye, średnica 30 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-blancpain-00222a-1500-53b",
@@ -9324,8 +9422,14 @@
     "sourceUrl": "https://timepiecepedia.com/chronotheory-co/av-98/ctw-027-blue",
     "color": "niebieski",
     "thicknessMm": 9.1,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.swissandvintage.com/2026/09/chronotheory-av-98-review.html",
+        "evidence": "Dowód wtórny: AV-98 manual (6498-1 CT).",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9342,12 +9446,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji AV-98. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 60 m. Rok produkcji: 2025.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-corum-c082-02355-aka-082-101-56-0001-mu61",
@@ -9414,8 +9519,14 @@
     "sourceUrl": "https://timepiecepedia.com/crafter-blue/mechanic-ocean/moss002-sb-r",
     "color": "niebieski",
     "thicknessMm": 15.8,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://superwatchman.com/crafter-blue//mechanic-ocean-45mm-moss002-sb-r/",
+        "evidence": "kaliber 3531, Movement Automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -9432,12 +9543,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanic Ocean. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 300 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-credor-gble999",
@@ -11419,8 +11531,14 @@
     "collectionFamily": "Ichimonji",
     "sourceUrl": "https://timepiecepedia.com/kikuchi-nakagawa/ichimonji/ich-002",
     "color": "bialy",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://kikuchi-nakagawa.com/en/watches/murakumo/",
+        "evidence": "producent: KN001 Function Automatic, single direction rotating automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11437,12 +11555,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ichimonji. Koperta: stal nierdzewna, średnica 36,8 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-kobold-kd-1142142",
@@ -11765,8 +11884,14 @@
     "collectionFamily": "Osmior Range",
     "sourceUrl": "https://timepiecepedia.com/leroy/osmior-range/ll101-1",
     "color": "srebrny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmis.com/leroy/ll101-1/",
+        "evidence": "WatchMis LL101/1: Movement Automatic, Calibre L411.1.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -11788,13 +11913,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Osmior Range. Koperta: żółte złoto, średnica 41 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ligure-lwt210010",
@@ -12548,8 +12674,14 @@
     "collectionFamily": "Single-Hand Watches",
     "sourceUrl": "https://timepiecepedia.com/meistersinger/single-hand-watches/cc101",
     "color": "srebrny",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2014/12/09/meistersinger-circularis-single-hand-watch-steel-case-msh01-manual-wind-movement/",
+        "evidence": "Dowód wtórny: Circularis MSH01 manual wind.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12566,12 +12698,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Single-Hand Watches. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-mido-m005-417-11-051-00",
@@ -13602,11 +13735,14 @@
     "sourceUrl": "https://timepiecepedia.com/prim/sport/95-007-487-00-1",
     "color": "czarny",
     "strap": "guma",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmis.com/prim/95-007-487-00-1/",
+        "evidence": "dokladna ref: PRIM KALIBR 95 Movement type Automatic (dowod wtorny; producent potwierdza automatyczny Orlik 38 kal.95)",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13618,8 +13754,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Sport. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-rado-r32105153-aka-01-763-6105-3-015",
@@ -14402,6 +14542,35 @@
     "sourceUrl": "https://timepiecepedia.com/sherpa/compressor/002-01-01",
     "color": "czarny",
     "thicknessMm": 13.5,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://sherpawatches.com/ultradive/",
+        "evidence": "producent: Mantramatic MM01 based on Sellita SW200-1 automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "waterResistanceM>=200",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -14434,35 +14603,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
     "category": "diver",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Compressor. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-shinola-s0100117",
@@ -15234,8 +15381,14 @@
     "collectionFamily": "Chateau Nouvelle",
     "sourceUrl": "https://timepiecepedia.com/takano/chateau-nouvelle/pwt-002c",
     "color": "bialy",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://monochrome-watches.com/introducing-takano-chateau-nouvelle-chronometer-by-hajime-asaoka-japanese-extinct-watchmaker-specs-price/",
+        "evidence": "Dowód wtórny: Chateau Nouvelle kaliber 90T automatic.",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15252,12 +15405,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Chateau Nouvelle. Koperta: stal nierdzewna, średnica 37 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-tissot-t006-407-11-033-02-aka-t0064071103302",
@@ -16660,8 +16814,14 @@
     "sourceUrl": "https://timepiecepedia.com/bereve/emperor/a1-bv02-a5-x-w1",
     "color": "czarny",
     "thicknessMm": 14.41,
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/vaucher/caliber/vmf-3002-h-m",
+        "evidence": "WatchBase: Vaucher VMF 3002 / H,M Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16678,12 +16838,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Emperor. Koperta: enamel, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-berneron-m38pb",
@@ -16699,6 +16860,30 @@
     "sourceUrl": "https://timepiecepedia.com/berneron/mirage/m38pb",
     "color": "srebrny",
     "thicknessMm": 7.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.berneron.ch/mirage-38-sienna",
+        "evidence": "producent: Calibre 233 proprietary hand-wound",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -16731,29 +16916,12 @@
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12-28",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mirage. Koperta: białe złoto, średnica 34 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-blancpain-00225-3434-53b",
@@ -17336,8 +17504,14 @@
     "sourceUrl": "https://timepiecepedia.com/crafter-blue/mechanic-ocean/moss002-sb-rb",
     "color": "niebieski",
     "thicknessMm": 15.8,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://superwatchman.com/crafter-blue//mechanic-ocean-45mm-moss002-sb-r/",
+        "evidence": "Superwatchman MOSS002.SB.RB: Movement Automatic, Calibre 3531.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -17354,12 +17528,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanic Ocean. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 300 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-credor-gblt997",
@@ -19192,8 +19367,14 @@
     "collectionFamily": "Murakumo",
     "sourceUrl": "https://timepiecepedia.com/kikuchi-nakagawa/murakumo/mur-001",
     "color": "czarny",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://kikuchi-nakagawa.com/en/watches/murakumo/",
+        "evidence": "Producent: Function: Automatic (KN001, baza Vaucher VMF 5401).",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19210,12 +19391,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Murakumo. Koperta: stal nierdzewna, średnica 36,8 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-kobold-kd-1172142",
@@ -19538,8 +19720,14 @@
     "collectionFamily": "Osmior Range",
     "sourceUrl": "https://timepiecepedia.com/leroy/osmior-range/ll101-2",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2016/03/26/leroy-osmior-chronographe-monopoussoir-automatique-automatic-single-push-button-chronograph-pink-or-white-gold-case-engine-turned-dial-silver-black-or-champagne-gold-dial-version/",
+        "evidence": "Automatic Calibre L411.1 (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19561,13 +19749,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Osmior Range. Koperta: żółte złoto, średnica 41 mm, wodoszczelność 50 m. Rok produkcji: 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ligure-lwt21002",
@@ -20201,8 +20390,14 @@
     "productionYear": "2014",
     "collectionFamily": "Single-Hand Watches",
     "sourceUrl": "https://timepiecepedia.com/meistersinger/single-hand-watches/cc103",
-    "color": "bezowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://masterhorologer.com/2014/12/09/meistersinger-circularis-single-hand-watch-steel-case-msh01-manual-wind-movement/",
+        "evidence": "MSH01 manual wind",
+        "checkedAt": "2026-12-29"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -20224,13 +20419,14 @@
         "confidence": "high"
       }
     },
+    "color": "bezowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Single-Hand Watches. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-mido-m005-417-17-051-20",
@@ -21374,8 +21570,14 @@
     "productionYear": "2020",
     "collectionFamily": "Excalibur",
     "sourceUrl": "https://timepiecepedia.com/roger-dubuis/excalibur/dbex0861",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.rogerdubuis.com/om-en/excalibur-spider/pink-gold-45mm-rddbex1043",
+        "evidence": "Producent Roger Dubuis RD820SQ: Energy Automatic, self-winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -21397,13 +21599,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Excalibur. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-rolex-114200-0014",
@@ -24232,8 +24435,14 @@
     "sourceUrl": "https://timepiecepedia.com/crafter-blue/mechanic-ocean/moss008-o-r",
     "color": "szary",
     "thicknessMm": 15.8,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://superwatchman.com/crafter-blue//mechanic-ocean-45mm-moss008-o-r/",
+        "evidence": "kaliber 3531, Movement Automatic (dowod wtorny)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -24250,12 +24459,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanic Ocean. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 300 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-credor-gblt999",
@@ -25279,8 +25489,14 @@
     "sourceUrl": "https://timepiecepedia.com/crafter-blue/mechanic-ocean/moss008-o-rb",
     "color": "szary",
     "thicknessMm": 15.8,
-    "category": "diver",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchmis.com/brands/crafter-blue/",
+        "evidence": "MOSS008.O.RB Automatic 3531 (źródło wtórne, WatchBase bez typu)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -25297,12 +25513,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Mechanic Ocean. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 300 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-credor-gcbk999",
