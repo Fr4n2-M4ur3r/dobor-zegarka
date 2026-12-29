@@ -1,0 +1,3733 @@
+diff --git a/app.js b/app.js
+index 7d6d862..44c73c6 100644
+--- a/app.js
++++ b/app.js
+@@ -1258,7 +1258,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=62').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=63').catch(() => {});
+   }
+ }
+ 
+diff --git a/data/generated-watch-catalog/search-index.json b/data/generated-watch-catalog/search-index.json
+index fd47936..ee5caa9 100644
+--- a/data/generated-watch-catalog/search-index.json
++++ b/data/generated-watch-catalog/search-index.json
+@@ -8419,14 +8419,36 @@
+       "lugToLugEstimatedMm": 49.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 50,
+-      "pricePln": 37000,
++      "pricePln": 45991,
+       "priceRange": {
+-        "min": 35500,
+-        "max": 42500
++        "min": 45991,
++        "max": 45991
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 45991,
++        "max": 45991,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Ulysse Nardin (producent)",
++            "priceType": "msrp",
++            "amount": 45991,
++            "originalAmount": 9600,
++            "originalCurrency": "CHF",
++            "ratePln": 4.7907,
++            "rateDate": "2026-12-28",
++            "url": "https://www.ulysse-nardin.com/watches/marine/1183-310-40",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Marine Torpilleur 42 mm; cena producenta, InStock"
++          }
++        ]
++      },
+       "dataCompleteness": 100
+     },
+     {
+@@ -17497,17 +17519,17 @@
+       "pricePln": 20949,
+       "priceRange": {
+         "min": 20949,
+-        "max": 20949
++        "max": 23306
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 20949,
+-        "max": 20949,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 23306,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Czas Zegarków",
+@@ -17521,6 +17543,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "ostatni egzemplarz w magazynie; cena katalogowa 25 596 zł"
++          },
++          {
++            "source": "Deutsch & Deutsch",
++            "priceType": "dealer",
++            "amount": 23306,
++            "originalAmount": 5625,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.deutschdeutschjewelers.com/tudor/pelagos-39-m25407n-0001/45990120/en",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, w magazynie."
+           }
+         ]
+       },
+@@ -21038,20 +21073,20 @@
+       "lugToLugEstimatedMm": null,
+       "lugToLugSource": null,
+       "waterResistanceM": 100,
+-      "pricePln": 33860,
++      "pricePln": 32732,
+       "priceRange": {
+-        "min": 33860,
++        "min": 32732,
+         "max": 33860
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 33860,
++        "min": 32732,
+         "max": 33860,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Scheuble",
+@@ -21065,6 +21100,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "oficjalny retailer Rolex"
++          },
++          {
++            "source": "Walters & Hogsett (Official Rolex Jeweler)",
++            "priceType": "retail",
++            "amount": 32732,
++            "originalAmount": 7900,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://waltersandhogsett.com/products/rolex-explorer-m124270-0001",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Explorer 36 M124270-0001; suggested retail price before applicable taxes"
+           }
+         ]
+       },
+@@ -21393,14 +21441,36 @@
+       "lugToLugEstimatedMm": 43.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 30,
+-      "pricePln": 148000,
++      "pricePln": 142520,
+       "priceRange": {
+-        "min": 110000,
+-        "max": 135000
++        "min": 142520,
++        "max": 142520
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 142520,
++        "max": 142520,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Wempe",
++            "priceType": "dealer",
++            "amount": 142520,
++            "originalAmount": 32200,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.wempe.com/en-int/watches/breguet/classique/classique-5177-5177bb-2y-9v6",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, cena z VAT."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -21766,17 +21836,17 @@
+       "pricePln": 125037,
+       "priceRange": {
+         "min": 125037,
+-        "max": 125037
++        "max": 133000
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "msrp",
+         "currency": "PLN",
+         "min": 125037,
+-        "max": 125037,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 133000,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Ulysse Nardin",
+@@ -21790,6 +21860,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena producenta, dostępny"
++          },
++          {
++            "source": "Ulysse Nardin",
++            "priceType": "msrp",
++            "amount": 133000,
++            "originalAmount": 32100,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.ulysse-nardin.com/en-us/watches/freak/2303-270-03",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena producenta (US)."
+           }
+         ]
+       },
+@@ -21822,14 +21905,36 @@
+       "lugToLugEstimatedMm": 50.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 200,
+-      "pricePln": 48000,
++      "pricePln": 36875,
+       "priceRange": {
+-        "min": 28500,
+-        "max": 34500
++        "min": 36875,
++        "max": 36875
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 36875,
++        "max": 36875,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Ulysse Nardin (producent)",
++            "priceType": "msrp",
++            "amount": 36875,
++            "originalAmount": 8900,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.ulysse-nardin.com/en-us/watches/diver/8163-175-93",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena producenta w USD (wersja en-us strony Ulysse Nardin), oferta oznaczona jako dostępna."
++          }
++        ]
++      },
+       "dataCompleteness": 100
+     },
+     {
+@@ -30715,17 +30820,17 @@
+       "pricePln": 32999,
+       "priceRange": {
+         "min": 32999,
+-        "max": 32999
++        "max": 47802
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 32999,
+-        "max": 32999,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 47802,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "MS Watches",
+@@ -30739,6 +30844,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "egzemplarz oznaczony jako sprzedany"
++          },
++          {
++            "source": "Wempe (oficjalny koncesjonariusz Zenith)",
++            "priceType": "retail",
++            "amount": 47802,
++            "originalAmount": 10800,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.wempe.com/en-int/watches/zenith/chronomaster/chronomaster-original-03-3200-3600-69-m3200",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena z VAT; na stronie oznaczony jako niedostępny (out of stock), cena katalogowa dealera widoczna."
+           }
+         ]
+       },
+@@ -30774,17 +30892,17 @@
+       "pricePln": 34701,
+       "priceRange": {
+         "min": 34701,
+-        "max": 34701
++        "max": 41433
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 34701,
+-        "max": 34701,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 41433,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Lepage",
+@@ -30798,6 +30916,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "oficjalny dealer Zenith; cena promocyjna"
++          },
++          {
++            "source": "The 1916 Company (autoryzowany dealer Zenith)",
++            "priceType": "retail",
++            "amount": 41433,
++            "originalAmount": 10000,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.the1916company.com/watches/zenith/defy/039300362051i001/",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Nowy, pełna gwarancja producenta; cena dealera w USD."
+           }
+         ]
+       },
+@@ -30833,17 +30964,17 @@
+       "pricePln": 34804,
+       "priceRange": {
+         "min": 34804,
+-        "max": 34804
++        "max": 37622
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 34804,
+-        "max": 34804,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 37622,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Feldmar Watch Co.",
+@@ -30857,6 +30988,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer; zapytanie telefoniczne"
++          },
++          {
++            "source": "Bucherer France",
++            "priceType": "retail",
++            "amount": 37622,
++            "originalAmount": 8500,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.bucherer.com/fr/en/watches/zenith/pilot/1373-312-1.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena autoryzowanego dealera Bucherer France z VAT dla dokładnej referencji; w wyniku wyszukiwania InStock. Nie użyto niższej ceny promocyjnej Lepage 7225 EUR."
+           }
+         ]
+       },
+@@ -31193,17 +31337,17 @@
+       "pricePln": 8737,
+       "priceRange": {
+         "min": 8737,
+-        "max": 8737
++        "max": 8858
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 8737,
+-        "max": 8737,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 8858,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Orologin",
+@@ -31217,6 +31361,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena z VAT; ostatnia sztuka"
++          },
++          {
++            "source": "Francis & Gaye",
++            "priceType": "dealer",
++            "amount": 8858,
++            "originalAmount": 1675,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.francisandgaye.co.uk/zodiac-super-sea-wolf-compression-watermelon-diver-watch-ZO9269-p42445",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Oficjalny dystrybutor UK, niski stan, RRP 1699 GBP."
+           }
+         ]
+       },
+@@ -31404,14 +31561,36 @@
+       "lugToLugEstimatedMm": 48.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 11200,
++      "pricePln": 9074,
+       "priceRange": {
+-        "min": 10200,
+-        "max": 12200
++        "min": 9074,
++        "max": 9074
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 9074,
++        "max": 9074,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Tensen",
++            "priceType": "dealer",
++            "amount": 9074,
++            "originalAmount": 2050,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.tensen.be/en/ebel-sport-classic-men-quartz-40mm-1216420a-1216420a",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Dealer, w magazynie; referencja producenta 1216420A, model Sport Classic kwarc, nie Discovery."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -32007,20 +32186,20 @@
+       "lugToLugEstimatedMm": 51.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 300,
+-      "pricePln": 12759,
++      "pricePln": 11498,
+       "priceRange": {
+-        "min": 12759,
++        "min": 11498,
+         "max": 12759
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 12759,
++        "min": 11498,
+         "max": 12759,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Ponadczasowi",
+@@ -32034,6 +32213,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "promocja; produkt niedostępny"
++          },
++          {
++            "source": "WatchMaxx",
++            "priceType": "retail",
++            "amount": 11498,
++            "originalAmount": 2775,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watchmaxx.com/tag-heuer-watch-wbp201a-ba0632",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Nowy; model wycofany u producenta, cena sklepowa poniżej retail 4100 USD."
+           }
+         ]
+       },
+@@ -32491,20 +32683,20 @@
+       "lugToLugEstimatedMm": 47.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 20043,
++      "pricePln": 19431,
+       "priceRange": {
+-        "min": 20043,
++        "min": 19431,
+         "max": 20043
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 20043,
++        "min": 19431,
+         "max": 20043,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Goldsmiths",
+@@ -32518,6 +32710,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany sprzedawca; dostawa szacowana na 7 dni"
++          },
++          {
++            "source": "Wempe",
++            "priceType": "dealer",
++            "amount": 19431,
++            "originalAmount": 4390,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.wempe.com/en-int/watches/tudor/black-bay/black-bay-58-tu280045",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer; chwilowo niedostępny."
+           }
+         ]
+       },
+@@ -32550,20 +32755,20 @@
+       "lugToLugEstimatedMm": 47.0,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 21048,
++      "pricePln": 21027,
+       "priceRange": {
+-        "min": 21048,
++        "min": 21027,
+         "max": 21048
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 21048,
++        "min": 21027,
+         "max": 21048,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "ROX",
+@@ -32577,6 +32782,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer Tudor; w magazynie"
++          },
++          {
++            "source": "Deutsch & Deutsch",
++            "priceType": "dealer",
++            "amount": 21027,
++            "originalAmount": 5075,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.deutschdeutschjewelers.com/tudor/black-bay-pro-m79470-0001/45990093/en",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, w magazynie."
+           }
+         ]
+       },
+@@ -32683,14 +32901,36 @@
+       "lugToLugEstimatedMm": 49.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 9800,
++      "pricePln": 13485,
+       "priceRange": {
+-        "min": 9000,
+-        "max": 10600
++        "min": 13485,
++        "max": 13485
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 13485,
++        "max": 13485,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Watcho",
++            "priceType": "dealer",
++            "amount": 13485,
++            "originalAmount": 2550,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watcho.co.uk/Watches/Tutima/Tutima-Saxon-One-Automatic-Opalin-Anthracite-Dial-Sapphire-Watch-6120-01.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, w magazynie; strona pokazuje też 10% OFF w promocji."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 85
+     },
+     {
+@@ -33126,20 +33366,20 @@
+       "lugToLugEstimatedMm": 51.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 606376,
++      "pricePln": 567698,
+       "priceRange": {
+-        "min": 606376,
++        "min": 567698,
+         "max": 606376
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 606376,
++        "min": 567698,
+         "max": 606376,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Art in Time",
+@@ -33153,6 +33393,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena detaliczna z VAT"
++          },
++          {
++            "source": "Bucherer",
++            "priceType": "dealer",
++            "amount": 567698,
++            "originalAmount": 118500,
++            "originalCurrency": "CHF",
++            "ratePln": 4.7907,
++            "rateDate": "2026-12-28",
++            "url": "https://www.bucherer.com/ch/en/watches/urwerk/ur-120/1384-846-7.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, cena z VAT (CH)."
+           }
+         ]
+       },
+@@ -33281,14 +33534,36 @@
+       "lugToLugEstimatedMm": 45.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 30,
+-      "pricePln": 152000,
++      "pricePln": 174517,
+       "priceRange": {
+-        "min": 138000,
+-        "max": 168000
++        "min": 174517,
++        "max": 174517
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 174517,
++        "max": 174517,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Watches of Switzerland",
++            "priceType": "dealer",
++            "amount": 174517,
++            "originalAmount": 33000,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watches-of-switzerland.co.uk/Vacheron-Constantin-Patrimony-Watch-85180/000G+9230/p/17510018",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, nowy egzemplarz."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 92
+     },
+     {
+@@ -33318,14 +33593,36 @@
+       "lugToLugEstimatedMm": 45.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 30,
+-      "pricePln": 68000,
++      "pricePln": 66392,
+       "priceRange": {
+-        "min": 61000,
+-        "max": 75000
++        "min": 66392,
++        "max": 66392
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "msrp",
++        "currency": "PLN",
++        "min": 66392,
++        "max": 66392,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Vacheron Constantin",
++            "priceType": "msrp",
++            "amount": 66392,
++            "originalAmount": 15000,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.vacheron-constantin.com/ww/en/collections/fiftysix/4600e-000a-b487.html?priceCountry=FI",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena producenta z VAT (FI)."
++          }
++        ]
++      },
+       "dataCompleteness": 92
+     },
+     {
+@@ -33718,14 +34015,36 @@
+       "lugToLugEstimatedMm": 48.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 19800,
++      "pricePln": 19888,
+       "priceRange": {
+-        "min": 17500,
+-        "max": 22500
++        "min": 19888,
++        "max": 19888
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 19888,
++        "max": 19888,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Topper Jewelers",
++            "priceType": "dealer",
++            "amount": 19888,
++            "originalAmount": 4800,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://topperjewelers.com/collections/brand_omega/products/omega-speedmaster-racing-chronograph-326-30-40-50-01-001",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer Omega."
++          }
++        ]
+       },
+-      "priceType": "market",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -33755,20 +34074,20 @@
+       "lugToLugEstimatedMm": null,
+       "lugToLugSource": null,
+       "waterResistanceM": 150,
+-      "pricePln": 31202,
++      "pricePln": 29417,
+       "priceRange": {
+-        "min": 31202,
++        "min": 29417,
+         "max": 31202
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 31202,
++        "min": 29417,
+         "max": 31202,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Beards",
+@@ -33782,6 +34101,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer Omega; niedostępny online"
++          },
++          {
++            "source": "Sheiban Jewelers",
++            "priceType": "retail",
++            "amount": 29417,
++            "originalAmount": 7100,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://sheibanjewelers.com/products/omega-seamaster-aqua-terra-38mm-blue-teak-dial-on-bracelet-22010382003001",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena autoryzowanego dealera OMEGA (Authorized Retailer) dla dokładnej referencji; strona: Contact for Purchase."
+           }
+         ]
+       },
+@@ -33814,20 +34146,20 @@
+       "lugToLugEstimatedMm": 43.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 35150,
++      "pricePln": 33768,
+       "priceRange": {
+-        "min": 35150,
++        "min": 33768,
+         "max": 35150
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 35150,
++        "min": 33768,
+         "max": 35150,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "W.KRUK",
+@@ -33841,6 +34173,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "konfiguracja M126200-0002, srebrna tarcza, bransoleta Oyster; dostępność na zamówienie"
++          },
++          {
++            "source": "James Free Jewelers (Official Rolex Jeweler)",
++            "priceType": "retail",
++            "amount": 33768,
++            "originalAmount": 8150,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://jamesfree.com/pages/rolex/datejust-m126200-0002",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Sugerowana cena detaliczna Rolex przed podatkami; wariant M126200-0002 (srebrna tarcza, bransoleta Oyster). Sama referencja 126200 nie określa bransolety — wariant na Jubilee jest droższy (8350 USD u autoryzowanych dealerów)."
+           }
+         ]
+       },
+@@ -33932,20 +34277,20 @@
+       "lugToLugEstimatedMm": 45.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 30,
+-      "pricePln": 12900,
++      "pricePln": 11552,
+       "priceRange": {
+-        "min": 12900,
++        "min": 11552,
+         "max": 12900
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 12900,
++        "min": 11552,
+         "max": 12900,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Jubiler Pluciński",
+@@ -33959,6 +34304,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "produkt dostępny na zamówienie"
++          },
++          {
++            "source": "Cicala",
++            "priceType": "dealer",
++            "amount": 11552,
++            "originalAmount": 2610,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://cicala.it/en/mens-luxury-watches/longines-master-collection-l2-909-4-78-3-automatic-40-00-mm/",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer; cena promocyjna -10% od ceny katalogowej 2900 EUR, backorder."
+           }
+         ]
+       },
+@@ -34225,14 +34583,36 @@
+       "lugToLugEstimatedMm": null,
+       "lugToLugSource": null,
+       "waterResistanceM": 50,
+-      "pricePln": 9600,
++      "pricePln": 8631,
+       "priceRange": {
+-        "min": 8800,
+-        "max": 10600
++        "min": 8631,
++        "max": 8631
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 8631,
++        "max": 8631,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Laguarda Joiers",
++            "priceType": "dealer",
++            "amount": 8631,
++            "originalAmount": 1950,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.laguardajoiers.com/en/oris-01-754-7741-4065-07-5-20-63-big-crown-pointer-date.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer; wariant na pasku skórzanym ref. ...07 5 20 63, referencja kandydująca różni się cyfrą paska."
++          }
++        ]
+       },
+-      "priceType": "street",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -34265,17 +34645,17 @@
+       "pricePln": 9317,
+       "priceRange": {
+         "min": 9317,
+-        "max": 9317
++        "max": 10069
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 9317,
+-        "max": 9317,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 10069,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "MR PORTER",
+@@ -34289,6 +34669,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "dostępny"
++          },
++          {
++            "source": "MR PORTER",
++            "priceType": "retail",
++            "amount": 10069,
++            "originalAmount": 2275,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.mrporter.com/en-nl/mens/product/oris/luxury-watches/diving-watches/divers-sixty-five-automatic-stainless-steel-watch-ref-01-733-7771-4055-07-8-19-18/1647597311318270",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena sklepowa dokładnej referencji na bransolecie."
+           }
+         ]
+       },
+@@ -34380,20 +34773,20 @@
+       "lugToLugEstimatedMm": 48.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 11400,
++      "pricePln": 10822,
+       "priceRange": {
+-        "min": 11400,
++        "min": 10822,
+         "max": 11400
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "msrp",
+         "currency": "PLN",
+-        "min": 11400,
++        "min": 10822,
+         "max": 11400,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Hamilton",
+@@ -34407,6 +34800,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "sugerowana cena detaliczna z VAT"
++          },
++          {
++            "source": "Hamilton Watch",
++            "priceType": "msrp",
++            "amount": 10822,
++            "originalAmount": 2445,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.hamiltonwatch.com/en-gr/h38416541-intra-matic.html",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Rekomendowana cena detaliczna producenta z VAT, w magazynie."
+           }
+         ]
+       },
+@@ -35264,14 +35670,36 @@
+       "lugToLugEstimatedMm": 50.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 300,
+-      "pricePln": 8600,
++      "pricePln": 9162,
+       "priceRange": {
+-        "min": 7900,
+-        "max": 9350
++        "min": 9162,
++        "max": 9162
++      },
++      "priceType": "retail",
++      "priceUpdatedAt": "2026-12-29",
++      "priceEstimate": {
++        "basis": "retail_range",
++        "currency": "PLN",
++        "min": 9162,
++        "max": 9162,
++        "offerCount": 1,
++        "checkedAt": "2026-12-29",
++        "sources": [
++          {
++            "source": "Chronoforte",
++            "priceType": "dealer",
++            "amount": 9162,
++            "originalAmount": 2070,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://chronoforte.sk/en/products/hodinky-formex-reef-42-mm-blue",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Reef 42 niebieska tarcza na bransolecie metalowej, w magazynie."
++          }
++        ]
+       },
+-      "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12",
+-      "priceEstimate": null,
+       "dataCompleteness": 100
+     },
+     {
+@@ -35543,14 +35971,14 @@
+         "max": 66105
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 66105,
+         "max": 66105,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "New Cavendish Jewellers",
+@@ -35564,6 +35992,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany partner, dostępny"
++          },
++          {
++            "source": "New Cavendish Jewellers",
++            "priceType": "dealer",
++            "amount": 66105,
++            "originalAmount": 12500,
++            "originalCurrency": "GBP",
++            "ratePln": 5.2884,
++            "rateDate": "2026-12-28",
++            "url": "https://www.newcavendishjewellers.com/products/jaeger-lecoultre-reverso-classic-duoface-small-seconds-42-9-x-25-5mm-stainless-steel-manual-wind-q2458422?pr_prod_strat=collection_fallback&pr_rec_id=cde418bd8&pr_rec_pid=16446962565507&pr_ref_pid=16366959198595&pr_request_id=7f8bf0e4-2a00-4227-a98a-c437850f9352-1796302731&pr_seq=uniform",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany partner Jaeger-LeCoultre, nowy egzemplarz."
+           }
+         ]
+       },
+@@ -35655,20 +36096,20 @@
+       "lugToLugEstimatedMm": 42.3,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 37401,
++      "pricePln": 36515,
+       "priceRange": {
+-        "min": 37401,
++        "min": 36515,
+         "max": 37401
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "msrp",
+         "currency": "PLN",
+-        "min": 37401,
++        "min": 36515,
+         "max": 37401,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Cartier",
+@@ -35682,6 +36123,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena producenta z VAT"
++          },
++          {
++            "source": "Cartier (producent, sklep DE)",
++            "priceType": "msrp",
++            "amount": 36515,
++            "originalAmount": 8250,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.cartier.com/en-de/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Santos de Cartier Medium, stal; cena producenta incl. VAT (Niemcy)"
+           }
+         ]
+       },
+@@ -35720,14 +36174,14 @@
+         "max": 39361
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 39361,
+         "max": 39361,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Watches of Switzerland",
+@@ -35741,6 +36195,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany sprzedawca; dostępny wyłącznie w salonie"
++          },
++          {
++            "source": "Watches of Switzerland (Authorized Luxury Retailer)",
++            "priceType": "retail",
++            "amount": 39361,
++            "originalAmount": 9500,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://www.watchesofswitzerland.com/en-int/products/panerai-luminor-pam01312-17650407",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Luminor Marina 44 mm; Condition: New, showroom exclusive, in stock w salonie wg strony"
+           }
+         ]
+       },
+@@ -35894,17 +36361,17 @@
+       "pricePln": 51785,
+       "priceRange": {
+         "min": 51785,
+-        "max": 51785
++        "max": 53449
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+         "min": 51785,
+-        "max": 51785,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "max": 53449,
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Marcolino 1926",
+@@ -35918,6 +36385,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany sprzedawca Blancpain; w magazynie, cena z VAT"
++          },
++          {
++            "source": "Shreve, Crump & Low",
++            "priceType": "dealer",
++            "amount": 53449,
++            "originalAmount": 12900,
++            "originalCurrency": "USD",
++            "ratePln": 4.1433,
++            "rateDate": "2026-12-28",
++            "url": "https://shrevecrumpandlow.com/product/blancpain-villeret-ultraplate-40mm-steel-white-6651-1127-55b",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer Blancpain, nowy, w magazynie."
+           }
+         ]
+       },
+@@ -36009,20 +36489,20 @@
+       "lugToLugEstimatedMm": 50.5,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 27000,
++      "pricePln": 26778,
+       "priceRange": {
+-        "min": 27000,
++        "min": 26778,
+         "max": 27000
+       },
+       "priceType": "msrp",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "msrp",
+         "currency": "PLN",
+-        "min": 27000,
++        "min": 26778,
+         "max": 27000,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Breitling Polska",
+@@ -36036,6 +36516,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "cena producenta z VAT; oznaczony jako niedostępny online"
++          },
++          {
++            "source": "Breitling",
++            "priceType": "msrp",
++            "amount": 26778,
++            "originalAmount": 6050,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.breitling.com/gr-en/watches/superocean-heritage/superocean-heritage-b20-automatic-42/AB2010121B1A1/",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Cena producenta z VAT; chwilowo niedostępny online."
+           }
+         ]
+       },
+@@ -36068,20 +36561,20 @@
+       "lugToLugEstimatedMm": 50.2,
+       "lugToLugSource": "estimated",
+       "waterResistanceM": 100,
+-      "pricePln": 96539,
++      "pricePln": 90735,
+       "priceRange": {
+-        "min": 96539,
++        "min": 90735,
+         "max": 96539
+       },
+       "priceType": "retail",
+-      "priceUpdatedAt": "2026-12-27",
++      "priceUpdatedAt": "2026-12-29",
+       "priceEstimate": {
+         "basis": "retail_range",
+         "currency": "PLN",
+-        "min": 96539,
++        "min": 90735,
+         "max": 96539,
+-        "offerCount": 1,
+-        "checkedAt": "2026-12-27",
++        "offerCount": 2,
++        "checkedAt": "2026-12-29",
+         "sources": [
+           {
+             "source": "Exquisite Timepieces",
+@@ -36095,6 +36588,19 @@
+             "checkedAt": "2026-12-27",
+             "condition": "nowy",
+             "note": "autoryzowany dealer; w magazynie, gwarancja producenta 5 lat"
++          },
++          {
++            "source": "Wempe",
++            "priceType": "dealer",
++            "amount": 90735,
++            "originalAmount": 20500,
++            "originalCurrency": "EUR",
++            "ratePln": 4.4261,
++            "rateDate": "2026-12-28",
++            "url": "https://www.wempe.com/en-int/watches/breguet/type-xx/type-xx-chronographe-2057-2057st-92-3wu",
++            "checkedAt": "2026-12-29",
++            "condition": "nowy",
++            "note": "Autoryzowany dealer, cena z VAT."
+           }
+         ]
+       },
+diff --git a/data/generated-watch-catalog/validation-report.json b/data/generated-watch-catalog/validation-report.json
+index 3e61232..df5943a 100644
+--- a/data/generated-watch-catalog/validation-report.json
++++ b/data/generated-watch-catalog/validation-report.json
+@@ -185,14 +185,6 @@
+         "kari-voutilainen-observatoire",
+         "timepiecepedia-voutilainen-n-a"
+       ]
+-    },
+-    {
+-      "code": "price_outside_range",
+-      "message": "Cena pricePln znajduje się poza podanym priceRange.",
+-      "watchIds": [
+-        "breguet-classique-5177",
+-        "ulysse-nardin-diver-42"
+-      ]
+     }
+   ],
+   "brandAliasConflicts": [],
+@@ -259,9 +251,9 @@
+   ],
+   "priceSnapshotReport": {
+     "enabled": true,
+-    "snapshotCount": 2190,
+-    "acceptedObservationCount": 2189,
+-    "matchedWatches": 2115,
++    "snapshotCount": 2235,
++    "acceptedObservationCount": 2234,
++    "matchedWatches": 2125,
+     "skippedNonPln": [],
+     "rejectedObservations": [],
+     "needsReview": [
+diff --git a/data/generated-watch-catalog/watches-001.json b/data/generated-watch-catalog/watches-001.json
+index afc6438..8fd0ad0 100644
+--- a/data/generated-watch-catalog/watches-001.json
++++ b/data/generated-watch-catalog/watches-001.json
+@@ -5666,7 +5666,7 @@
+     "id": "ulysse-nardin-marine-torpilleur",
+     "brand": "Ulysse Nardin",
+     "model": "Marine Torpilleur 42mm",
+-    "pricePln": 37000,
++    "pricePln": 45991,
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -5682,17 +5682,40 @@
+     "desc": "Morska stylistyka chronometru pokładowego z rezerwą chodu na godzinie 12.",
+     "waterResistanceM": 50,
+     "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "1183-310/40",
+     "caseDiameterMm": 42,
+-    "price": 37000,
++    "price": 45991,
+     "priceRange": {
+-      "min": 35500,
+-      "max": 42500
++      "min": 45991,
++      "max": 45991
+     },
+     "lugToLugEstimatedMm": 49.0,
+     "lugToLugSource": "estimated",
+     "caseMaterial": "Stainless Steel",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 45991,
++      "max": 45991,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Ulysse Nardin (producent)",
++          "priceType": "msrp",
++          "amount": 45991,
++          "originalAmount": 9600,
++          "originalCurrency": "CHF",
++          "ratePln": 4.7907,
++          "rateDate": "2026-12-28",
++          "url": "https://www.ulysse-nardin.com/watches/marine/1183-310-40",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Marine Torpilleur 42 mm; cena producenta, InStock"
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -13104,13 +13127,13 @@
+     "isVintage": false,
+     "desc": "Tytanowy diver o satynowym wykończeniu i rewelacyjnej ergonomii.",
+     "priceType": "retail",
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "M25407N-0001",
+     "caseDiameterMm": 39,
+     "price": 20949,
+     "priceRange": {
+       "min": 20949,
+-      "max": 20949
++      "max": 23306
+     },
+     "lugToLugEstimatedMm": 47.5,
+     "lugToLugSource": "estimated",
+@@ -13118,9 +13141,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 20949,
+-      "max": 20949,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 23306,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Czas Zegarków",
+@@ -13134,6 +13157,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "ostatni egzemplarz w magazynie; cena katalogowa 25 596 zł"
++        },
++        {
++          "source": "Deutsch & Deutsch",
++          "priceType": "dealer",
++          "amount": 23306,
++          "originalAmount": 5625,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.deutschdeutschjewelers.com/tudor/pelagos-39-m25407n-0001/45990120/en",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, w magazynie."
+         }
+       ]
+     },
+diff --git a/data/generated-watch-catalog/watches-002.json b/data/generated-watch-catalog/watches-002.json
+index 0bfdd28..0daab0e 100644
+--- a/data/generated-watch-catalog/watches-002.json
++++ b/data/generated-watch-catalog/watches-002.json
+@@ -453,7 +453,7 @@
+     "id": "rolex-explorer-124270",
+     "brand": "Rolex",
+     "model": "Explorer 36 124270",
+-    "pricePln": 33860,
++    "pricePln": 32732,
+     "category": "gada",
+     "movement": "automatyczny",
+     "diameterMm": 36,
+@@ -469,21 +469,21 @@
+     "isVintage": false,
+     "desc": "Ikona wyprawowa z cyframi 3-6-9 i znakomitą ergonomią na co dzień.",
+     "priceType": "retail",
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "124270",
+-    "price": 33860,
++    "price": 32732,
+     "priceRange": {
+-      "min": 33860,
++      "min": 32732,
+       "max": 33860
+     },
+     "lugToLugMm": 43.0,
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 33860,
++      "min": 32732,
+       "max": 33860,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Scheuble",
+@@ -497,6 +497,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "oficjalny retailer Rolex"
++        },
++        {
++          "source": "Walters & Hogsett (Official Rolex Jeweler)",
++          "priceType": "retail",
++          "amount": 32732,
++          "originalAmount": 7900,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://waltersandhogsett.com/products/rolex-explorer-m124270-0001",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Explorer 36 M124270-0001; suggested retail price before applicable taxes"
+         }
+       ]
+     },
+@@ -746,7 +759,7 @@
+     "id": "breguet-classique-5177",
+     "brand": "Breguet",
+     "model": "Classique 5177",
+-    "pricePln": 148000,
++    "pricePln": 142520,
+     "category": "garniturowy",
+     "movement": "automatyczny",
+     "diameterMm": 38,
+@@ -761,17 +774,40 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Ręcznie giloszowana tarcza ze złota, wskazówki Bregueta i karbowana koperta.",
+-    "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12",
++    "priceType": "retail",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "5177BB/2Y/9V6",
+-    "price": 148000,
++    "price": 142520,
+     "priceRange": {
+-      "min": 110000,
+-      "max": 135000
++      "min": 142520,
++      "max": 142520
+     },
+     "lugToLugEstimatedMm": 43.5,
+     "lugToLugSource": "estimated",
+     "caseMaterial": "Enamel",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 142520,
++      "max": 142520,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Wempe",
++          "priceType": "dealer",
++          "amount": 142520,
++          "originalAmount": 32200,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.wempe.com/en-int/watches/breguet/classique/classique-5177-5177bb-2y-9v6",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, cena z VAT."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -1064,13 +1100,13 @@
+     "isVintage": false,
+     "desc": "Awangardowa konstrukcja bez tradycyjnych wskazówek i tarczy.",
+     "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "2303-270/03",
+     "caseDiameterMm": 43,
+     "price": 125037,
+     "priceRange": {
+       "min": 125037,
+-      "max": 125037
++      "max": 133000
+     },
+     "lugToLugEstimatedMm": 50.0,
+     "lugToLugSource": "estimated",
+@@ -1079,9 +1115,9 @@
+       "basis": "msrp",
+       "currency": "PLN",
+       "min": 125037,
+-      "max": 125037,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 133000,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Ulysse Nardin",
+@@ -1095,6 +1131,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena producenta, dostępny"
++        },
++        {
++          "source": "Ulysse Nardin",
++          "priceType": "msrp",
++          "amount": 133000,
++          "originalAmount": 32100,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.ulysse-nardin.com/en-us/watches/freak/2303-270-03",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena producenta (US)."
+         }
+       ]
+     },
+@@ -1104,7 +1153,7 @@
+     "id": "ulysse-nardin-diver-42",
+     "brand": "Ulysse Nardin",
+     "model": "Diver 42mm",
+-    "pricePln": 48000,
++    "pricePln": 36875,
+     "category": "sportowy",
+     "movement": "automatyczny",
+     "diameterMm": 42,
+@@ -1120,16 +1169,39 @@
+     "isVintage": false,
+     "desc": "Nowoczesny nurek z wypukłym bezelem i krzemowym wychwytem.",
+     "priceType": "msrp",
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "ref": "8163-175/93",
+     "caseDiameterMm": 42,
+-    "price": 48000,
++    "price": 36875,
+     "priceRange": {
+-      "min": 28500,
+-      "max": 34500
++      "min": 36875,
++      "max": 36875
+     },
+     "lugToLugEstimatedMm": 50.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 36875,
++      "max": 36875,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Ulysse Nardin (producent)",
++          "priceType": "msrp",
++          "amount": 36875,
++          "originalAmount": 8900,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.ulysse-nardin.com/en-us/watches/diver/8163-175-93",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena producenta w USD (wersja en-us strony Ulysse Nardin), oferta oznaczona jako dostępna."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -8420,9 +8492,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 32999,
+-      "max": 32999
++      "max": 47802
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8438,9 +8510,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 32999,
+-      "max": 32999,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 47802,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "MS Watches",
+@@ -8454,6 +8526,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "egzemplarz oznaczony jako sprzedany"
++        },
++        {
++          "source": "Wempe (oficjalny koncesjonariusz Zenith)",
++          "priceType": "retail",
++          "amount": 47802,
++          "originalAmount": 10800,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.wempe.com/en-int/watches/zenith/chronomaster/chronomaster-original-03-3200-3600-69-m3200",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena z VAT; na stronie oznaczony jako niedostępny (out of stock), cena katalogowa dealera widoczna."
+         }
+       ]
+     },
+@@ -8474,9 +8559,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 34701,
+-      "max": 34701
++      "max": 41433
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8492,9 +8577,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 34701,
+-      "max": 34701,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 41433,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Lepage",
+@@ -8508,6 +8593,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "oficjalny dealer Zenith; cena promocyjna"
++        },
++        {
++          "source": "The 1916 Company (autoryzowany dealer Zenith)",
++          "priceType": "retail",
++          "amount": 41433,
++          "originalAmount": 10000,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.the1916company.com/watches/zenith/defy/039300362051i001/",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Nowy, pełna gwarancja producenta; cena dealera w USD."
+         }
+       ]
+     },
+@@ -8528,9 +8626,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 34804,
+-      "max": 34804
++      "max": 37622
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8546,9 +8644,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 34804,
+-      "max": 34804,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 37622,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Feldmar Watch Co.",
+@@ -8562,6 +8660,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer; zapytanie telefoniczne"
++        },
++        {
++          "source": "Bucherer France",
++          "priceType": "retail",
++          "amount": 37622,
++          "originalAmount": 8500,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.bucherer.com/fr/en/watches/zenith/pilot/1373-312-1.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena autoryzowanego dealera Bucherer France z VAT dla dokładnej referencji; w wyniku wyszukiwania InStock. Nie użyto niższej ceny promocyjnej Lepage 7225 EUR."
+         }
+       ]
+     },
+@@ -8859,9 +8970,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 8737,
+-      "max": 8737
++      "max": 8858
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -8876,9 +8987,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 8737,
+-      "max": 8737,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 8858,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Orologin",
+@@ -8892,6 +9003,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena z VAT; ostatnia sztuka"
++        },
++        {
++          "source": "Francis & Gaye",
++          "priceType": "dealer",
++          "amount": 8858,
++          "originalAmount": 1675,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.francisandgaye.co.uk/zodiac-super-sea-wolf-compression-watermelon-diver-watch-ZO9269-p42445",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Oficjalny dystrybutor UK, niski stan, RRP 1699 GBP."
+         }
+       ]
+     },
+@@ -9044,13 +9168,13 @@
+     "waterResistanceM": 100,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 11200,
+-    "priceType": "msrp",
++    "price": 9074,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 10200,
+-      "max": 12200
++      "min": 9074,
++      "max": 9074
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9058,9 +9182,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Uniwersalny model sportowo-elegancki z datownikiem dnia tygodnia i daty oraz przeszklonym deklem.",
+-    "pricePln": 11200,
++    "pricePln": 9074,
+     "lugToLugEstimatedMm": 48.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 9074,
++      "max": 9074,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Tensen",
++          "priceType": "dealer",
++          "amount": 9074,
++          "originalAmount": 2050,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.tensen.be/en/ebel-sport-classic-men-quartz-40mm-1216420a-1216420a",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Dealer, w magazynie; referencja producenta 1216420A, model Sport Classic kwarc, nie Discovery."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -9577,13 +9724,13 @@
+     "waterResistanceM": 300,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 12759,
++    "price": 11498,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 12759,
++      "min": 11498,
+       "max": 12759
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -9591,17 +9738,17 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Nowoczesny nurek z ceramicznym bezelem dwunastokątnym, lupką na dacie i wodoszczelnością 300 m.",
+-    "pricePln": 12759,
++    "pricePln": 11498,
+     "lugToLugEstimatedMm": 51.5,
+     "lugToLugSource": "estimated",
+     "rawBrand": "Tag Heuer",
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 12759,
++      "min": 11498,
+       "max": 12759,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Ponadczasowi",
+@@ -9615,6 +9762,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "promocja; produkt niedostępny"
++        },
++        {
++          "source": "WatchMaxx",
++          "priceType": "retail",
++          "amount": 11498,
++          "originalAmount": 2775,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watchmaxx.com/tag-heuer-watch-wbp201a-ba0632",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Nowy; model wycofany u producenta, cena sklepowa poniżej retail 4100 USD."
+         }
+       ]
+     },
+@@ -10018,13 +10178,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 20043,
++    "price": 19431,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 20043,
++      "min": 19431,
+       "max": 20043
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10032,16 +10192,16 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Kompaktowy diver 39 mm z manufakturowym mechanizmem MT5402 i certyfikatem chronometru COSC.",
+-    "pricePln": 20043,
++    "pricePln": 19431,
+     "lugToLugEstimatedMm": 47.5,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 20043,
++      "min": 19431,
+       "max": 20043,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Goldsmiths",
+@@ -10055,6 +10215,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany sprzedawca; dostawa szacowana na 7 dni"
++        },
++        {
++          "source": "Wempe",
++          "priceType": "dealer",
++          "amount": 19431,
++          "originalAmount": 4390,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.wempe.com/en-int/watches/tudor/black-bay/black-bay-58-tu280045",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer; chwilowo niedostępny."
+         }
+       ]
+     },
+@@ -10071,13 +10244,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 21048,
++    "price": 21027,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 21048,
++      "min": 21027,
+       "max": 21048
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10085,16 +10258,16 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Narzędziowy zegarek GMT ze stałym stalowym bezelem 24h i rezerwą chodu 70 godzin.",
+-    "pricePln": 21048,
++    "pricePln": 21027,
+     "lugToLugEstimatedMm": 47.0,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 21048,
++      "min": 21027,
+       "max": 21048,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "ROX",
+@@ -10108,6 +10281,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer Tudor; w magazynie"
++        },
++        {
++          "source": "Deutsch & Deutsch",
++          "priceType": "dealer",
++          "amount": 21027,
++          "originalAmount": 5075,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.deutschdeutschjewelers.com/tudor/black-bay-pro-m79470-0001/45990093/en",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, w magazynie."
+         }
+       ]
+     },
+@@ -10184,13 +10370,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 9800,
+-    "priceType": "msrp",
++    "price": 13485,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 9000,
+-      "max": 10600
++      "min": 13485,
++      "max": 13485
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10198,9 +10384,32 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Nowoczesny model sportowo-elegancki o geometrycznej kopercie i przeszklonym deklu.",
+-    "pricePln": 9800,
++    "pricePln": 13485,
+     "lugToLugEstimatedMm": 49.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 13485,
++      "max": 13485,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Watcho",
++          "priceType": "dealer",
++          "amount": 13485,
++          "originalAmount": 2550,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watcho.co.uk/Watches/Tutima/Tutima-Saxon-One-Automatic-Opalin-Anthracite-Dial-Sapphire-Watch-6120-01.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, w magazynie; strona pokazuje też 10% OFF w promocji."
++        }
++      ]
++    },
+     "dataCompleteness": 85
+   },
+   {
+@@ -10573,13 +10782,13 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "skora",
+-    "price": 606376,
++    "price": 567698,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 606376,
++      "min": 567698,
+       "max": 606376
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10587,16 +10796,16 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Nowoczesna konstrukcja z dzielącymi się satelitami godzinowymi w kopercie z tytanu i stali.",
+-    "pricePln": 606376,
++    "pricePln": 567698,
+     "lugToLugEstimatedMm": 51.5,
+     "lugToLugSource": "estimated",
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 606376,
++      "min": 567698,
+       "max": 606376,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Art in Time",
+@@ -10610,6 +10819,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena detaliczna z VAT"
++        },
++        {
++          "source": "Bucherer",
++          "priceType": "dealer",
++          "amount": 567698,
++          "originalAmount": 118500,
++          "originalCurrency": "CHF",
++          "ratePln": 4.7907,
++          "rateDate": "2026-12-28",
++          "url": "https://www.bucherer.com/ch/en/watches/urwerk/ur-120/1384-846-7.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, cena z VAT (CH)."
+         }
+       ]
+     },
+@@ -10711,13 +10933,13 @@
+     "waterResistanceM": 30,
+     "color": "srebrny",
+     "strap": "skora",
+-    "price": 152000,
+-    "priceType": "msrp",
++    "price": 174517,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 138000,
+-      "max": 168000
++      "min": 174517,
++      "max": 174517
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10725,31 +10947,54 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Purystyczny zegarek garniturowy z białego złota z manufakturowym kalibrem 2450 Q6.",
+-    "pricePln": 152000,
++    "pricePln": 174517,
+     "lugToLugEstimatedMm": 45.5,
+     "lugToLugSource": "estimated",
+     "caseMaterial": "White Gold",
+     "thicknessMm": 8.55,
+-    "dataCompleteness": 92
+-  },
+-  {
+-    "id": "vacheron-constantin-fifty-six-self-winding",
+-    "brand": "Vacheron Constantin",
+-    "model": "Fiftysix Self-Winding",
+-    "ref": "4600E/000A-B487",
+-    "category": "garniturowy",
+-    "movement": "automatyczny",
+-    "caseDiameterMm": 40,
+-    "waterResistanceM": 30,
+-    "color": "niebieski",
+-    "strap": "skora",
+-    "price": 68000,
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 174517,
++      "max": 174517,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Watches of Switzerland",
++          "priceType": "dealer",
++          "amount": 174517,
++          "originalAmount": 33000,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watches-of-switzerland.co.uk/Vacheron-Constantin-Patrimony-Watch-85180/000G+9230/p/17510018",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, nowy egzemplarz."
++        }
++      ]
++    },
++    "dataCompleteness": 92
++  },
++  {
++    "id": "vacheron-constantin-fifty-six-self-winding",
++    "brand": "Vacheron Constantin",
++    "model": "Fiftysix Self-Winding",
++    "ref": "4600E/000A-B487",
++    "category": "garniturowy",
++    "movement": "automatyczny",
++    "caseDiameterMm": 40,
++    "waterResistanceM": 30,
++    "color": "niebieski",
++    "strap": "skora",
++    "price": 66392,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 61000,
+-      "max": 75000
++      "min": 66392,
++      "max": 66392
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -10757,11 +11002,34 @@
+     "isMicrobrand": false,
+     "isVintage": false,
+     "desc": "Wejściowy model marki w stali z uszami inspirowanymi kształtem krzyża maltańskiego.",
+-    "pricePln": 68000,
++    "pricePln": 66392,
+     "lugToLugEstimatedMm": 45.5,
+     "lugToLugSource": "estimated",
+     "caseMaterial": "Stainless Steel",
+     "thicknessMm": 9.6,
++    "priceEstimate": {
++      "basis": "msrp",
++      "currency": "PLN",
++      "min": 66392,
++      "max": 66392,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Vacheron Constantin",
++          "priceType": "msrp",
++          "amount": 66392,
++          "originalAmount": 15000,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.vacheron-constantin.com/ww/en/collections/fiftysix/4600e-000a-b487.html?priceCountry=FI",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena producenta z VAT (FI)."
++        }
++      ]
++    },
+     "dataCompleteness": 92
+   },
+   {
+@@ -11104,14 +11372,14 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 19800,
+-    "pricePln": 19800,
+-    "priceType": "market",
++    "price": 19888,
++    "pricePln": 19888,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 17500,
+-      "max": 22500
++      "min": 19888,
++      "max": 19888
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "uzywany"
+     ],
+@@ -11120,6 +11388,29 @@
+     "desc": "Bardziej kompaktowy chronograf z rodziny Speedmaster z wychwytem współosiowym i datą.",
+     "lugToLugEstimatedMm": 48.2,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 19888,
++      "max": 19888,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Topper Jewelers",
++          "priceType": "dealer",
++          "amount": 19888,
++          "originalAmount": 4800,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://topperjewelers.com/collections/brand_omega/products/omega-speedmaster-racing-chronograph-326-30-40-50-01-001",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer Omega."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -11134,14 +11425,14 @@
+     "waterResistanceM": 150,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 31202,
+-    "pricePln": 31202,
++    "price": 29417,
++    "pricePln": 29417,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 31202,
++      "min": 29417,
+       "max": 31202
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11153,10 +11444,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 31202,
++      "min": 29417,
+       "max": 31202,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Beards",
+@@ -11170,6 +11461,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer Omega; niedostępny online"
++        },
++        {
++          "source": "Sheiban Jewelers",
++          "priceType": "retail",
++          "amount": 29417,
++          "originalAmount": 7100,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://sheibanjewelers.com/products/omega-seamaster-aqua-terra-38mm-blue-teak-dial-on-bracelet-22010382003001",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena autoryzowanego dealera OMEGA (Authorized Retailer) dla dokładnej referencji; strona: Contact for Purchase."
+         }
+       ]
+     },
+@@ -11187,14 +11491,14 @@
+     "waterResistanceM": 100,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 35150,
+-    "pricePln": 35150,
++    "price": 33768,
++    "pricePln": 33768,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 35150,
++      "min": 33768,
+       "max": 35150
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11207,10 +11511,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 35150,
++      "min": 33768,
+       "max": 35150,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "W.KRUK",
+@@ -11224,6 +11528,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "konfiguracja M126200-0002, srebrna tarcza, bransoleta Oyster; dostępność na zamówienie"
++        },
++        {
++          "source": "James Free Jewelers (Official Rolex Jeweler)",
++          "priceType": "retail",
++          "amount": 33768,
++          "originalAmount": 8150,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://jamesfree.com/pages/rolex/datejust-m126200-0002",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Sugerowana cena detaliczna Rolex przed podatkami; wariant M126200-0002 (srebrna tarcza, bransoleta Oyster). Sama referencja 126200 nie określa bransolety — wariant na Jubilee jest droższy (8350 USD u autoryzowanych dealerów)."
+         }
+       ]
+     },
+@@ -11294,14 +11611,14 @@
+     "waterResistanceM": 30,
+     "color": "srebrny",
+     "strap": "skora",
+-    "price": 12900,
+-    "pricePln": 12900,
++    "price": 11552,
++    "pricePln": 11552,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 12900,
++      "min": 11552,
+       "max": 12900
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11314,10 +11631,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 12900,
++      "min": 11552,
+       "max": 12900,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Jubiler Pluciński",
+@@ -11331,6 +11648,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "produkt dostępny na zamówienie"
++        },
++        {
++          "source": "Cicala",
++          "priceType": "dealer",
++          "amount": 11552,
++          "originalAmount": 2610,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://cicala.it/en/mens-luxury-watches/longines-master-collection-l2-909-4-78-3-automatic-40-00-mm/",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer; cena promocyjna -10% od ceny katalogowej 2900 EUR, backorder."
+         }
+       ]
+     },
+@@ -11560,14 +11890,14 @@
+     "waterResistanceM": 50,
+     "color": "niebieski",
+     "strap": "bransoleta",
+-    "price": 9600,
+-    "pricePln": 9600,
+-    "priceType": "street",
++    "price": 8631,
++    "pricePln": 8631,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 8800,
+-      "max": 10600
++      "min": 8631,
++      "max": 8631
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11576,6 +11906,29 @@
+     "isVintage": false,
+     "desc": "Karbowany bezel i wskazówkowy datownik w rozpoznawalnym stylu Orisa.",
+     "lugToLugMm": 47.5,
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 8631,
++      "max": 8631,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Laguarda Joiers",
++          "priceType": "dealer",
++          "amount": 8631,
++          "originalAmount": 1950,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.laguardajoiers.com/en/oris-01-754-7741-4065-07-5-20-63-big-crown-pointer-date.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer; wariant na pasku skórzanym ref. ...07 5 20 63, referencja kandydująca różni się cyfrą paska."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -11595,9 +11948,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 9317,
+-      "max": 9317
++      "max": 10069
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11611,9 +11964,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 9317,
+-      "max": 9317,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 10069,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "MR PORTER",
+@@ -11627,6 +11980,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "dostępny"
++        },
++        {
++          "source": "MR PORTER",
++          "priceType": "retail",
++          "amount": 10069,
++          "originalAmount": 2275,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.mrporter.com/en-nl/mens/product/oris/luxury-watches/diving-watches/divers-sixty-five-automatic-stainless-steel-watch-ref-01-733-7771-4055-07-8-19-18/1647597311318270",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena sklepowa dokładnej referencji na bransolecie."
+         }
+       ]
+     },
+@@ -11698,14 +12064,14 @@
+     "waterResistanceM": 100,
+     "color": "niebieski",
+     "strap": "skora",
+-    "price": 11400,
+-    "pricePln": 11400,
++    "price": 10822,
++    "pricePln": 10822,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 11400,
++      "min": 10822,
+       "max": 11400
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -11719,10 +12085,10 @@
+     "priceEstimate": {
+       "basis": "msrp",
+       "currency": "PLN",
+-      "min": 11400,
++      "min": 10822,
+       "max": 11400,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Hamilton",
+@@ -11736,6 +12102,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "sugerowana cena detaliczna z VAT"
++        },
++        {
++          "source": "Hamilton Watch",
++          "priceType": "msrp",
++          "amount": 10822,
++          "originalAmount": 2445,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.hamiltonwatch.com/en-gr/h38416541-intra-matic.html",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Rekomendowana cena detaliczna producenta z VAT, w magazynie."
+         }
+       ]
+     },
+@@ -12490,14 +12869,14 @@
+     "waterResistanceM": 300,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 8600,
+-    "pricePln": 8600,
+-    "priceType": "msrp",
++    "price": 9162,
++    "pricePln": 9162,
++    "priceType": "retail",
+     "priceRange": {
+-      "min": 7900,
+-      "max": 9350
++      "min": 9162,
++      "max": 9162
+     },
+-    "priceUpdatedAt": "2026-12",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -12507,6 +12886,29 @@
+     "desc": "Smukły diver 300 m z wymiennym bezelem (bez narzędzi) i mechanizmem Sellita SW300-1 COSC.",
+     "lugToLugEstimatedMm": 50.5,
+     "lugToLugSource": "estimated",
++    "priceEstimate": {
++      "basis": "retail_range",
++      "currency": "PLN",
++      "min": 9162,
++      "max": 9162,
++      "offerCount": 1,
++      "checkedAt": "2026-12-29",
++      "sources": [
++        {
++          "source": "Chronoforte",
++          "priceType": "dealer",
++          "amount": 9162,
++          "originalAmount": 2070,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://chronoforte.sk/en/products/hodinky-formex-reef-42-mm-blue",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Reef 42 niebieska tarcza na bransolecie metalowej, w magazynie."
++        }
++      ]
++    },
+     "dataCompleteness": 100
+   },
+   {
+@@ -12744,7 +13146,7 @@
+       "min": 66105,
+       "max": 66105
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -12759,8 +13161,8 @@
+       "currency": "PLN",
+       "min": 66105,
+       "max": 66105,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "New Cavendish Jewellers",
+@@ -12774,6 +13176,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany partner, dostępny"
++        },
++        {
++          "source": "New Cavendish Jewellers",
++          "priceType": "dealer",
++          "amount": 66105,
++          "originalAmount": 12500,
++          "originalCurrency": "GBP",
++          "ratePln": 5.2884,
++          "rateDate": "2026-12-28",
++          "url": "https://www.newcavendishjewellers.com/products/jaeger-lecoultre-reverso-classic-duoface-small-seconds-42-9-x-25-5mm-stainless-steel-manual-wind-q2458422?pr_prod_strat=collection_fallback&pr_rec_id=cde418bd8&pr_rec_pid=16446962565507&pr_ref_pid=16366959198595&pr_request_id=7f8bf0e4-2a00-4227-a98a-c437850f9352-1796302731&pr_seq=uniform",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany partner Jaeger-LeCoultre, nowy egzemplarz."
+         }
+       ]
+     },
+@@ -12845,14 +13260,14 @@
+     "waterResistanceM": 100,
+     "color": "bialy",
+     "strap": "bransoleta",
+-    "price": 37401,
+-    "pricePln": 37401,
++    "price": 36515,
++    "pricePln": 36515,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 37401,
++      "min": 36515,
+       "max": 37401
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -12865,10 +13280,10 @@
+     "priceEstimate": {
+       "basis": "msrp",
+       "currency": "PLN",
+-      "min": 37401,
++      "min": 36515,
+       "max": 37401,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Cartier",
+@@ -12882,6 +13297,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena producenta z VAT"
++        },
++        {
++          "source": "Cartier (producent, sklep DE)",
++          "priceType": "msrp",
++          "amount": 36515,
++          "originalAmount": 8250,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.cartier.com/en-de/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Santos de Cartier Medium, stal; cena producenta incl. VAT (Niemcy)"
+         }
+       ]
+     },
+@@ -12906,7 +13334,7 @@
+       "min": 39361,
+       "max": 39361
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -12921,8 +13349,8 @@
+       "currency": "PLN",
+       "min": 39361,
+       "max": 39361,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Watches of Switzerland",
+@@ -12936,6 +13364,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany sprzedawca; dostępny wyłącznie w salonie"
++        },
++        {
++          "source": "Watches of Switzerland (Authorized Luxury Retailer)",
++          "priceType": "retail",
++          "amount": 39361,
++          "originalAmount": 9500,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://www.watchesofswitzerland.com/en-int/products/panerai-luminor-pam01312-17650407",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Luminor Marina 44 mm; Condition: New, showroom exclusive, in stock w salonie wg strony"
+         }
+       ]
+     },
+@@ -13068,9 +13509,9 @@
+     "priceType": "retail",
+     "priceRange": {
+       "min": 51785,
+-      "max": 51785
++      "max": 53449
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -13085,9 +13526,9 @@
+       "basis": "retail_range",
+       "currency": "PLN",
+       "min": 51785,
+-      "max": 51785,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "max": 53449,
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Marcolino 1926",
+@@ -13101,6 +13542,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany sprzedawca Blancpain; w magazynie, cena z VAT"
++        },
++        {
++          "source": "Shreve, Crump & Low",
++          "priceType": "dealer",
++          "amount": 53449,
++          "originalAmount": 12900,
++          "originalCurrency": "USD",
++          "ratePln": 4.1433,
++          "rateDate": "2026-12-28",
++          "url": "https://shrevecrumpandlow.com/product/blancpain-villeret-ultraplate-40mm-steel-white-6651-1127-55b",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer Blancpain, nowy, w magazynie."
+         }
+       ]
+     },
+@@ -13173,14 +13627,14 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "bransoleta",
+-    "price": 27000,
+-    "pricePln": 27000,
++    "price": 26778,
++    "pricePln": 26778,
+     "priceType": "msrp",
+     "priceRange": {
+-      "min": 27000,
++      "min": 26778,
+       "max": 27000
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -13193,10 +13647,10 @@
+     "priceEstimate": {
+       "basis": "msrp",
+       "currency": "PLN",
+-      "min": 27000,
++      "min": 26778,
+       "max": 27000,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Breitling Polska",
+@@ -13210,6 +13664,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "cena producenta z VAT; oznaczony jako niedostępny online"
++        },
++        {
++          "source": "Breitling",
++          "priceType": "msrp",
++          "amount": 26778,
++          "originalAmount": 6050,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.breitling.com/gr-en/watches/superocean-heritage/superocean-heritage-b20-automatic-42/AB2010121B1A1/",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Cena producenta z VAT; chwilowo niedostępny online."
+         }
+       ]
+     },
+@@ -13227,14 +13694,14 @@
+     "waterResistanceM": 100,
+     "color": "czarny",
+     "strap": "skora",
+-    "price": 96539,
+-    "pricePln": 96539,
++    "price": 90735,
++    "pricePln": 90735,
+     "priceType": "retail",
+     "priceRange": {
+-      "min": 96539,
++      "min": 90735,
+       "max": 96539
+     },
+-    "priceUpdatedAt": "2026-12-27",
++    "priceUpdatedAt": "2026-12-29",
+     "condition": [
+       "nowy",
+       "uzywany"
+@@ -13248,10 +13715,10 @@
+     "priceEstimate": {
+       "basis": "retail_range",
+       "currency": "PLN",
+-      "min": 96539,
++      "min": 90735,
+       "max": 96539,
+-      "offerCount": 1,
+-      "checkedAt": "2026-12-27",
++      "offerCount": 2,
++      "checkedAt": "2026-12-29",
+       "sources": [
+         {
+           "source": "Exquisite Timepieces",
+@@ -13265,6 +13732,19 @@
+           "checkedAt": "2026-12-27",
+           "condition": "nowy",
+           "note": "autoryzowany dealer; w magazynie, gwarancja producenta 5 lat"
++        },
++        {
++          "source": "Wempe",
++          "priceType": "dealer",
++          "amount": 90735,
++          "originalAmount": 20500,
++          "originalCurrency": "EUR",
++          "ratePln": 4.4261,
++          "rateDate": "2026-12-28",
++          "url": "https://www.wempe.com/en-int/watches/breguet/type-xx/type-xx-chronographe-2057-2057st-92-3wu",
++          "checkedAt": "2026-12-29",
++          "condition": "nowy",
++          "note": "Autoryzowany dealer, cena z VAT."
+         }
+       ]
+     },
+diff --git a/data/prices.json b/data/prices.json
+index a0c6617..1c48fe2 100644
+--- a/data/prices.json
++++ b/data/prices.json
+@@ -28471,6 +28471,591 @@
+       "checkedAt": "2026-12-29",
+       "condition": "nowy",
+       "note": "556 I RS od 1290 EUR zależnie od paska"
++    },
++    {
++      "amount": 1520,
++      "brand": "NOMOS Glashütte",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta od 1520 EUR dla ref. 735/737.",
++      "priceType": "msrp",
++      "ref": "735",
++      "source": "NOMOS Glashütte",
++      "url": "https://nomos-glashuette.com/en-at/watches/families/club/all-club-models",
++      "watchId": "nomos-club-campus-38"
++    },
++    {
++      "amount": 1675,
++      "brand": "Zodiac",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "GBP",
++      "note": "Oficjalny dystrybutor UK, niski stan, RRP 1699 GBP.",
++      "priceType": "dealer",
++      "ref": "ZO9269",
++      "source": "Francis & Gaye",
++      "url": "https://www.francisandgaye.co.uk/zodiac-super-sea-wolf-compression-watermelon-diver-watch-ZO9269-p42445",
++      "watchId": "zodiac-super-sea-wolf-compression-watermelon"
++    },
++    {
++      "amount": 1530,
++      "brand": "Sinn",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta z paskiem skórzanym/silikonowym, z VAT; bransoleta od 1830 EUR.",
++      "priceType": "msrp",
++      "ref": "104.010",
++      "source": "Sinn Spezialuhren",
++      "url": "https://www.sinn.de/out/media/productpdf/SINN_104-ST-SA-I_EN_P.pdf?v=1754886659",
++      "watchId": "sinn-104-st-sa-i"
++    },
++    {
++      "amount": 2190,
++      "brand": "Doxa",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Cena producenta na bransolecie stalowej; podatki lokalne po stronie klienta.",
++      "priceType": "msrp",
++      "ref": "840.10.351.10",
++      "source": "DOXA Watches",
++      "url": "https://doxawatches.com/products/sub-300t-professional?pr_prod_strat=e5_desc&pr_rec_id=10aba3180&pr_rec_pid=7780767793393&pr_ref_pid=7780767891697&pr_seq=uniform",
++      "watchId": "doxa-sub-300t-professional"
++    },
++    {
++      "amount": 2070,
++      "brand": "Formex",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Reef 42 niebieska tarcza na bransolecie metalowej, w magazynie.",
++      "priceType": "dealer",
++      "ref": "2200.1.6331.100",
++      "source": "Chronoforte",
++      "url": "https://chronoforte.sk/en/products/hodinky-formex-reef-42-mm-blue",
++      "watchId": "formex-reef-42-cosc"
++    },
++    {
++      "amount": 1950,
++      "brand": "Oris",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Autoryzowany dealer; wariant na pasku skórzanym ref. ...07 5 20 63, referencja kandydująca różni się cyfrą paska.",
++      "priceType": "dealer",
++      "ref": "01-754-7741-4065-07-8-20-63",
++      "source": "Laguarda Joiers",
++      "url": "https://www.laguardajoiers.com/en/oris-01-754-7741-4065-07-5-20-63-big-crown-pointer-date.html",
++      "watchId": "oris-big-crown-pointer-date-40"
++    },
++    {
++      "amount": 2550,
++      "brand": "Tutima",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "GBP",
++      "note": "Autoryzowany dealer, w magazynie; strona pokazuje też 10% OFF w promocji.",
++      "priceType": "dealer",
++      "ref": "6120-01",
++      "source": "Watcho",
++      "url": "https://www.watcho.co.uk/Watches/Tutima/Tutima-Saxon-One-Automatic-Opalin-Anthracite-Dial-Sapphire-Watch-6120-01.html",
++      "watchId": "tutima-saxon-one-automatic"
++    },
++    {
++      "amount": 2445,
++      "brand": "Hamilton",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Rekomendowana cena detaliczna producenta z VAT, w magazynie.",
++      "priceType": "msrp",
++      "ref": "H38416541",
++      "source": "Hamilton Watch",
++      "url": "https://www.hamiltonwatch.com/en-gr/h38416541-intra-matic.html",
++      "watchId": "hamilton-intra-matic-auto-chrono-40"
++    },
++    {
++      "amount": 2275,
++      "brand": "Oris",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena sklepowa dokładnej referencji na bransolecie.",
++      "priceType": "retail",
++      "ref": "01-733-7771-4055-07-8-19-18",
++      "source": "MR PORTER",
++      "url": "https://www.mrporter.com/en-nl/mens/product/oris/luxury-watches/diving-watches/divers-sixty-five-automatic-stainless-steel-watch-ref-01-733-7771-4055-07-8-19-18/1647597311318270",
++      "watchId": "oris-divers-sixty-five-38"
++    },
++    {
++      "amount": 2220,
++      "brand": "NOMOS Glashütte",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "CHF",
++      "note": "Cennik producenta CHF 2026: ref. 164 (dekiel szafirowy) 2220 CHF; ref. 165 stalowy dekiel 2000 CHF.",
++      "priceType": "msrp",
++      "ref": "164",
++      "source": "NOMOS Glashütte",
++      "url": "https://media.nomos-glashuette.com/wp-content/uploads/2026/07/NOMOS_Glashuette_collection_price_list_CHF_April_2026-02.pdf",
++      "watchId": "nomos-tangente-38"
++    },
++    {
++      "amount": 2395,
++      "brand": "Junghans",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta z VAT, w magazynie.",
++      "priceType": "msrp",
++      "ref": "27/4600.02",
++      "source": "Junghans",
++      "url": "https://junghans.de/en/watches/junghans-max-bill/max-bill-chronoscope/max-bill-chronoscope-6",
++      "watchId": "junghans-max-bill-chronoscope"
++    },
++    {
++      "amount": 2050,
++      "brand": "Ebel",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Dealer, w magazynie; referencja producenta 1216420A, model Sport Classic kwarc, nie Discovery.",
++      "priceType": "dealer",
++      "ref": "1216420",
++      "source": "Tensen",
++      "url": "https://www.tensen.be/en/ebel-sport-classic-men-quartz-40mm-1216420a-1216420a",
++      "watchId": "ebel-discovery-1216420"
++    },
++    {
++      "amount": 2610,
++      "brand": "Longines",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Autoryzowany dealer; cena promocyjna -10% od ceny katalogowej 2900 EUR, backorder.",
++      "priceType": "dealer",
++      "ref": "L2.909.4.78.3",
++      "source": "Cicala",
++      "url": "https://cicala.it/en/mens-luxury-watches/longines-master-collection-l2-909-4-78-3-automatic-40-00-mm/",
++      "watchId": "longines-master-collection-moonphase"
++    },
++    {
++      "amount": 3700,
++      "brand": "Tag Heuer",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta.",
++      "priceType": "msrp",
++      "ref": "WBN2112.BA0639",
++      "source": "TAG Heuer",
++      "url": "https://www.tagheuer.com/pt/en/timepieces/collections/tag-heuer-carrera/39-mm-calibre-5-automatic/WBN2112.BA0639.html",
++      "watchId": "tag-heuer-carrera-date-39"
++    },
++    {
++      "amount": 3500,
++      "brand": "Longines",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta.",
++      "priceType": "msrp",
++      "ref": "L3.802.4.63.6",
++      "source": "Longines",
++      "url": "https://www.longines.com/en-nl/p/watch-longines-spirit-zulu-time-l3-802-4-63-6",
++      "watchId": "longines-spirit-zulu-time-39"
++    },
++    {
++      "amount": 2775,
++      "brand": "Tag Heuer",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Nowy; model wycofany u producenta, cena sklepowa poniżej retail 4100 USD.",
++      "priceType": "retail",
++      "ref": "WBP201A.BA0632",
++      "source": "WatchMaxx",
++      "url": "https://www.watchmaxx.com/tag-heuer-watch-wbp201a-ba0632",
++      "watchId": "tag-heuer-aquaracer-pro-300"
++    },
++    {
++      "amount": 4390,
++      "brand": "Tudor",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Autoryzowany dealer; chwilowo niedostępny.",
++      "priceType": "dealer",
++      "ref": "M79030N-0001",
++      "source": "Wempe",
++      "url": "https://www.wempe.com/en-int/watches/tudor/black-bay/black-bay-58-tu280045",
++      "watchId": "tudor-black-bay-58-black"
++    },
++    {
++      "amount": 5075,
++      "brand": "Tudor",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Autoryzowany dealer, w magazynie.",
++      "priceType": "dealer",
++      "ref": "M79470-0001",
++      "source": "Deutsch & Deutsch",
++      "url": "https://www.deutschdeutschjewelers.com/tudor/black-bay-pro-m79470-0001/45990093/en",
++      "watchId": "tudor-black-bay-pro"
++    },
++    {
++      "amount": 4800,
++      "brand": "Omega",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Autoryzowany dealer Omega.",
++      "priceType": "dealer",
++      "ref": "326.30.40.50.01.001",
++      "source": "Topper Jewelers",
++      "url": "https://topperjewelers.com/collections/brand_omega/products/omega-speedmaster-racing-chronograph-326-30-40-50-01-001",
++      "watchId": "omega-speedmaster-racing-32630405001001"
++    },
++    {
++      "amount": 5625,
++      "brand": "Tudor",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Autoryzowany dealer, w magazynie.",
++      "priceType": "dealer",
++      "ref": "M25407N-0001",
++      "source": "Deutsch & Deutsch",
++      "url": "https://www.deutschdeutschjewelers.com/tudor/pelagos-39-m25407n-0001/45990120/en",
++      "watchId": "tudor-pelagos-39"
++    },
++    {
++      "amount": 6050,
++      "brand": "Breitling",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta z VAT; chwilowo niedostępny online.",
++      "priceType": "msrp",
++      "ref": "AB2010121B1A1",
++      "source": "Breitling",
++      "url": "https://www.breitling.com/gr-en/watches/superocean-heritage/superocean-heritage-b20-automatic-42/AB2010121B1A1/",
++      "watchId": "breitling-superocean-heritage-b20-42"
++    },
++    {
++      "watchId": "iwc-pilots-mark-xx",
++      "brand": "IWC",
++      "ref": "IW328201",
++      "amount": 6100,
++      "currency": "EUR",
++      "priceType": "msrp",
++      "source": "IWC",
++      "url": "https://www.iwc.com/ee-en/watches/pilot-watches/iw328201-pilots-watch-mark-xx",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena producenta w sklepie IWC EE dla dokładnej referencji IW328201; JSON-LD wskazywał OutOfStock."
++    },
++    {
++      "watchId": "panerai-radiomir-officine-pam01382",
++      "brand": "Panerai",
++      "ref": "PAM01382",
++      "amount": 21900,
++      "currency": "PLN",
++      "priceType": "msrp",
++      "source": "Panerai",
++      "url": "https://www.panerai.com/pl/en/collections/watch-collection/radiomir/pam01382-radiomir-officine.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena producenta w polskim sklepie Panerai dla dokładnej referencji PAM01382."
++    },
++    {
++      "watchId": "omega-seamaster-aqua-terra-38",
++      "brand": "Omega",
++      "ref": "220.10.38.20.03.001",
++      "amount": 7100,
++      "currency": "USD",
++      "priceType": "retail",
++      "source": "Sheiban Jewelers",
++      "url": "https://sheibanjewelers.com/products/omega-seamaster-aqua-terra-38mm-blue-teak-dial-on-bracelet-22010382003001",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena autoryzowanego dealera OMEGA (Authorized Retailer) dla dokładnej referencji; strona: Contact for Purchase."
++    },
++    {
++      "watchId": "grand-seiko-sbga413-shunbun",
++      "brand": "Grand Seiko",
++      "ref": "SBGA413",
++      "amount": 7200,
++      "currency": "USD",
++      "priceType": "msrp",
++      "source": "Grand Seiko Official Boutique US",
++      "url": "https://grandseikoboutique.us/products/watch-spring-drive-pink-sbga413",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena oficjalnego butiku Grand Seiko w USA dla dokładnej referencji SBGA413 Shunbun."
++    },
++    {
++      "watchId": "zenith-pilot-automatic-40",
++      "brand": "Zenith",
++      "ref": "03.4000.3620/21.I001",
++      "amount": 8500,
++      "currency": "EUR",
++      "priceType": "retail",
++      "source": "Bucherer France",
++      "url": "https://www.bucherer.com/fr/en/watches/zenith/pilot/1373-312-1.html",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "note": "Cena autoryzowanego dealera Bucherer France z VAT dla dokładnej referencji; w wyniku wyszukiwania InStock. Nie użyto niższej ceny promocyjnej Lepage 7225 EUR."
++    },
++    {
++      "amount": 8250,
++      "brand": "Cartier",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Santos de Cartier Medium, stal; cena producenta incl. VAT (Niemcy)",
++      "priceType": "msrp",
++      "ref": "WSSA0029",
++      "source": "Cartier (producent, sklep DE)",
++      "url": "https://www.cartier.com/en-de/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029",
++      "watchId": "cartier-santos-de-cartier-medium"
++    },
++    {
++      "amount": 7900,
++      "brand": "Rolex",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Explorer 36 M124270-0001; suggested retail price before applicable taxes",
++      "priceType": "retail",
++      "ref": "124270",
++      "source": "Walters & Hogsett (Official Rolex Jeweler)",
++      "url": "https://waltersandhogsett.com/products/rolex-explorer-m124270-0001",
++      "watchId": "rolex-explorer-124270"
++    },
++    {
++      "amount": 9600,
++      "brand": "Ulysse Nardin",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "CHF",
++      "note": "Marine Torpilleur 42 mm; cena producenta, InStock",
++      "priceType": "msrp",
++      "ref": "1183-310/40",
++      "source": "Ulysse Nardin (producent)",
++      "url": "https://www.ulysse-nardin.com/watches/marine/1183-310-40",
++      "watchId": "ulysse-nardin-marine-torpilleur"
++    },
++    {
++      "amount": 9500,
++      "brand": "Panerai",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Luminor Marina 44 mm; Condition: New, showroom exclusive, in stock w salonie wg strony",
++      "priceType": "retail",
++      "ref": "PAM01312",
++      "source": "Watches of Switzerland (Authorized Luxury Retailer)",
++      "url": "https://www.watchesofswitzerland.com/en-int/products/panerai-luminor-pam01312-17650407",
++      "watchId": "panerai-luminor-marina-pam01312"
++    },
++    {
++      "amount": 9200,
++      "brand": "IWC",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Portugieser Chronograph; cena producenta, InStock",
++      "priceType": "msrp",
++      "ref": "IW371605",
++      "source": "IWC (producent, sklep US)",
++      "url": "https://www.iwc.com/us-en/watches/portugieser/iw371605-portugieser-chronograph",
++      "watchId": "iwc-portugieser-chronograph-iw371605"
++    },
++    {
++      "amount": 10000,
++      "brand": "Zenith",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Nowy, pełna gwarancja producenta; cena dealera w USD.",
++      "priceType": "retail",
++      "ref": "03.9300.3620/51.I001",
++      "source": "The 1916 Company (autoryzowany dealer Zenith)",
++      "url": "https://www.the1916company.com/watches/zenith/defy/039300362051i001/",
++      "watchId": "zenith-defy-skyline-41"
++    },
++    {
++      "amount": 8150,
++      "brand": "Rolex",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Sugerowana cena detaliczna Rolex przed podatkami; wariant M126200-0002 (srebrna tarcza, bransoleta Oyster). Sama referencja 126200 nie określa bransolety — wariant na Jubilee jest droższy (8350 USD u autoryzowanych dealerów).",
++      "priceType": "retail",
++      "ref": "126200",
++      "source": "James Free Jewelers (Official Rolex Jeweler)",
++      "url": "https://jamesfree.com/pages/rolex/datejust-m126200-0002",
++      "watchId": "rolex-datejust-126200"
++    },
++    {
++      "amount": 10800,
++      "brand": "Zenith",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena z VAT; na stronie oznaczony jako niedostępny (out of stock), cena katalogowa dealera widoczna.",
++      "priceType": "retail",
++      "ref": "03.3200.3600/69.M3200",
++      "source": "Wempe (oficjalny koncesjonariusz Zenith)",
++      "url": "https://www.wempe.com/en-int/watches/zenith/chronomaster/chronomaster-original-03-3200-3600-69-m3200",
++      "watchId": "zenith-chronomaster-original-38"
++    },
++    {
++      "amount": 8900,
++      "brand": "Ulysse Nardin",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Cena producenta w USD (wersja en-us strony Ulysse Nardin), oferta oznaczona jako dostępna.",
++      "priceType": "msrp",
++      "ref": "8163-175/93",
++      "source": "Ulysse Nardin (producent)",
++      "url": "https://www.ulysse-nardin.com/en-us/watches/diver/8163-175-93",
++      "watchId": "ulysse-nardin-diver-42"
++    },
++    {
++      "amount": 12500,
++      "brand": "Jaeger-LeCoultre",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "GBP",
++      "note": "Autoryzowany partner Jaeger-LeCoultre, nowy egzemplarz.",
++      "priceType": "dealer",
++      "ref": "Q2458422",
++      "source": "New Cavendish Jewellers",
++      "url": "https://www.newcavendishjewellers.com/products/jaeger-lecoultre-reverso-classic-duoface-small-seconds-42-9-x-25-5mm-stainless-steel-manual-wind-q2458422?pr_prod_strat=collection_fallback&pr_rec_id=cde418bd8&pr_rec_pid=16446962565507&pr_ref_pid=16366959198595&pr_request_id=7f8bf0e4-2a00-4227-a98a-c437850f9352-1796302731&pr_seq=uniform",
++      "watchId": "jaeger-lecoultre-reverso-classic-medium-duoface"
++    },
++    {
++      "amount": 13700,
++      "brand": "Blancpain",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Cena producenta (US).",
++      "priceType": "msrp",
++      "ref": "5000-1110-B52A",
++      "source": "Blancpain",
++      "url": "https://www.blancpain.com/en-us/fifty-fathoms/bathyscaphe-5000-1110-b52a",
++      "watchId": "blancpain-fifty-fathoms-bathyscaphe-43"
++    },
++    {
++      "amount": 12900,
++      "brand": "Blancpain",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Autoryzowany dealer Blancpain, nowy, w magazynie.",
++      "priceType": "dealer",
++      "ref": "6651-1127-55B",
++      "source": "Shreve, Crump & Low",
++      "url": "https://shrevecrumpandlow.com/product/blancpain-villeret-ultraplate-40mm-steel-white-6651-1127-55b",
++      "watchId": "blancpain-villeret-ultraplate-6651"
++    },
++    {
++      "amount": 13100,
++      "brand": "Jaeger-LeCoultre",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta (EU).",
++      "priceType": "msrp",
++      "ref": "Q1368430",
++      "source": "Jaeger-LeCoultre",
++      "url": "https://www.jaeger-lecoultre.com/eu-en/watches/master-ultra-thin/master-ultra-thin-moon-stainless-steel-q1368430",
++      "watchId": "jaeger-lecoultre-master-ultra-thin-moon"
++    },
++    {
++      "amount": 15000,
++      "brand": "Vacheron Constantin",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Cena producenta z VAT (FI).",
++      "priceType": "msrp",
++      "ref": "4600E/000A-B487",
++      "source": "Vacheron Constantin",
++      "url": "https://www.vacheron-constantin.com/ww/en/collections/fiftysix/4600e-000a-b487.html?priceCountry=FI",
++      "watchId": "vacheron-constantin-fifty-six-self-winding"
++    },
++    {
++      "amount": 20500,
++      "brand": "Breguet",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Autoryzowany dealer, cena z VAT.",
++      "priceType": "dealer",
++      "ref": "2057ST/92/3WU",
++      "source": "Wempe",
++      "url": "https://www.wempe.com/en-int/watches/breguet/type-xx/type-xx-chronographe-2057-2057st-92-3wu",
++      "watchId": "breguet-type-xx-chronographe-2057"
++    },
++    {
++      "amount": 32100,
++      "brand": "Ulysse Nardin",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "USD",
++      "note": "Cena producenta (US).",
++      "priceType": "msrp",
++      "ref": "2303-270/03",
++      "source": "Ulysse Nardin",
++      "url": "https://www.ulysse-nardin.com/en-us/watches/freak/2303-270-03",
++      "watchId": "ulysse-nardin-freak-x"
++    },
++    {
++      "amount": 32200,
++      "brand": "Breguet",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "EUR",
++      "note": "Autoryzowany dealer, cena z VAT.",
++      "priceType": "dealer",
++      "ref": "5177BB/2Y/9V6",
++      "source": "Wempe",
++      "url": "https://www.wempe.com/en-int/watches/breguet/classique/classique-5177-5177bb-2y-9v6",
++      "watchId": "breguet-classique-5177"
++    },
++    {
++      "amount": 33000,
++      "brand": "Vacheron Constantin",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "GBP",
++      "note": "Autoryzowany dealer, nowy egzemplarz.",
++      "priceType": "dealer",
++      "ref": "85180/000G-9230",
++      "source": "Watches of Switzerland",
++      "url": "https://www.watches-of-switzerland.co.uk/Vacheron-Constantin-Patrimony-Watch-85180/000G+9230/p/17510018",
++      "watchId": "vacheron-constantin-patrimony-self-winding"
++    },
++    {
++      "amount": 118500,
++      "brand": "Urwerk",
++      "checkedAt": "2026-12-29",
++      "condition": "nowy",
++      "currency": "CHF",
++      "note": "Autoryzowany dealer, cena z VAT (CH).",
++      "priceType": "dealer",
++      "ref": "UR-120",
++      "source": "Bucherer",
++      "url": "https://www.bucherer.com/ch/en/watches/urwerk/ur-120/1384-846-7.html",
++      "watchId": "urwerk-ur-120-space-black"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/sw.js b/sw.js
+index 29bcd49..dbc07a7 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v62';
++const CACHE_NAME = 'watch-finder-v63';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
