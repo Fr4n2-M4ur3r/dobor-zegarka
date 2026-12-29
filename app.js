@@ -17,7 +17,8 @@ const MOVEMENT_LABELS = {
   solarny: 'Kwarc solarny',
   mechaniczny: 'Mechaniczny',
   manualny: 'Manualny',
-  automatyczny: 'Automatyczny'
+  automatyczny: 'Automatyczny',
+  smartwatch: 'Smartwatch'
 };
 
 const CATEGORY_LABELS = {
@@ -31,7 +32,8 @@ const CATEGORY_LABELS = {
   chronograf: 'Chronograf',
   field: 'Field',
   gmt: 'GMT',
-  luksusowy: 'Luksusowy'
+  luksusowy: 'Luksusowy',
+  smartwatch: 'Smartwatch'
 };
 
 const PLACEHOLDER_CATEGORY_LABELS = {
@@ -45,7 +47,8 @@ const PLACEHOLDER_CATEGORY_LABELS = {
   chronograf: 'Chronograf',
   field: 'Field',
   gmt: 'GMT',
-  luksusowy: 'Luksusowy'
+  luksusowy: 'Luksusowy',
+  smartwatch: 'Smartwatch'
 };
 
 const PRICE_TYPE_LABELS = {
@@ -752,7 +755,7 @@ function renderWatchPlaceholder(watch) {
   const kicker = kickerParts.length
     ? `<span class="watch-placeholder-kicker">${escapeHtml(kickerParts.join(' · '))}</span>`
     : '';
-  const movementBadge = { automatyczny: 'AUTO', mechaniczny: 'MANUAL', kwarc: 'QUARTZ', kwarc_solarny: 'SOLAR' }[watch.movement] || '';
+  const movementBadge = { automatyczny: 'AUTO', mechaniczny: 'MANUAL', kwarc: 'QUARTZ', kwarc_solarny: 'SOLAR', smartwatch: 'SMART' }[watch.movement] || '';
   const note = kickerParts.length
     ? ''
     : '<span class="watch-placeholder-note">Zdjęcia modelu w Google Grafika</span>';
@@ -1254,7 +1257,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=58').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=59').catch(() => {});
   }
 }
 

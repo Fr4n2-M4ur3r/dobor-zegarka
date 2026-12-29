@@ -1406,8 +1406,12 @@
     "productionYear": "1994-1998",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/5850-t-mag",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1424,12 +1428,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: białe złoto, średnica 32 mm. Rok produkcji: 1994-1998.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-girard-perregaux-81060-36-694-fh6a",
@@ -9489,7 +9494,7 @@
     "id": "timepiecepedia-franck-muller-7850-cc-gp",
     "brand": "Franck Muller",
     "model": "Grande Complication",
-    "ref": "7850 CC GP",
+    "ref": "7850 CC QP",
     "caliberType": "FM 97-1",
     "caseMaterial": "Yellow Gold",
     "diameterMm": 34,
@@ -9497,8 +9502,12 @@
     "productionYear": "1996-2000",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/7850-cc-gp",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9515,12 +9524,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: żółte złoto, średnica 34 mm. Rok produkcji: 1996-2000.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-292m4t25",
@@ -13463,7 +13473,7 @@
     "id": "timepiecepedia-franck-muller-8880-cc-ifo",
     "brand": "Franck Muller",
     "model": "Imperial Tourbillon",
-    "ref": "8880 CC IFO",
+    "ref": "7850 CC QP",
     "caliberType": "FM 9880",
     "caseMaterial": "Platinum",
     "diameterMm": 42,
@@ -13471,8 +13481,12 @@
     "productionYear": "2006-2010",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/8880-cc-ifo",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -13489,12 +13503,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: platyna, średnica 42 mm. Rok produkcji: 2006-2010.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-girard-perregaux-81071-43-431-fc6a",
@@ -24538,17 +24553,26 @@
   {
     "id": "timepiecepedia-bvlgari-bb-38-gl",
     "brand": "Bvlgari",
-    "model": "Gérald Genta Jumping Hour",
-    "ref": "BB 38 GL",
-    "caliberType": "Gérald Genta jumping hour module",
+    "model": "Octo Bi-Retro",
+    "ref": "103191",
+    "caliberType": "BVL 300",
     "caseMaterial": "Yellow gold",
     "diameterMm": 38,
     "waterResistanceM": null,
     "productionYear": "1990-1992",
     "collectionFamily": "Bulgari Bulgari",
     "sourceUrl": "https://timepiecepedia.com/bvlgari/bulgari-bulgari/bb-38-gl",
-    "isVintage": true,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24565,12 +24589,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Bulgari Bulgari. Koperta: żółte złoto, średnica 38 mm. Rok produkcji: 1990-1992.",
-    "dataCompleteness": 46
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-cartier-we9006z3",
@@ -25112,7 +25138,7 @@
   {
     "id": "timepiecepedia-franck-muller-8880-cc-dt",
     "brand": "Franck Muller",
-    "model": "Bi-Retrograde",
+    "model": "Cintree Curvex Chronograph",
     "ref": "8880 CC DT",
     "caliberType": "FM caliber",
     "caseMaterial": "Yellow gold",
@@ -25121,11 +25147,17 @@
     "productionYear": "1999-2005",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/8880-cc-dt",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25137,8 +25169,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: żółte złoto, średnica 32 mm. Rok produkcji: 1999-2005.",
-    "dataCompleteness": 46
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-girard-perregaux-81040-11-431-bb4a",
@@ -29218,11 +29255,12 @@
     "productionYear": "1996",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/2852-qp",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -29234,8 +29272,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: platyna, średnica 32 mm. Rok produkcji: 1996.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-girard-perregaux-81040-52-432-bb4a",

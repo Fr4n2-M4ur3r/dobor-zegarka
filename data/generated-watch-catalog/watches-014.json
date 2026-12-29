@@ -1351,7 +1351,7 @@
     "id": "timepiecepedia-franck-muller-1752-qp",
     "brand": "Franck Muller",
     "model": "Casablanca Perpetual Calendar",
-    "ref": "1752 QP",
+    "ref": "1752 QZ",
     "caliberType": "FM 97",
     "caseMaterial": "Yellow Gold",
     "diameterMm": 36,
@@ -1359,8 +1359,12 @@
     "productionYear": "1999-2004",
     "collectionFamily": "Casablanca",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/casablanca/1752-qp",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1377,12 +1381,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Casablanca. Koperta: żółte złoto, średnica 36 mm. Rok produkcji: 1999-2004.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-frederique-constant-fc710mc4h4",
@@ -3576,7 +3581,7 @@
   {
     "id": "timepiecepedia-vianney-halter-planetarium",
     "brand": "Vianney Halter",
-    "model": "Planetarium",
+    "model": "Stellarium",
     "ref": "Planetarium",
     "caliberType": "VH exclusive astronomical caliber",
     "caseMaterial": "18k white gold or platinum",
@@ -3585,11 +3590,12 @@
     "productionYear": "2005-2008",
     "collectionFamily": "Planetarium",
     "sourceUrl": "https://timepiecepedia.com/vianney-halter/planetarium/planetarium",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3601,8 +3607,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Planetarium. Koperta: 18k white gold or platinum, średnica 45 mm. Rok produkcji: 2005-2008.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-voutilainen-27-mk-i",

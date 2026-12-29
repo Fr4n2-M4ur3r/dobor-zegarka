@@ -23827,11 +23827,13 @@
     "productionYear": null,
     "collectionFamily": "Connected (First Generation)",
     "sourceUrl": "https://timepiecepedia.com/tag-heuer-connected/connected-first-generation/connected-sbf8z8001-black",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "category": "smartwatch",
+    "movement": "smartwatch",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23843,8 +23845,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Connected (First Generation). Koperta: black titanium carbide, średnica 46 mm.",
-    "dataCompleteness": 46
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-tissot-t156-210-22-031-00",
@@ -26182,8 +26188,12 @@
     "productionYear": "1992-1995",
     "collectionFamily": "Cintrée Curvex",
     "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/2850-qp",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26205,13 +26215,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Cintrée Curvex. Koperta: platyna, średnica 32 mm. Rok produkcji: 1992-1995.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-frederique-constant-fc-292m4t26",
