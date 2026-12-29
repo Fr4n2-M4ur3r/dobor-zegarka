@@ -19564,7 +19564,7 @@
   {
     "id": "timepiecepedia-hermes-et1-710",
     "brand": "Hermès",
-    "model": "Etrier Jump Hour",
+    "model": "Etrier",
     "ref": "ET1.710",
     "caliberType": "ETA",
     "caseMaterial": "Steel",
@@ -19573,8 +19573,12 @@
     "productionYear": "1978-1982",
     "collectionFamily": "Etrier",
     "sourceUrl": "https://timepiecepedia.com/hermes/etrier/et1-710",
-    "isVintage": true,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19591,12 +19595,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Etrier. Koperta: steel, średnica 28 mm. Rok produkcji: 1978-1982.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1341-0500",
@@ -19895,8 +19900,12 @@
     "productionYear": "2015",
     "collectionFamily": "Tourbillon",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/tourbillon/2trd",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -19918,13 +19927,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tourbillon. Koperta: platyna, średnica 40 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-laco-861610-2",
@@ -25108,12 +25118,12 @@
     "productionYear": "2007",
     "collectionFamily": "One-offs",
     "sourceUrl": "https://timepiecepedia.com/voutilainen/one-offs/gphg-2007",
-    "rawBrand": "Voutilainen",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25125,8 +25135,13 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Voutilainen",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji One-offs. Koperta: platyna, średnica 38 mm. Rok produkcji: 2007.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-zenith-03-3300-3604-21-m3300",
@@ -26577,15 +26592,19 @@
     "brand": "Harry Winston",
     "model": "Ocean Project Z6",
     "ref": "OCEAPC42RR001",
-    "caliberType": "HW3007",
+    "caliberType": "HW1010",
     "caseMaterial": "Rose gold",
     "diameterMm": 42.2,
     "waterResistanceM": null,
     "productionYear": "2012-2014",
     "collectionFamily": "Ocean",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/ocean/oceapc42rr001",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26602,12 +26621,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ocean. Koperta: różowe złoto, średnica 42,2 mm. Rok produkcji: 2012-2014.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-hermes-ca1-710",
@@ -26878,8 +26898,12 @@
     "productionYear": "2023",
     "collectionFamily": "27 Collection",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/27-collection/27-bis",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26896,12 +26920,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 27 Collection. Koperta: platyna, średnica 38 mm. Rok produkcji: 2023.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-laco-861888",

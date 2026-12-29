@@ -2780,9 +2780,12 @@
     "productionYear": null,
     "collectionFamily": "GMT-6",
     "sourceUrl": "https://timepiecepedia.com/voutilainen/gmt-6/gmt-6-platinum",
-    "rawBrand": "Voutilainen",
-    "category": "gmt",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2799,12 +2802,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Voutilainen",
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji GMT-6. Koperta: platyna, średnica 39 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-wempe-glashutte-i-sa-wi000004",

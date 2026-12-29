@@ -1527,6 +1527,33 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/teutonia/m1-33-75-lb",
     "color": "srebrny",
     "thicknessMm": 12.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -1559,35 +1586,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
     "strap": "pasek",
-    "dataProvenance": {
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Teutonia. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32039a15",
@@ -19725,20 +19730,23 @@
   {
     "id": "timepiecepedia-credor-gcbm995",
     "brand": "Credor",
-    "model": "Eichi Original",
-    "ref": "GCBM995",
-    "caliberType": "Cal. 6R05",
+    "model": "Signo",
+    "ref": "GCBW995",
+    "caliberType": "Seiko caliber 4L75",
     "caseMaterial": "Platinum",
     "diameterMm": 38,
     "waterResistanceM": null,
     "productionYear": "2005-2014",
     "collectionFamily": "Eichi",
     "sourceUrl": "https://timepiecepedia.com/credor/eichi/gcbm995",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "url": "https://reference.grail-watch.com/movement/seiko-4l75/",
+        "evidence": "GCBM995 nie istnieje; zastąpiono Signo GCBW995, kaliber 4L75 automatic",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -19750,8 +19758,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Eichi. Koperta: platyna, średnica 38 mm. Rok produkcji: 2005-2014.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-damasko-dh2-0",
@@ -24277,9 +24289,12 @@
     "productionYear": "2017",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/voutilainen/vingt-8/27-etoile-filante",
-    "rawBrand": "Voutilainen",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24296,12 +24311,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Voutilainen",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: platyna, średnica 39 mm. Rok produkcji: 2017.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-weiss-watch-company-n-a",
@@ -26237,11 +26254,12 @@
     "productionYear": "2001 - 2001",
     "collectionFamily": "Opus",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/opus/opumtz38pp004",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26253,8 +26271,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Opus. Koperta: platyna, średnica 38 mm. Rok produkcji: 2001 - 2001.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-hermes-gm-1-740",
@@ -26268,8 +26290,12 @@
     "productionYear": "1978-1985",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/gm-1-740",
-    "isVintage": true,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26286,12 +26312,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: gold-plated steel, średnica 36 mm. Rok produkcji: 1978-1985.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1341-0300",

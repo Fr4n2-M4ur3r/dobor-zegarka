@@ -1254,7 +1254,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=50').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=51').catch(() => {});
   }
 }
 

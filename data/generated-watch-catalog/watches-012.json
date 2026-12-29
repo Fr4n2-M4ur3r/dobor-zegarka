@@ -1771,6 +1771,23 @@
     "productionYear": "2002 - 2002",
     "collectionFamily": "Opus",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/opus/opumto38pp008",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -1806,20 +1823,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Opus. Koperta: platyna, średnica 38 mm. Rok produkcji: 2002 - 2002.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hermes-ar7-710",
@@ -5855,11 +5860,12 @@
     "productionYear": "2004 - 2004",
     "collectionFamily": "Opus",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/opus/opumtr44pp001",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5871,8 +5877,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Opus. Koperta: platyna, średnica 44 mm. Rok produkcji: 2004 - 2004.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-hermes-w046434ww00",
@@ -8159,9 +8169,12 @@
     "productionYear": "2013",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/voutilainen/vingt-8/star-red",
-    "rawBrand": "Voutilainen",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8178,12 +8191,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Voutilainen",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: białe złoto, średnica 39 mm. Rok produkcji: 2013.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-zenith-51-2160-4047-01-c713",
@@ -8480,8 +8495,12 @@
     "color": "srebrny",
     "thicknessMm": 11.5,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -8498,12 +8517,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: red gold, stainless steel, średnica 41 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-blancpain-6615-3616-55b-4",
@@ -10086,6 +10106,28 @@
     "productionYear": "2015-2020",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/vingt-8/28ti",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -10118,29 +10160,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: tytan, średnica 39 mm. Rok produkcji: 2015-2020.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-laco-861946",
@@ -17459,6 +17484,28 @@
     "productionYear": "2014-2018",
     "collectionFamily": "Premier",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/premier/prnatz41ww001",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -17491,29 +17538,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Premier. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2014-2018.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hermes-w051042ww00",
@@ -17783,8 +17813,12 @@
     "productionYear": "2019",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/vingt-8/vsii",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17801,12 +17835,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: 18k white gold, średnica 39 mm. Rok produkcji: 2019.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-laco-861929",
@@ -21471,8 +21506,12 @@
     "productionYear": "2020",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/vingt-8/starry-night-vine",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21489,12 +21528,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: 18k rose gold, średnica 39 mm. Rok produkcji: 2020.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-laco-862093",
@@ -25044,7 +25084,7 @@
   {
     "id": "timepiecepedia-hermes-ar4-720",
     "brand": "Hermès",
-    "model": "Arceau Lune",
+    "model": "Arceau",
     "ref": "AR4.720",
     "caliberType": "ETA base",
     "caseMaterial": "Yellow Gold",
@@ -25053,8 +25093,12 @@
     "productionYear": "1983-1995",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/ar4-720",
-    "isVintage": true,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25071,12 +25115,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: żółte złoto, średnica 36 mm. Rok produkcji: 1983-1995.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1321-0116",
@@ -28254,8 +28299,12 @@
     "productionYear": "1975-1982",
     "collectionFamily": "Credor Standard",
     "sourceUrl": "https://timepiecepedia.com/credor/credor-standard/8420-5000",
-    "category": "garniturowy",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28277,13 +28326,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Credor Standard. Koperta: 18k yellow gold, średnica 32 mm. Rok produkcji: 1975-1982.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-damasko-dk14",
@@ -28879,8 +28929,12 @@
     "productionYear": "1985-1995",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/ar9-910",
-    "isVintage": true,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manual-review-sebastian",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28897,12 +28951,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: żółte złoto, średnica 50 mm. Rok produkcji: 1985-1995.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1200-0206",
