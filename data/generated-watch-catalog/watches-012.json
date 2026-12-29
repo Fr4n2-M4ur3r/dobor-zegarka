@@ -11,9 +11,14 @@
     "productionYear": "2011-2015",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/voutilainen/vingt-8/vingt-8-cal-28",
-    "rawBrand": "Voutilainen",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://www.waqt.com/en/article/voutilainen-unveils-the-limited-edition-28mpr",
+        "evidence": "Calibre 28 hand-wound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30,12 +35,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Voutilainen",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: białe złoto, średnica 39 mm. Rok produkcji: 2011-2015.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-wyler-geneve-100-4-00-re1-cr",
@@ -485,6 +492,35 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique/7147bb-12-9wu",
     "color": "srebrny",
     "thicknessMm": 6.1,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.breguet.com/en/watches/classique/classique-7147/7147bb129wu",
+        "evidence": "Movement 502.3 SD; Winding Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -517,35 +553,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-a1337011-b682",
@@ -2099,6 +2113,35 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3777-14",
     "color": "niebieski",
     "thicknessMm": 15.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/541381/iwc-pilot039swatchchronograph-en-2.pdf",
+        "evidence": "Calibre 79320; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -2131,35 +2174,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 60 m. Rok produkcji: 2016 - 2022.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-2712510-aka-q2712510",
@@ -6047,8 +6068,14 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3717-14",
     "color": "niebieski",
     "thicknessMm": 14.7,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/541381/iwc-pilot039swatchchronograph-en-2.pdf",
+        "evidence": "Calibre 79320; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -6070,13 +6097,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 60 m. Rok produkcji: 2011 - 2012.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-2588420-aka-q2588420",
@@ -6129,6 +6157,30 @@
     "productionYear": "2011-present",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/vingt-8/vingt-8",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://escapementmagazine.com/articles/independents-day-voutilainen-vingt-8/",
+        "evidence": "Vingt-8 Calibre 28 manual winding",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -6161,29 +6213,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: białe złoto, średnica 39 mm, wodoszczelność 30 m. Rok produkcji: 2011-present.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-laco-862098",
@@ -6628,6 +6663,30 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/heritage/112540",
     "color": "srebrny",
     "thicknessMm": 9.97,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/montblanc/caliber/mb-29-19",
+        "evidence": "WatchBase Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -6660,29 +6719,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-moritz-grossmann-mg-0001063",
@@ -9892,6 +9934,30 @@
     "color": "czarny",
     "thicknessMm": 14.7,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/541381/iwc-pilot039swatchchronograph-en-2.pdf",
+        "evidence": "Calibre 79320; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -9924,29 +9990,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 60 m. Rok produkcji: 2006 - 2012.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-3208421-aka-q3208421",
@@ -11802,6 +11851,30 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/overseas/47040-b01a-9093",
     "color": "srebrny",
     "thicknessMm": 9.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/vacheron-constantin/overseas/47040-b01a-9093",
+        "evidence": "WatchBase: Name Overseas Automatic; Movement Vacheron Constantin caliber 1126 SC",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -11834,29 +11907,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gada",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Overseas. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 150 m. Rok produkcji: 2004 - 2016.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-van-der-gang-watches-20015",
@@ -12384,6 +12440,40 @@
     "collectionFamily": "Villeret",
     "sourceUrl": "https://timepiecepedia.com/blancpain/villeret/6616-1527-55b",
     "thicknessMm": 9.5,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/blancpain/caliber/152b",
+        "evidence": "WatchBase caliber 152B: Movement Handwound; ultra-thin hand-wound movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -12416,15 +12506,41 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
+    "color": "bialy",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Villeret. Koperta: białe złoto, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2011.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-breguet-9088bb-29-bc0-dd00",
+    "brand": "Breguet",
+    "model": "Classique Dame 9088 White Gold / White / Bracelet",
+    "ref": "9088BB/29/BC0/DD00",
+    "caliberType": "Breguet caliber 537/1 Hours, Minutes, Seconds",
+    "caseMaterial": "Enamel",
+    "diameterMm": 30,
+    "waterResistanceM": 30,
+    "productionYear": "2016",
+    "collectionFamily": "Classique",
+    "sourceUrl": "https://timepiecepedia.com/breguet/classique/9088bb-29-bc0-dd00",
+    "color": "bialy",
+    "thicknessMm": 9.8,
+    "strap": "bransoleta",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/breguet/caliber/537-1",
+        "evidence": "WatchBase caliber 537/1: Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "color": {
-        "source": "derived",
-        "basis": "model",
         "confidence": "high"
       },
       "isVintage": {
@@ -12443,30 +12559,6 @@
         "confidence": "high"
       }
     },
-    "color": "bialy",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Villeret. Koperta: białe złoto, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2011.",
-    "dataCompleteness": 85
-  },
-  {
-    "id": "timepiecepedia-breguet-9088bb-29-bc0-dd00",
-    "brand": "Breguet",
-    "model": "Classique Dame 9088 White Gold / White / Bracelet",
-    "ref": "9088BB/29/BC0/DD00",
-    "caliberType": "Breguet caliber 537/1 Hours, Minutes, Seconds",
-    "caseMaterial": "Enamel",
-    "diameterMm": 30,
-    "waterResistanceM": 30,
-    "productionYear": "2016",
-    "collectionFamily": "Classique",
-    "sourceUrl": "https://timepiecepedia.com/breguet/classique/9088bb-29-bc0-dd00",
-    "color": "bialy",
-    "thicknessMm": 9.8,
-    "strap": "bransoleta",
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -12499,35 +12591,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: enamel, średnica 30 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-bremont-alt1pbk",
@@ -13693,6 +13763,30 @@
     "color": "czarny",
     "thicknessMm": 14.6,
     "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/iwc/gst-aquatimer/iw3707-01",
+        "evidence": "WatchBase: housing the self-winding caliber 7922 (Valjoux 7750)",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -13725,29 +13819,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 60 m. Rok produkcji: 1994 - 2005.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-2708410-aka-q2708410",
@@ -13806,6 +13883,30 @@
     "productionYear": "2018-present",
     "collectionFamily": "Vingt-8",
     "sourceUrl": "https://timepiecepedia.com/kari-voutilainen/vingt-8/28sc",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://www.waqt.com/en/article/voutilainen-unveils-the-limited-edition-28mpr",
+        "evidence": "Calibre 28 hand-wound",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -13838,29 +13939,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Vingt-8. Koperta: platyna, średnica 39 mm. Rok produkcji: 2018-present.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-laco-862092",
@@ -14742,8 +14826,14 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00177",
     "color": "czarny",
-    "category": "diver",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/ch/en/collections/special-editions-archive/2002/pam00127-luminor-1950---47mm.html",
+        "evidence": "Hand-wound mechanical, Panerai OP XI calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -14760,12 +14850,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Luminor. Koperta: tytan, średnica 44 mm, wodoszczelność 300 m. Rok produkcji: 2004 - 2013.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfh227-1201300-ha1241",
@@ -15681,8 +15772,14 @@
     "sourceUrl": "https://timepiecepedia.com/vacheron-constantin/overseas/47040-b01a-9094",
     "color": "czarny",
     "thicknessMm": 9.7,
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/vacheron-constantin/overseas/47040-b01a-9093",
+        "evidence": "WatchBase: Overseas Automatic, Movement Vacheron Constantin caliber 1126 SC",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15699,12 +15796,13 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Overseas. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 150 m. Rok produkcji: 2004 - 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-van-der-gang-watches-20003",
@@ -16173,6 +16271,35 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique/7147br-12-9wu",
     "color": "srebrny",
     "thicknessMm": 6.1,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.breguet.com/en/watches/classique/classique-7147/7147bb129wu",
+        "evidence": "Movement 502.3 SD; Winding Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -16205,35 +16332,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-a1733110-bc31-109w",
@@ -17310,8 +17415,14 @@
     "color": "czarny",
     "thicknessMm": 9.45,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-ie/h38655185-jazzmaster-small-second-auto.html",
+        "evidence": "Hamilton: Caliber ETA 2895-2, Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17328,12 +17439,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Jazzmaster. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-harry-winston-prnatz41ww001",
@@ -22170,8 +22282,14 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00318",
     "color": "czarny",
-    "category": "diver",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2009/pam00318-luminor-marina-logo---44mm.html",
+        "evidence": "Hand-wound mechanical, Panerai OP XXIX calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -22188,12 +22306,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Luminor. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 300 m. Rok produkcji: 2009 - 2009.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc273-0060900-he242",
@@ -24122,8 +24241,14 @@
     "productionYear": "1974-1980",
     "collectionFamily": "Credor Standard",
     "sourceUrl": "https://timepiecepedia.com/credor/credor-standard/8420-7000",
-    "isVintage": true,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://www.theseikoguy.com/movements/8420",
+        "evidence": "Seiko 8420 ultra-thin quartz, Credor",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24140,12 +24265,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Credor Standard. Koperta: 18k gold, średnica 33 mm. Rok produkcji: 1974-1980.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-damasko-ds30-ocean",
@@ -24834,8 +24960,14 @@
     "collectionFamily": "Jazzmaster",
     "sourceUrl": "https://timepiecepedia.com/hamilton/jazzmaster/h32411135",
     "color": "czarny",
-    "category": "garniturowy",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h32411135-jazzmaster-gent-quartz.html",
+        "evidence": "Hamilton: Movement Quartz (Caliber F06.111; candidate caliber 955.112)",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24852,12 +24984,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Jazzmaster. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-harry-winston-prnaqhm42rr001",
@@ -27607,8 +27740,14 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique/9088br-29-964-dd0d",
     "color": "bialy",
     "thicknessMm": 9.8,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/breguet/caliber/537-1",
+        "evidence": "WatchBase Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -27630,13 +27769,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: enamel, średnica 30 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breitling-a3239011-g778-433x-a20ba-1",
@@ -28645,8 +28785,14 @@
     "collectionFamily": "Jazzmaster",
     "sourceUrl": "https://timepiecepedia.com/hamilton/jazzmaster/h32251735",
     "color": "czarny",
-    "category": "garniturowy",
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/eta/caliber/901-001",
+        "evidence": "WatchBase ETA 901.001 Movement: Quartz, lista zawiera H32251735",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28663,12 +28809,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Jazzmaster. Koperta: stal nierdzewna, średnica 29 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-harry-winston-oceab136rr001",
@@ -28892,8 +29039,14 @@
     "collectionFamily": "Reverso",
     "sourceUrl": "https://timepiecepedia.com/jaeger-lecoultre/reverso/381357j",
     "color": "czarny",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/jaeger-lecoultre/reverso/381357j",
+        "evidence": "WatchBase: caliber 966A, description 'automatic movement'",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28915,12 +29068,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Reverso. Koperta: białe złoto, średnica 27,4 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   }
 ]

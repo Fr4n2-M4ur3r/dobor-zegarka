@@ -4438,6 +4438,35 @@
     "sourceUrl": "https://timepiecepedia.com/muhle-glashutte/teutonia/m1-33-76-lb",
     "color": "niebieski",
     "thicknessMm": 12.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/muhle-glashutte/teutonia/m1-33-76-lb",
+        "evidence": "WatchBase model M1-33-76-LB kaliber Mühle 2892; typ automatic (baza ETA 2892-A2)",
+        "checkedAt": "2026-12-29"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -4470,35 +4499,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "strap": "pasek",
-    "dataProvenance": {
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Teutonia. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32039a16",
@@ -4719,11 +4726,14 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00030",
     "color": "czarny",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/en/collections/special-editions-archive/2006/pam00249-radiomir-1936---47mm.html",
+        "evidence": "Hand-wound mechanical, Panerai OP X calibre",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4735,8 +4745,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Luminor. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 1999 - 1999.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-patek-philippe-5050g-001",
@@ -7485,11 +7499,14 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00031",
     "color": "czarny",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/ch/en/collections/special-editions-archive/2002/pam00127-luminor-1950---47mm.html",
+        "evidence": "Hand-wound mechanical, Panerai OP XI calibre",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7501,8 +7518,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Luminor. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 1998 - 2005.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-patek-philippe-5050j-023",
@@ -14952,8 +14973,14 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3242-01",
     "color": "czarny",
     "thicknessMm": 10.4,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/iwc/pilot/iw3242-01",
+        "evidence": "WatchBase: caliber 37522, description 'housing a self-winding movement', ETA-based 37522",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -14970,12 +14997,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: tytan, średnica 36 mm, wodoszczelność 60 m. Rok produkcji: 1997 - 1998.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-1548470-aka-q1548470",
@@ -15314,6 +15342,30 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/timewalker/101548",
     "color": "czarny",
     "thicknessMm": 14.3,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/montblanc/timewalker/09669",
+        "evidence": "WatchBase: 4810/502 = MB 25.02, Valjoux/ETA 7753 automatic; model Chronograph Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -15346,29 +15398,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Timewalker. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-37-34-mb",
@@ -17620,8 +17655,14 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3242-02",
     "color": "niebieski",
     "thicknessMm": 10.4,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/iwc/pilot/iw3242-02",
+        "evidence": "WatchBase 37522 self-winding / ETA-based",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17638,12 +17679,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: tytan, średnica 36 mm, wodoszczelność 60 m. Rok produkcji: 1997 - 1998.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-1548530-aka-q1548530",
@@ -18281,8 +18323,14 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00045",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/cz/en/collections/special-editions-archive/1999/pam00045-luminor-chrono-2000---40mm.html",
+        "evidence": "Automatic mechanical, Panerai OP V calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18299,12 +18347,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Luminor. Koperta: białe złoto, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 1999 - 1999.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-akrivia-n-a",
@@ -20652,11 +20701,14 @@
     "productionYear": "2003 - 2003",
     "collectionFamily": "Opus",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/opus/opumhd36rr001",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://en.worldtempus.com/watches/opus-3-14177.html",
+        "evidence": "Opus 3 manual-winding mechanical",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20668,8 +20720,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Opus. Koperta: różowe złoto, średnica 36 mm. Rok produkcji: 2003 - 2003.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-helson-n-a",
@@ -20964,6 +21020,40 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3777-06",
     "color": "niebieski",
     "thicknessMm": 15.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/541381/iwc-pilot039swatchchronograph-en-2.pdf",
+        "evidence": "Calibre 79320; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -20996,33 +21086,6 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -21030,7 +21093,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 60 m. Rok produkcji: 2015 - 2015.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-3758420-aka-q3758420",
@@ -26386,6 +26449,35 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3717-01",
     "color": "czarny",
     "thicknessMm": 14.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/541381/iwc-pilot039swatchchronograph-en-2.pdf",
+        "evidence": "Calibre 79320; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -26418,35 +26510,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 60 m. Rok produkcji: 2006 - 2012.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-398258j",
@@ -27613,8 +27683,14 @@
     "collectionFamily": "Classic Timepieces",
     "sourceUrl": "https://timepiecepedia.com/sinn/classic-timepieces/2300-010",
     "thicknessMm": 11.0,
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://dials.co/calibers/valjoux/v23",
+        "evidence": "Valjoux V23 handwound chronograph",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -27631,12 +27707,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Timepieces. Koperta: żółte złoto, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-steinhart-a0703",

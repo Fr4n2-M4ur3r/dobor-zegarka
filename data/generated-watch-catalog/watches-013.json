@@ -2123,6 +2123,35 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique/5717pt-as-9zu",
     "color": "niebieski",
     "thicknessMm": 13.55,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.breguet.com/en/watches/classique/classique-hora-mundi-5727/5727br129zu",
+        "evidence": "Movement 77F0; Winding Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -2155,35 +2184,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: platyna, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2011.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-a24315101c1x2",
@@ -3308,6 +3315,35 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3741-01",
     "color": "czarny",
     "thicknessMm": 10.2,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/jaeger-lecoultre/caliber/631",
+        "evidence": "WatchBase JLC 631 Movement: Quartz (Mecaquartz), lista zawiera IW3741-01",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -3340,35 +3376,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "pasek",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 60 m. Rok produkcji: 1993 - 2004.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-216279-aka-q216279",
@@ -4102,6 +4116,30 @@
     "sourceUrl": "https://timepiecepedia.com/parmigiani-fleurier/tonda/pfc231-1001200-ha1241",
     "color": "brazowy",
     "thicknessMm": 11.15,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/parmigiani-fleurier/caliber/pf337",
+        "evidence": "WatchBase caliber PF337: Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -4134,29 +4172,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tonda. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-patek-philippe-5167a-012",
@@ -5360,8 +5381,14 @@
     "color": "bialy",
     "thicknessMm": 7.77,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.breguet.com/en/watches/classique/classique-8068/8068bb52964dd00",
+        "evidence": "Movement 537/3; Winding Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5378,12 +5405,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: mother of pearl, średnica 30 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-sb01471a1b1x1",
@@ -6741,6 +6769,35 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3718-15",
     "color": "czarny",
     "thicknessMm": 17.1,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/iwc/caliber/79230",
+        "evidence": "WatchBase caliber 79230: Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -6773,35 +6830,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: ceratanium, średnica 44 mm, wodoszczelność 60 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-378858j-aka-q378858j",
@@ -9066,6 +9101,30 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique/8068bb-59-764-dd00",
     "color": "bialy",
     "thicknessMm": 7.77,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.breguet.com/en/watches/classique/classique-8068/8068bb52964dd00",
+        "evidence": "Movement 537/3; Winding Automatic winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -9098,29 +9157,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: mother of pearl, średnica 30 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-a13380r4-ba47-132a",
@@ -10362,8 +10404,14 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3777-20",
     "color": "czarny",
     "thicknessMm": 15.0,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/541381/iwc-pilot039swatchchronograph-en-2.pdf",
+        "evidence": "Calibre 79320; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10385,13 +10433,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 60 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-2578422",
@@ -12407,8 +12456,14 @@
     "productionYear": "1981-1990",
     "collectionFamily": "Clipper",
     "sourceUrl": "https://timepiecepedia.com/hermes/clipper/cl4-710",
-    "isVintage": true,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/eta/caliber/955-412",
+        "evidence": "WatchBase ETA caliber 955.412: Movement Quartz",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12425,12 +12480,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Clipper. Koperta: steel, średnica 36 mm. Rok produkcji: 1981-1990.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1341-0205",
@@ -15985,8 +16041,14 @@
     "productionYear": "2014-2018",
     "collectionFamily": "Ocean",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/ocean/oceamp42rr001",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://www.harrywinston.com/en/products/harry-winston-the-ocean-collection/ocean-moon-phase-automatic-42mm-r1/brown-alligator-leather-oceamp42rr001",
+        "evidence": "Producent: Ocean Moon Phase Automatic, type automatic (kaliber w katalogu HW2601, producent obecnie HW3202)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16003,12 +16065,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ocean. Koperta: różowe złoto, średnica 42 mm. Rok produkcji: 2014-2018.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1804-0200",
@@ -18005,9 +18068,14 @@
     "productionYear": "2014",
     "collectionFamily": "Decimal",
     "sourceUrl": "https://timepiecepedia.com/voutilainen/decimal/decimal-repeater",
-    "rawBrand": "Voutilainen",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchesbysjx.com/2023/07/voutilainen-decimal-repeater-gmt-lesprit-du-bois.html",
+        "evidence": "Decimal Repeater hand-wind repeating movement",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18024,12 +18092,14 @@
         "confidence": "high"
       }
     },
+    "rawBrand": "Voutilainen",
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Decimal. Koperta: platyna, średnica 43 mm. Rok produkcji: 2014.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-zenith-18-2400-4046-01-c721",
@@ -19668,6 +19738,35 @@
     "collectionFamily": "Pilot",
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3778-01",
     "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/633959/iwc-sihh2019-topgun-en-336117.pdf",
+        "evidence": "Calibre 79420; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -19700,35 +19799,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 46 mm, wodoszczelność 60 m. Rok produkcji: 2012 - 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-2782560-aka-q2782560",
@@ -20478,8 +20555,14 @@
     "collectionFamily": "Tonda",
     "sourceUrl": "https://timepiecepedia.com/parmigiani-fleurier/tonda/pfc280-1000100-ha1241",
     "thicknessMm": 7.8,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://dials.co/calibers/parmigiani-fleurier/pf705",
+        "evidence": "PF705 automatic, self-winding micro-rotor",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20496,12 +20579,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tonda. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-patek-philippe-5072r-001",
@@ -23065,6 +23149,35 @@
     "productionYear": "2011-2015",
     "collectionFamily": "Ocean",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/ocean/oceabi42zz001",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "http://vivir.com/article/harry-winston-project-z12",
+        "evidence": "HW3301 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -23097,35 +23210,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ocean. Koperta: zalium, średnica 44 mm. Rok produkcji: 2011-2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-hermes-et1-186",
@@ -24121,8 +24212,14 @@
     "sourceUrl": "https://timepiecepedia.com/parmigiani-fleurier/tonda/pfc280-1260100-ha2121",
     "color": "szary",
     "thicknessMm": 8.4,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/parmigiani-fleurier/tonda/pfc280-1000100-ha1241",
+        "evidence": "WatchBase: self-winding skeletonized caliber PF705",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24139,12 +24236,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tonda. Koperta: sapphire, średnica 39 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-patek-philippe-5067a-023",
@@ -25383,6 +25481,30 @@
     "sourceUrl": "https://timepiecepedia.com/breguet/classique/5930ba-12-986",
     "color": "srebrny",
     "thicknessMm": 8.35,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/breguet/caliber/517-1",
+        "evidence": "WatchBase caliber 517/1: Movement Automatic; self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -25415,29 +25537,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classique. Koperta: żółte złoto, średnica 35,5 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-breitling-a32390111c1s2-aka-a3239011-c872-158s-a20s-1",
@@ -26435,8 +26540,14 @@
     "sourceUrl": "https://timepiecepedia.com/hamilton/jazzmaster/h42615143",
     "color": "niebieski",
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h42615143-jazzmaster-regulator-auto.html",
+        "evidence": "Hamilton: Caliber H-12, Movement Automatic, self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26453,12 +26564,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Jazzmaster. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-harry-winston-oceapc42rr001",
@@ -26509,11 +26621,14 @@
     "productionYear": "1991-2000",
     "collectionFamily": "Cape Cod",
     "sourceUrl": "https://timepiecepedia.com/hermes/cape-cod/ca1-710",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/tissot/heritage/t147-409-96-510-00",
+        "evidence": "WatchBase ETA 976.001 quartz two-hand movement",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26525,8 +26640,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Cape Cod. Koperta: steel, średnica 23 mm. Rok produkcji: 1991-2000.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1200-0401",
@@ -26658,8 +26777,14 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3878-13",
     "color": "niebieski",
     "thicknessMm": 15.5,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://press.iwc.com/download/653077/lwsa2019pressrelease-en-440775.pdf",
+        "evidence": "Caliber 89365; Winding Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26681,13 +26806,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 60 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-q397846j-aka-397846j",
@@ -27479,6 +27605,30 @@
     "sourceUrl": "https://timepiecepedia.com/parmigiani-fleurier/tonda/pfc231-0001400-ha4042",
     "color": "czarny",
     "thicknessMm": 11.15,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/parmigiani-fleurier/caliber/pf337",
+        "evidence": "WatchBase Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -27511,29 +27661,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Tonda. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-patek-philippe-5968g-001",

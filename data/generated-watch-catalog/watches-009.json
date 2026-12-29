@@ -1257,6 +1257,30 @@
     "sourceUrl": "https://timepiecepedia.com/hamilton/lady-hamilton/h31271160",
     "color": "zielony",
     "thicknessMm": 8.05,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h31271160-american-classic-lady-hamilton-necklace.html",
+        "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -1289,29 +1313,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-hublot-414-ci-4010-lr-4096-nja19",
@@ -1845,8 +1852,14 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/1858/116479",
     "color": "czarny",
     "thicknessMm": 12.3,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/montblanc/caliber/mb-29-19",
+        "evidence": "WatchBase caliber MB 29.19: Movement Automatic",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -1868,13 +1881,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: bronze, stainless steel, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-28-83-kb",
@@ -4484,8 +4498,14 @@
     "sourceUrl": "https://timepiecepedia.com/hamilton/lady-hamilton/h31281150",
     "color": "srebrny",
     "thicknessMm": 7.35,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h31271160-american-classic-lady-hamilton-necklace.html",
+        "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4502,12 +4522,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-hublot-414-ci-4010-lr-nja18",
@@ -6564,6 +6585,40 @@
     "productionYear": "2017",
     "collectionFamily": "BR-03",
     "sourceUrl": "https://timepiecepedia.com/bell-ross/br-03/br0394-sc-ora-sca",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://bellross.com/en/products/br-03-94-aero-gt-orange",
+        "evidence": "Movement: BR-CAL.319. automatic mechanical.",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -6596,33 +6651,6 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "color": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "color": "pomaranczowy",
     "isVintage": false,
     "condition": [
@@ -6630,7 +6658,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-blancpain-5015-1144-52",
@@ -8559,11 +8587,14 @@
     "collectionFamily": "Kalpa",
     "sourceUrl": "https://timepiecepedia.com/parmigiani-fleurier/kalpa/pfc1600001101b00002",
     "color": "szampanski",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/parmigiani-fleurier/kalpa/pfc1601020701b10202",
+        "evidence": "WatchBase Kalpa Donna PF600: The movement is quartz",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8575,8 +8606,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Kalpa. Koperta: stal nierdzewna, średnica 34,8 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-patek-philippe-4947-1a-001",
@@ -12672,8 +12707,14 @@
     "sourceUrl": "https://timepiecepedia.com/baume-mercier/clifton/10342",
     "color": "srebrny",
     "thicknessMm": 14.8,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.baume-et-mercier.com/en/collections/clifton-club-men/watch-clifton-club-10342-week-day.html?priceCountry=BE",
+        "evidence": "Manufacturer page: Automatic, self-winding watch; Energy: Automatic, self-winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -12695,13 +12736,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 50 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bell-ross-br0397-bl-si-sca-2",
@@ -15601,8 +15643,14 @@
     "sourceUrl": "https://timepiecepedia.com/baume-mercier/clifton/10343",
     "color": "niebieski",
     "thicknessMm": 14.8,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.baume-et-mercier.com/en/collections/clifton-club-men/watch-clifton-club-10343-week-day.html",
+        "evidence": "Manufacturer page: Automatic, self-winding watch; Energy: Automatic, self-winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15624,13 +15672,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 50 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bell-ross-br03a-bl-ce-srb",
@@ -17602,11 +17651,14 @@
     "productionYear": null,
     "collectionFamily": "Kalpa",
     "sourceUrl": "https://timepiecepedia.com/parmigiani-fleurier/kalpa/pfc1600020700b00002",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/parmigiani-fleurier/kalpa/pfc1601021100b10002",
+        "evidence": "WatchBase PF600: movement is quartz",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -17618,8 +17670,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Kalpa. Koperta: stal nierdzewna, średnica 29 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-patek-philippe-4947g-010-t",
@@ -18516,8 +18572,14 @@
     "sourceUrl": "https://timepiecepedia.com/baume-mercier/clifton/10344",
     "color": "niebieski",
     "thicknessMm": 15.3,
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://chronospex.com/la-joux-perret/automatic-chronograph-la-joux-perret/8147-2/",
+        "evidence": "8147-2 Self Winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -18539,13 +18601,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bell-ross-br03a-bl-skce-srb",
@@ -24063,8 +24126,14 @@
     "color": "bialy",
     "thicknessMm": 10.3,
     "strap": "skora",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.baume-et-mercier.com/en/collections/clifton-men/watch-clifton-10398-date.html?priceCountry=PL",
+        "evidence": "Manufacturer page: Automatic, self-winding watch; Energy: Automatic, self-winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -24086,13 +24155,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bell-ross-br05a-bl-pg-spg",
@@ -28629,8 +28699,14 @@
     "collectionFamily": "Luminor",
     "sourceUrl": "https://timepiecepedia.com/panerai/luminor/pam00009",
     "color": "czarny",
-    "category": "diver",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/pt/en/collections/special-editions-archive/20111/pam00390-luminor-base.html",
+        "evidence": "Hand-wound mechanical, Panerai OP I calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "waterResistanceM>=200",
@@ -28647,12 +28723,13 @@
         "confidence": "high"
       }
     },
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Luminor. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 300 m. Rok produkcji: 1998 - 1999.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-patek-philippe-4948r-001",
@@ -29634,8 +29711,14 @@
     "color": "bialy",
     "thicknessMm": 10.3,
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.baume-et-mercier.com/hk/en/collections/clifton-men/watch-clifton-10400-date.html",
+        "evidence": "Manufacturer page: Automatic, self-winding watch; Energy: Automatic, self-winding.",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -29657,13 +29740,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clifton. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bell-ross-br05a-bl-stpg-srb",

@@ -2488,6 +2488,30 @@
     "sourceUrl": "https://timepiecepedia.com/iwc/ingenieur/666ad",
     "color": "czarny",
     "thicknessMm": 13.2,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://www.classicwatch.com/research?scope=Watch+Archive&brand=IWC&model=&sort=case&dir=asc",
+        "evidence": "IWC 666AD caliber 8521 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -2520,29 +2544,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": true,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Ingenieur. Koperta: stal nierdzewna, średnica 36,5 mm, wodoszczelność 100 m. Rok produkcji: 1954 - 1958.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-jaeger-lecoultre-1152520",
@@ -7868,8 +7875,14 @@
     "sourceUrl": "https://timepiecepedia.com/a-lange-sohne/saxonia/105-022",
     "color": "srebrny",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/a-lange-sohne/caliber/l941-3",
+        "evidence": "WatchBase caliber L941.3: Movement Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7886,12 +7899,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Saxonia. Koperta: srebro, średnica 33,9 mm, wodoszczelność 30 m. Rok produkcji: 1997 - 2004.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-anonimo-am-1002-04-003-a04",
@@ -8488,8 +8502,14 @@
     "sourceUrl": "https://timepiecepedia.com/blancpain/l-evolution/00222a-1500-53b",
     "color": "niebieski",
     "thicknessMm": 13.5,
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/blancpain/caliber/22t",
+        "evidence": "WatchBase Movement: Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8506,12 +8526,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji L-Evolution. Koperta: enamel, średnica 43,5 mm, wodoszczelność 30 m. Rok produkcji: 2010.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-botta-design-229010",
@@ -15770,8 +15791,14 @@
     "sourceUrl": "https://timepiecepedia.com/a-lange-sohne/saxonia/105-025",
     "color": "srebrny",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/a-lange-sohne/caliber/l941-3",
+        "evidence": "WatchBase L941.3 Movement: Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -15788,12 +15815,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Saxonia. Koperta: platyna, średnica 33,9 mm, wodoszczelność 30 m. Rok produkcji: 1997 - 2007.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-alexandre-meerson-101objw",
@@ -18444,8 +18472,14 @@
     "collectionFamily": "Big Bang",
     "sourceUrl": "https://timepiecepedia.com/hublot/big-bang/403-nm-0123-rx",
     "color": "czarny",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://en.webchronos.net/iconic/17637/4/",
+        "evidence": "Manual winding Cal. HUB5003",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18462,12 +18496,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: titanium, ceramic, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-itay-noy-idhebrew",
@@ -22808,8 +22843,14 @@
     "sourceUrl": "https://timepiecepedia.com/a-lange-sohne/saxonia/105-035",
     "color": "czarny",
     "thicknessMm": 9.1,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/a-lange-sohne/caliber/l941-3",
+        "evidence": "WatchBase Movement: Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -22826,12 +22867,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Saxonia. Koperta: platyna, średnica 33,9 mm, wodoszczelność 30 m. Rok produkcji: 1999 - 2004.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-anonimo-am-1002-06-004-a06",
@@ -26234,6 +26276,30 @@
     "collectionFamily": "Big Bang",
     "sourceUrl": "https://timepiecepedia.com/hublot/big-bang/403-om-0123-rx",
     "color": "czarny",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/hublot/caliber/hub5003",
+        "evidence": "WatchBase caliber HUB5003: Movement Handwound",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -26266,29 +26332,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: ceramic, rose gold, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-itay-noy-idjapan",

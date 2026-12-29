@@ -2184,8 +2184,14 @@
     "sourceUrl": "https://timepiecepedia.com/a-lange-sohne/saxonia/835-032",
     "color": "bialy",
     "thicknessMm": 8.0,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/a-lange-sohne/caliber/l941-2",
+        "evidence": "WatchBase caliber L941.2: Movement Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2207,13 +2213,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Saxonia. Koperta: mother of pearl, średnica 34 mm, wodoszczelność 30 m. Rok produkcji: 2010 - 2011.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-archimede-ua7929-m2-50",
@@ -5162,8 +5169,14 @@
     "sourceUrl": "https://timepiecepedia.com/a-lange-sohne/saxonia/835-037",
     "color": "srebrny",
     "thicknessMm": 8.0,
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/a-lange-sohne/caliber/l941-2",
+        "evidence": "WatchBase Movement: Handwound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -5185,13 +5198,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Saxonia. Koperta: quartz, średnica 34 mm, wodoszczelność 30 m. Rok produkcji: 2011 - 2013.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-anonimo-am-4000-01-310-w42",
@@ -7566,8 +7580,14 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00024",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://chronospex.com/panerai/calibers-panerai/op-xxviii/",
+        "evidence": "OP XXVIII manual winding, baza Minerva 13-20",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -7584,12 +7604,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: różowe złoto, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2008.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc1280000100x01402",
@@ -12382,6 +12403,35 @@
     "sourceUrl": "https://timepiecepedia.com/baume-mercier/capeland/10232",
     "color": "niebieski",
     "thicknessMm": 14.8,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "watchbase",
+        "url": "https://watchbase.com/baume-mercier/clifton/10343",
+        "evidence": "WatchBase: caliber La Joux-Perret 8120, 'automatic movement featuring chronograph'",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -12414,35 +12464,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Capeland. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-bell-ross-br0393-gmt-st-sca",
@@ -20381,8 +20409,14 @@
     "sourceUrl": "https://timepiecepedia.com/hamilton/lady-hamilton/h31201130",
     "color": "czarny",
     "thicknessMm": 7.35,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h31271160-american-classic-lady-hamilton-necklace.html",
+        "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20399,12 +20433,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-hublot-411-ox-9910-lr-0999",
@@ -21364,8 +21399,14 @@
     "collectionFamily": "Ferrari",
     "sourceUrl": "https://timepiecepedia.com/panerai/ferrari/fer00033",
     "color": "czarny",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.panerai.com/gb/en/collections/special-editions-archive/2009/pam00332-luminor-1950-regatta-rattrapante---44mm.html",
+        "evidence": "Automatic mechanical, Panerai OP XVIII calibre",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -21382,12 +21423,13 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ferrari. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2009 - 2009.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-parmigiani-fleurier-pfc128-1000100-ha1441",
@@ -23814,6 +23856,30 @@
     "sourceUrl": "https://timepiecepedia.com/hamilton/lady-hamilton/h31231140",
     "color": "niebieski",
     "thicknessMm": 8.05,
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h31271160-american-classic-lady-hamilton-necklace.html",
+        "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -23846,29 +23912,12 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "isVintage": false,
-    "dataProvenance": {
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-hublot-411-qx-1170-rx",
@@ -26909,8 +26958,14 @@
     "sourceUrl": "https://timepiecepedia.com/hamilton/lady-hamilton/h31241190",
     "color": "bialy",
     "thicknessMm": 8.05,
-    "isVintage": false,
+    "movement": "kwarc",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hamiltonwatch.com/en-gb/h31271160-american-classic-lady-hamilton-necklace.html",
+        "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26927,12 +26982,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: mother of pearl, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-hublot-411-yl-5190-nr-iti15",
