@@ -605,8 +605,14 @@
     "productionYear": null,
     "collectionFamily": "Fugaku",
     "sourceUrl": "https://timepiecepedia.com/credor/fugaku/fugaku-tourbillon-gbcc999",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.seikowatches.com/no-en/news/20160324-5503733916",
+        "evidence": "Seiko manufacturer: GBCC999 Caliber 6830 (candidate says 7R84), Driving system manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -623,12 +629,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Fugaku. Koperta: platinum 950, średnica 43 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3195-1tr-c",
@@ -2233,8 +2240,14 @@
     "sourceUrl": "https://timepiecepedia.com/hermes/slim-d-hermes/w041759ww00",
     "color": "srebrny",
     "thicknessMm": 9.0,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hermes.com/pl/en/product/slim-d-hermes-watch-39.5mm-W041759WW00/",
+        "evidence": "Hermes: H1950 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -2256,13 +2269,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Slim d'Hermès. Koperta: stal nierdzewna, średnica 39,5 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-h-moser-cie-3200-0903",
@@ -9255,11 +9269,14 @@
     "productionYear": null,
     "collectionFamily": "Eichi",
     "sourceUrl": "https://timepiecepedia.com/credor/eichi/eichi-ii-rose-gold",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://pre-www.credor.com/en/lineup/detail/?no=GBLT997",
+        "evidence": "Credor: Drive Manual winding Spring Drive, Caliber No. 7R14",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9271,8 +9288,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Eichi. Koperta: 18k rose gold, średnica 39 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3130-1fa",
@@ -10603,6 +10624,35 @@
     "sourceUrl": "https://timepiecepedia.com/hermes/slim-d-hermes/w041762ww00",
     "color": "srebrny",
     "thicknessMm": 9.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hermes.com/pl/en/product/slim-d-hermes-watch-39.5mm-W041759WW00/",
+        "evidence": "Hermes: H1950 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -10635,35 +10685,13 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Slim d'Hermès. Koperta: różowe złoto, średnica 39,5 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-h-moser-cie-3200-1202",
@@ -17016,6 +17044,25 @@
     "productionYear": null,
     "collectionFamily": "Eichi",
     "sourceUrl": "https://timepiecepedia.com/credor/eichi/eichi-ii-gblt997",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://pre-www.credor.com/en/lineup/detail/?no=GBLT997",
+        "evidence": "Credor: Drive Manual winding Spring Drive, Caliber No. 7R14",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -17051,20 +17098,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Eichi. Koperta: platinum 950, średnica 39 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-czapek-qdb21",
@@ -23758,11 +23793,14 @@
     "productionYear": null,
     "collectionFamily": "Eichi",
     "sourceUrl": "https://timepiecepedia.com/credor/eichi/eichi-gblt999",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://pre-www.credor.com/en/lineup/detail/?no=GBLT997",
+        "evidence": "Credor: Drive Manual winding Spring Drive, Caliber No. 7R14",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23774,8 +23812,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Eichi. Koperta: platinum 950, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3130-9fa",
@@ -24777,6 +24819,25 @@
     "productionYear": null,
     "collectionFamily": "Linealx",
     "sourceUrl": "https://timepiecepedia.com/credor/linealx/linealx-spring-drive-gcbk999",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.seikowatches.com/instructions/html/SEIKO_5R65_5R66_EN/BONDSYcjcdhupi",
+        "evidence": "Seiko: Cal. 5R65/5R66 Driving system Automatic winding type",
+        "checkedAt": "2026-12-29"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -24812,20 +24873,8 @@
       "nowy",
       "uzywany"
     ],
-    "dataProvenance": {
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "desc": "Model z kolekcji Linealx. Koperta: 18k white gold, średnica 42,8 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3130-9fb",
@@ -26094,8 +26143,14 @@
     "sourceUrl": "https://timepiecepedia.com/hermes/slim-d-hermes/w043203ww00",
     "color": "szary",
     "thicknessMm": 9.0,
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hermes.com/pl/en/product/slim-d-hermes-watch-39.5mm-W041759WW00/",
+        "evidence": "Hermes: H1950 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26117,13 +26172,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Slim d'Hermès. Koperta: stal nierdzewna, średnica 39,5 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-h-moser-cie-3230-0900",

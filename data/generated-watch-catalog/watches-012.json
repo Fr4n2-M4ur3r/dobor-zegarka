@@ -1819,8 +1819,14 @@
     "productionYear": "2011-2018",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/ar7-710",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hermes.com/pl/en/product/arceau-watch-40mm-W055547WW00/",
+        "evidence": "Hermes: H1837 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1837,12 +1843,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2011-2018.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1341-0207",
@@ -1939,6 +1946,30 @@
     "productionYear": null,
     "collectionFamily": "Classic Fusion",
     "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/525-nx-0170-lr-1104",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hublot.com/en-gb/watches/classic-fusion/classic-fusion-aerofusion-titanium-45-mm",
+        "evidence": "HUB1155 Self-winding Skeleton Chronograph Movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -1971,29 +2002,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Fusion. Koperta: titanium, resin, średnica 45 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ikepod-003",
@@ -5129,8 +5143,14 @@
     "productionYear": "2019",
     "collectionFamily": "Linealx",
     "sourceUrl": "https://timepiecepedia.com/credor/linealx/gbcz999",
-    "isVintage": false,
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.credor.com/en/crafts/movement/",
+        "evidence": "Credor: Caliber 68 family ultra-thin manual-winding movement",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5147,12 +5167,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Linealx. Koperta: platyna, średnica 43 mm. Rok produkcji: 2019.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-damasko-dk15",
@@ -5844,8 +5865,14 @@
     "productionYear": "2015",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/w046434ww00",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presse.hermes.com/horloger/collections/pieces-dexception-collections/arceau-attelage-celeste-2/?lang=en&utm_source=dialtone&utm_medium=referral&utm_campaign=watch-page&utm_content=hermes-arceau-attelage-celeste",
+        "evidence": "Hermes: H1928 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5862,12 +5889,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2015.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1321-0101",
@@ -9670,8 +9698,14 @@
     "productionYear": "2013-2018",
     "collectionFamily": "Premier",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/premier/prnatz36rr001",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.harrywinston.com/en/products/harry-winston-the-premier-collection/premier-precious-lace-automatic-36mm-r1/18k-rose-gold-prnahm36rr019",
+        "evidence": "Movement Type automatic, Caliber HW2014",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -9693,13 +9727,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Premier. Koperta: różowe złoto, średnica 36 mm. Rok produkcji: 2013-2018.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hermes-w050072ww00",
@@ -9713,8 +9748,14 @@
     "productionYear": "2019-present",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/w050072ww00",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hermes.com/pl/en/product/arceau-watch-40mm-W055547WW00/",
+        "evidence": "Hermes: H1837 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9731,12 +9772,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2019-present.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-h-moser-cie-1804-1200",
@@ -13425,8 +13467,14 @@
     "productionYear": "2015-2018",
     "collectionFamily": "Premier",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/premier/prnahm36rr027",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.harrywinston.com/en/products/harry-winston-the-premier-collection/premier-precious-lace-automatic-36mm-r1/18k-rose-gold-prnahm36rr019",
+        "evidence": "Movement Type automatic, Caliber HW2014",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -13448,13 +13496,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Premier. Koperta: rose gold with diamonds, średnica 36 mm. Rok produkcji: 2015-2018.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hermes-w044181ww00",
@@ -13468,8 +13517,14 @@
     "productionYear": "2013",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/w044181ww00",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presse.hermes.com/horloger/collections/pieces-dexception-collections/arceau-lift-tourbillon-repetition-minutes-2/?lang=en&utm_source=dialtone&utm_medium=referral&utm_campaign=watch-page&utm_content=hermes-arceau-lift-tourbillon-repetition-minutes",
+        "evidence": "Hermes: Arceau Lift tourbillon repetition minutes H1924 mechanical hand-wound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -13491,13 +13546,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: białe złoto, średnica 43 mm. Rok produkcji: 2013.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-h-moser-cie-1321-0401",
@@ -13553,6 +13609,35 @@
     "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/550-os-1800-rx-orl19",
     "color": "czarny",
     "strap": "guma",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "http://www.hublot.com/en-tr/watches/classic-fusion/classic-fusion-titanium-deep-blue-42-mm",
+        "evidence": "HUB1100 Self-winding Movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -13585,35 +13670,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "garniturowy",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Fusion. Koperta: czerwone złoto, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-iwc-iw3706-07-aka-3706-07-iw370607",
@@ -17352,8 +17415,14 @@
     "productionYear": "2018",
     "collectionFamily": "Arceau",
     "sourceUrl": "https://timepiecepedia.com/hermes/arceau/w051042ww00",
-    "category": "garniturowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://presse.hermes.com/horloger/collections/pieces-dexception-collections/arceau-lift-2/?lang=en&utm_source=dialtone&utm_medium=referral&utm_campaign=watch-page&utm_content=hermes-arceau-lift",
+        "evidence": "Hermes: H1923 mechanical hand-wound",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -17375,13 +17444,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Arceau. Koperta: tytan, średnica 41 mm. Rok produkcji: 2018.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-h-moser-cie-1321-0400",
@@ -21092,6 +21162,30 @@
     "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/521-nx-1171-lr",
     "color": "czarny",
     "strap": "skora",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hublot.com/en-pl/watches/classic-fusion/classic-fusion-racing-grey-chronograph-king-gold-45-mm",
+        "evidence": "HUB1143 Self-winding Chronograph Movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -21124,29 +21218,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Fusion. Koperta: titanium, resin, średnica 45 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-iwc-iw3253-05-aka-3253-05-iw325305",
@@ -24952,6 +25029,30 @@
     "collectionFamily": "Classic Fusion",
     "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/521-cm-7170-lr",
     "color": "niebieski",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hublot.com/en-pl/watches/classic-fusion/classic-fusion-racing-grey-chronograph-king-gold-45-mm",
+        "evidence": "HUB1143 Self-winding Chronograph Movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -24984,29 +25085,12 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Fusion. Koperta: titanium, ceramic, resin, średnica 45 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-iwc-iw3255-19-aka-3255-19-iw325519",
@@ -28598,8 +28682,14 @@
     "productionYear": "2014-2019",
     "collectionFamily": "Ocean",
     "sourceUrl": "https://timepiecepedia.com/harry-winston/ocean/oceab136rr001",
-    "category": "gada",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.harrywinston.com/en/products/harry-winston-the-ocean-collection/ocean-biretrograde-automatic-36mm-r4/18k-rose-gold-diamond-set-oceabi36rr038",
+        "evidence": "Movement Type automatic, Caliber HW3302",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -28621,13 +28711,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Ocean. Koperta: różowe złoto, średnica 36 mm. Rok produkcji: 2014-2019.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-hermes-ar9-910",

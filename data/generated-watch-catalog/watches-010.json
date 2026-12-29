@@ -743,6 +743,35 @@
     "color": "czarny",
     "thicknessMm": 12.8,
     "strap": "nato",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.montblanc.com/en-ie/montblanc-1858-geosphere-0-oxygen-MB133303.html",
+        "evidence": "Montblanc: MB 29.25 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -775,35 +804,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-30-92-lb",
@@ -3681,8 +3688,14 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/1858/117838",
     "color": "czarny",
     "thicknessMm": 12.8,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.montblanc.com/en-ie/montblanc-1858-geosphere-0-oxygen-MB133303.html",
+        "evidence": "Montblanc: MB 29.25 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -3704,13 +3717,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-30-92-mb",
@@ -6227,8 +6241,14 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/1858/117840",
     "color": "czarny",
     "thicknessMm": 12.8,
-    "category": "gmt",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.montblanc.com/en-ie/montblanc-1858-geosphere-0-oxygen-MB133303.html",
+        "evidence": "Montblanc: MB 29.25 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -6250,13 +6270,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: titanium, ceramic, bronze, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-30-95-lb",
@@ -11490,8 +11511,14 @@
     "collectionFamily": "Big Bang",
     "sourceUrl": "https://timepiecepedia.com/hublot/big-bang/465-ox-898t-lr-0919",
     "color": "niebieski",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hublot.com/en-ch/news/big-bang-one-click-marc-ferrero-39mm",
+        "evidence": "HUB1710 Self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11508,12 +11535,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: czerwone złoto, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2019.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-iwc-iw3240-09-aka-iw324009",
@@ -14421,8 +14449,14 @@
     "collectionFamily": "Big Bang",
     "sourceUrl": "https://timepiecepedia.com/hublot/big-bang/465-wx-897t-lr-0919",
     "color": "niebieski",
-    "isVintage": false,
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hublot.com/en-ch/news/big-bang-one-click-marc-ferrero-39mm",
+        "evidence": "HUB1710 Self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14439,12 +14473,13 @@
         "confidence": "high"
       }
     },
+    "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: białe złoto, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2019.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-iwc-iw3240-10-aka-iw324010",

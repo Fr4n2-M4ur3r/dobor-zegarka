@@ -4035,8 +4035,14 @@
     "productionYear": null,
     "collectionFamily": "Linealx",
     "sourceUrl": "https://timepiecepedia.com/credor/linealx/linealx-skeleton-gcbz999",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.seikowatches.com/instructions/html/SEIKO_5R65_5R66_EN/BONDSYcjcdhupi",
+        "evidence": "Seiko: Cal. 5R65/5R66 Driving system Automatic winding type",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -4053,12 +4059,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Linealx. Koperta: 18k white gold, średnica 42,8 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3191-1bs",
@@ -10345,8 +10352,14 @@
     "productionYear": null,
     "collectionFamily": "Sonnerie",
     "sourceUrl": "https://timepiecepedia.com/credor/sonnerie/minute-repeater-gcls999",
-    "category": "luksusowy",
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.credor.com/en/crafts/movement/",
+        "evidence": "Credor: Caliber 68 family ultra-thin manual-winding movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -10363,12 +10376,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sonnerie. Koperta: platinum 950, średnica 43 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3191-1i",
@@ -16516,11 +16530,14 @@
     "productionYear": null,
     "collectionFamily": "Linealx",
     "sourceUrl": "https://timepiecepedia.com/credor/linealx/linealx-spring-drive-platinum",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.seikowatches.com/instructions/html/SEIKO_5R65_5R66_EN/BONDSYcjcdhupi",
+        "evidence": "Seiko: Cal. 5R65/5R66 Driving system Automatic winding type",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16532,8 +16549,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Linealx. Koperta: platinum 950, średnica 42,8 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-cuervo-y-sobrinos-3191-1vas",

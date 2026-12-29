@@ -1438,6 +1438,40 @@
     "sourceUrl": "https://timepiecepedia.com/montblanc/1858/119286",
     "color": "czarny",
     "thicknessMm": 12.8,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.montblanc.com/en-ie/montblanc-1858-geosphere-0-oxygen-MB133303.html",
+        "evidence": "Montblanc: MB 29.25 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "secondary",
       "currency": "PLN",
@@ -1470,33 +1504,6 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-28",
     "category": "gmt",
-    "dataProvenance": {
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
     "strap": "skora",
     "isVintage": false,
     "condition": [
@@ -1504,7 +1511,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: ceramic, stainless steel, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-33-75-lb",
@@ -20725,8 +20732,14 @@
     "productionYear": "2016-2020",
     "collectionFamily": "Slim d'Hermès",
     "sourceUrl": "https://timepiecepedia.com/hermes/slim-d-hermes/w041168ww00",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hermes.com/pl/en/product/slim-d-hermes-watch-39.5mm-W041759WW00/",
+        "evidence": "Hermes: H1950 mechanical self-winding",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20748,13 +20761,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Slim d'Hermès. Koperta: platyna, średnica 42 mm. Rok produkcji: 2016-2020.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-h-moser-cie-1321-0100",
@@ -20853,8 +20867,14 @@
     "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/550-ns-2200-ns-orl22",
     "color": "bialy",
     "strap": "bransoleta",
-    "category": "garniturowy",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "http://www.hublot.com/en-tr/watches/classic-fusion/classic-fusion-titanium-deep-blue-42-mm",
+        "evidence": "HUB1100 Self-winding Movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -20876,13 +20896,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Fusion. Koperta: tytan, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2022.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-ikepod-015",
@@ -25394,11 +25415,14 @@
     "productionYear": null,
     "collectionFamily": "Fugaku",
     "sourceUrl": "https://timepiecepedia.com/credor/fugaku/fugaku-tourbillon-limited",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
+    "movement": "mechaniczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.seikowatches.com/no-en/news/20160324-5503733916",
+        "evidence": "Seiko manufacturer: GBCC999 Caliber 6830 (candidate says 7R84), Driving system manual winding",
+        "checkedAt": "2026-12-29"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25410,8 +25434,12 @@
         "confidence": "high"
       }
     },
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
     "desc": "Model z kolekcji Fugaku. Koperta: platinum 950, średnica 43 mm.",
-    "dataCompleteness": 46
+    "dataCompleteness": 54
   },
   {
     "id": "timepiecepedia-damasko-ds30",
@@ -26261,8 +26289,14 @@
     "collectionFamily": "Classic Fusion",
     "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/521-oc-0589-vr-opx14",
     "color": "brazowy",
-    "category": "chronograf",
+    "movement": "automatyczny",
     "dataProvenance": {
+      "movement": {
+        "source": "manufacturer",
+        "url": "https://www.hublot.com/en-pl/watches/classic-fusion/classic-fusion-racing-grey-chronograph-king-gold-45-mm",
+        "evidence": "HUB1143 Self-winding Chronograph Movement",
+        "checkedAt": "2026-12-29"
+      },
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
@@ -26284,13 +26318,14 @@
         "confidence": "high"
       }
     },
+    "category": "chronograf",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Fusion. Koperta: titanium, ceramic, resin, średnica 45 mm, wodoszczelność 50 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-ikepod-014",
