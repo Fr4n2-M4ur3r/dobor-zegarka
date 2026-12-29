@@ -7,7 +7,8 @@ const BUDGET_RANGES = [
   { id: '7500-10000', label: '7 500 – 10 000 zł', min: 7500, max: 10000 },
   { id: '10000-20000', label: '10 000 – 20 000 zł', min: 10000, max: 20000 },
   { id: '20000-50000', label: '20 000 – 50 000 zł', min: 20000, max: 50000 },
-  { id: '50000+', label: '50 000 zł+', min: 50000, max: Infinity },
+  { id: '50000-100000', label: '50 000 – 100 000 zł', min: 50000, max: 100000 },
+  { id: '100000+', label: '100 000 zł+', min: 100000, max: Infinity },
   { id: 'no-price', label: 'Cena nie została podana', min: 0, max: 0 }
 ];
 
@@ -1258,7 +1259,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=71').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=72').catch(() => {});
   }
 }
 

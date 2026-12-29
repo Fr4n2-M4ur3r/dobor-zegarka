@@ -48,7 +48,7 @@ function loadFilterOrRankWatches() {
 
 const filterOrRankWatches = loadFilterOrRankWatches();
 
-test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani innego mechanizmu", () => {
+test("fallback dla over_100000 + automatyczny nie zwraca modeli <= 100 000 zł ani innego mechanizmu", () => {
   const watches = [
     {
       id: "henry-archer-vesterhav",
@@ -62,7 +62,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
     {
       id: "lux-auto-diver",
       name: "Lux Auto Diver",
-      pricePln: 45000,
+      pricePln: 145000,
       category: "sportowy",
       movement: "automatyczny",
       diameterMm: 40,
@@ -71,7 +71,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
     {
       id: "lux-quartz-gada",
       name: "Lux Quartz GADA",
-      pricePln: 52000,
+      pricePln: 152000,
       category: "gada",
       movement: "kwarcowy",
       diameterMm: 40,
@@ -80,7 +80,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
   ];
 
   const answers = {
-    budget: "over_40000",
+    budget: "over_100000",
     category: "gada",
     movement: "automatyczny",
     diameter: "medium",
@@ -91,7 +91,7 @@ test("fallback dla over_40000 + automatyczny nie zwraca modeli <= 40 000 zł ani
 
   assert.equal(result.fallback, true);
   assert.ok(result.items.length > 0, "Powinien zostać zwrócony model spełniający twarde ograniczenia");
-  assert.ok(result.items.every((w) => w.pricePln > 40000));
+  assert.ok(result.items.every((w) => w.pricePln > 100000));
   assert.ok(result.items.every((w) => w.movement.toLowerCase().includes("automat")));
   assert.ok(!result.items.some((w) => w.name === "Henry Archer Vesterhav"));
   assert.equal(result.items[0].id, "lux-auto-diver");
@@ -102,7 +102,7 @@ test("ścisłe dopasowanie nadal zwraca wyniki bez fallbacku", () => {
     {
       id: "exact-match",
       name: "Exact GADA Auto",
-      pricePln: 48000,
+      pricePln: 148000,
       category: "gada",
       movement: "automatyczny",
       diameterMm: 39,
@@ -120,7 +120,7 @@ test("ścisłe dopasowanie nadal zwraca wyniki bez fallbacku", () => {
   ];
 
   const answers = {
-    budget: "over_40000",
+    budget: "over_100000",
     category: "gada",
     movement: "automatyczny",
     diameter: "medium",
@@ -148,7 +148,7 @@ test("brak modeli spełniających twarde ograniczenia zwraca pustą listę", () 
   ];
 
   const answers = {
-    budget: "over_40000",
+    budget: "over_100000",
     category: "gada",
     movement: "automatyczny",
     diameter: "medium",
