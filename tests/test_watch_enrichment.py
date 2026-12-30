@@ -317,3 +317,31 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
         self.assertEqual(enriched["category"], "gada")
         self.assertEqual(enriched["strap"], "skora")
         self.assertEqual(enriched["color"], "czarny")
+
+    def test_complication_tags_from_name_collection_category_and_ref(self) -> None:
+        enriched = self.enrich(
+            collectionFamily="Grand Complications",
+            model="Sky Moon Tourbillon Perpetual Calendar",
+        )
+        self.assertEqual(
+            enriched["complications"],
+            ["tourbillon", "grand-complication", "perpetual-calendar"],
+        )
+        self.assertEqual(
+            enriched["dataProvenance"]["complications"]["source"], "derived"
+        )
+
+        compressor = self.enrich(
+            brand="Longines", model="Heritage Diver", ref="L3.774.4.50.0"
+        )
+        self.assertIn("compressor", compressor["complications"])
+
+        chrono = self.enrich(model="Rallygraf Panda", category="chronograf")
+        self.assertIn("chronograph", chrono["complications"])
+
+    def test_complication_tags_do_not_guess_from_description(self) -> None:
+        enriched = self.enrich(
+            model="Classic Automatic",
+            desc="Mechanizm z 40-godzinną rezerwą chodu i alarmem w telefonie.",
+        )
+        self.assertNotIn("complications", enriched)

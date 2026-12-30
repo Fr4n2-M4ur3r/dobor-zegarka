@@ -37,6 +37,40 @@ const CATEGORY_LABELS = {
   smartwatch: 'Smartwatch'
 };
 
+const COMPLICATION_LABELS = {
+  tourbillon: 'Tourbillon',
+  'grand-complication': 'Grand Complication',
+  compressor: 'Compressor',
+  'perpetual-calendar': 'Perpetual Calendar',
+  'annual-calendar': 'Annual Calendar',
+  'equation-of-time': 'Equation of Time',
+  'minute-repeater': 'Minute Repeater',
+  flyback: 'Flyback',
+  retrograde: 'Retrograde',
+  'world-time': 'World Time',
+  moonphase: 'Moonphase',
+  'power-reserve': 'Power Reserve',
+  'open-heart': 'Open Heart',
+  skeleton: 'Skeleton',
+  alarm: 'Alarm',
+  gmt: 'GMT',
+  chronograph: 'Chronograph',
+  'day-date': 'Day-Date'
+};
+
+function getSelectedComplications() {
+  if (typeof document.querySelectorAll !== 'function') return [];
+  return Array.from(
+    document.querySelectorAll('#complications input[type="checkbox"]:checked')
+  ).map((input) => input.value);
+}
+
+function matchesComplicationsFilter(w, selected) {
+  if (!selected?.length) return true;
+  const tags = Array.isArray(w.complications) ? w.complications : [];
+  return selected.every((tag) => tags.includes(tag));
+}
+
 const PLACEHOLDER_CATEGORY_LABELS = {
   gada: 'GADA',
   codzienny: 'Codzienny',
@@ -634,6 +668,9 @@ function matchesOtherFilters(w, exceptId) {
   if (exceptId !== 'color' && !matchesKnownOrUnknownFilter(w.color, el('color')?.value || 'any')) return false;
   if (exceptId !== 'strap' && !matchesStrapFilter(w, el('strap')?.value || 'any')) return false;
   if (exceptId !== 'wr' && !matchesWaterResistanceFilter(w, el('wr')?.value || 'any')) return false;
+  if (exceptId !== 'lugToLug' && !matchesLugToLugFilter(w, el('lugToLug')?.value || 'any', Boolean(el('l2lMeasuredOnly')?.checked))) return false;
+  if (exceptId !== 'cuff' && el('cuff')?.value === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
+  if (exceptId !== 'complications' && !matchesComplicationsFilter(w, getSelectedComplications())) return false;
   if (el('microOnly')?.checked && !w.isMicrobrand) return false;
   const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
   if (!matchesWatchSearch(w, searchQuery)) return false;
@@ -650,6 +687,8 @@ function populateFilterCounts() {
     color: (w, value) => matchesKnownOrUnknownFilter(w.color, value),
     wr: (w, value) => matchesWaterResistanceFilter(w, value),
     strap: (w, value) => matchesStrapFilter(w, value),
+    lugToLug: (w, value) =>
+      matchesLugToLugFilter(w, value, Boolean(el('l2lMeasuredOnly')?.checked)),
   };
   Object.entries(counters).forEach(([id, matcher]) => {
     const select = el(id);
@@ -661,6 +700,24 @@ function populateFilterCounts() {
       option.textContent = `${baseLabel} (${count})`;
     });
   });
+
+  if (typeof document.querySelectorAll === 'function') {
+    document
+      .querySelectorAll('#complications input[type="checkbox"]')
+      .forEach((input) => {
+        const label = input.closest?.('label')?.querySelector?.('[data-complication-label]');
+        if (!label) return;
+        const baseLabel =
+          label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
+        if (label.dataset) label.dataset.label = baseLabel;
+        const count = WATCHES.filter(
+          (w) =>
+            matchesComplicationsFilter(w, [input.value]) &&
+            matchesOtherFilters(w, 'complications')
+        ).length;
+        label.textContent = `${baseLabel} (${count})`;
+      });
+  }
 }
 
 function normalizeSearchQuery(value) {
@@ -1345,6 +1402,7 @@ function renderResults() {
     if (!matchesStrapFilter(w, strap)) return false;
     if (cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
     if (!matchesWaterResistanceFilter(w, wr)) return false;
+    if (!matchesComplicationsFilter(w, getSelectedComplications())) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
   });
@@ -1411,6 +1469,10 @@ window.openDetails = async function (id) {
     ${formatStrapLabel(w) ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(formatStrapLabel(w))}</span>` : ''}
     ${w.caliberType ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(w.caliberType)}</span>` : ''}
     ${w.productionYear ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Rok: ${escapeHtml(w.productionYear)}</span>` : ''}
+    ${(Array.isArray(w.complications) ? w.complications : [])
+      .filter((tag) => COMPLICATION_LABELS[tag])
+      .map((tag) => `<span class="px-2.5 py-1 rounded bg-indigo-950/70 text-indigo-300 border border-indigo-700/40">${COMPLICATION_LABELS[tag]}</span>`)
+      .join('')}
   `;
 
   const officialBtn = el('detailOfficialLink');
@@ -1624,6 +1686,7 @@ async function init() {
     el(id)?.addEventListener('change', renderResults)
   );
   el('watchSearch')?.addEventListener('input', renderResults);
+  el('complications')?.addEventListener('change', renderResults);
 
   el('sortBy')?.addEventListener('change', () => {
     if (Array.isArray(lastQuizResults)) {
@@ -1639,6 +1702,11 @@ async function init() {
     });
     if (el('watchSearch')) el('watchSearch').value = '';
     if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = false;
+    if (typeof document.querySelectorAll === 'function') {
+      document
+        .querySelectorAll('#complications input[type="checkbox"]')
+        .forEach((input) => { input.checked = false; });
+    }
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
@@ -1663,7 +1731,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=78').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=79').catch(() => {});
   }
 }
 

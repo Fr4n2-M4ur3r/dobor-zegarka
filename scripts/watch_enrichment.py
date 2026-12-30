@@ -475,6 +475,72 @@ def derive_category(record: dict[str, Any]) -> tuple[str | None, str | None, str
     return None, None, "high"
 
 
+# Complication tags: only unambiguous signals from the model name, the
+# collection, the category or a known reference family.  Descriptions are
+# deliberately not scanned in general (derived descriptions mention e.g.
+# power reserve for plain movements), except for an explicit
+# "(super-)compressor" case design stated in a curated description.
+_COMPLICATION_RULES: tuple[tuple[str, str], ...] = (
+    ("tourbillon", r"\btourbillon\b"),
+    ("grand-complication", r"\bgrand complications?\b"),
+    ("compressor", r"\b(?:super[- ]?)?compressor\b|\blegend diver\b"),
+    (
+        "perpetual-calendar",
+        r"\bperpetual calendar\b|\bquantieme perpetuel\b",
+    ),
+    ("annual-calendar", r"\bannual calendar\b"),
+    ("equation-of-time", r"\bequation of time\b|\bequation du temps\b"),
+    ("minute-repeater", r"\bminute repeater\b|\bsonnerie\b"),
+    ("flyback", r"\bfly[- ]?back\b"),
+    ("retrograde", r"\bretrograde\b"),
+    ("world-time", r"\bworld ?time\b|\bworldtimer\b|\bheure universelle\b"),
+    ("moonphase", r"\bmoon ?phase\b"),
+    ("power-reserve", r"\bpower reserve\b"),
+    ("open-heart", r"\bopen heart\b"),
+    ("skeleton", r"\bskeleton\b|\bsquelette\b"),
+    ("alarm", r"\balarm\b|\breveil\b"),
+    ("gmt", r"\bgmt\b"),
+    ("chronograph", r"\bchronograph\b|\bchronograf\b"),
+    ("day-date", r"\bday[- ]date\b"),
+)
+
+# Reference families whose case design is a compressor case even when the
+# model name does not say so (Longines Legend Diver).
+_COMPRESSOR_REF_PREFIXES = ("l3.774", "l3.764")
+
+
+def derive_complications(
+    record: dict[str, Any],
+) -> tuple[list[str], str | None]:
+    """Return (tags, basis) from unambiguous name/collection/ref signals."""
+    text = " ".join(
+        _fold(record.get(field)) for field in ("collectionFamily", "model")
+    )
+    tags = [tag for tag, pattern in _COMPLICATION_RULES if re.search(pattern, text)]
+    basis_parts = ["collectionFamily/model"] if tags else []
+
+    category = _fold(record.get("category"))
+    for tag, cat in (("chronograph", "chronograf"), ("gmt", "gmt")):
+        if category == cat and tag not in tags:
+            tags.append(tag)
+            basis_parts.append("category")
+
+    ref = _fold(record.get("ref")).replace(" ", "")
+    if "compressor" not in tags and ref.startswith(_COMPRESSOR_REF_PREFIXES):
+        tags.append("compressor")
+        basis_parts.append("ref")
+
+    if "compressor" not in tags and re.search(
+        r"\bsuper[- ]?compressor\b", _fold(record.get("desc"))
+    ):
+        tags.append("compressor")
+        basis_parts.append("desc")
+
+    order = [tag for tag, _ in _COMPLICATION_RULES]
+    tags.sort(key=order.index)
+    return tags, "/".join(basis_parts) or None
+
+
 _COLOR_WORDS = {
     "black": "czarny",
     "blue": "niebieski",
@@ -847,6 +913,22 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
     strap, strap_basis = derive_strap(enriched)
     if strap_basis:
         _set_derived(enriched, "strap", strap, strap_basis)
+
+    complications, complications_basis = derive_complications(enriched)
+    if complications:
+        existing = enriched.get("complications")
+        merged = list(existing) if isinstance(existing, list) else []
+        for tag in complications:
+            if tag not in merged:
+                merged.append(tag)
+        enriched["complications"] = merged
+        provenance = enriched.setdefault("dataProvenance", {})
+        if isinstance(provenance, dict):
+            provenance["complications"] = {
+                "source": "derived",
+                "basis": complications_basis,
+                "confidence": "high",
+            }
 
     years = _production_years(enriched)
     if years:

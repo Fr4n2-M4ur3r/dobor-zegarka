@@ -24,6 +24,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -36,6 +41,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -69,6 +77,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -86,6 +99,11 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "tourbillon",
+      "skeleton",
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -243,6 +261,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -255,6 +278,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -332,6 +358,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -344,6 +375,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -408,6 +442,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -425,6 +464,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -542,6 +584,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -554,6 +601,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -619,6 +669,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -631,6 +686,10 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "world-time",
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -849,6 +908,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -861,6 +925,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -895,6 +962,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -907,6 +979,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -1120,6 +1195,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1137,6 +1217,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -1324,6 +1407,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1341,6 +1429,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -1372,6 +1463,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1384,6 +1480,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -1448,6 +1547,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1465,6 +1569,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -1503,6 +1610,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1516,6 +1628,9 @@
     },
     "category": "chronograf",
     "color": "bezowy",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -1550,6 +1665,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1567,6 +1687,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -1902,6 +2025,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1919,6 +2047,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -1950,6 +2081,11 @@
       "category": {
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "condition": {
@@ -1995,6 +2131,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -2105,6 +2244,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2153,6 +2297,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -2264,6 +2411,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2281,6 +2433,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -2383,6 +2538,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -2395,6 +2555,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -2426,6 +2589,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -2438,6 +2606,9 @@
       }
     },
     "category": "gada",
+    "complications": [
+      "retrograde"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -2614,6 +2785,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2631,6 +2807,10 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "moonphase",
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -2792,6 +2972,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2810,6 +2995,9 @@
     },
     "category": "gmt",
     "strap": "pasek",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -3122,6 +3310,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3134,6 +3327,9 @@
       }
     },
     "category": "gada",
+    "complications": [
+      "power-reserve"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -3273,6 +3469,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3290,6 +3491,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -3325,6 +3529,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3337,6 +3546,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "skeleton"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -3683,6 +3895,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3700,6 +3917,10 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "skeleton",
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -4065,6 +4286,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4082,6 +4308,10 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "perpetual-calendar",
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -4115,6 +4345,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4127,6 +4362,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4192,6 +4430,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4204,6 +4447,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4268,6 +4514,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4280,6 +4531,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4421,6 +4675,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4438,6 +4697,9 @@
       }
     },
     "category": "gada",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -4472,6 +4734,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4484,6 +4751,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4607,6 +4877,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4624,6 +4899,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -4660,6 +4938,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4677,6 +4960,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -4742,6 +5028,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4754,6 +5045,10 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "world-time",
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4788,6 +5083,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4805,6 +5105,10 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt",
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -4919,6 +5223,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4931,6 +5240,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4964,6 +5276,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4976,6 +5293,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -5009,6 +5329,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5021,6 +5346,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -5297,6 +5625,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5314,6 +5647,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -5437,6 +5773,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5454,6 +5795,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -5541,6 +5885,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5558,6 +5907,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -5874,6 +6226,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -5891,6 +6248,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "open-heart"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -6142,6 +6502,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -6159,6 +6524,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -6400,6 +6768,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -6444,6 +6817,10 @@
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
     "color": "srebrny",
+    "complications": [
+      "world-time",
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -6476,6 +6853,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -6493,6 +6875,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "minute-repeater"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -6765,6 +7150,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -6808,6 +7198,9 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -7259,6 +7652,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7302,6 +7700,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -7411,6 +7812,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7428,6 +7834,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "minute-repeater"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -7507,6 +7916,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7519,6 +7933,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -7763,6 +8180,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7775,6 +8197,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -7855,6 +8280,11 @@
         "evidence": "TH31-02 Automatic self-winding; dowód wtórny",
         "checkedAt": "2026-12-29"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7902,6 +8332,9 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
+    "complications": [
+      "day-date"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -8193,6 +8626,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8210,6 +8648,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -8243,6 +8684,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8255,6 +8701,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -8331,6 +8780,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8343,6 +8797,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -8407,6 +8864,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8424,6 +8886,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -8566,6 +9031,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8583,6 +9053,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -8865,6 +9338,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8877,6 +9355,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -8955,6 +9436,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8972,6 +9458,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -9011,6 +9500,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9024,6 +9518,9 @@
     },
     "category": "garniturowy",
     "color": "niebieski",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -9056,6 +9553,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9068,6 +9570,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -9101,6 +9606,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9113,6 +9623,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -9283,6 +9796,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9300,6 +9818,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -9438,6 +9959,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9455,6 +9981,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -9532,6 +10061,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9544,6 +10078,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -9578,6 +10115,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9595,6 +10137,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -9790,6 +10335,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9809,6 +10359,9 @@
     "category": "gmt",
     "color": "srebrny",
     "strap": "pasek",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -9887,6 +10440,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9899,6 +10457,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -10027,6 +10588,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10044,6 +10610,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -10125,6 +10694,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -10168,6 +10742,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -10470,6 +11047,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10487,6 +11069,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -11215,6 +11800,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11232,6 +11822,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -11425,6 +12018,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11442,6 +12040,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -11758,6 +12359,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11775,6 +12381,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -12198,6 +12807,11 @@
         "basis": "caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -12210,6 +12824,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -12241,6 +12858,11 @@
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
       },
       "condition": {
         "source": "derived",
@@ -12285,6 +12907,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "luksusowy",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -12387,6 +13012,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12404,6 +13034,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -12469,6 +13102,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -12481,6 +13119,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -12590,6 +13231,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12607,6 +13253,9 @@
       }
     },
     "category": "gada",
+    "complications": [
+      "minute-repeater"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -12642,6 +13291,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -12654,6 +13308,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -12934,6 +13591,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -12946,6 +13608,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -13026,6 +13691,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13038,6 +13708,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -13071,6 +13744,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13083,6 +13761,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -13382,6 +14063,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13400,6 +14086,9 @@
     },
     "category": "chronograf",
     "strap": "skora",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -13483,6 +14172,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13495,6 +14189,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -13897,6 +14594,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -13914,6 +14616,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -14073,6 +14778,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -14116,6 +14826,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -14350,6 +15063,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14367,6 +15085,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -14396,6 +15117,11 @@
         "url": "https://watchbase.com/longines/caliber/l636",
         "evidence": "WatchBase: L636 Movement: Automatic",
         "checkedAt": "2026-12-29"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
       },
       "condition": {
         "source": "derived",
@@ -14439,6 +15165,9 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
+    "complications": [
+      "day-date"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -14870,6 +15599,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14887,6 +15621,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -15139,6 +15876,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -15151,6 +15893,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "day-date"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -16181,6 +16926,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16193,6 +16943,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -16231,6 +16984,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16249,6 +17007,9 @@
     },
     "category": "chronograf",
     "strap": "pasek",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -16505,6 +17266,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16522,6 +17288,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -16598,6 +17367,11 @@
         "evidence": "Caliber 7663.4 Automatic (7663 family)",
         "checkedAt": "2026-12-29"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16609,6 +17383,9 @@
         "confidence": "high"
       }
     },
+    "complications": [
+      "retrograde"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -16814,6 +17591,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16826,6 +17608,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -16951,6 +17736,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16963,6 +17753,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -16997,6 +17790,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -17009,6 +17807,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -17351,6 +18152,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -17369,6 +18175,9 @@
     },
     "category": "chronograf",
     "strap": "skora",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -17404,6 +18213,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17421,6 +18235,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -17454,6 +18271,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -17466,6 +18288,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -17602,6 +18427,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17619,6 +18449,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -17653,6 +18486,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -17665,6 +18503,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -17699,6 +18540,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17716,6 +18562,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -17870,6 +18719,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17918,6 +18772,9 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -17951,6 +18808,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17968,6 +18830,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "skeleton"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -18123,6 +18988,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -18136,6 +19006,9 @@
     },
     "category": "gmt",
     "strap": "pasek",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -18388,6 +19261,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -18431,6 +19309,9 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -18463,6 +19344,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18480,6 +19366,10 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "tourbillon",
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -18796,6 +19686,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18813,6 +19708,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -19247,6 +20145,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19264,6 +20167,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -19755,6 +20661,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19772,6 +20683,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -20085,6 +20999,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20102,6 +21021,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -20135,6 +21057,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20152,6 +21079,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -20186,6 +21116,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20198,6 +21133,10 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "tourbillon",
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -20275,6 +21214,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20292,6 +21236,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -20403,6 +21350,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20415,6 +21367,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -20608,6 +21563,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20620,6 +21580,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -20775,6 +21738,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20787,6 +21755,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -20890,6 +21861,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20907,6 +21883,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -21017,6 +21996,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21034,6 +22018,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -21114,6 +22101,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21131,6 +22123,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -21249,6 +22244,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21261,6 +22261,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -21325,6 +22328,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21342,6 +22350,9 @@
       }
     },
     "category": "gada",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -21447,6 +22458,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21464,6 +22480,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -21530,6 +22549,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21547,6 +22571,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -21585,6 +22612,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21603,6 +22635,9 @@
     },
     "category": "gmt",
     "color": "czarny",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -21637,6 +22672,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21649,6 +22689,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "day-date"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -21772,6 +22815,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21815,6 +22863,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -21879,6 +22930,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21891,6 +22947,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -22132,6 +23191,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22149,6 +23213,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -22483,6 +23550,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22500,6 +23572,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -23702,6 +24777,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23714,6 +24794,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -23746,6 +24829,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23758,6 +24846,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -23903,6 +24994,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23915,6 +25011,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -24109,6 +25208,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24126,6 +25230,9 @@
       }
     },
     "category": "gada",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -24283,6 +25390,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24300,6 +25412,10 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "alarm",
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -24365,6 +25481,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24377,6 +25498,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "alarm"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -24412,6 +25536,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24429,6 +25558,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -24494,6 +25626,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24506,6 +25643,10 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "world-time",
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -24684,6 +25825,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24696,6 +25842,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -24970,6 +26119,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24987,6 +26141,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -25072,6 +26229,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25089,6 +26251,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -25173,6 +26338,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25185,6 +26355,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -25219,6 +26392,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25236,6 +26414,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -25385,6 +26566,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25402,6 +26588,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -25435,6 +26624,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25452,6 +26646,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -25769,6 +26966,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25812,6 +27014,9 @@
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -25922,6 +27127,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25970,6 +27180,9 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -26087,6 +27300,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26135,6 +27353,9 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -26168,6 +27389,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26185,6 +27411,9 @@
       }
     },
     "category": "luksusowy",
+    "complications": [
+      "tourbillon"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -26908,6 +28137,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26920,6 +28154,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "tourbillon"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -26984,6 +28221,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -27001,6 +28243,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -27169,6 +28414,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -27186,6 +28436,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -27930,6 +29183,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -27942,6 +29200,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -28007,6 +29268,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28019,6 +29285,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -28096,6 +29365,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28113,6 +29387,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -28344,6 +29621,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28356,6 +29638,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -28385,6 +29670,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28396,6 +29686,9 @@
         "confidence": "high"
       }
     },
+    "complications": [
+      "power-reserve"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -28487,6 +29780,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28505,6 +29803,9 @@
     },
     "category": "gmt",
     "strap": "skora",
+    "complications": [
+      "gmt"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -28540,6 +29841,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28552,6 +29858,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -28656,6 +29965,11 @@
         "evidence": "BB 26 GL quartz (dowod wtorny, caliberType kandydata niezgodny)",
         "checkedAt": "2026-12-29"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28672,6 +29986,9 @@
         "confidence": "high"
       }
     },
+    "complications": [
+      "retrograde"
+    ],
     "isVintage": true,
     "condition": [
       "uzywany",
@@ -28813,6 +30130,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28825,6 +30147,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -29084,6 +30409,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -29101,6 +30431,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -29185,6 +30518,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -29203,6 +30541,9 @@
     },
     "category": "chronograf",
     "strap": "skora",
+    "complications": [
+      "chronograph"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -29239,6 +30580,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -29256,6 +30602,9 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "perpetual-calendar"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -29282,6 +30631,11 @@
         "source": "manual-review-sebastian",
         "checkedAt": "2026-12-29"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -29293,6 +30647,9 @@
         "confidence": "high"
       }
     },
+    "complications": [
+      "perpetual-calendar"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -29327,6 +30684,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -29344,6 +30706,9 @@
       }
     },
     "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -29378,6 +30743,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -29395,6 +30765,10 @@
       }
     },
     "category": "garniturowy",
+    "complications": [
+      "moonphase",
+      "skeleton"
+    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -29461,6 +30835,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -29473,6 +30852,9 @@
       }
     },
     "category": "gmt",
+    "complications": [
+      "gmt"
+    ],
     "condition": [
       "nowy",
       "uzywany"

@@ -698,3 +698,23 @@ test('vintage and used-only models never show the manufacturer button', async ()
   assert.equal(page.elements.get('detailDesc').textContent, 'Model vintage. Koperta: mosiądz, średnica 36 mm.');
   assert.doesNotMatch(page.elements.get('detailOfferLinks').innerHTML, /Ceneo|Zegarownia/);
 });
+
+test('complications filter is last, modal shows chips, lug-to-lug has counts', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.indexOf('id="watchSearch"') < html.indexOf('id="budget"'));
+  assert.ok(html.indexOf('id="cuff"') < html.indexOf('id="complications"'));
+  assert.ok(html.indexOf('id="complications"') < html.indexOf('id="sortBy"'));
+  for (const tag of ['tourbillon', 'grand-complication', 'compressor', 'perpetual-calendar']) {
+    assert.match(html, new RegExp(`value="${tag}"`));
+  }
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.match(app, /COMPLICATION_LABELS\[tag\]/);
+  assert.match(app, /lugToLug: \(w, value\) =>/);
+  assert.match(app, /matchesComplicationsFilter\(w, getSelectedComplications\(\)\)/);
+  const index = JSON.parse(
+    fs.readFileSync(path.join(root, 'data/generated-watch-catalog/search-index.json'), 'utf8')
+  );
+  const tagged = index.items.filter((w) => Array.isArray(w.complications) && w.complications.length);
+  assert.ok(tagged.length > 1500, `tagged=${tagged.length}`);
+  assert.ok(index.items.some((w) => (w.complications || []).includes('compressor')));
+});

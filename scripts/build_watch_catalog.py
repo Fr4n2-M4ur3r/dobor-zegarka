@@ -40,6 +40,7 @@ MISSING_FIELDS = (
     "thicknessMm",
 )
 INDEX_FIELDS = (
+    "complications",
     "category",
     "movement",
     "color",
