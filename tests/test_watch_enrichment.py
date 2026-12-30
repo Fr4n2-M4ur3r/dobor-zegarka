@@ -291,6 +291,21 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             with self.subTest(model=model):
                 self.assertNotIn("color", self.enrich(model=model))
 
+    def test_hublot_king_gold_skeleton_is_gold_by_manual_decision(self) -> None:
+        enriched = enrich_watch_record(
+            {
+                "id": "timepiecepedia-hublot-411-ox-1180-rx",
+                "brand": "Hublot",
+                "model": "Big Bang Unico 45 King Gold / Black",
+                "ref": "411.OX.1180.RX",
+                "color": "czarny",
+            }
+        )
+        self.assertEqual(enriched["color"], "zloty")
+        self.assertEqual(
+            enriched["dataProvenance"]["color"]["basis"], "manualDecision"
+        )
+
     def test_curated_values_still_win_over_new_rules(self) -> None:
         enriched = self.enrich(
             collectionFamily="ProPilot",

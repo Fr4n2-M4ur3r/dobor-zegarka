@@ -1663,7 +1663,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=77').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=78').catch(() => {});
   }
 }
 

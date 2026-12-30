@@ -617,7 +617,19 @@ def _segment_colors(segment: str) -> list[str]:
     return colors
 
 
+# Manual colour decisions by record id.  The Hublot below is a King Gold
+# skeleton: "Black" in the model name is the strap/case accent, and
+# Sebastian decided the dial colour shown in the UI is gold, so the
+# generic model-name rule must not turn it black again on rebuild.
+_COLOR_OVERRIDES_BY_ID = {
+    "timepiecepedia-hublot-411-ox-1180-rx": "zloty",
+}
+
+
 def derive_color(record: dict[str, Any]) -> tuple[str | None, str | None]:
+    override = _COLOR_OVERRIDES_BY_ID.get(str(record.get("id") or ""))
+    if override:
+        return override, "manualDecision"
     # Explicit dial phrases in the description or model name win, and only
     # when they agree with each other.
     for field in ("desc", "model", "collectionFamily"):
@@ -818,7 +830,18 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
         )
 
     color, color_basis = derive_color(enriched)
-    if color_basis:
+    if color_basis == "manualDecision" and color:
+        # A manual decision wins even over a colour already stored on the
+        # record (e.g. derived black from an earlier rebuild).
+        enriched["color"] = color
+        provenance = enriched.setdefault("dataProvenance", {})
+        if isinstance(provenance, dict):
+            provenance["color"] = {
+                "source": "derived",
+                "basis": color_basis,
+                "confidence": "high",
+            }
+    elif color_basis:
         _set_derived(enriched, "color", color, color_basis)
 
     strap, strap_basis = derive_strap(enriched)
