@@ -4131,46 +4131,6 @@
     "dataCompleteness": 100
   },
   {
-    "id": "farer-lander-iv",
-    "brand": "Farer",
-    "model": "Lander IV GMT",
-    "pricePln": 6400,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": true,
-    "category": "gada",
-    "movement": "automatyczny",
-    "color": "zielony",
-    "strap": "pasek",
-    "diameterMm": 39.5,
-    "thicknessMm": 10.8,
-    "desc": "Brytyjski mikrobrand znany z odważnych kolorów i funkcji GMT.",
-    "waterResistanceM": 100,
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 6400,
-    "priceRange": {
-      "min": 5900,
-      "max": 6900
-    },
-    "lugToLugEstimatedMm": 46.5,
-    "lugToLugSource": "estimated",
-    "complications": [
-      "gmt"
-    ],
-    "dataProvenance": {
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      }
-    },
-    "dataCompleteness": 92
-  },
-  {
     "id": "baltic-aquascaphe-classic",
     "brand": "Baltic",
     "model": "Aquascaphe Classic",
@@ -23806,6 +23766,49 @@
           "note": "Rolex suggested retail price before applicable taxes; M124060-0001, 41 mm Oystersteel, black dial, no date."
         }
       ]
+    },
+    "dataCompleteness": 100
+  },
+  {
+    "id": "rolex-datejust-36-126200",
+    "brand": "Rolex",
+    "model": "Datejust 36 Jubilee (126200-0005)",
+    "pricePln": 36500,
+    "category": "gada",
+    "movement": "automatyczny",
+    "diameterMm": 36,
+    "thicknessMm": 11.7,
+    "waterResistanceM": 100,
+    "color": "niebieski",
+    "strap": "bransoleta",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "isMicrobrand": false,
+    "isVintage": false,
+    "desc": "Ponadczasowy uniwersalny klasyk z gładkim bezelem i bransoletą Jubilee lub Oyster.",
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12",
+    "price": 36500,
+    "priceRange": {
+      "min": 33600,
+      "max": 39400
+    },
+    "lugToLugEstimatedMm": 43.0,
+    "lugToLugSource": "estimated",
+    "ref": "126200-0005",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 100
   }

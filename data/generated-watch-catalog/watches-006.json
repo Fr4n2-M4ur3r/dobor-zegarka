@@ -1,114 +1,5 @@
 [
   {
-    "id": "timepiecepedia-sevenfriday-p1b-02",
-    "brand": "SevenFriday",
-    "model": "P1B/02 Bright Watch",
-    "ref": "P1B/02",
-    "caliberType": "Miyota caliber 82S7 Additional 24 Hour Hand (fixed), Small Seconds, Hours, Minutes",
-    "caseMaterial": "Silicone, Stainless Steel",
-    "diameterMm": 47.0,
-    "waterResistanceM": 30.0,
-    "productionYear": "2013 - 2016",
-    "collectionFamily": "P-Series",
-    "sourceUrl": "https://timepiecepedia.com/sevenfriday/p-series/p1b-02",
-    "color": "bialy",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji P-Series. Koperta: silicone, stal nierdzewna, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2013 - 2016.",
-    "dataCompleteness": 77
-  },
-  {
-    "id": "timepiecepedia-sinn-103-0621",
-    "brand": "Sinn",
-    "model": "Pilot Chronograph 103 St Sa E",
-    "ref": "103.0621",
-    "caliberType": "ETA caliber 7750 Hours, Minutes, Small Seconds | Date, Day | Chronograph",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 41.0,
-    "waterResistanceM": 200.0,
-    "productionYear": "2017",
-    "collectionFamily": "Instrument Chronographs",
-    "sourceUrl": "https://timepiecepedia.com/sinn/instrument-chronographs/103-0621",
-    "color": "czarny",
-    "thicknessMm": 17.0,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/toolwatch",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "toolwatch",
-    "complications": [
-      "chronograph"
-    ],
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Instrument Chronographs. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 200 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
-  },
-  {
     "id": "timepiecepedia-steeldive-sd1986",
     "brand": "Steeldive",
     "model": "Bauhaus",
@@ -31440,6 +31331,143 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji G-Shock 6900. Koperta: żywica, średnica 53,2 mm, wodoszczelność 200 m.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-certina-c024-407-11-051-00",
+    "brand": "Certina",
+    "model": "DS-2 Powermatic 80 Stainless Steel / Black / Bracelet",
+    "ref": "C024.407.11.051.00",
+    "caliberType": "ETA caliber C07.611 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 40.0,
+    "waterResistanceM": 200.0,
+    "productionYear": "2022",
+    "collectionFamily": "Heritage Collection",
+    "sourceUrl": "https://timepiecepedia.com/certina/heritage-collection/c024-407-11-051-00",
+    "color": "czarny",
+    "thicknessMm": 12.65,
+    "strap": "bransoleta",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 4881,
+      "max": 4881,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Nicols",
+          "priceType": "dealer",
+          "amount": 4881,
+          "originalAmount": 1175.12,
+          "originalCurrency": "USD",
+          "ratePln": 4.1538,
+          "rateDate": "2026-12-29",
+          "url": "https://www.nicols.es/en/ds-2/certina-ds-2-powermatic-80-nicols-12541.html",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena dealerska po rabacie -7%, autoryzowany dealer, produkt nowy, InStock."
+        }
+      ]
+    },
+    "pricePln": 4881,
+    "price": 4881,
+    "priceRange": {
+      "min": 4881,
+      "max": 4881
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Heritage Collection. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 200 m. Rok produkcji: 2022.",
+    "dataCompleteness": 100
+  },
+  {
+    "id": "timepiecepedia-chopard-161274-5005",
+    "brand": "Chopard",
+    "model": "Mille Miglia Chronograph Rose Gold / Black / Rubber",
+    "ref": "161274-5005",
+    "caliberType": "ETA caliber 2894-2 Hours, Minutes, Small Seconds | Date | Chronograph",
+    "caseMaterial": "Rose Gold",
+    "diameterMm": 42.0,
+    "waterResistanceM": 50.0,
+    "productionYear": "2008",
+    "collectionFamily": "Classic Racing",
+    "sourceUrl": "https://timepiecepedia.com/chopard/classic-racing/161274-5005",
+    "color": "czarny",
+    "thicknessMm": 12.31,
+    "strap": "guma",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Classic Racing. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2008.",
     "dataCompleteness": 92
   }
 ]

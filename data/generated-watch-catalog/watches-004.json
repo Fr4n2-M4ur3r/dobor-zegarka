@@ -1,57 +1,5 @@
 [
   {
-    "id": "timepiecepedia-shinola-s0120018297",
-    "brand": "Shinola",
-    "model": "Canfield Sport Chronograph",
-    "ref": "S0120018297",
-    "caliberType": "Argonite 5030",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 45.0,
-    "waterResistanceM": 100.0,
-    "productionYear": null,
-    "collectionFamily": "The Canfield",
-    "sourceUrl": "https://timepiecepedia.com/shinola/canfield/canfield-chrono",
-    "movement": "kwarc",
-    "dataProvenance": {
-      "movement": {
-        "source": "manufacturer-or-watchbase",
-        "url": "https://www.ebth.com/items/6741486-shinola-argonite-5030-stainless-steel-wristwatch",
-        "evidence": "Argonite 5030 Quartz",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "chronograf",
-    "complications": [
-      "chronograph"
-    ],
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji The Canfield. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 69
-  },
-  {
     "id": "timepiecepedia-sinn-1011-010",
     "brand": "Sinn",
     "model": "Chronograph U1000 EZM 6",
@@ -1362,57 +1310,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Europe. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
-  },
-  {
-    "id": "timepiecepedia-voutilainen-gmt-6",
-    "brand": "Kari Voutilainen",
-    "model": "GMT-6",
-    "ref": "GMT-6",
-    "caliberType": "Calibre GMT-6",
-    "caseMaterial": "Platinum",
-    "diameterMm": 39.0,
-    "waterResistanceM": 30.0,
-    "productionYear": null,
-    "collectionFamily": "GMT-6",
-    "sourceUrl": "https://timepiecepedia.com/voutilainen/gmt-6/gmt-6-platinum",
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "manual-review-sebastian",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "rawBrand": "Voutilainen",
-    "category": "gmt",
-    "complications": [
-      "gmt"
-    ],
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji GMT-6. Koperta: platyna, średnica 39 mm, wodoszczelność 30 m.",
     "dataCompleteness": 69
   },
   {
@@ -30303,5 +30200,134 @@
     ],
     "desc": "Model z kolekcji Osmior Range. Koperta: żółte złoto, średnica 41 mm, wodoszczelność 50 m.",
     "dataCompleteness": 77
+  },
+  {
+    "id": "timepiecepedia-limes-u6017-la1-6",
+    "brand": "Limes",
+    "model": "Chyros Automatic - Black / black leather strap (Croco)",
+    "ref": "U6017-LA1.6",
+    "caliberType": "Sellita caliber SW200-1 a Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 43.0,
+    "waterResistanceM": 50.0,
+    "productionYear": null,
+    "collectionFamily": "Chyros",
+    "sourceUrl": "https://timepiecepedia.com/limes/chyros/u6017-la1-6",
+    "color": "czarny",
+    "thicknessMm": 10.3,
+    "strap": "skora",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Chyros. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 50 m.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-lobner-l67171",
+    "brand": "Löbner",
+    "model": "Sledge Silver",
+    "ref": "L67171",
+    "caliberType": "Löbner caliber L6717 Hours, Minutes, Seconds",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 40.5,
+    "waterResistanceM": 100.0,
+    "productionYear": "2025",
+    "collectionFamily": "Sledge",
+    "sourceUrl": "https://timepiecepedia.com/lobner/sledge/l67171",
+    "color": "srebrny",
+    "thicknessMm": 9.8,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://monochrome-watches.com/lobner-sledge-luxury-sports-watch-integrated-bracelete-review-price/",
+        "evidence": "Calibre Löbner 6717 automatic movement",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 29247,
+      "max": 29247,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Löbner (lbnr.com)",
+          "priceType": "retail",
+          "amount": 29247,
+          "originalAmount": 6600,
+          "originalCurrency": "EUR",
+          "ratePln": 4.4313,
+          "rateDate": "2026-12-29",
+          "url": "https://lbnr.com/produkt/sledge-silver/",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena na stronie producenta; strona nie podaje referencji, identyfikacja po dokładnej nazwie modelu."
+        }
+      ]
+    },
+    "pricePln": 29247,
+    "price": 29247,
+    "priceRange": {
+      "min": 29247,
+      "max": 29247
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "category": "gada",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Sledge. Koperta: stal nierdzewna, średnica 40,5 mm, wodoszczelność 100 m. Rok produkcji: 2025.",
+    "dataCompleteness": 92
   }
 ]

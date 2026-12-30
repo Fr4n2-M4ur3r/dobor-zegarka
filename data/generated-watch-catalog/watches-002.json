@@ -1,48 +1,5 @@
 [
   {
-    "id": "rolex-datejust-36-126200",
-    "brand": "Rolex",
-    "model": "Datejust 36 Jubilee (126200-0005)",
-    "pricePln": 36500,
-    "category": "gada",
-    "movement": "automatyczny",
-    "diameterMm": 36,
-    "thicknessMm": 11.7,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Ponadczasowy uniwersalny klasyk z gładkim bezelem i bransoletą Jubilee lub Oyster.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 36500,
-    "priceRange": {
-      "min": 33600,
-      "max": 39400
-    },
-    "lugToLugEstimatedMm": 43.0,
-    "lugToLugSource": "estimated",
-    "ref": "126200-0005",
-    "dataProvenance": {
-      "ref": {
-        "source": "derived",
-        "basis": "manualDecision",
-        "confidence": "high"
-      },
-      "model": {
-        "source": "derived",
-        "basis": "manualDecision",
-        "confidence": "high"
-      }
-    },
-    "dataCompleteness": 100
-  },
-  {
     "id": "rolex-explorer-124270",
     "brand": "Rolex",
     "model": "Explorer 36 124270",
@@ -3777,6 +3734,10 @@
     },
     "lugToLugEstimatedMm": 44.5,
     "lugToLugSource": "estimated",
+    "ref": "GMT-6",
+    "finishStyles": [
+      "guilloche"
+    ],
     "complications": [
       "gmt"
     ],
@@ -3792,16 +3753,13 @@
         "confidence": "high"
       }
     },
-    "finishStyles": [
-      "guilloche"
-    ],
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "kari-voutilainen-observatoire",
     "brand": "Kari Voutilainen",
     "model": "Observatoire",
-    "pricePln": 710000,
+    "pricePln": 3718190,
     "category": "garniturowy",
     "movement": "mechaniczny",
     "diameterMm": 39,
@@ -3815,17 +3773,51 @@
     ],
     "isMicrobrand": false,
     "isVintage": false,
-    "desc": "Inspirowany chronometrami konkursowymi z lat 50. i 60.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 710000,
+    "desc": "Inspirowany chronometrami konkursowymi z lat 50. i 60, z ręcznie giloszowaną tarczą.",
+    "priceType": "secondary",
+    "priceUpdatedAt": "2026-12-27",
+    "price": 3718190,
     "priceRange": {
-      "min": 653200,
-      "max": 766800
+      "min": 3718190,
+      "max": 3718190
     },
     "lugToLugEstimatedMm": 44.5,
     "lugToLugSource": "estimated",
-    "dataCompleteness": 92
+    "ref": "Observatoire",
+    "finishStyles": [
+      "guilloche"
+    ],
+    "priceEstimate": {
+      "basis": "secondary",
+      "currency": "PLN",
+      "min": 3718190,
+      "max": 3718190,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "A Collected Man",
+          "priceType": "secondary",
+          "amount": 3718190,
+          "originalAmount": 700000,
+          "originalCurrency": "GBP",
+          "ratePln": 5.3117,
+          "rateDate": "2026-12-29",
+          "url": "https://www.acollectedman.com/products/voutilainen-observatoire-white-gold-38mm",
+          "checkedAt": "2026-12-27",
+          "condition": "uzywany",
+          "note": "Observatoire biale zloto 38mm (katalog 39mm), pre-owned (OutOfStock)"
+        }
+      ]
+    },
+    "dataProvenance": {
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
+      }
+    },
+    "dataCompleteness": 100
   },
   {
     "id": "kari-voutilainen-cs-w",
@@ -16515,6 +16507,13 @@
     "lugToLugMm": 45,
     "desc": "Kultowy cyfrowy „Casio Royale” z mapą świata, czasem światowym dla 48 miast, stoperem, pięcioma alarmami i baterią na około 10 lat.",
     "waterResistanceM": 100,
+    "price": 150,
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-28",
+    "priceRange": {
+      "min": 150,
+      "max": 150
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -16538,13 +16537,6 @@
         }
       ]
     },
-    "price": 150,
-    "priceRange": {
-      "min": 150,
-      "max": 150
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-28",
     "complications": [
       "world-time"
     ],
@@ -16576,6 +16568,7 @@
     "desc": "Antymagnetyczny model sportowy z lat 2007–2023, odporny na pole 1000 gaussów, z zielonym szkłem szafirowym GV, czarną tarczą i pomarańczową wskazówką sekundową w kształcie błyskawicy (kaliber 3131).",
     "waterResistanceM": 100,
     "caseMaterial": "Stainless Steel",
+    "priceStatus": "not_published",
     "dataCompleteness": 85
   },
   {
@@ -25441,5 +25434,95 @@
     "isMicrobrand": true,
     "desc": "Model z kolekcji Essence. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m.",
     "dataCompleteness": 100
+  },
+  {
+    "id": "timepiecepedia-fortis-f2040008",
+    "brand": "Fortis",
+    "model": "Novonaut N-42 Legacy Edition / Block Bracelet",
+    "ref": "F2040008",
+    "caliberType": "Fortis caliber Werk 17 Hours, Minutes, Small Seconds | Date, Day | Chronograph, Column wheel",
+    "caseMaterial": "Ceramic, Stainless Steel",
+    "diameterMm": 42.0,
+    "waterResistanceM": 200.0,
+    "productionYear": "2023",
+    "collectionFamily": "Novonaut",
+    "sourceUrl": "https://timepiecepedia.com/fortis/novonaut/f2040008",
+    "color": "czarny",
+    "strap": "bransoleta",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 21935,
+      "max": 21935,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Helveti.eu (autoryzowany dealer Fortis)",
+          "priceType": "dealer",
+          "amount": 21935,
+          "originalAmount": 4950,
+          "originalCurrency": "EUR",
+          "ratePln": 4.4313,
+          "rateDate": "2026-12-29",
+          "url": "https://www.helveti.eu/fortis-novonaut-n-42-legacy-edition-f2040008",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Novonaut N-42 Legacy Edition Block Bracelet; w magazynie"
+        }
+      ]
+    },
+    "pricePln": 21935,
+    "price": 21935,
+    "priceRange": {
+      "min": 21935,
+      "max": 21935
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Novonaut. Koperta: ceramika, stal nierdzewna, średnica 42 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
+    "dataCompleteness": 92
   }
 ]

@@ -2405,35 +2405,6 @@
     "ref": "C63-39ADA3-S00B2-B0"
   },
   {
-    "id": "farer-lander-iv",
-    "brand": "Farer",
-    "model": "Lander IV GMT",
-    "pricePln": 6400,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": true,
-    "category": "gada",
-    "movement": "automatyczny",
-    "color": "zielony",
-    "strap": "pasek",
-    "diameterMm": 39.5,
-    "thicknessMm": 10.8,
-    "desc": "Brytyjski mikrobrand znany z odważnych kolorów i funkcji GMT.",
-    "waterResistanceM": 100,
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 6400,
-    "priceRange": {
-      "min": 5900,
-      "max": 6900
-    },
-    "lugToLugEstimatedMm": 46.5,
-    "lugToLugSource": "estimated"
-  },
-  {
     "id": "baltic-aquascaphe-classic",
     "brand": "Baltic",
     "model": "Aquascaphe Classic",
@@ -17558,13 +17529,17 @@
       "max": 691200
     },
     "lugToLugEstimatedMm": 44.5,
-    "lugToLugSource": "estimated"
+    "lugToLugSource": "estimated",
+    "ref": "GMT-6",
+    "finishStyles": [
+      "guilloche"
+    ]
   },
   {
     "id": "kari-voutilainen-observatoire",
     "brand": "Kari Voutilainen",
     "model": "Observatoire",
-    "pricePln": 710000,
+    "pricePln": 3718190,
     "category": "garniturowy",
     "movement": "mechaniczny",
     "diameterMm": 39,
@@ -17578,16 +17553,20 @@
     ],
     "isMicrobrand": false,
     "isVintage": false,
-    "desc": "Inspirowany chronometrami konkursowymi z lat 50. i 60.",
-    "priceType": "msrp",
+    "desc": "Inspirowany chronometrami konkursowymi z lat 50. i 60, z ręcznie giloszowaną tarczą.",
+    "priceType": "secondary",
     "priceUpdatedAt": "2026-12",
-    "price": 710000,
+    "price": 3718190,
     "priceRange": {
-      "min": 653200,
-      "max": 766800
+      "min": 3718190,
+      "max": 3718190
     },
     "lugToLugEstimatedMm": 44.5,
-    "lugToLugSource": "estimated"
+    "lugToLugSource": "estimated",
+    "ref": "Observatoire",
+    "finishStyles": [
+      "guilloche"
+    ]
   },
   {
     "id": "kari-voutilainen-cs-w",
@@ -25480,7 +25459,7 @@
     "brand": "Casio",
     "model": "AE-1200WH-1A World Time Royale",
     "ref": "AE-1200WH-1A",
-    "pricePln": null,
+    "pricePln": 150,
     "condition": [
       "nowy",
       "uzywany"
@@ -25495,7 +25474,14 @@
     "thicknessMm": 12.5,
     "lugToLugMm": 45,
     "desc": "Kultowy cyfrowy „Casio Royale” z mapą świata, czasem światowym dla 48 miast, stoperem, pięcioma alarmami i baterią na około 10 lat.",
-    "waterResistanceM": 100
+    "waterResistanceM": 100,
+    "price": 150,
+    "priceType": "street",
+    "priceUpdatedAt": "2026-12",
+    "priceRange": {
+      "min": 140,
+      "max": 160
+    }
   },
   {
     "id": "rolex-milgauss-116400gv",
@@ -25515,6 +25501,7 @@
     "diameterMm": 40,
     "desc": "Antymagnetyczny model sportowy z lat 2007–2023, odporny na pole 1000 gaussów, z zielonym szkłem szafirowym GV, czarną tarczą i pomarańczową wskazówką sekundową w kształcie błyskawicy (kaliber 3131).",
     "waterResistanceM": 100,
-    "caseMaterial": "Stainless Steel"
+    "caseMaterial": "Stainless Steel",
+    "priceStatus": "not_published"
   }
 ]

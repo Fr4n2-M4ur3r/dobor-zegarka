@@ -1,95 +1,5 @@
 [
   {
-    "id": "timepiecepedia-fortis-f2040008",
-    "brand": "Fortis",
-    "model": "Novonaut N-42 Legacy Edition / Block Bracelet",
-    "ref": "F2040008",
-    "caliberType": "Fortis caliber Werk 17 Hours, Minutes, Small Seconds | Date, Day | Chronograph, Column wheel",
-    "caseMaterial": "Ceramic, Stainless Steel",
-    "diameterMm": 42.0,
-    "waterResistanceM": 200.0,
-    "productionYear": "2023",
-    "collectionFamily": "Novonaut",
-    "sourceUrl": "https://timepiecepedia.com/fortis/novonaut/f2040008",
-    "color": "czarny",
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 21935,
-      "max": 21935,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Helveti.eu (autoryzowany dealer Fortis)",
-          "priceType": "dealer",
-          "amount": 21935,
-          "originalAmount": 4950,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4313,
-          "rateDate": "2026-12-29",
-          "url": "https://www.helveti.eu/fortis-novonaut-n-42-legacy-edition-f2040008",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Novonaut N-42 Legacy Edition Block Bracelet; w magazynie"
-        }
-      ]
-    },
-    "pricePln": 21935,
-    "price": 21935,
-    "priceRange": {
-      "min": 21935,
-      "max": 21935
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "category",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "chronograf",
-    "complications": [
-      "chronograph"
-    ],
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Novonaut. Koperta: ceramika, stal nierdzewna, średnica 42 mm, wodoszczelność 200 m. Rok produkcji: 2023.",
-    "dataCompleteness": 92
-  },
-  {
     "id": "timepiecepedia-frederique-constant-fc-285b5b6",
     "brand": "Frederique Constant",
     "model": "Horological Smartwatch Black Dial / Leather Strap",
@@ -29658,5 +29568,57 @@
     ],
     "desc": "Model z kolekcji M-Series. Koperta: leather, stal nierdzewna, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
     "dataCompleteness": 85
+  },
+  {
+    "id": "timepiecepedia-shinola-s0120018297",
+    "brand": "Shinola",
+    "model": "Canfield Sport Chronograph",
+    "ref": "S0120018297",
+    "caliberType": "Argonite 5030",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 45.0,
+    "waterResistanceM": 100.0,
+    "productionYear": null,
+    "collectionFamily": "The Canfield",
+    "sourceUrl": "https://timepiecepedia.com/shinola/canfield/canfield-chrono",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.ebth.com/items/6741486-shinola-argonite-5030-stainless-steel-wristwatch",
+        "evidence": "Argonite 5030 Quartz",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji The Canfield. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 100 m.",
+    "dataCompleteness": 69
   }
 ]

@@ -1,124 +1,124 @@
 {
   "enrichmentReport": {
-    "watchCount": 6577,
+    "watchCount": 6573,
     "fieldCoverageBefore": {
       "brand": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "model": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "ref": {
-        "count": 6285,
+        "count": 6284,
         "percent": 95.6
       },
       "category": {
-        "count": 891,
+        "count": 890,
         "percent": 13.5
       },
       "movement": {
-        "count": 1921,
+        "count": 1919,
         "percent": 29.2
       },
       "color": {
-        "count": 5774,
+        "count": 5773,
         "percent": 87.8
       },
       "strap": {
-        "count": 2215,
+        "count": 2214,
         "percent": 33.7
       },
       "condition": {
-        "count": 854,
+        "count": 853,
         "percent": 13.0
       },
       "desc": {
-        "count": 854,
+        "count": 853,
         "percent": 13.0
       },
       "diameterMm": {
-        "count": 6474,
+        "count": 6470,
         "percent": 98.4
       },
       "thicknessMm": {
-        "count": 4887,
+        "count": 4886,
         "percent": 74.3
       },
       "waterResistanceM": {
-        "count": 6121,
+        "count": 6119,
         "percent": 93.1
       },
       "pricePln": {
-        "count": 2832,
+        "count": 2830,
         "percent": 43.1
       }
     },
     "fieldCoverageAfter": {
       "brand": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "model": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "ref": {
-        "count": 6285,
+        "count": 6284,
         "percent": 95.6
       },
       "category": {
-        "count": 5890,
+        "count": 5887,
         "percent": 89.6
       },
       "movement": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "color": {
-        "count": 5934,
-        "percent": 90.2
+        "count": 5933,
+        "percent": 90.3
       },
       "strap": {
-        "count": 2829,
+        "count": 2828,
         "percent": 43.0
       },
       "condition": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "desc": {
-        "count": 6577,
+        "count": 6573,
         "percent": 100.0
       },
       "diameterMm": {
-        "count": 6474,
+        "count": 6470,
         "percent": 98.4
       },
       "thicknessMm": {
-        "count": 4887,
+        "count": 4886,
         "percent": 74.3
       },
       "waterResistanceM": {
-        "count": 6121,
+        "count": 6119,
         "percent": 93.1
       },
       "pricePln": {
-        "count": 2832,
+        "count": 2830,
         "percent": 43.1
       }
     },
     "derivedFieldCounts": {
-      "category": 4999,
+      "category": 4997,
       "color": 160,
-      "complications": 1864,
-      "condition": 5723,
-      "desc": 5723,
-      "finishStyles": 119,
-      "isMicrobrand": 193,
+      "complications": 1862,
+      "condition": 5720,
+      "desc": 5720,
+      "finishStyles": 118,
+      "isMicrobrand": 192,
       "isVintage": 3528,
-      "movement": 4656,
+      "movement": 4654,
       "strap": 614
     },
     "categoryCounts": {
@@ -126,9 +126,9 @@
       "codzienny": 57,
       "diver": 641,
       "field": 20,
-      "gada": 1238,
+      "gada": 1236,
       "garniturowy": 1647,
-      "gmt": 281,
+      "gmt": 280,
       "luksusowy": 225,
       "pilot": 148,
       "smartwatch": 17,
@@ -136,62 +136,31 @@
       "toolwatch": 297
     },
     "movementCounts": {
-      "automatyczny": 4479,
+      "automatyczny": 4477,
       "kwarc": 588,
       "kwarc_solarny": 38,
-      "mechaniczny": 1455,
+      "mechaniczny": 1453,
       "smartwatch": 17
     }
   },
-  "watchCount": 6577,
+  "watchCount": 6573,
   "brandCount": 283,
   "chunkSizeLimit": 500,
   "missingFieldCounts": {
-    "caliberType": 847,
-    "caseDiameterMm": 6494,
+    "caliberType": 846,
+    "caseDiameterMm": 6490,
     "diameterMm": 103,
-    "imageUrl": 6570,
-    "lugToLugEstimatedMm": 5744,
-    "lugToLugMm": 6548,
-    "lugToLugSource": 5745,
-    "ref": 292,
-    "thicknessMm": 1690
+    "imageUrl": 6566,
+    "lugToLugEstimatedMm": 5741,
+    "lugToLugMm": 6544,
+    "lugToLugSource": 5742,
+    "ref": 289,
+    "thicknessMm": 1687
   },
   "errors": [],
-  "warnings": [
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Farer",
-      "model": "Lander IV GMT",
-      "watchIds": [
-        "farer-lander-iv",
-        "farer-lander-iv-gmt"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Kari Voutilainen",
-      "model": "GMT-6",
-      "watchIds": [
-        "kari-voutilainen-gmt-6",
-        "timepiecepedia-voutilainen-gmt-6"
-      ]
-    },
-    {
-      "code": "possible_duplicate_group",
-      "message": "Podobna znormalizowana marka i model; rekordów nie scalono.",
-      "brand": "Kari Voutilainen",
-      "model": "Observatoire",
-      "watchIds": [
-        "kari-voutilainen-observatoire",
-        "timepiecepedia-voutilainen-n-a"
-      ]
-    }
-  ],
+  "warnings": [],
   "brandAliasConflicts": [],
-  "uniqueWatchIdCount": 6577,
+  "uniqueWatchIdCount": 6573,
   "unmatchedBrandLabels": {},
   "chunkCount": 14,
   "chunks": [
@@ -249,7 +218,7 @@
     },
     {
       "file": "watches-014.json",
-      "count": 77
+      "count": 73
     }
   ],
   "priceSnapshotReport": {

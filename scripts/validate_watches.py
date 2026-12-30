@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 YM_RE = re.compile(r"^\d{4}-\d{2}$")
-VALID_PRICE_TYPES = {"street", "msrp", "market"}
+VALID_PRICE_TYPES = {"street", "msrp", "market", "retail", "dealer", "secondary"}
 
 
 def is_number(val: Any) -> bool:
@@ -88,7 +88,11 @@ def main() -> int:
         price = w.get("price")
         effective_price = price_pln if is_number(price_pln) else (price if is_number(price) else None)
         if effective_price is None or effective_price <= 0:
-            errors.append(f"{label}: brak dodatniej ceny ('pricePln' / 'price').")
+            # Swiadomy brak ceny (np. model wycofany, tylko uzywany):
+            # priceStatus='not_published' oznacza "cena nie zostala podana",
+            # to nie jest blad danych.
+            if w.get("priceStatus") != "not_published":
+                errors.append(f"{label}: brak dodatniej ceny ('pricePln' / 'price').")
         elif is_number(price_pln) and is_number(price) and price_pln != price:
             warnings.append(f"{label}: rozjazd pricePln ({price_pln}) != price ({price}).")
 
