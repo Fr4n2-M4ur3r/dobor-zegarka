@@ -1,22 +1,22 @@
 {
   "enrichmentReport": {
-    "watchCount": 6580,
+    "watchCount": 6577,
     "fieldCoverageBefore": {
       "brand": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "model": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "ref": {
-        "count": 6288,
+        "count": 6285,
         "percent": 95.6
       },
       "category": {
-        "count": 874,
-        "percent": 13.3
+        "count": 891,
+        "percent": 13.5
       },
       "movement": {
         "count": 1921,
@@ -27,15 +27,15 @@
         "percent": 87.8
       },
       "strap": {
-        "count": 2210,
-        "percent": 33.6
+        "count": 2215,
+        "percent": 33.7
       },
       "condition": {
-        "count": 857,
+        "count": 854,
         "percent": 13.0
       },
       "desc": {
-        "count": 857,
+        "count": 854,
         "percent": 13.0
       },
       "diameterMm": {
@@ -48,32 +48,32 @@
       },
       "waterResistanceM": {
         "count": 6121,
-        "percent": 93.0
+        "percent": 93.1
       },
       "pricePln": {
-        "count": 2836,
+        "count": 2832,
         "percent": 43.1
       }
     },
     "fieldCoverageAfter": {
       "brand": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "model": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "ref": {
-        "count": 6288,
+        "count": 6285,
         "percent": 95.6
       },
       "category": {
-        "count": 5884,
-        "percent": 89.4
+        "count": 5885,
+        "percent": 89.5
       },
       "movement": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "color": {
@@ -81,15 +81,15 @@
         "percent": 90.2
       },
       "strap": {
-        "count": 2825,
-        "percent": 42.9
+        "count": 2829,
+        "percent": 43.0
       },
       "condition": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "desc": {
-        "count": 6580,
+        "count": 6577,
         "percent": 100.0
       },
       "diameterMm": {
@@ -102,59 +102,59 @@
       },
       "waterResistanceM": {
         "count": 6121,
-        "percent": 93.0
+        "percent": 93.1
       },
       "pricePln": {
-        "count": 2836,
+        "count": 2832,
         "percent": 43.1
       }
     },
     "derivedFieldCounts": {
-      "category": 5010,
+      "category": 4994,
       "color": 160,
-      "complications": 1866,
+      "complications": 1864,
       "condition": 5723,
       "desc": 5723,
-      "finishStyles": 121,
+      "finishStyles": 119,
       "isMicrobrand": 193,
       "isVintage": 3528,
-      "movement": 4659,
-      "strap": 615
+      "movement": 4656,
+      "strap": 614
     },
     "categoryCounts": {
-      "chronograf": 1082,
-      "codzienny": 59,
+      "chronograf": 1078,
+      "codzienny": 58,
       "diver": 698,
       "field": 27,
-      "gada": 1220,
-      "garniturowy": 1695,
-      "gmt": 313,
-      "luksusowy": 217,
+      "gada": 1222,
+      "garniturowy": 1692,
+      "gmt": 312,
+      "luksusowy": 225,
       "pilot": 154,
       "smartwatch": 17,
       "sportowy": 402
     },
     "movementCounts": {
-      "automatyczny": 4477,
-      "kwarc": 589,
+      "automatyczny": 4479,
+      "kwarc": 588,
       "kwarc_solarny": 38,
-      "mechaniczny": 1459,
+      "mechaniczny": 1455,
       "smartwatch": 17
     }
   },
-  "watchCount": 6580,
+  "watchCount": 6577,
   "brandCount": 283,
   "chunkSizeLimit": 500,
   "missingFieldCounts": {
-    "caliberType": 850,
-    "caseDiameterMm": 6495,
-    "diameterMm": 106,
-    "imageUrl": 6573,
+    "caliberType": 847,
+    "caseDiameterMm": 6494,
+    "diameterMm": 103,
+    "imageUrl": 6570,
     "lugToLugEstimatedMm": 5744,
-    "lugToLugMm": 6556,
+    "lugToLugMm": 6548,
     "lugToLugSource": 5745,
     "ref": 292,
-    "thicknessMm": 1693
+    "thicknessMm": 1690
   },
   "errors": [],
   "warnings": [
@@ -190,7 +190,7 @@
     }
   ],
   "brandAliasConflicts": [],
-  "uniqueWatchIdCount": 6580,
+  "uniqueWatchIdCount": 6577,
   "unmatchedBrandLabels": {},
   "chunkCount": 14,
   "chunks": [
@@ -248,16 +248,29 @@
     },
     {
       "file": "watches-014.json",
-      "count": 80
+      "count": 77
     }
   ],
   "priceSnapshotReport": {
     "enabled": true,
     "snapshotCount": 2658,
-    "acceptedObservationCount": 2654,
-    "matchedWatches": 2511,
+    "acceptedObservationCount": 2642,
+    "matchedWatches": 2498,
     "skippedNonPln": [],
     "rejectedObservations": [
+      {
+        "index": 16,
+        "watchId": "rolex-datejust-36-126200",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "PLN",
+        "priceType": "retail",
+        "source": "W.KRUK",
+        "url": "https://wkruk.pl/rolex/zegarki/datejust/m126200-0002",
+        "checkedAt": "2026-12-27",
+        "expectedRef": "126200-0005",
+        "reason": "ref_mismatch"
+      },
       {
         "index": 889,
         "watchId": "ressence-type-3",
@@ -285,6 +298,149 @@
         "reason": "ref_mismatch"
       },
       {
+        "index": 1901,
+        "watchId": "timepiecepedia-bulgari-103068",
+        "brand": "Bvlgari",
+        "ref": "103068",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "Bulgari official store",
+        "url": "https://www.bulgari.com/en-ma/103068.html?geCountry=CZ&geCurrency=CZK&ratings=true&swatches=true",
+        "checkedAt": "2026-12-27",
+        "expectedRef": "103661",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2222,
+        "watchId": "rolex-datejust-36-126200",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "USD",
+        "priceType": "retail",
+        "source": "James Free Jewelers (Official Rolex Jeweler)",
+        "url": "https://jamesfree.com/pages/rolex/datejust-m126200-0002",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "126200-0005",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2364,
+        "watchId": "certina-ds1-big-date",
+        "brand": "Certina",
+        "ref": "C029.426.11.041.00",
+        "currency": "CHF",
+        "priceType": "msrp",
+        "source": "Certina official store (CH)",
+        "url": "https://www.certina.com/ch-en/watch/ds-1-big-date-powermatic-80/c0294261104100",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "C029.426.11.091.60",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2367,
+        "watchId": "furlan-marri-castagna",
+        "brand": "Furlan Marri",
+        "ref": "1009-A",
+        "currency": "USD",
+        "priceType": "retail",
+        "source": "furlanmarri.com",
+        "url": "https://www.furlanmarri.com/products/1009-a-castagna",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "1072-A",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2491,
+        "watchId": "tudor-black-bay-58",
+        "brand": "Tudor",
+        "ref": "M79030N-0001",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "Pedro Luis Olivares Joyero (dealer Tudor)",
+        "url": "https://www.pedroluisolivaresjoyero.com/en/tudor-watch-black-bay-fifty-eight-m79030n-0001",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "M79030B-0001",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2502,
+        "watchId": "iwc-portofino-auto",
+        "brand": "IWC",
+        "ref": "IW356501",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "HORANDO",
+        "url": "https://www.horando.de/en/blogs/buyers-guide/iwc-uhren-preise",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "IW356527",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2537,
+        "watchId": "rolex-datejust-36-126200",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "USD",
+        "priceType": "msrp",
+        "source": "Rolex official",
+        "url": "https://www.rolex.com/en-us/watches/datejust/m126200-0002",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "126200-0005",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2543,
+        "watchId": "rolex-datejust-36-smooth",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "Scheuble (Official Rolex Retailer)",
+        "url": "https://www.scheuble.de/en/rolex/watches/datejust-36-m126200-0002/",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "126200-0001",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2583,
+        "watchId": "piaget-polo-date",
+        "brand": "Piaget",
+        "ref": "G0A41003",
+        "currency": "EUR",
+        "priceType": "msrp",
+        "source": "Piaget (producent)",
+        "url": "https://www.piaget.com/eu-en/watches/piaget-polo/steel-automatic-watch-g0a41003",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "G0A41002",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2604,
+        "watchId": "ulysse-nardin-blast-hourstriker",
+        "brand": "Ulysse Nardin",
+        "ref": "3713-260-3/03",
+        "currency": "EUR",
+        "priceType": "msrp",
+        "source": "Ulysse Nardin (producent)",
+        "url": "https://www.ulysse-nardin.com/en-gr/watches/blast/3713-260-3-03",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "3713-260-3/BLACK",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2611,
+        "watchId": "ap-code-1159-steel",
+        "brand": "Audemars Piguet",
+        "ref": "15210ST.OO.A009KB.01",
+        "currency": "CHF",
+        "priceType": "msrp",
+        "source": "Waqt (cena producenta)",
+        "url": "https://waqt.com/en/article/audemars-piguet-expands-the-code-11-59-collection-with-two-steel-editions",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "15210ST.OO.A056KB.01",
+        "reason": "ref_mismatch"
+      },
+      {
         "index": 2627,
         "watchId": "czapek-faubourg-de-cracovie",
         "brand": "Czapek & Cie.",
@@ -299,6 +455,19 @@
       }
     ],
     "needsReview": [
+      {
+        "index": 16,
+        "watchId": "rolex-datejust-36-126200",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "PLN",
+        "priceType": "retail",
+        "source": "W.KRUK",
+        "url": "https://wkruk.pl/rolex/zegarki/datejust/m126200-0002",
+        "checkedAt": "2026-12-27",
+        "expectedRef": "126200-0005",
+        "reason": "ref_mismatch"
+      },
       {
         "index": 655,
         "watchId": "timepiecepedia-voutilainen-28",
@@ -335,6 +504,149 @@
         "url": "https://www.chronopassion.com/watches/ressence/576/ressence-type-5-bb",
         "checkedAt": "2026-12-27",
         "expectedRef": "Type 5 BB",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 1901,
+        "watchId": "timepiecepedia-bulgari-103068",
+        "brand": "Bvlgari",
+        "ref": "103068",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "Bulgari official store",
+        "url": "https://www.bulgari.com/en-ma/103068.html?geCountry=CZ&geCurrency=CZK&ratings=true&swatches=true",
+        "checkedAt": "2026-12-27",
+        "expectedRef": "103661",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2222,
+        "watchId": "rolex-datejust-36-126200",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "USD",
+        "priceType": "retail",
+        "source": "James Free Jewelers (Official Rolex Jeweler)",
+        "url": "https://jamesfree.com/pages/rolex/datejust-m126200-0002",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "126200-0005",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2364,
+        "watchId": "certina-ds1-big-date",
+        "brand": "Certina",
+        "ref": "C029.426.11.041.00",
+        "currency": "CHF",
+        "priceType": "msrp",
+        "source": "Certina official store (CH)",
+        "url": "https://www.certina.com/ch-en/watch/ds-1-big-date-powermatic-80/c0294261104100",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "C029.426.11.091.60",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2367,
+        "watchId": "furlan-marri-castagna",
+        "brand": "Furlan Marri",
+        "ref": "1009-A",
+        "currency": "USD",
+        "priceType": "retail",
+        "source": "furlanmarri.com",
+        "url": "https://www.furlanmarri.com/products/1009-a-castagna",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "1072-A",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2491,
+        "watchId": "tudor-black-bay-58",
+        "brand": "Tudor",
+        "ref": "M79030N-0001",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "Pedro Luis Olivares Joyero (dealer Tudor)",
+        "url": "https://www.pedroluisolivaresjoyero.com/en/tudor-watch-black-bay-fifty-eight-m79030n-0001",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "M79030B-0001",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2502,
+        "watchId": "iwc-portofino-auto",
+        "brand": "IWC",
+        "ref": "IW356501",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "HORANDO",
+        "url": "https://www.horando.de/en/blogs/buyers-guide/iwc-uhren-preise",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "IW356527",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2537,
+        "watchId": "rolex-datejust-36-126200",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "USD",
+        "priceType": "msrp",
+        "source": "Rolex official",
+        "url": "https://www.rolex.com/en-us/watches/datejust/m126200-0002",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "126200-0005",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2543,
+        "watchId": "rolex-datejust-36-smooth",
+        "brand": "Rolex",
+        "ref": "126200",
+        "currency": "EUR",
+        "priceType": "retail",
+        "source": "Scheuble (Official Rolex Retailer)",
+        "url": "https://www.scheuble.de/en/rolex/watches/datejust-36-m126200-0002/",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "126200-0001",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2583,
+        "watchId": "piaget-polo-date",
+        "brand": "Piaget",
+        "ref": "G0A41003",
+        "currency": "EUR",
+        "priceType": "msrp",
+        "source": "Piaget (producent)",
+        "url": "https://www.piaget.com/eu-en/watches/piaget-polo/steel-automatic-watch-g0a41003",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "G0A41002",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2604,
+        "watchId": "ulysse-nardin-blast-hourstriker",
+        "brand": "Ulysse Nardin",
+        "ref": "3713-260-3/03",
+        "currency": "EUR",
+        "priceType": "msrp",
+        "source": "Ulysse Nardin (producent)",
+        "url": "https://www.ulysse-nardin.com/en-gr/watches/blast/3713-260-3-03",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "3713-260-3/BLACK",
+        "reason": "ref_mismatch"
+      },
+      {
+        "index": 2611,
+        "watchId": "ap-code-1159-steel",
+        "brand": "Audemars Piguet",
+        "ref": "15210ST.OO.A009KB.01",
+        "currency": "CHF",
+        "priceType": "msrp",
+        "source": "Waqt (cena producenta)",
+        "url": "https://waqt.com/en/article/audemars-piguet-expands-the-code-11-59-collection-with-two-steel-editions",
+        "checkedAt": "2026-12-29",
+        "expectedRef": "15210ST.OO.A056KB.01",
         "reason": "ref_mismatch"
       },
       {

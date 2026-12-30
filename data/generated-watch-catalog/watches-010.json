@@ -1,198 +1,5 @@
 [
   {
-    "id": "timepiecepedia-tissot-t091-420-46-041-00",
-    "brand": "Tissot",
-    "model": "T-Touch Expert Solar Blue Leather",
-    "ref": "T091.420.46.041.00",
-    "caliberType": "ETA caliber E84.301 Additional 24 Hour Hand (adjustable), Hours, Minutes, Seconds, World Time | Date, Day, Month, Perpetual Calendar | Chronograph | Alarm | Altitude Indicator, Thermometer",
-    "caseMaterial": "Titanium",
-    "diameterMm": 45.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2015",
-    "collectionFamily": "Touch",
-    "sourceUrl": "https://timepiecepedia.com/tissot/touch/t091-420-46-041-00",
-    "color": "niebieski",
-    "thicknessMm": 13.0,
-    "strap": "skora",
-    "movement": "kwarc_solarny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType/model",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "category",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gmt",
-    "complications": [
-      "gmt"
-    ],
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Touch. Koperta: tytan, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-tudor-21023-0010-aka-m21023-0010",
-    "brand": "Tudor",
-    "model": "Classic 38 Stainless Steel / Yellow Gold / Diamond / Champagne-Diamond / Bracelet",
-    "ref": "21023-0010(aka: M21023-0010)",
-    "caliberType": "ETA caliber 2824-2Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Yellow Gold, Stainless Steel",
-    "diameterMm": 38.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2008",
-    "collectionFamily": "Classic",
-    "sourceUrl": "https://timepiecepedia.com/tudor/classic/21023-0010",
-    "color": "szampanski",
-    "strap": "bransoleta",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Classic. Koperta: żółte złoto, stal nierdzewna, średnica 38 mm, wodoszczelność 100 m. Rok produkcji: 2008.",
-    "dataCompleteness": 85
-  },
-  {
-    "id": "timepiecepedia-unimatic-u1-ss2",
-    "brand": "Unimatic",
-    "model": "Modello Uno U1-SS2 Spongbob Squarepants",
-    "ref": "U1-SS2",
-    "caliberType": "Time Module caliber NH38 Hours, Minutes, Seconds",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 41.5,
-    "waterResistanceM": 300.0,
-    "productionYear": "2020",
-    "collectionFamily": "Modello Uno",
-    "sourceUrl": "https://timepiecepedia.com/unimatic/modello-uno/u1-ss2",
-    "color": "zolty",
-    "thicknessMm": 13.6,
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 3988,
-      "max": 3988,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Unimatic (producent)",
-          "priceType": "retail",
-          "amount": 3988,
-          "originalAmount": 900,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4313,
-          "rateDate": "2026-12-29",
-          "url": "https://www.unimaticwatches.com/products/uwk-u1-ss2",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena na otwartej stronie producenta; referencja UWK-U1-SS2 (SpongeBob) widoczna na stronie, model wyprzedany."
-        }
-      ]
-    },
-    "pricePln": 3988,
-    "price": 3988,
-    "priceRange": {
-      "min": 3988,
-      "max": 3988
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "isMicrobrand": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "diver",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": true,
-    "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 300 m. Rok produkcji: 2020.",
-    "dataCompleteness": 92
-  },
-  {
     "id": "timepiecepedia-vacheron-constantin-2405a-000g-h021",
     "brand": "Vacheron Constantin",
     "model": "Métiers d'Art Tribute to Traditional Symbols - Moonlight Slivers / White Gold",
@@ -15222,7 +15029,7 @@
     "id": "timepiecepedia-audemars-piguet-15210st-oo-a009kb-01",
     "brand": "Audemars Piguet",
     "model": "CODE 11.59 Automatic Stainless Steel / Grey / Fabric",
-    "ref": "15210ST.OO.A009KB.01",
+    "ref": "15210ST.OO.A348KB.01",
     "caliberType": "Audemars Piguet caliber AP 4302 Hours, Minutes, Seconds | Date",
     "caseMaterial": "Stainless Steel",
     "diameterMm": 41.0,
@@ -15232,8 +15039,23 @@
     "sourceUrl": "https://timepiecepedia.com/audemars-piguet/code-11-59/15210st-oo-a009kb-01",
     "color": "niebieski",
     "thicknessMm": 10.7,
-    "movement": "automatyczny",
+    "strap": "guma",
     "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "existing",
+        "confidence": "high"
+      },
       "movement": {
         "source": "derived",
         "basis": "caliberType",
@@ -15243,11 +15065,6 @@
         "source": "derived",
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
       },
       "isVintage": {
         "source": "derived",
@@ -15265,8 +15082,11 @@
         "confidence": "high"
       }
     },
+    "finishStyles": [
+      "guilloche"
+    ],
+    "movement": "automatyczny",
     "category": "gada",
-    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -33170,6 +32990,200 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Luminor. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 300 m. Rok produkcji: 2010 - 2010.",
+    "dataCompleteness": 85
+  },
+  {
+    "id": "timepiecepedia-patek-philippe-5013j-001",
+    "brand": "Patek Philippe",
+    "model": "Perpetual Calendar Minute Repeater 5013 Yellow Gold",
+    "ref": "5013J-001",
+    "caliberType": "Patek Philippe caliber R 27 PS QRHours, Minutes, Small Seconds | Date, Day, Leap Year, Month, Perpetual Calendar | Moonphase | Minute Repeater",
+    "caseMaterial": "Yellow Gold",
+    "diameterMm": 36.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "1992",
+    "collectionFamily": "Grand Complications",
+    "sourceUrl": "https://timepiecepedia.com/patek-philippe/grand-complications/5013j-001",
+    "color": "srebrny",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "luksusowy",
+    "complications": [
+      "grand-complication",
+      "perpetual-calendar",
+      "minute-repeater"
+    ],
+    "isVintage": true,
+    "condition": [
+      "uzywany",
+      "vintage"
+    ],
+    "desc": "Model z kolekcji Grand Complications. Koperta: żółte złoto, średnica 36 mm, wodoszczelność 30 m. Rok produkcji: 1992.",
+    "dataCompleteness": 77
+  },
+  {
+    "id": "timepiecepedia-pequignet-9051443cn",
+    "brand": "Pequignet",
+    "model": "Royale 300 Black-Blue / Canvas",
+    "ref": "9051443CN",
+    "caliberType": "Pequignet caliber Calibre Royal Hours, Minutes, Small Seconds | Power Reserve Indicator",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 43.0,
+    "waterResistanceM": 300.0,
+    "productionYear": null,
+    "collectionFamily": "Royale 300",
+    "sourceUrl": "https://timepiecepedia.com/pequignet/royale-300/9051443cn",
+    "color": "czarny",
+    "priceEstimate": {
+      "basis": "secondary",
+      "currency": "PLN",
+      "min": 16839,
+      "max": 16839,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Vintage Watch Story (vws.fr)",
+          "priceType": "secondary",
+          "amount": 16839,
+          "originalAmount": 3800,
+          "originalCurrency": "EUR",
+          "ratePln": 4.4313,
+          "rateDate": "2026-12-29",
+          "url": "https://www.vws.fr/modules/ohmproductpdf/ajaxgen.php?id_product=2539&secure_key=4c27a2c0c70fcb9acf2b104da8a90424",
+          "checkedAt": "2026-12-27",
+          "condition": "uzywany",
+          "note": "Oferta używana ok. 2018, bardzo dobry stan, dokładna referencja 9051443 CN, niebieski bezel/pasek płócienny; brak ceny nowej dla tego wariantu."
+        }
+      ]
+    },
+    "pricePln": 16839,
+    "price": 16839,
+    "priceRange": {
+      "min": 16839,
+      "max": 16839
+    },
+    "priceType": "secondary",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "waterResistanceM>=200",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "diver",
+    "strap": "pasek",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Royale 300. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 300 m.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-piaget-g0a37004",
+    "brand": "Piaget",
+    "model": "Polo FortyFive Chronograph ADLC",
+    "ref": "G0A37004",
+    "caliberType": "Piaget caliber 880P PVD Seconds, Hours, Minutes, Additional 24 Hour Hand (adjustable) | Date | Chronograph, Column wheel, Flyback",
+    "caseMaterial": "Titanium, Stainless Steel",
+    "diameterMm": 45.0,
+    "waterResistanceM": 100.0,
+    "productionYear": null,
+    "collectionFamily": "Polo",
+    "sourceUrl": "https://timepiecepedia.com/piaget/polo/g0a37004",
+    "color": "czarny",
+    "thicknessMm": 12.3,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Polo. Koperta: tytan, stal nierdzewna, średnica 45 mm, wodoszczelność 100 m.",
     "dataCompleteness": 85
   }
 ]

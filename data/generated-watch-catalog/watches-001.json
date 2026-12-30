@@ -2646,7 +2646,7 @@
     "id": "certina-ds1-big-date",
     "brand": "Certina",
     "model": "DS-1 Big Date Powermatic 80",
-    "pricePln": 4155,
+    "pricePln": 4100,
     "condition": [
       "nowy",
       "uzywany"
@@ -2662,37 +2662,21 @@
     "desc": "Elegancki model codzienny z podwójnym datownikiem i antymagnetyczną sprężyną Nivachron.",
     "waterResistanceM": 100,
     "priceType": "msrp",
-    "priceUpdatedAt": "2026-12-29",
-    "price": 4155,
+    "priceUpdatedAt": "2026-12",
+    "price": 4100,
     "priceRange": {
-      "min": 4155,
-      "max": 4155
+      "min": 3750,
+      "max": 4450
     },
     "lugToLugEstimatedMm": 48.0,
     "lugToLugSource": "estimated",
-    "ref": "C029.426.11.041.00",
-    "priceEstimate": {
-      "basis": "msrp",
-      "currency": "PLN",
-      "min": 4155,
-      "max": 4155,
-      "offerCount": 1,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "Certina official store (CH)",
-          "priceType": "msrp",
-          "amount": 4155,
-          "originalAmount": 865,
-          "originalCurrency": "CHF",
-          "ratePln": 4.8033,
-          "rateDate": "2026-12-29",
-          "url": "https://www.certina.com/ch-en/watch/ds-1-big-date-powermatic-80/c0294261104100",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Niebieska tarcza, bransoleta."
-        }
-      ]
+    "ref": "C029.426.11.091.60",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 100
   },
@@ -4918,14 +4902,14 @@
     "id": "tudor-black-bay-58",
     "brand": "Tudor",
     "model": "Black Bay Fifty-Eight 39mm",
-    "pricePln": 19409,
+    "pricePln": 18200,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "isVintage": false,
     "isMicrobrand": false,
-    "category": "sportowy",
+    "category": "diver",
     "movement": "automatyczny",
     "color": "niebieski",
     "strap": "bransoleta",
@@ -4933,38 +4917,38 @@
     "thicknessMm": 11.9,
     "desc": "Jeden z najbardziej kultowych współczesnych diverów klasy luksusowej.",
     "waterResistanceM": 200,
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-29",
-    "price": 19409,
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12",
+    "price": 18200,
     "priceRange": {
-      "min": 19409,
-      "max": 19409
+      "min": 16750,
+      "max": 19650
     },
     "lugToLugEstimatedMm": 47.5,
     "lugToLugSource": "estimated",
-    "ref": "M79030N-0001",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 19409,
-      "max": 19409,
-      "offerCount": 1,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "Pedro Luis Olivares Joyero (dealer Tudor)",
-          "priceType": "retail",
-          "amount": 19409,
-          "originalAmount": 4380,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4313,
-          "rateDate": "2026-12-29",
-          "url": "https://www.pedroluisolivaresjoyero.com/en/tudor-watch-black-bay-fifty-eight-m79030n-0001",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Wariant na stalowej bransolecie, czarna tarcza, koperta 39 mm; cena retail dealera."
-        }
-      ]
+    "ref": "M79030B-0001",
+    "lugToLugMm": 47,
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "thicknessMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "lugToLugMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 100
   },
@@ -5827,7 +5811,7 @@
     "category": "gada",
     "movement": "automatyczny",
     "color": "czarny",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 39,
     "thicknessMm": 9.95,
     "desc": "Wyjątkowo odporna na zarysowania stal okrętowa i minimalistyczny tool-watch.",
@@ -5842,6 +5826,18 @@
     "lugToLugEstimatedMm": 46.0,
     "lugToLugSource": "estimated",
     "ref": "DS30",
+    "dataProvenance": {
+      "category": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
@@ -6683,8 +6679,8 @@
   {
     "id": "rolex-datejust-36-smooth",
     "brand": "Rolex",
-    "model": "Datejust 36 Smooth/Oyster (126200)",
-    "pricePln": 34786,
+    "model": "Datejust 36 Jubilee (126200-0001)",
+    "pricePln": 39000,
     "condition": [
       "nowy",
       "uzywany"
@@ -6699,38 +6695,27 @@
     "thicknessMm": 11.5,
     "desc": "Ponadczasowy klasyk z lupką Cyclops i zapięciem Easylink.",
     "waterResistanceM": 100,
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-29",
-    "price": 34786,
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12",
+    "price": 39000,
     "priceRange": {
-      "min": 34786,
-      "max": 34786
+      "min": 35900,
+      "max": 42100
     },
     "lugToLugEstimatedMm": 43.0,
     "lugToLugSource": "estimated",
-    "ref": "126200",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 34786,
-      "max": 34786,
-      "offerCount": 1,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "Scheuble (Official Rolex Retailer)",
-          "priceType": "retail",
-          "amount": 34786,
-          "originalAmount": 7850,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4313,
-          "rateDate": "2026-12-29",
-          "url": "https://www.scheuble.de/en/rolex/watches/datejust-36-m126200-0002/",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Wariant M126200-0002, srebrna tarcza, bransoleta Oyster, luneta domed/smooth; cena katalogowa dealera."
-        }
-      ]
+    "ref": "126200-0001",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 100
   },
@@ -7556,7 +7541,7 @@
     "id": "iwc-portofino-auto",
     "brand": "IWC",
     "model": "Portofino Automatic 40mm",
-    "pricePln": 19631,
+    "pricePln": 24500,
     "condition": [
       "nowy",
       "uzywany"
@@ -7566,43 +7551,32 @@
     "category": "garniturowy",
     "movement": "automatyczny",
     "color": "bialy",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 40,
     "thicknessMm": 9.3,
     "desc": "Ponadczasowy zegarek elegancki w stylu śródziemnomorskim.",
     "waterResistanceM": 30,
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-29",
-    "price": 19631,
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12",
+    "price": 24500,
     "priceRange": {
-      "min": 19631,
-      "max": 19631
+      "min": 22550,
+      "max": 26450
     },
     "lugToLugEstimatedMm": 45.5,
     "lugToLugSource": "estimated",
-    "ref": "IW356501",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 19631,
-      "max": 19631,
-      "offerCount": 1,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "HORANDO",
-          "priceType": "retail",
-          "amount": 19631,
-          "originalAmount": 4430,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4313,
-          "rateDate": "2026-12-29",
-          "url": "https://www.horando.de/en/blogs/buyers-guide/iwc-uhren-preise",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Ten sam model co iwc-portofino-auto-40 (duplikat w bazie); srebrna tarcza."
-        }
-      ]
+    "ref": "IW356527",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 100
   },
@@ -9119,7 +9093,7 @@
     "id": "ap-code-1159-steel",
     "brand": "Audemars Piguet",
     "model": "Code 11.59 Selfwinding Steel",
-    "pricePln": 109515,
+    "pricePln": 118000,
     "condition": [
       "nowy",
       "uzywany"
@@ -9129,54 +9103,41 @@
     "category": "garniturowy",
     "movement": "automatyczny",
     "color": "zielony",
-    "strap": "pasek",
+    "strap": "guma",
     "diameterMm": 41,
     "thicknessMm": 10.7,
     "desc": "Trzyczęściowa koperta z ośmiokątnym rdzeniem i głęboko giloszowaną tarczą.",
     "waterResistanceM": 30,
     "priceType": "msrp",
-    "priceUpdatedAt": "2026-12-29",
-    "price": 109515,
+    "priceUpdatedAt": "2026-12",
+    "price": 118000,
     "priceRange": {
-      "min": 109515,
-      "max": 109515
+      "min": 108550,
+      "max": 127450
     },
     "lugToLugEstimatedMm": 46.5,
     "lugToLugSource": "estimated",
-    "ref": "15210ST.OO.A009KB.01",
-    "priceEstimate": {
-      "basis": "msrp",
-      "currency": "PLN",
-      "min": 109515,
-      "max": 109515,
-      "offerCount": 1,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "Waqt (cena producenta)",
-          "priceType": "msrp",
-          "amount": 109515,
-          "originalAmount": 22800,
-          "originalCurrency": "CHF",
-          "ratePln": 4.8033,
-          "rateDate": "2026-12-29",
-          "url": "https://waqt.com/en/article/audemars-piguet-expands-the-code-11-59-collection-with-two-steel-editions",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Stalowy Selfwinding 41 mm."
-        }
-      ]
-    },
-    "finishStyles": [
-      "guilloche"
-    ],
+    "ref": "15210ST.OO.A056KB.01",
     "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
       "finishStyles": {
         "source": "derived",
         "basis": "desc",
         "confidence": "high"
       }
     },
+    "finishStyles": [
+      "guilloche"
+    ],
     "dataCompleteness": 100
   },
   {
@@ -10876,7 +10837,7 @@
     "diameterMm": 42,
     "thicknessMm": 6.9,
     "desc": "Niezwykle cienki chronograf z funkcją GMT wykonany z matowego tytanu.",
-    "waterResistanceM": 100,
+    "waterResistanceM": 30,
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-29",
     "price": 94830,
@@ -10887,6 +10848,18 @@
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
     "ref": "103068",
+    "dataProvenance": {
+      "waterResistanceM": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      }
+    },
     "rawBrand": "Bulgari",
     "priceEstimate": {
       "basis": "retail_range",
@@ -10915,13 +10888,6 @@
       "gmt",
       "chronograph"
     ],
-    "dataProvenance": {
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      }
-    },
     "dataCompleteness": 100
   },
   {
@@ -13536,7 +13502,7 @@
   {
     "id": "swatch-moonswatch-moon",
     "brand": "Swatch",
-    "model": "Bioceramic MoonSwatch Moon",
+    "model": "Bioceramic MoonSwatch Mission to the Moon",
     "pricePln": 1246,
     "category": "sportowy",
     "movement": "kwarc",
@@ -13557,19 +13523,52 @@
     "price": 1246,
     "priceRange": {
       "min": 1246,
-      "max": 1246
+      "max": 1383
     },
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
     "ref": "SO33M100",
+    "dataProvenance": {
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "msrp",
       "currency": "PLN",
       "min": 1246,
-      "max": 1246,
-      "offerCount": 1,
+      "max": 1383,
+      "offerCount": 3,
       "checkedAt": "2026-12-29",
       "sources": [
+        {
+          "source": "Swatch Polska",
+          "priceType": "msrp",
+          "amount": 1383,
+          "originalAmount": 1383,
+          "originalCurrency": "PLN",
+          "ratePln": null,
+          "rateDate": null,
+          "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "dostępny wyłącznie w wybranych salonach firmowych Swatch; limit 1 szt. dziennie na osobę w jednym salonie"
+        },
+        {
+          "source": "Swatch (swatch.com/pl-pl)",
+          "priceType": "msrp",
+          "amount": 1383,
+          "originalAmount": 1383,
+          "originalCurrency": "PLN",
+          "ratePln": null,
+          "rateDate": null,
+          "url": "https://www.swatch.com/pl-pl/mission-to-the-moon-so33m100/SO33M100.html?gad_campaignid=23353514625",
+          "checkedAt": "2026-12-29",
+          "condition": "nowy",
+          "note": "Cena producenta na polskiej stronie Swatch; model dostepny wylacznie w wybranych salonach firmowych, limit 1 szt./osobe/dzien/salon."
+        },
         {
           "source": "Swatch US (producent)",
           "priceType": "msrp",
@@ -15691,60 +15690,6 @@
           "checkedAt": "2026-12-29",
           "condition": "nowy",
           "note": "Wariant antracytowy cyferblat, stalowa bransoleta, 40 mm, Caliber 80.621 COSC; inne kolory cyferblatu mają osobne referencje. Cena listowa dealera (produkt oznaczony OutOfStock)"
-        }
-      ]
-    },
-    "dataCompleteness": 100
-  },
-  {
-    "id": "seiko-presage-cocktail-srpb43",
-    "brand": "Seiko",
-    "model": "Presage Cocktail Time SRPB43",
-    "pricePln": 1524,
-    "category": "garniturowy",
-    "movement": "automatyczny",
-    "diameterMm": 40.5,
-    "thicknessMm": 11.8,
-    "waterResistanceM": 30,
-    "color": "srebrny",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Słynna promienista tarcza inspirowana japońskim barmaństwem.",
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-29",
-    "price": 1524,
-    "priceRange": {
-      "min": 1524,
-      "max": 1524
-    },
-    "lugToLugEstimatedMm": 46.0,
-    "lugToLugSource": "estimated",
-    "ref": "SRPB43J1",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 1524,
-      "max": 1524,
-      "offerCount": 1,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "Cicala Jewellers",
-          "priceType": "retail",
-          "amount": 1524,
-          "originalAmount": 344,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4313,
-          "rateDate": "2026-12-29",
-          "url": "https://cicala.it/en/mens-luxury-watches/seiko-presage-srpb43j1-automatic-405-mm/",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Ten sam model co SRPB43J1; cena promocyjna, list price 420 EUR"
         }
       ]
     },
@@ -21872,11 +21817,11 @@
   {
     "id": "tutima-saxo-one",
     "brand": "Tutima",
-    "model": "Saxo One",
+    "model": "Saxon One Automatic",
     "pricePln": 13545,
     "category": "gada",
     "movement": "automatyczny",
-    "diameterMm": 43,
+    "diameterMm": 42,
     "thicknessMm": 12.2,
     "waterResistanceM": 100,
     "color": "szary",
@@ -21898,6 +21843,23 @@
     "lugToLugEstimatedMm": 50.0,
     "lugToLugSource": "estimated",
     "ref": "6120-01",
+    "dataProvenance": {
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "diameterMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    },
     "priceEstimate": {
       "basis": "retail_range",
       "currency": "PLN",
@@ -21907,8 +21869,8 @@
       "checkedAt": "2026-12-29",
       "sources": [
         {
-          "source": "Watcho (autoryzowany dealer)",
-          "priceType": "retail",
+          "source": "Watcho",
+          "priceType": "dealer",
           "amount": 13545,
           "originalAmount": 2550,
           "originalCurrency": "GBP",
@@ -21917,7 +21879,7 @@
           "url": "https://www.watcho.co.uk/Watches/Tutima/Tutima-Saxon-One-Automatic-Opalin-Anthracite-Dial-Sapphire-Watch-6120-01.html",
           "checkedAt": "2026-12-29",
           "condition": "nowy",
-          "note": "Prawidłowa nazwa producenta to Saxon One (nie Saxo One). Wariant bazowy trójwskazówkowy Automatic 42 mm, tarcza opalin anthracite, bransoleta stalowa, kaliber Tutima 330. Inne warianty (chronograf 43 mm, Lady 36 mm, pasek aligator) mają inne referencje i ceny."
+          "note": "Autoryzowany dealer, w magazynie; strona pokazuje też 10% OFF w promocji."
         }
       ]
     },
@@ -23626,5 +23588,59 @@
     "lugToLugEstimatedMm": 43.6,
     "lugToLugSource": "estimated",
     "dataCompleteness": 92
+  },
+  {
+    "id": "rolex-submariner-124060",
+    "brand": "Rolex",
+    "model": "Submariner No Date 124060",
+    "pricePln": 41746,
+    "category": "sportowy",
+    "movement": "automatyczny",
+    "diameterMm": 41,
+    "thicknessMm": 12.2,
+    "waterResistanceM": 200,
+    "color": "czarny",
+    "strap": "bransoleta",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "isMicrobrand": false,
+    "isVintage": false,
+    "desc": "Wzorzec nurka z ceramicznym bezelem Cerachrom, kalibrem 3230 i zapięciem Glidelock.",
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12-29",
+    "price": 41746,
+    "priceRange": {
+      "min": 41746,
+      "max": 41746
+    },
+    "lugToLugEstimatedMm": 49.5,
+    "lugToLugSource": "estimated",
+    "ref": "124060",
+    "priceEstimate": {
+      "basis": "msrp",
+      "currency": "PLN",
+      "min": 41746,
+      "max": 41746,
+      "offerCount": 1,
+      "checkedAt": "2026-12-29",
+      "sources": [
+        {
+          "source": "Fink's Jewelers (Official Rolex Jeweler)",
+          "priceType": "msrp",
+          "amount": 41746,
+          "originalAmount": 10050,
+          "originalCurrency": "USD",
+          "ratePln": 4.1538,
+          "rateDate": "2026-12-29",
+          "url": "https://www.finks.com/products/rolex-submariner-m124060-0001?variant=45048758632563",
+          "checkedAt": "2026-12-29",
+          "condition": "nowy",
+          "note": "Rolex suggested retail price before applicable taxes; M124060-0001, 41 mm Oystersteel, black dial, no date."
+        }
+      ]
+    },
+    "dataCompleteness": 100
   }
 ]

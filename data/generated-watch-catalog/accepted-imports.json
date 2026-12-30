@@ -1062,7 +1062,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -3702,7 +3703,26 @@
         "collectionFamily": "Chronograph Mecha-Quartz",
         "sourceUrl": "https://timepiecepedia.com/furlan-marri/chronograph-mecha-quartz/1009-a",
         "color": "szary",
-        "thicknessMm": 11.2
+        "thicknessMm": 11.5,
+        "lugToLugMm": 46,
+        "strap": "skora",
+        "dataProvenance": {
+          "lugToLugMm": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "thicknessMm": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        }
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -67259,7 +67279,35 @@
         "waterResistanceM": 30.0,
         "productionYear": "2019",
         "collectionFamily": "Executive",
-        "sourceUrl": "https://timepiecepedia.com/ulysse-nardin/executive/3713-260-3-03"
+        "sourceUrl": "https://timepiecepedia.com/ulysse-nardin/executive/3713-260-3-03",
+        "movement": "automatyczny",
+        "strap": "guma",
+        "category": "sportowy",
+        "dataProvenance": {
+          "movement": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "category": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "finishStyles": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        },
+        "finishStyles": [
+          "skeleton"
+        ]
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -72831,8 +72879,8 @@
       "watch": {
         "id": "timepiecepedia-bulgari-103068",
         "brand": "Bulgari",
-        "model": "Octo Finissimo Chronograph GMT Automatic / Titanium",
-        "ref": "103068",
+        "model": "Octo Finissimo Chronograph GMT Automatic",
+        "ref": "103661",
         "caliberType": "Bulgari caliber BVL 318 Hours, Minutes, Small Seconds, Additional 24 Hour Hand (adjustable) | Chronograph, Column wheel",
         "caseMaterial": "Titanium",
         "diameterMm": 42.0,
@@ -72841,7 +72889,31 @@
         "collectionFamily": "Octo",
         "sourceUrl": "https://timepiecepedia.com/bulgari/octo/103068",
         "color": "szary",
-        "thicknessMm": 6.9
+        "thicknessMm": 6.9,
+        "strap": "bransoleta",
+        "movement": "automatyczny",
+        "dataProvenance": {
+          "ref": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "model": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "movement": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        }
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -90068,7 +90140,7 @@
         "id": "timepiecepedia-audemars-piguet-15210st-oo-a009kb-01",
         "brand": "Audemars Piguet",
         "model": "CODE 11.59 Automatic Stainless Steel / Grey / Fabric",
-        "ref": "15210ST.OO.A009KB.01",
+        "ref": "15210ST.OO.A348KB.01",
         "caliberType": "Audemars Piguet caliber AP 4302 Hours, Minutes, Seconds | Date",
         "caseMaterial": "Stainless Steel",
         "diameterMm": 41.0,
@@ -90077,7 +90149,28 @@
         "collectionFamily": "CODE 11.59",
         "sourceUrl": "https://timepiecepedia.com/audemars-piguet/code-11-59/15210st-oo-a009kb-01",
         "color": "niebieski",
-        "thicknessMm": 10.7
+        "thicknessMm": 10.7,
+        "strap": "guma",
+        "dataProvenance": {
+          "ref": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "finishStyles": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        },
+        "finishStyles": [
+          "guilloche"
+        ]
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -98949,7 +99042,15 @@
         "sourceUrl": "https://timepiecepedia.com/certina/ds-1/c029-426-11-041-00",
         "color": "niebieski",
         "thicknessMm": 11.9,
-        "strap": "bransoleta"
+        "strap": "bransoleta",
+        "category": "gada",
+        "dataProvenance": {
+          "category": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        }
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -105773,7 +105874,7 @@
       "watch": {
         "id": "timepiecepedia-damasko-ds30",
         "brand": "Damasko",
-        "model": "DS30",
+        "model": "DS30 Olive",
         "ref": "DS30",
         "caliberType": "ETA caliber 2836-2 Hours, Minutes, Seconds | Date, Day",
         "caseMaterial": "Stainless Steel",
@@ -105783,7 +105884,26 @@
         "collectionFamily": "Three-hand Models",
         "sourceUrl": "https://timepiecepedia.com/damasko/three-hand-models/ds30",
         "color": "zielony",
-        "thicknessMm": 9.95
+        "thicknessMm": 9.95,
+        "category": "gada",
+        "strap": "skora",
+        "dataProvenance": {
+          "model": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "category": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        }
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -105929,7 +106049,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -107677,7 +107798,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -110951,22 +111073,56 @@
       "watch": {
         "id": "timepiecepedia-franck-muller-7850-cc-gp",
         "brand": "Franck Muller",
-        "model": "Grande Complication",
-        "ref": "7850 CC QP",
+        "model": "Cintrée Curvex Quantième Perpétuel Bi-Retrograde",
+        "ref": "7850 CC QPB",
         "caliberType": "FM 97-1",
         "caseMaterial": "Yellow Gold",
-        "diameterMm": 34,
-        "waterResistanceM": null,
+        "diameterMm": 36,
+        "waterResistanceM": 30,
         "productionYear": "1996-2000",
         "collectionFamily": "Cintrée Curvex",
         "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/7850-cc-gp",
-        "movement": "mechaniczny",
+        "movement": "automatyczny",
         "dataProvenance": {
           "movement": {
-            "source": "manual-review-sebastian",
-            "checkedAt": "2026-12-29"
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "model": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "ref": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "color": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "diameterMm": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "waterResistanceM": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
           }
-        }
+        },
+        "color": "czarny",
+        "strap": "skora",
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -112619,22 +112775,74 @@
       "watch": {
         "id": "timepiecepedia-franck-muller-8880-cc-ifo",
         "brand": "Franck Muller",
-        "model": "Imperial Tourbillon",
-        "ref": "7850 CC QP",
+        "model": "Cintrée Curvex 8880 CC FO",
+        "ref": "8880 CC FO",
         "caliberType": "FM 9880",
         "caseMaterial": "Platinum",
-        "diameterMm": 42,
-        "waterResistanceM": null,
+        "diameterMm": 40,
+        "waterResistanceM": 30,
         "productionYear": "2006-2010",
         "collectionFamily": "Cintrée Curvex",
         "sourceUrl": "https://timepiecepedia.com/franck-muller/cintree-curvex/8880-cc-ifo",
-        "movement": "mechaniczny",
+        "movement": "automatyczny",
         "dataProvenance": {
           "movement": {
-            "source": "manual-review-sebastian",
-            "checkedAt": "2026-12-29"
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "model": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "ref": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "diameterMm": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "lugToLugMm": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "thicknessMm": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "color": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "waterResistanceM": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "complications": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
           }
-        }
+        },
+        "lugToLugMm": 45,
+        "thicknessMm": 15,
+        "color": "bialy",
+        "strap": "skora",
+        "complications": [],
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -114253,7 +114461,8 @@
             "evidence": "Producent (Franck Muller USA) reference guide: SC / AT = Automatic; ref zawiera AT",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -117379,7 +117588,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -119027,7 +119237,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -120395,7 +120606,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -121762,7 +121974,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -123347,7 +123560,8 @@
             "evidence": "Master Banker 6850/7880 MB automatic FM2800",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -124277,7 +124491,8 @@
             "evidence": "Master Banker 6850/7880 MB automatic FM2800",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -127348,7 +127563,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -128920,7 +129136,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -130502,7 +130719,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -132048,7 +132266,8 @@
             "source": "manual-review-sebastian",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -133363,15 +133582,50 @@
       "watch": {
         "id": "timepiecepedia-bvlgari-103068",
         "brand": "Bvlgari",
-        "model": "Automatic Japan Limited",
-        "ref": "103068",
+        "model": "Octo Finissimo Automatic Japan Limited Yoshida Special Edition",
+        "ref": "103889",
         "caliberType": "BVL 138",
         "caseMaterial": "Platinum",
         "diameterMm": 40,
-        "waterResistanceM": null,
+        "waterResistanceM": 30,
         "productionYear": "2018",
         "collectionFamily": "Octo Finissimo",
-        "sourceUrl": "https://timepiecepedia.com/bvlgari/octo-finissimo/103068"
+        "sourceUrl": "https://timepiecepedia.com/bvlgari/octo-finissimo/103068",
+        "color": "niebieski",
+        "strap": "bransoleta",
+        "movement": "automatyczny",
+        "dataProvenance": {
+          "ref": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "model": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "color": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "waterResistanceM": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "strap": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          },
+          "movement": {
+            "source": "derived",
+            "basis": "manualDecision",
+            "confidence": "high"
+          }
+        }
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",
@@ -133571,7 +133825,8 @@
             "evidence": "Producent: 8880 CH Crazy Hours Automatic (Self-winding), FM 2800-CHR self-winding",
             "checkedAt": "2026-12-29"
           }
-        }
+        },
+        "category": "luksusowy"
       },
       "source": {
         "file": "https://github.com/timepiecepedia/timepiecepedia-data/blob/main/references.csv",

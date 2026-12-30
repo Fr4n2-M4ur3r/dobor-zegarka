@@ -1592,7 +1592,14 @@
     },
     "lugToLugEstimatedMm": 48.0,
     "lugToLugSource": "estimated",
-    "ref": "C029.426.11.041.00"
+    "ref": "C029.426.11.091.60",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "hamilton-khaki-field-auto-38",
@@ -2994,7 +3001,7 @@
     ],
     "isVintage": false,
     "isMicrobrand": false,
-    "category": "sportowy",
+    "category": "diver",
     "movement": "automatyczny",
     "color": "niebieski",
     "strap": "bransoleta",
@@ -3011,7 +3018,30 @@
     },
     "lugToLugEstimatedMm": 47.5,
     "lugToLugSource": "estimated",
-    "ref": "M79030N-0001"
+    "ref": "M79030B-0001",
+    "lugToLugMm": 47,
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "thicknessMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "lugToLugMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "tudor-ranger-39",
@@ -3528,7 +3558,7 @@
     "category": "gada",
     "movement": "automatyczny",
     "color": "czarny",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 39,
     "thicknessMm": 9.95,
     "desc": "Wyjątkowo odporna na zarysowania stal okrętowa i minimalistyczny tool-watch.",
@@ -3542,7 +3572,19 @@
     },
     "lugToLugEstimatedMm": 46.0,
     "lugToLugSource": "estimated",
-    "ref": "DS30"
+    "ref": "DS30",
+    "dataProvenance": {
+      "category": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "union-glashutte-noramis",
@@ -4104,7 +4146,7 @@
   {
     "id": "rolex-datejust-36-smooth",
     "brand": "Rolex",
-    "model": "Datejust 36 Smooth/Oyster (126200)",
+    "model": "Datejust 36 Jubilee (126200-0001)",
     "pricePln": 39000,
     "condition": [
       "nowy",
@@ -4129,7 +4171,19 @@
     },
     "lugToLugEstimatedMm": 43.0,
     "lugToLugSource": "estimated",
-    "ref": "126200"
+    "ref": "126200-0001",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "rolex-air-king-126900",
@@ -4627,7 +4681,7 @@
     "category": "garniturowy",
     "movement": "automatyczny",
     "color": "bialy",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 40,
     "thicknessMm": 9.3,
     "desc": "Ponadczasowy zegarek elegancki w stylu śródziemnomorskim.",
@@ -4641,7 +4695,19 @@
     },
     "lugToLugEstimatedMm": 45.5,
     "lugToLugSource": "estimated",
-    "ref": "IW356501"
+    "ref": "IW356527",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "iwc-ingenieur-3239-used",
@@ -5599,7 +5665,7 @@
     "category": "garniturowy",
     "movement": "automatyczny",
     "color": "zielony",
-    "strap": "pasek",
+    "strap": "guma",
     "diameterMm": 41,
     "thicknessMm": 10.7,
     "desc": "Trzyczęściowa koperta z ośmiokątnym rdzeniem i głęboko giloszowaną tarczą.",
@@ -5613,7 +5679,27 @@
     },
     "lugToLugEstimatedMm": 46.5,
     "lugToLugSource": "estimated",
-    "ref": "15210ST.OO.A009KB.01"
+    "ref": "15210ST.OO.A056KB.01",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    },
+    "finishStyles": [
+      "guilloche"
+    ]
   },
   {
     "id": "ap-royal-oak-offshore-diver",
@@ -6725,7 +6811,7 @@
     "diameterMm": 42,
     "thicknessMm": 6.9,
     "desc": "Niezwykle cienki chronograf z funkcją GMT wykonany z matowego tytanu.",
-    "waterResistanceM": 100,
+    "waterResistanceM": 30,
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12",
     "price": 82000,
@@ -6735,7 +6821,14 @@
     },
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
-    "ref": "103068"
+    "ref": "103068",
+    "dataProvenance": {
+      "waterResistanceM": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "piaget-polo-skeleton",
@@ -8516,7 +8609,7 @@
   {
     "id": "swatch-moonswatch-moon",
     "brand": "Swatch",
-    "model": "Bioceramic MoonSwatch Moon",
+    "model": "Bioceramic MoonSwatch Mission to the Moon",
     "pricePln": 1250,
     "category": "sportowy",
     "movement": "kwarc",
@@ -8541,7 +8634,14 @@
     },
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
-    "ref": "SO33M100"
+    "ref": "SO33M100",
+    "dataProvenance": {
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "swatch-skin-irony",
@@ -9934,36 +10034,6 @@
     "lugToLugEstimatedMm": 47.0,
     "lugToLugSource": "estimated",
     "ref": "M021.431.11.061.01"
-  },
-  {
-    "id": "seiko-presage-cocktail-srpb43",
-    "brand": "Seiko",
-    "model": "Presage Cocktail Time SRPB43",
-    "pricePln": 2150,
-    "category": "garniturowy",
-    "movement": "automatyczny",
-    "diameterMm": 40.5,
-    "thicknessMm": 11.8,
-    "waterResistanceM": 30,
-    "color": "srebrny",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Słynna promienista tarcza inspirowana japońskim barmaństwem.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 2150,
-    "priceRange": {
-      "min": 2000,
-      "max": 2300
-    },
-    "lugToLugEstimatedMm": 46.0,
-    "lugToLugSource": "estimated",
-    "ref": "SRPB43J1"
   },
   {
     "id": "citizen-series8-830",
@@ -13700,11 +13770,11 @@
   {
     "id": "tutima-saxo-one",
     "brand": "Tutima",
-    "model": "Saxo One",
+    "model": "Saxon One Automatic",
     "pricePln": 14500,
     "category": "gada",
     "movement": "automatyczny",
-    "diameterMm": 43,
+    "diameterMm": 42,
     "thicknessMm": 12.2,
     "waterResistanceM": 100,
     "color": "szary",
@@ -13725,7 +13795,24 @@
     },
     "lugToLugEstimatedMm": 50.0,
     "lugToLugSource": "estimated",
-    "ref": "6120-01"
+    "ref": "6120-01",
+    "dataProvenance": {
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "diameterMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "tutima-m2-coastline",
@@ -14883,7 +14970,7 @@
   {
     "id": "rolex-datejust-36-126200",
     "brand": "Rolex",
-    "model": "Datejust 36 126200",
+    "model": "Datejust 36 Jubilee (126200-0005)",
     "pricePln": 36500,
     "category": "gada",
     "movement": "automatyczny",
@@ -14908,7 +14995,19 @@
     },
     "lugToLugEstimatedMm": 43.0,
     "lugToLugSource": "estimated",
-    "ref": "126200"
+    "ref": "126200-0005",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "rolex-explorer-124270",
@@ -15563,7 +15662,22 @@
     },
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
-    "ref": "3713-260-3/03"
+    "ref": "3713-260-3/BLACK",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    },
+    "finishStyles": [
+      "skeleton"
+    ]
   },
   {
     "id": "glashutte-original-panomaticlunar",
@@ -15740,7 +15854,19 @@
     },
     "lugToLugEstimatedMm": 49.0,
     "lugToLugSource": "estimated",
-    "ref": "G0A41003"
+    "ref": "G0A41002",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "piaget-altiplano-moonphase",
@@ -18571,13 +18697,13 @@
   {
     "id": "furlan-marri-castagna",
     "brand": "Furlan Marri",
-    "model": "Castagna Ref. 1011-A",
+    "model": "Castagna Ref. 1072-A",
     "pricePln": 4200,
-    "category": "garniturowy",
+    "category": "chronograf",
     "movement": "kwarc",
-    "diameterMm": 37.5,
-    "thicknessMm": 11.45,
-    "waterResistanceM": 30,
+    "diameterMm": 38,
+    "thicknessMm": 11.5,
+    "waterResistanceM": 50,
     "color": "srebrny",
     "strap": "skora",
     "condition": [
@@ -18596,7 +18722,45 @@
     },
     "lugToLugEstimatedMm": 43.0,
     "lugToLugSource": "estimated",
-    "ref": "1009-A"
+    "ref": "1072-A",
+    "lugToLugMm": 46,
+    "dataProvenance": {
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "lugToLugMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "thicknessMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "waterResistanceM": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "diameterMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "furlan-marri-disco-volante",
@@ -22794,37 +22958,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "swatch-bioceramic-moonswatch-mission-to-the-moon",
-    "brand": "Swatch",
-    "model": "Bioceramic MoonSwatch Mission to the Moon",
-    "ref": "SO33M100",
-    "category": "chronograf",
-    "movement": "kwarc",
-    "caseDiameterMm": 42,
-    "waterResistanceM": 100,
-    "color": "szary",
-    "strap": "pasek",
-    "price": 1250,
-    "priceType": "msrp",
-    "priceRange": {
-      "min": 1150,
-      "max": 1350
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Wspólny projekt Swatch i Omega w kopercie z bioceramiki inspirowany Speedmasterem Moonwatch.",
-    "pricePln": 1250,
-    "lugToLugEstimatedMm": 50.2,
-    "lugToLugSource": "estimated",
-    "caseMaterial": "Bioceramic",
-    "thicknessMm": 13.25
-  },
-  {
     "id": "swatch-sistem51-hodinkee-suts401",
     "brand": "Swatch",
     "model": "Sistem51 Blue",
@@ -23090,7 +23223,32 @@
     "desc": "Kompaktowy diver 39 mm z manufakturowym mechanizmem MT5402 i certyfikatem chronometru COSC.",
     "pricePln": 17800,
     "lugToLugEstimatedMm": 47.5,
-    "lugToLugSource": "estimated"
+    "lugToLugSource": "estimated",
+    "diameterMm": 39,
+    "thicknessMm": 11.9,
+    "lugToLugMm": 47,
+    "dataProvenance": {
+      "diameterMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "thicknessMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "lugToLugMm": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    }
   },
   {
     "id": "tudor-black-bay-pro",
@@ -23177,35 +23335,6 @@
     "desc": "Klasyczny zegarek lotniczy z czytelną niebieską tarczą i zakręcaną koronką.",
     "pricePln": 7600,
     "lugToLugEstimatedMm": 49.0,
-    "lugToLugSource": "estimated"
-  },
-  {
-    "id": "tutima-saxon-one-automatic",
-    "brand": "Tutima",
-    "model": "Saxon One Automatic",
-    "ref": "6120-01",
-    "category": "codzienny",
-    "movement": "automatyczny",
-    "caseDiameterMm": 42,
-    "waterResistanceM": 100,
-    "color": "czarny",
-    "strap": "bransoleta",
-    "price": 9800,
-    "priceType": "msrp",
-    "priceRange": {
-      "min": 9000,
-      "max": 10600
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Nowoczesny model sportowo-elegancki o geometrycznej kopercie i przeszklonym deklu.",
-    "pricePln": 9800,
-    "lugToLugEstimatedMm": 49.2,
     "lugToLugSource": "estimated"
   },
   {
