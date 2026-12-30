@@ -731,3 +731,29 @@ test('complications filter is last, modal shows chips, lug-to-lug has counts', (
   assert.match(app, /updateComplicationsToggleLabel/);
   assert.match(app, /closeComplicationsDropdown/);
 });
+
+test('QA2: dynamic microbrand count, disjoint lug ranges, budget straddle hint, Polish labels', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  // Mikrobrandy liczone dynamicznie, nie globalnie.
+  assert.match(app, /matchesOtherFilters\(w, 'microOnly'\)/);
+  assert.doesNotMatch(app, /const microCount = WATCHES\.filter\(\(w\) => w\.isMicrobrand\)\.length/);
+  // Przedziały lug-to-lug rozłączne.
+  assert.match(app, /case '46-48':\s+return value > 46 && value <= 48/);
+  assert.match(app, /case '48-50':\s+return value > 48 && value <= 50/);
+  assert.match(html, /powyżej 46 – 48 mm/);
+  // Wyjaśnienie modeli przekraczających granice budżetu.
+  assert.match(app, /zakres ceny przekraczający granicę przedziałów/);
+  // Polskie etykiety kolorów i komplikacji.
+  assert.match(app, /zloty: 'złoty'/);
+  assert.match(app, /bialy: 'biały'/);
+  assert.match(app, /formatColorLabel\(w\.color\)/);
+  assert.match(app, /chronograph: 'Chronograf'/);
+  assert.match(app, /moonphase: 'Faza Księżyca'/);
+  assert.match(html, /data-complication-label>Chronograf</);
+  assert.match(html, /data-complication-label>Faza Księżyca</);
+  // Materiały tarczy pokazywane jako tarcza, nie koperta.
+  assert.match(app, /DIAL_MATERIALS/);
+  assert.match(app, /Tarcza: /);
+  assert.match(app, /formatMaterialBadges\(w\)/);
+});

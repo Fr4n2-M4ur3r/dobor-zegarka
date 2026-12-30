@@ -334,7 +334,8 @@
     },
     "lugToLugEstimatedMm": 47.0,
     "lugToLugSource": "estimated",
-    "ref": "SRPE53K1"
+    "ref": "SRPE53K1",
+    "lugToLugMm": 44.6
   },
   {
     "id": "seiko-srpd55",
@@ -602,7 +603,8 @@
     },
     "lugToLugEstimatedMm": 47.0,
     "lugToLugSource": "estimated",
-    "ref": "NJ0150-81L"
+    "ref": "NJ0150-81L",
+    "lugToLugMm": 46.0
   },
   {
     "id": "citizen-promaster-bn0150",
@@ -648,7 +650,7 @@
     "category": "gada",
     "movement": "kwarc_solarny",
     "color": "czarny",
-    "strap": "pasek",
+    "strap": "nato",
     "diameterMm": 37,
     "thicknessMm": 9.5,
     "desc": "Lekki zegarek typu field z WR 100 m i solarnym zasilaniem.",
@@ -738,7 +740,7 @@
     "category": "garniturowy",
     "movement": "mechaniczny",
     "color": "srebrny",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 34,
     "thicknessMm": 10,
     "desc": "Wierna reedycja klasycznego modelu z lat 60. z ręcznym naciągiem.",
@@ -752,7 +754,8 @@
     },
     "lugToLugEstimatedMm": 39.5,
     "lugToLugSource": "estimated",
-    "ref": "TW2R47900"
+    "ref": "TW2R47900",
+    "caseDiameterMm": 34
   },
   {
     "id": "timex-q-reissue",
@@ -782,7 +785,8 @@
     },
     "lugToLugEstimatedMm": 46.5,
     "lugToLugSource": "estimated",
-    "ref": "TW2T80700"
+    "ref": "TW2T80700",
+    "caseDiameterMm": 38
   },
   {
     "id": "swatch-system51",
@@ -812,7 +816,12 @@
     },
     "lugToLugEstimatedMm": 49.0,
     "lugToLugSource": "estimated",
-    "ref": "YIB400"
+    "ref": "YIB400",
+    "caseMaterial": "Stainless Steel",
+    "caliberType": "Swatch caliber Sistem51 Date",
+    "collectionFamily": "Sistem 51",
+    "sourceUrl": "https://timepiecepedia.com/swatch/sistem-51/yib400",
+    "productionYear": "2017"
   },
   {
     "id": "lorus-rh917nx9",
@@ -887,7 +896,7 @@
     "category": "gada",
     "movement": "automatyczny",
     "color": "czarny",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 38,
     "thicknessMm": 13.4,
     "desc": "Wojskowy zegarek field z czytelną tarczą i wodoszczelnością 30 m.",
@@ -1521,7 +1530,9 @@
     },
     "lugToLugEstimatedMm": 47.0,
     "lugToLugSource": "estimated",
-    "ref": "T137.407.11.041.00"
+    "ref": "T137.407.11.041.00",
+    "caseMaterial": "Stainless Steel",
+    "caseDiameterMm": 40
   },
   {
     "id": "certina-ds-action-diver-38",
@@ -1612,36 +1623,6 @@
     "lugToLugEstimatedMm": 45.0,
     "lugToLugSource": "estimated",
     "ref": "H70455533"
-  },
-  {
-    "id": "hamilton-murph-38",
-    "brand": "Hamilton",
-    "model": "Khaki Field Murph 38mm",
-    "pricePln": 4550,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": false,
-    "category": "gada",
-    "movement": "automatyczny",
-    "color": "czarny",
-    "strap": "pasek",
-    "diameterMm": 38,
-    "thicknessMm": 11.1,
-    "desc": "Filmowa ikona znana z 'Interstellar' w uniwersalnym rozmiarze 38 mm.",
-    "waterResistanceM": 100,
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 4550,
-    "priceRange": {
-      "min": 4200,
-      "max": 4900
-    },
-    "lugToLugEstimatedMm": 45.0,
-    "lugToLugSource": "estimated",
-    "ref": "H70405730"
   },
   {
     "id": "hamilton-intra-matic-auto",
@@ -1778,7 +1759,7 @@
     "category": "gada",
     "movement": "automatyczny",
     "color": "zielony",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 39.5,
     "thicknessMm": 13.2,
     "desc": "Kultowy zegarek terenowy z wewnętrznym kompasem, WR 200 m i mechanizmem 6R35.",
@@ -2307,7 +2288,7 @@
     "category": "garniturowy",
     "movement": "automatyczny",
     "color": "bialy",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 38,
     "thicknessMm": 10,
     "desc": "Najbardziej rozpoznawalny automatyczny zegarek w stylu Bauhaus.",
@@ -2321,7 +2302,8 @@
     },
     "lugToLugEstimatedMm": 43.5,
     "lugToLugSource": "estimated",
-    "ref": "27/3500.02"
+    "ref": "27/3500.02",
+    "lugToLugMm": 40.0
   },
   {
     "id": "stowa-flieger-classic-40",
@@ -2677,35 +2659,6 @@
     },
     "lugToLugEstimatedMm": 40.0,
     "lugToLugSource": "estimated"
-  },
-  {
-    "id": "grand-seiko-sbgx261-used",
-    "brand": "Grand Seiko",
-    "model": "Heritage SBGX261 (Used)",
-    "pricePln": 7200,
-    "condition": [
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": false,
-    "category": "gada",
-    "movement": "kwarc",
-    "color": "czarny",
-    "strap": "bransoleta",
-    "diameterMm": 37,
-    "thicknessMm": 10,
-    "desc": "Referencyjny termokompensowany kwarc 9F62 (odchyłka ±10 s na rok) i wykończenie Zaratsu.",
-    "waterResistanceM": 100,
-    "priceType": "market",
-    "priceUpdatedAt": "2026-12",
-    "price": 7200,
-    "priceRange": {
-      "min": 6600,
-      "max": 7800
-    },
-    "lugToLugEstimatedMm": 44.0,
-    "lugToLugSource": "estimated",
-    "ref": "SBGX261"
   },
   {
     "id": "longines-conquest-2023-38",
@@ -3323,35 +3276,6 @@
     "lugToLugEstimatedMm": 46.0,
     "lugToLugSource": "estimated",
     "ref": "SBGN027"
-  },
-  {
-    "id": "grand-seiko-sbgw231-used",
-    "brand": "Grand Seiko",
-    "model": "Elegance SBGW231 (Used)",
-    "pricePln": 16500,
-    "condition": [
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": false,
-    "category": "garniturowy",
-    "movement": "mechaniczny",
-    "color": "bialy",
-    "strap": "pasek",
-    "diameterMm": 37.3,
-    "thicknessMm": 11.6,
-    "desc": "Ręczny naciąg 9S64, kremowa tarcza i klasyczne, wypukłe szkło szafirowe.",
-    "waterResistanceM": 30,
-    "priceType": "market",
-    "priceUpdatedAt": "2026-12",
-    "price": 16500,
-    "priceRange": {
-      "min": 15200,
-      "max": 17800
-    },
-    "lugToLugEstimatedMm": 42.8,
-    "lugToLugSource": "estimated",
-    "ref": "SBGW231"
   },
   {
     "id": "nomos-orion-38",
@@ -4473,7 +4397,11 @@
     },
     "lugToLugEstimatedMm": 48.0,
     "lugToLugSource": "estimated",
-    "ref": "SBGA211"
+    "ref": "SBGA211",
+    "caseMaterial": "Stainless Steel",
+    "collectionFamily": "Spring Drive",
+    "sourceUrl": "https://timepiecepedia.com/grand-seiko/spring-drive/sbga211",
+    "productionYear": "2017"
   },
   {
     "id": "grand-seiko-slga009-white-birch",
@@ -4628,35 +4556,6 @@
     "ref": "Q3868520"
   },
   {
-    "id": "jlc-master-ultra-thin-date-used",
-    "brand": "Jaeger-LeCoultre",
-    "model": "Master Ultra Thin Date (Used)",
-    "pricePln": 36000,
-    "condition": [
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": false,
-    "category": "garniturowy",
-    "movement": "automatyczny",
-    "color": "srebrny",
-    "strap": "pasek",
-    "diameterMm": 39,
-    "thicknessMm": 7.8,
-    "desc": "Klasyczny garniturowiec z manufaktury nazywanej 'zegarmistrzem zegarmistrzów'.",
-    "waterResistanceM": 50,
-    "priceType": "market",
-    "priceUpdatedAt": "2026-12",
-    "price": 36000,
-    "priceRange": {
-      "min": 33100,
-      "max": 38900
-    },
-    "lugToLugEstimatedMm": 44.5,
-    "lugToLugSource": "estimated",
-    "ref": "Q1238421"
-  },
-  {
     "id": "jlc-polaris-auto-used",
     "brand": "Jaeger-LeCoultre",
     "model": "Polaris Automatic 41mm (Used)",
@@ -4800,7 +4699,9 @@
     },
     "lugToLugEstimatedMm": 48.0,
     "lugToLugSource": "estimated",
-    "ref": "03.9300.3620/51.I001"
+    "ref": "03.9300.3620/51.I001",
+    "caseMaterial": "Stainless Steel",
+    "caseDiameterMm": 41
   },
   {
     "id": "zenith-chronomaster-original-used",
@@ -4957,14 +4858,15 @@
     "model": "Luminor Marina 44mm (PAM01312)",
     "pricePln": 34000,
     "condition": [
-      "uzywany"
+      "uzywany",
+      "nowy"
     ],
     "isVintage": false,
     "isMicrobrand": false,
     "category": "sportowy",
     "movement": "automatyczny",
     "color": "czarny",
-    "strap": "pasek",
+    "strap": "skora",
     "diameterMm": 44,
     "thicknessMm": 15.6,
     "desc": "Niepowtarzalna włoska stylistyka, osłona koronki i tarcza typu sandwich.",
@@ -5153,35 +5055,6 @@
     },
     "lugToLugEstimatedMm": 45.5,
     "lugToLugSource": "estimated"
-  },
-  {
-    "id": "chopard-alpine-eagle-41-used",
-    "brand": "Chopard",
-    "model": "Alpine Eagle 41 (Used)",
-    "pricePln": 48500,
-    "condition": [
-      "uzywany"
-    ],
-    "isVintage": false,
-    "isMicrobrand": false,
-    "category": "gada",
-    "movement": "automatyczny",
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "diameterMm": 41,
-    "thicknessMm": 9.7,
-    "desc": "Tarcza inspirowana tęczówką orła i niezwykle błyszcząca stal Lucent Steel A223.",
-    "waterResistanceM": 100,
-    "priceType": "market",
-    "priceUpdatedAt": "2026-12",
-    "price": 48500,
-    "priceRange": {
-      "min": 44600,
-      "max": 52400
-    },
-    "lugToLugEstimatedMm": 48.0,
-    "lugToLugSource": "estimated",
-    "ref": "298600-3001"
   },
   {
     "id": "chopard-luc-classic-used",
@@ -5562,7 +5435,11 @@
     },
     "lugToLugEstimatedMm": 49.3,
     "lugToLugSource": "estimated",
-    "ref": "5167A-001"
+    "ref": "5167A-001",
+    "caseMaterial": "Stainless Steel",
+    "caliberType": "Patek Philippe caliber 324 S CHours, Minutes, Seconds | Date",
+    "collectionFamily": "Aquanaut",
+    "sourceUrl": "https://timepiecepedia.com/patek-philippe/aquanaut/5167a-001"
   },
   {
     "id": "patek-philippe-nautilus-5711-used",
@@ -7188,36 +7065,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "citizen-bm8180",
-    "brand": "Citizen",
-    "model": "Chandler BM8180-03E",
-    "pricePln": 650,
-    "category": "gada",
-    "movement": "kwarc_solarny",
-    "diameterMm": 37,
-    "thicknessMm": 9.5,
-    "waterResistanceM": 100,
-    "color": "czarny",
-    "strap": "nato",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Kompaktowy zegarek polowy z napędem solarnym i wysoką czytelnością.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 650,
-    "priceRange": {
-      "min": 600,
-      "max": 700
-    },
-    "lugToLugEstimatedMm": 44.0,
-    "lugToLugSource": "estimated",
-    "ref": "BM8180-03E"
-  },
-  {
     "id": "citizen-tsuyosa-nj0150",
     "brand": "Citizen",
     "model": "Tsuyosa NJ0150",
@@ -7274,7 +7121,11 @@
     },
     "lugToLugEstimatedMm": 50.3,
     "lugToLugSource": "estimated",
-    "ref": "RA-AA0001B"
+    "ref": "RA-AA0001B",
+    "caseMaterial": "Stainless Steel",
+    "caliberType": "Caliber F6922",
+    "collectionFamily": "Mako",
+    "sourceUrl": "https://timepiecepedia.com/orient/mako/mako-iii-black"
   },
   {
     "id": "timex-expedition-scout",
@@ -7306,36 +7157,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "bulova-lunar-pilot",
-    "brand": "Bulova",
-    "model": "Lunar Pilot 43.5mm",
-    "pricePln": 2600,
-    "category": "sportowy",
-    "movement": "kwarc",
-    "diameterMm": 43.5,
-    "thicknessMm": 13.5,
-    "waterResistanceM": 200,
-    "color": "czarny",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Chronograf z mechanizmem wysokiej częstotliwości 262 kHz i księżycowym rodowodem.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 2600,
-    "priceRange": {
-      "min": 2400,
-      "max": 2800
-    },
-    "lugToLugEstimatedMm": 52.0,
-    "lugToLugSource": "estimated",
-    "ref": "96K111"
-  },
-  {
     "id": "bulova-surveyor",
     "brand": "Bulova",
     "model": "Surveyor 39mm",
@@ -7363,36 +7184,6 @@
     },
     "lugToLugEstimatedMm": 46.0,
     "lugToLugSource": "estimated"
-  },
-  {
-    "id": "bulova-hack-watch",
-    "brand": "Bulova",
-    "model": "Hack Watch 38mm",
-    "pricePln": 1450,
-    "category": "gada",
-    "movement": "automatyczny",
-    "diameterMm": 38,
-    "thicknessMm": 13.5,
-    "waterResistanceM": 100,
-    "color": "czarny",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Wojskowa stylistyka z pełną skalą 24-godzinną i automatycznym werkiem.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 1450,
-    "priceRange": {
-      "min": 1350,
-      "max": 1550
-    },
-    "lugToLugEstimatedMm": 45.0,
-    "lugToLugSource": "estimated",
-    "ref": "96A246"
   },
   {
     "id": "bulova-jet-star",
@@ -9256,7 +9047,8 @@
     },
     "lugToLugEstimatedMm": 49.0,
     "lugToLugSource": "estimated",
-    "ref": "7680-1"
+    "ref": "7680-1",
+    "caseDiameterMm": 42
   },
   {
     "id": "zeppelin-7656",
@@ -10144,66 +9936,6 @@
     "ref": "M021.431.11.061.01"
   },
   {
-    "id": "seiko-prospex-alpinist-spb121",
-    "brand": "Seiko",
-    "model": "Prospex Alpinist SPB121",
-    "pricePln": 3450,
-    "category": "gada",
-    "movement": "automatyczny",
-    "diameterMm": 39.5,
-    "thicknessMm": 13.2,
-    "waterResistanceM": 200,
-    "color": "zielony",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Kultowy zegarek terenowy z zieloną tarczą, wewnętrznym kompasem i WR 200 m.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 3450,
-    "priceRange": {
-      "min": 3150,
-      "max": 3750
-    },
-    "lugToLugEstimatedMm": 46.5,
-    "lugToLugSource": "estimated",
-    "ref": "SPB121J1"
-  },
-  {
-    "id": "seiko-presage-spb165",
-    "brand": "Seiko",
-    "model": "Presage Sharp Edged SPB165",
-    "pricePln": 4600,
-    "category": "gada",
-    "movement": "automatyczny",
-    "diameterMm": 39.3,
-    "thicknessMm": 11.1,
-    "waterResistanceM": 100,
-    "color": "bialy",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Ostre krawędzie koperty i tarcza z tradycyjnym japońskim wzorem asanoha.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 4600,
-    "priceRange": {
-      "min": 4250,
-      "max": 4950
-    },
-    "lugToLugEstimatedMm": 46.3,
-    "lugToLugSource": "estimated",
-    "ref": "SPB165J1"
-  },
-  {
     "id": "seiko-presage-cocktail-srpb43",
     "brand": "Seiko",
     "model": "Presage Cocktail Time SRPB43",
@@ -10856,36 +10588,6 @@
     "lugToLugEstimatedMm": 48.0,
     "lugToLugSource": "estimated",
     "ref": "L3.830.4.52.6"
-  },
-  {
-    "id": "longines-hydroconquest-41",
-    "brand": "Longines",
-    "model": "HydroConquest 41mm Ceramic",
-    "pricePln": 8900,
-    "category": "sportowy",
-    "movement": "automatyczny",
-    "diameterMm": 41,
-    "thicknessMm": 11.9,
-    "waterResistanceM": 200,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Jeden z najpopularniejszych szwajcarskich diverów z ceramicznym bezelem.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 8900,
-    "priceRange": {
-      "min": 8200,
-      "max": 9600
-    },
-    "lugToLugEstimatedMm": 49.5,
-    "lugToLugSource": "estimated",
-    "ref": "L3.781.4.56.6"
   },
   {
     "id": "longines-la-grande-classique",
@@ -12500,36 +12202,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "omega-speedmaster-pro",
-    "brand": "Omega",
-    "model": "Speedmaster Moonwatch Professional",
-    "pricePln": 34500,
-    "category": "sportowy",
-    "movement": "mechaniczny",
-    "diameterMm": 42,
-    "thicknessMm": 13.2,
-    "waterResistanceM": 200,
-    "color": "czarny",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Ikona historii zegarmistrzostwa i podboju kosmosu z ręcznym naciągiem kalibru 3861.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 34500,
-    "priceRange": {
-      "min": 31750,
-      "max": 37250
-    },
-    "lugToLugEstimatedMm": 50.5,
-    "lugToLugSource": "estimated",
-    "ref": "310.30.42.50.01.001"
-  },
-  {
     "id": "omega-seamaster-diver-300m",
     "brand": "Omega",
     "model": "Seamaster Diver 300M",
@@ -12587,36 +12259,6 @@
     },
     "lugToLugEstimatedMm": 45.5,
     "lugToLugSource": "estimated"
-  },
-  {
-    "id": "grand-seiko-sbga211",
-    "brand": "Grand Seiko",
-    "model": "Heritage Snowflake SBGA211",
-    "pricePln": 29500,
-    "category": "gada",
-    "movement": "automatyczny",
-    "diameterMm": 41,
-    "thicknessMm": 12.5,
-    "waterResistanceM": 100,
-    "color": "bialy",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Tytanowy klasyk z kultową tarczą śnieżną i płynącym sekundnikiem Spring Drive.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 29500,
-    "priceRange": {
-      "min": 27150,
-      "max": 31850
-    },
-    "lugToLugEstimatedMm": 48.0,
-    "lugToLugSource": "estimated",
-    "ref": "SBGA211"
   },
   {
     "id": "grand-seiko-sbgw231",
@@ -13213,7 +12855,11 @@
     },
     "lugToLugEstimatedMm": 43.5,
     "lugToLugSource": "estimated",
-    "ref": "565.NX.7071.RX"
+    "ref": "565.NX.7071.RX",
+    "caseMaterial": "Titanium, Resin",
+    "caliberType": "Hublot caliber HUB1110 Hours, Minutes, Seconds | Date",
+    "collectionFamily": "Classic Fusion",
+    "sourceUrl": "https://timepiecepedia.com/hublot/classic-fusion/565-nx-7071-rx"
   },
   {
     "id": "hublot-big-bang-integral-40",
@@ -13421,7 +13067,12 @@
     },
     "lugToLugEstimatedMm": 47.0,
     "lugToLugSource": "estimated",
-    "ref": "BR05A-BL-ST/SST"
+    "ref": "BR05A-BL-ST/SST",
+    "caseMaterial": "Stainless Steel",
+    "caliberType": "Bell & Ross caliber BR-CAL.321 Hours, Minutes, Seconds | Date",
+    "collectionFamily": "Instruments",
+    "sourceUrl": "https://timepiecepedia.com/bell-ross/aviation/br05a-bl-st-sst",
+    "productionYear": "2019"
   },
   {
     "id": "bell-ross-br03-92",
@@ -17414,7 +17065,12 @@
     },
     "lugToLugEstimatedMm": 47.5,
     "lugToLugSource": "estimated",
-    "ref": "DB25VRS3"
+    "ref": "DB25VRS3",
+    "caseMaterial": "Titanium",
+    "caliberType": "De Bethune caliber DB2005 Hours, Minutes",
+    "collectionFamily": "DB25",
+    "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25vrs3",
+    "productionYear": "2018"
   },
   {
     "id": "de-bethune-db28xs",
@@ -17503,7 +17159,11 @@
     },
     "lugToLugEstimatedMm": 45.5,
     "lugToLugSource": "estimated",
-    "ref": "LM101"
+    "ref": "LM101",
+    "caseMaterial": "White Gold",
+    "caliberType": "Manual-winding",
+    "collectionFamily": "Legacy Machines",
+    "sourceUrl": "https://timepiecepedia.com/maximilian-buesser/performance-art/lm101-frost"
   },
   {
     "id": "mbf-hm8-mark-2",
@@ -17563,7 +17223,12 @@
     },
     "lugToLugEstimatedMm": 52.5,
     "lugToLugSource": "estimated",
-    "ref": "09.ZR.OR"
+    "ref": "09.ZR.OR",
+    "caseMaterial": "Zirconium",
+    "caliberType": "MB&F caliber LM Sequential EVO Hours, Minutes | Chronograph, Column wheel, Rattrapante",
+    "collectionFamily": "Legacy Machines",
+    "sourceUrl": "https://timepiecepedia.com/mb-f/legacy-machines/09-zr-or",
+    "productionYear": "2022"
   },
   {
     "id": "mbf-mad1-edition",
@@ -17885,7 +17550,12 @@
     },
     "lugToLugEstimatedMm": 51.0,
     "lugToLugSource": "estimated",
-    "ref": "Type 3 B"
+    "ref": "Type 3 B",
+    "caseMaterial": "Titanium",
+    "caliberType": "Ressence caliber ROCS3.3 Hours, Minutes, Small Seconds | Day",
+    "collectionFamily": "Type 3",
+    "sourceUrl": "https://timepiecepedia.com/ressence/type-3/type-3b",
+    "productionYear": "2013"
   },
   {
     "id": "ressence-type-8",
@@ -17945,7 +17615,12 @@
     },
     "lugToLugEstimatedMm": 54.5,
     "lugToLugSource": "estimated",
-    "ref": "Type 5 BB"
+    "ref": "Type 5 BB",
+    "caseMaterial": "Titanium",
+    "caliberType": "Ressence caliber ROCS5 Hours, Minutes, Small Seconds | Day | Thermometer",
+    "collectionFamily": "Type 5",
+    "sourceUrl": "https://timepiecepedia.com/ressence/type-5/type-5bb",
+    "productionYear": "2015"
   },
   {
     "id": "armin-strom-gravity-equal-force",
@@ -22657,36 +22332,6 @@
     "caseMaterial": "Stainless Steel"
   },
   {
-    "id": "zenith-defy-skyline-41",
-    "brand": "Zenith",
-    "model": "Defy Skyline 41",
-    "ref": "03.9300.3620/51.I001",
-    "category": "codzienny",
-    "movement": "automatyczny",
-    "caseDiameterMm": 41,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 41500,
-    "priceType": "street",
-    "priceRange": {
-      "min": 38000,
-      "max": 45000
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Zegarek ze zintegrowaną bransoletą, systemem szybkiej wymiany paska i subtarczą 1/10 sekundy.",
-    "pricePln": 41500,
-    "lugToLugEstimatedMm": 48.2,
-    "lugToLugSource": "estimated",
-    "caseMaterial": "Stainless Steel"
-  },
-  {
     "id": "zenith-pilot-automatic-40",
     "brand": "Zenith",
     "model": "Pilot Automatic 40",
@@ -22772,35 +22417,6 @@
     "desc": "Przystępny zegarek podróżny GMT z dużą datą i klasyczną estetyką lotniczą.",
     "pricePln": 1250,
     "lugToLugEstimatedMm": 50.0,
-    "lugToLugSource": "estimated"
-  },
-  {
-    "id": "zeppelin-100-years-7680-1",
-    "brand": "Zeppelin",
-    "model": "100 Years Zeppelin 7680-1",
-    "ref": "7680-1",
-    "category": "chronograf",
-    "movement": "kwarc",
-    "caseDiameterMm": 42,
-    "waterResistanceM": 100,
-    "color": "srebrny",
-    "strap": "skora",
-    "price": 1550,
-    "priceType": "street",
-    "priceRange": {
-      "min": 1350,
-      "max": 1750
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Jubileuszowy chronograf z funkcją alarmu, tachymetrem i telemetrem na jasnej tarczy.",
-    "pricePln": 1550,
-    "lugToLugEstimatedMm": 50.2,
     "lugToLugSource": "estimated"
   },
   {
@@ -23331,64 +22947,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "timex-q-reissue-pepsi",
-    "brand": "Timex",
-    "model": "Q Timex Reissue 1979",
-    "ref": "TW2T80700",
-    "category": "codzienny",
-    "movement": "kwarc",
-    "caseDiameterMm": 38,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 750,
-    "priceType": "street",
-    "priceRange": {
-      "min": 650,
-      "max": 850
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Reedycja zegarka kwarcowego z 1979 roku z dwukolorowym bezelem i klapką do wymiany baterii.",
-    "pricePln": 750,
-    "lugToLugEstimatedMm": 45.2,
-    "lugToLugSource": "estimated"
-  },
-  {
-    "id": "timex-marlin-hand-wound-34",
-    "brand": "Timex",
-    "model": "Marlin Hand-Wound 34",
-    "ref": "TW2R47900",
-    "category": "garniturowy",
-    "movement": "manualny",
-    "caseDiameterMm": 34,
-    "waterResistanceM": 30,
-    "color": "srebrny",
-    "strap": "skora",
-    "price": 950,
-    "priceType": "street",
-    "priceRange": {
-      "min": 850,
-      "max": 1100
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Kompaktowy zegarek garniturowy w stylu lat 60. z wypukłym szkłem akrylowym i ręcznym naciągiem.",
-    "pricePln": 950,
-    "lugToLugEstimatedMm": 39.5,
-    "lugToLugSource": "estimated"
-  },
-  {
     "id": "timex-expedition-north-field-solar",
     "brand": "Timex",
     "model": "Expedition North Field Post Solar 36",
@@ -23415,37 +22973,6 @@
     "pricePln": 700,
     "lugToLugEstimatedMm": 43.5,
     "lugToLugSource": "estimated"
-  },
-  {
-    "id": "tissot-prx-powermatic-80-40",
-    "brand": "Tissot",
-    "model": "PRX Powermatic 80",
-    "ref": "T137.407.11.041.00",
-    "category": "gada",
-    "movement": "automatyczny",
-    "caseDiameterMm": 40,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 3200,
-    "priceType": "street",
-    "priceRange": {
-      "min": 2950,
-      "max": 3500
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Bestseller ze zintegrowaną bransoletą, giloszowaną tarczą i 80-godzinną rezerwą chodu.",
-    "pricePln": 3200,
-    "lugToLugEstimatedMm": 47.2,
-    "lugToLugSource": "estimated",
-    "caseMaterial": "Stainless Steel",
-    "thicknessMm": 10.9
   },
   {
     "id": "tissot-gentleman-powermatic-80-silicium",
@@ -24298,36 +23825,6 @@
     "lugToLugMm": 45.0
   },
   {
-    "id": "rolex-datejust-126200",
-    "brand": "Rolex",
-    "model": "Oyster Perpetual Datejust 36",
-    "ref": "126200",
-    "category": "codzienny",
-    "movement": "automatyczny",
-    "diameterMm": 36,
-    "thicknessMm": 11.7,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 44000,
-    "pricePln": 44000,
-    "priceType": "market",
-    "priceRange": {
-      "min": 40500,
-      "max": 48500
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Gładki bezel i bransoleta Oyster jako najbardziej stonowana konfiguracja Datejusta.",
-    "lugToLugEstimatedMm": 43.2,
-    "lugToLugSource": "estimated"
-  },
-  {
     "id": "longines-spirit-zulu-time-39",
     "brand": "Longines",
     "model": "Spirit Zulu Time 39",
@@ -24560,7 +24057,8 @@
     "isVintage": false,
     "desc": "Kompaktowy field watch z 80-godzinną rezerwą chodu i czytelnymi wskazówkami katedralnymi.",
     "lugToLugMm": 46.0,
-    "caseMaterial": "Stainless Steel"
+    "caseMaterial": "Stainless Steel",
+    "lugToLugEstimatedMm": 45.0
   },
   {
     "id": "hamilton-intra-matic-auto-chrono-40",
@@ -24652,35 +24150,6 @@
     "desc": "Diver w stylu lat 60. na wygodnej bransolecie typu mesh-link z podwójnym datownikiem i Caliber 80.",
     "lugToLugMm": 46.5,
     "caseMaterial": "Stainless Steel"
-  },
-  {
-    "id": "junghans-max-bill-automatic",
-    "brand": "Junghans",
-    "model": "Max Bill Automatic",
-    "ref": "27/3500.02",
-    "category": "garniturowy",
-    "movement": "automatyczny",
-    "diameterMm": 38,
-    "thicknessMm": 10,
-    "waterResistanceM": 30,
-    "color": "bialy",
-    "strap": "skora",
-    "price": 6200,
-    "pricePln": 6200,
-    "priceType": "street",
-    "priceRange": {
-      "min": 5700,
-      "max": 6800
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Ikona stylu Bauhaus zaprojektowana przez Maxa Billa z wypukłym szkłem szafirowym.",
-    "lugToLugMm": 40.0
   },
   {
     "id": "junghans-max-bill-chronoscope",
@@ -25312,36 +24781,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "panerai-luminor-marina-pam01312",
-    "brand": "Panerai",
-    "model": "Luminor Marina 44",
-    "ref": "PAM01312",
-    "category": "sport",
-    "movement": "automatyczny",
-    "diameterMm": 44,
-    "thicknessMm": 15.6,
-    "waterResistanceM": 100,
-    "color": "czarny",
-    "strap": "skora",
-    "price": 38500,
-    "pricePln": 38500,
-    "priceType": "msrp",
-    "priceRange": {
-      "min": 34500,
-      "max": 42000
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Rozpoznawalna osłona koronki, tarcza typu sandwich i manufakturowy mechanizm P.9010 z trzydniową rezerwą chodu.",
-    "lugToLugEstimatedMm": 52.5,
-    "lugToLugSource": "estimated"
-  },
-  {
     "id": "panerai-radiomir-officine-pam01382",
     "brand": "Panerai",
     "model": "Radiomir Officine 45",
@@ -25879,35 +25318,6 @@
     "lugToLugSource": "estimated"
   },
   {
-    "id": "seiko-5-sports-srpe53k1",
-    "brand": "Seiko",
-    "model": "5 Sports 'DressKX' SRPE53",
-    "ref": "SRPE53K1",
-    "category": "codzienny",
-    "movement": "automatyczny",
-    "diameterMm": 40,
-    "thicknessMm": 11.5,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 1250,
-    "pricePln": 1250,
-    "priceType": "street",
-    "priceRange": {
-      "min": 1100,
-      "max": 1450
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Uniwersalny model codzienny łączący kopertę SKX z gładkim bezelem i mechanizmem 4R36.",
-    "lugToLugMm": 44.6
-  },
-  {
     "id": "seiko-5-field-srpg27k1",
     "brand": "Seiko",
     "model": "5 Sports Field SRPG27",
@@ -25935,64 +25345,6 @@
     "isVintage": false,
     "desc": "Czytelny field watch ze skalą 24-godzinną, podwójnym datownikiem i dobrą lumą LumiBrite.",
     "lugToLugMm": 48.1
-  },
-  {
-    "id": "citizen-tsuyosa-nj0150-81l",
-    "brand": "Citizen",
-    "model": "Tsuyosa Automatic",
-    "ref": "NJ0150-81L",
-    "category": "codzienny",
-    "movement": "automatyczny",
-    "diameterMm": 40,
-    "thicknessMm": 11.7,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 1250,
-    "pricePln": 1250,
-    "priceType": "street",
-    "priceRange": {
-      "min": 1100,
-      "max": 1450
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Bestsellerowy budżetowy automat ze zintegrowaną bransoletą, szafirowym szkłem i lupką na dacie.",
-    "lugToLugMm": 46.0
-  },
-  {
-    "id": "citizen-eco-drive-bm8180-03e",
-    "brand": "Citizen",
-    "model": "Eco-Drive Garrison Field",
-    "ref": "BM8180-03E",
-    "category": "field",
-    "movement": "solarny",
-    "diameterMm": 37,
-    "thicknessMm": 9.5,
-    "waterResistanceM": 100,
-    "color": "czarny",
-    "strap": "pasek",
-    "price": 650,
-    "pricePln": 650,
-    "priceType": "street",
-    "priceRange": {
-      "min": 550,
-      "max": 780
-    },
-    "priceUpdatedAt": "2026-12",
-    "condition": [
-      "nowy"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Kompaktowy zegarek solarny 37 mm z mechanizmem Eco-Drive E101 i wodoszczelnością 100 m.",
-    "lugToLugEstimatedMm": 44.5,
-    "lugToLugSource": "estimated"
   },
   {
     "id": "casio-ae-1200wh-1a",

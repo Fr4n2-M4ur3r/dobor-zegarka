@@ -396,6 +396,41 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
         "medium",
         r"\b(everyday watch|zegarek codzienny|codzienny)\b",
     ),
+    # --- Known collections whose character is unambiguous (QA 2026-12-30).
+    # Matched against brand+collection+model+caliber like the rules above,
+    # so more specific complication/diver/chrono rules keep priority.
+    (
+        "garniturowy",
+        "medium",
+        r"\b(metro|atum|teutonia|quai des bergues|pavonina|twenty~4|"
+        r"master collection|endeavour|manero|historiador|vingt-8|"
+        r"tudor 1926|1926|ballade|globemaster|baroncelli|pharo|"
+        r"single-hand|eins|akkord|detail|type 1|roma)\b",
+    ),
+    (
+        "gada",
+        "medium",
+        r"\b(commander|polerouter|contemporary|spring drive|ventura|"
+        r"polo|bubble|p-series|m-series|instruments|royale titane|"
+        r"d-series|x-series|39mm midsize|sledge|navy watches)\b",
+    ),
+    (
+        "luksusowy",
+        "medium",
+        r"\b(horological machines?|legacy machines|gravity|"
+        r"grande complication|imperial tourbillon)\b",
+    ),
+    (
+        "sportowy",
+        "medium",
+        r"\b(mudmaster|rangeman|frogman|gulfmaster|pro trek|"
+        r"ocean star|promaster|seiko 5|5 sports)\b",
+    ),
+    (
+        "field",
+        "medium",
+        r"\b(khaki|murph|scout|expedition north|alpinist)\b",
+    ),
 )
 
 
@@ -610,6 +645,12 @@ _COLOR_WORDS = {
     "violet": "fioletowy",
     "onyx": "czarny",
     "malachite": "zielony",
+    "panda": "bialy",
+    "tiffany": "turkusowy",
+    "petroleum": "niebieski",
+    "sienna": "brazowy",
+    "castagna": "brazowy",
+    "salmone": "rozowy",
 }
 
 _MATERIAL_COLOR_PHRASES = (
@@ -758,6 +799,19 @@ def derive_color(record: dict[str, Any]) -> tuple[str | None, str | None]:
             return None, None
         # No colour in the slash segments: fall through to the whole name.
 
+    # Dial-material phrases in the whole name (explicit colour words above
+    # already had their chance in the slash segments).
+    for phrase, color in (
+        ("mother of pearl", "bialy"),
+        ("lapis lazuli", "niebieski"),
+        ("lapis lazulli", "niebieski"),
+        ("aventurine", "niebieski"),
+        ("tiger's eye", "brazowy"),
+        ("tigers eye", "brazowy"),
+    ):
+        if phrase in model:
+            return color, "model"
+
     found = []
     for word in re.findall(r"[a-z]+", model):
         color = _COLOR_WORDS.get(word)
@@ -822,6 +876,10 @@ _STRAP_SEGMENTS = {
     "sailcloth": "pasek",
     "nylon": "pasek",
     "military": "pasek",
+    "satin": "pasek",
+    "buffalo": "skora",
+    "barenia": "skora",
+    "fagliano": "skora",
 }
 
 
@@ -846,6 +904,32 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
     if len(signals) > 1:
         return None, None
 
+    # Reference conventions that encode the strap (QA 2026-12-30):
+    # Longines refs ending .2 are on a leather strap, .6 on a bracelet;
+    # Hublot refs ending .RX are on a rubber strap, .OX/.NX on a bracelet.
+    brand = _fold(record.get("brand"))
+    ref = str(record.get("ref") or "").strip()
+    if brand == "longines" and re.search(r"\.2$", ref):
+        return "skora", "ref"
+    if brand == "longines" and re.search(r"\.6$", ref):
+        return "bransoleta", "ref"
+    if brand == "hublot" and re.search(r"\.rx$", ref, re.IGNORECASE):
+        return "guma", "ref"
+    if brand == "hublot" and re.search(r"\.(ox|nx)$", ref, re.IGNORECASE):
+        return "bransoleta", "ref"
+    # MoonSwatch is sold on a Velcro strap; G-Shock 6900 on a resin strap.
+    if "moonswatch" in model:
+        return "pasek", "model"
+    if _fold(record.get("collectionFamily")).startswith("g-shock"):
+        return "guma", "collectionFamily"
+    # A pin/folding/deployant slash segment means a strap (material
+    # unknown), never a bracelet.
+    if any(
+        segment in {"pin", "folding", "deployant"}
+        for segment in [part.strip() for part in model.split("/")[1:]]
+    ):
+        return "pasek", "model"
+
     # No specific material: a generic strap/band mention still tells us it
     # is a strap rather than a bracelet.
     for field in ("model", "desc"):
@@ -860,19 +944,93 @@ def _production_years(record: dict[str, Any]) -> list[int]:
 
 _MATERIAL_PL = {
     "stainless steel": "stal nierdzewna",
+    "steel": "stal",
     "titanium": "tytan",
     "white gold": "białe złoto",
     "rose gold": "różowe złoto",
     "pink gold": "różowe złoto",
     "yellow gold": "żółte złoto",
     "red gold": "czerwone złoto",
+    "gold": "złoto",
+    "18k gold": "złoto 18 karatów",
+    "18k white gold": "białe złoto 18 karatów",
+    "18k rose gold": "różowe złoto 18 karatów",
+    "18k pink gold": "różowe złoto 18 karatów",
+    "18k yellow gold": "żółte złoto 18 karatów",
+    "king gold": "złoto King",
+    "magic gold": "złoto Magic",
     "platinum": "platyna",
+    "platinum 950": "platyna 950",
     "ceramic": "ceramika",
+    "black ceramic": "czarna ceramika",
+    "bioceramic": "bioceramika",
     "bronze": "brąz",
+    "brass": "mosiądz",
     "resin": "żywica",
     "plastic": "tworzywo",
     "silver": "srebro",
+    "carbon": "karbon",
+    "sapphire": "szafir",
+    "aluminium": "aluminium",
+    "aluminum": "aluminium",
+    "diamond": "diament",
+    "diamonds": "diamenty",
+    "mother of pearl": "masa perłowa",
+    "mother-of-pearl": "masa perłowa",
+    "enamel": "emalia",
+    "aventurine": "awenturyn",
+    "lapis lazuli": "lapis lazuli",
+    "meteorite": "meteoryt",
+    "onyx": "onyks",
+    "malachite": "malachit",
 }
+
+# Dial materials that source data sometimes stores in caseMaterial; in the
+# generated description they belong to the dial, not the case.
+_DIAL_MATERIALS = {
+    "mother of pearl",
+    "mother-of-pearl",
+    "enamel",
+    "aventurine",
+    "lapis lazuli",
+    "meteorite",
+    "onyx",
+    "malachite",
+    "tiger's eye",
+    "jade",
+    "opal",
+    "agate",
+    "jasper",
+    "sodalite",
+    "dumortierite",
+    "marble",
+    "sunstone",
+    "bull's eye",
+    "coeur de rubis",
+    "hermalite specularite",
+    "bronzite",
+    "ivory",
+}
+
+
+def _translate_material_parts(value: Any) -> tuple[list[str], list[str]]:
+    """Split a compound caseMaterial into (case, dial) Polish labels."""
+    case_parts: list[str] = []
+    dial_parts: list[str] = []
+    for part in re.split(r"\s*,\s*|\s*/\s*", str(value or "")):
+        part = part.strip()
+        if not part:
+            continue
+        folded = _fold(part)
+        label = _MATERIAL_PL.get(folded, part)
+        if folded in _DIAL_MATERIALS:
+            dial_parts.append(label)
+        elif folded == "white gold with mother-of-pearl dial":
+            case_parts.append(_MATERIAL_PL["white gold"])
+            dial_parts.append(_MATERIAL_PL["mother of pearl"])
+        else:
+            case_parts.append(label)
+    return case_parts, dial_parts
 
 
 def _format_number(value: Any) -> str:
@@ -887,9 +1045,12 @@ def derive_description(record: dict[str, Any]) -> str | None:
     if collection:
         parts.append(f"Model z kolekcji {collection}.")
     details: list[str] = []
-    material = _fold(record.get("caseMaterial"))
-    if material:
-        details.append(f"koperta: {_MATERIAL_PL.get(material, str(record.get('caseMaterial')).strip())}")
+    if record.get("caseMaterial"):
+        case_parts, dial_parts = _translate_material_parts(record.get("caseMaterial"))
+        if case_parts:
+            details.append(f"koperta: {', '.join(case_parts)}")
+        if dial_parts:
+            details.append(f"tarcza: {', '.join(dial_parts)}")
     diameter = record.get("diameterMm") or record.get("caseDiameterMm")
     if isinstance(diameter, (int, float)):
         details.append(f"średnica {_format_number(diameter)} mm")

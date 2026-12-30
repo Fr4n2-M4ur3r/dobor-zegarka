@@ -41,19 +41,84 @@ const COMPLICATION_LABELS = {
   tourbillon: 'Tourbillon',
   'grand-complication': 'Grand Complication',
   compressor: 'Compressor',
-  'perpetual-calendar': 'Perpetual Calendar',
-  'annual-calendar': 'Annual Calendar',
-  'equation-of-time': 'Equation of Time',
-  'minute-repeater': 'Minute Repeater',
+  'perpetual-calendar': 'Kalendarz wieczysty',
+  'annual-calendar': 'Kalendarz roczny',
+  'equation-of-time': 'Równanie czasu',
+  'minute-repeater': 'Repetier minutowy',
   flyback: 'Flyback',
-  retrograde: 'Retrograde',
-  'world-time': 'World Time',
-  moonphase: 'Moonphase',
-  'power-reserve': 'Power Reserve',
+  retrograde: 'Wskazówka retrogradacyjna',
+  'world-time': 'Czas światowy',
+  moonphase: 'Faza Księżyca',
+  'power-reserve': 'Rezerwa chodu',
   alarm: 'Alarm',
   gmt: 'GMT',
-  chronograph: 'Chronograph'
+  chronograph: 'Chronograf'
 };
+
+const COLOR_LABELS_PL = {
+  czarny: 'czarny',
+  bialy: 'biały',
+  niebieski: 'niebieski',
+  srebrny: 'srebrny',
+  zielony: 'zielony',
+  zloty: 'złoty',
+  szary: 'szary',
+  brazowy: 'brązowy',
+  czerwony: 'czerwony',
+  rozowy: 'różowy',
+  bezowy: 'beżowy',
+  pomaranczowy: 'pomarańczowy',
+  zolty: 'żółty',
+  fioletowy: 'fioletowy',
+  burgundowy: 'burgundowy',
+  turkusowy: 'turkusowy'
+};
+
+function formatColorLabel(color) {
+  return COLOR_LABELS_PL[color] || color || '';
+}
+
+// Materiały tarczy, które w danych źródłowych bywają wpisane w pole
+// caseMaterial (np. „Mother of Pearl” jako jedyny materiał). W UI pokazujemy
+// je jako tarczę, nie kopertę; dane źródłowe zostają bez zmian.
+const DIAL_MATERIALS = new Set([
+  'mother of pearl', 'mother-of-pearl', 'enamel', 'aventurine',
+  'lapis lazuli', 'meteorite', 'onyx', 'malachite', "tiger's eye",
+  'jade', 'opal', 'agate', 'jasper', 'sodalite', 'dumortierite',
+  'marble', 'sunstone', "bull's eye", 'coeur de rubis',
+  'hermalite specularite', 'bronzite', 'ivory'
+]);
+
+function splitCaseAndDialMaterials(value) {
+  const caseParts = [];
+  const dialParts = [];
+  String(value || '')
+    .split(/\s*,\s*|\s*\/\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .forEach((part) => {
+      const lower = part.toLowerCase();
+      if (DIAL_MATERIALS.has(lower)) dialParts.push(part);
+      else if (lower === 'white gold with mother-of-pearl dial') {
+        caseParts.push('White Gold');
+        dialParts.push('Mother of Pearl');
+      } else caseParts.push(part);
+    });
+  return { caseParts, dialParts };
+}
+
+function formatMaterialBadges(w) {
+  if (!w?.caseMaterial) return '';
+  const { caseParts, dialParts } = splitCaseAndDialMaterials(w.caseMaterial);
+  const badges = [];
+  if (caseParts.length) {
+    badges.push(`<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Koperta: ${escapeHtml(translateMaterialLabel(caseParts.join(', ')))}</span>`);
+  }
+  if (dialParts.length) {
+    badges.push(`<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Tarcza: ${escapeHtml(translateMaterialLabel(dialParts.join(', ')))}</span>`);
+  }
+  return badges.join('');
+}
 
 const FINISH_STYLE_LABELS = {
   skeleton: 'Skeleton',
@@ -305,7 +370,13 @@ function translateDescriptionMaterials(desc) {
   if (!desc) return '';
   return String(desc).replace(
     /(Koperta:\s*)(.+?)(?=,\s*średnica|\.(?:\s|$))/,
-    (_match, prefix, material) => prefix + translateMaterialLabel(material)
+    (_match, _prefix, material) => {
+      const { caseParts, dialParts } = splitCaseAndDialMaterials(material);
+      const parts = [];
+      if (caseParts.length) parts.push(`Koperta: ${translateMaterialLabel(caseParts.join(', '))}`);
+      if (dialParts.length) parts.push(`tarcza: ${translateMaterialLabel(dialParts.join(', '))}`);
+      return parts.join(', ') || `Koperta: ${translateMaterialLabel(material)}`;
+    }
   );
 }
 
@@ -686,7 +757,7 @@ function matchesOtherFilters(w, exceptId) {
   if (exceptId !== 'lugToLug' && !matchesLugToLugFilter(w, el('lugToLug')?.value || 'any', Boolean(el('l2lMeasuredOnly')?.checked))) return false;
   if (exceptId !== 'cuff' && el('cuff')?.value === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
   if (exceptId !== 'complications' && !matchesComplicationsFilter(w, getSelectedComplications())) return false;
-  if (el('microOnly')?.checked && !w.isMicrobrand) return false;
+  if (exceptId !== 'microOnly' && el('microOnly')?.checked && !w.isMicrobrand) return false;
   const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
   if (!matchesWatchSearch(w, searchQuery)) return false;
   return true;
@@ -715,6 +786,36 @@ function populateFilterCounts() {
       option.textContent = `${baseLabel} (${count})`;
     });
   });
+
+  // Licznik mikrobrandów: dynamiczny przy bieżących pozostałych filtrach
+  // i wyszukiwarce (wcześniej zawsze globalny).
+  const microLabel = el('microOnlyLabel');
+  if (microLabel) {
+    const microCount = WATCHES.filter(
+      (w) => w.isMicrobrand && matchesOtherFilters(w, 'microOnly')
+    ).length;
+    microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
+  }
+
+  // Modele, których zakres ceny przekracza granicę kubełków budżetu, nie
+  // wpadają do żadnego płatnego przedziału (reguła całego zakresu zostaje);
+  // pokazujemy ich liczbę przy bieżących pozostałych filtrach.
+  const budgetHint = el('budgetHint');
+  if (budgetHint) {
+    const paidBuckets = BUDGET_RANGES.filter(
+      (b) => b.id !== 'any' && b.id !== 'no-price'
+    );
+    const straddling = WATCHES.filter((w) => {
+      if (getWatchPrice(w) <= 0) return false;
+      if (!matchesOtherFilters(w, 'budget')) return false;
+      return !paidBuckets.some((b) => matchesBudgetFilter(w, b));
+    }).length;
+    budgetHint.textContent =
+      'Pokazujemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie.' +
+      (straddling
+        ? ` ${straddling} modeli ma zakres ceny przekraczający granicę przedziałów, więc nie pojawia się w żadnym płatnym przedziale.`
+        : '');
+  }
 
   if (typeof document.querySelectorAll === 'function') {
     document
@@ -835,9 +936,9 @@ function matchesLugToLugRange(value, rangeKey) {
     case 'lt46':
       return value <= 46;
     case '46-48':
-      return value >= 46 && value <= 48;
+      return value > 46 && value <= 48;
     case '48-50':
-      return value >= 48 && value <= 50;
+      return value > 48 && value <= 50;
     case 'gt50':
       return value > 50;
     default:
@@ -1162,9 +1263,6 @@ function updateBrandDropdown() {
 
   el('brand').value = counts[prevBrand] ? prevBrand : 'any';
   el('brandHint').textContent = `Dostępne marki przy bieżących filtrach: ${brands.length}`;
-  const microCount = WATCHES.filter((w) => w.isMicrobrand).length;
-  const microLabel = el('microOnlyLabel');
-  if (microLabel) microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
 }
 
 function sortWatches(list, mode = el('sortBy')?.value || 'default') {
@@ -1479,8 +1577,8 @@ window.openDetails = async function (id) {
     ${w.isMicrobrand ? '<span class="px-2.5 py-1 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
     ${isVintageWatch(w) ? '<span class="px-2.5 py-1 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
     ${w.ref ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Ref. ${escapeHtml(w.ref)}</span>` : ''}
-    ${w.color ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Kolor: ${escapeHtml(w.color)}</span>` : ''}
-    ${w.caseMaterial ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Koperta: ${escapeHtml(translateMaterialLabel(w.caseMaterial))}</span>` : ''}
+    ${w.color ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Kolor: ${escapeHtml(formatColorLabel(w.color))}</span>` : ''}
+    ${formatMaterialBadges(w)}
     ${formatStrapLabel(w) ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(formatStrapLabel(w))}</span>` : ''}
     ${w.caliberType ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(w.caliberType)}</span>` : ''}
     ${w.productionYear ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Rok: ${escapeHtml(w.productionYear)}</span>` : ''}
@@ -1769,7 +1867,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=80').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=81').catch(() => {});
   }
 }
 

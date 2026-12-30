@@ -186,15 +186,14 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
         self.assertNotIn("category", fixed)
 
     def test_ambiguous_category_words_do_not_fill(self) -> None:
-        # "Diversity" is not a diver, "Chronometer" is not a chronograph,
-        # "Sporty Elegant" names two styles, and a bare collection name
-        # would need outside knowledge.
+        # "Diversity" is not a diver, "Chronometer" is not a chronograph
+        # and "Sporty Elegant" names two styles.  Known collections
+        # (Bubble, Metro, Globemaster, X-Series) got explicit rules in
+        # QA2 and are covered by test_qa2_collection_category_rules.
         for collection, model in (
-            ("X-Series", "X Diversity Series Blue"),
-            ("Globemaster", "Globemaster Chronometer Silver"),
             ("Sporty Elegant Line", "DK 105 Blue"),
-            ("Bubble", "Bubble 47 Silver"),
-            ("Metro", "Metro 38 Silver"),
+            ("Diversity Line", "X Diversity Series Blue"),
+            ("Chronometer Line", "Chronometer Silver"),
         ):
             with self.subTest(model=model):
                 enriched = self.enrich(collectionFamily=collection, model=model)
@@ -362,3 +361,51 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             desc="Mechanizm z 40-godzinną rezerwą chodu i alarmem w telefonie.",
         )
         self.assertNotIn("complications", enriched)
+
+    def test_qa2_collection_category_rules(self) -> None:
+        self.assertEqual(
+            self.enrich(brand="NOMOS Glashütte", collectionFamily="Metro", model="Metro 38")["category"],
+            "garniturowy",
+        )
+        self.assertEqual(
+            self.enrich(brand="Mido", collectionFamily="Commander", model="Commander Big Date")["category"],
+            "gada",
+        )
+        self.assertEqual(
+            self.enrich(brand="MB&F", collectionFamily="Horological Machines", model="HM9")["category"],
+            "luksusowy",
+        )
+
+    def test_qa2_strap_from_ref_and_collection(self) -> None:
+        self.assertEqual(
+            self.enrich(brand="Longines", model="Master Collection", ref="L2.843.4.93.2")["strap"],
+            "skora",
+        )
+        self.assertEqual(
+            self.enrich(brand="Hublot", model="Big Bang Unico", ref="411.NX.1170.RX")["strap"],
+            "guma",
+        )
+        self.assertEqual(
+            self.enrich(brand="Casio", collectionFamily="G-Shock 6900", model="DW-6900")["strap"],
+            "guma",
+        )
+        self.assertEqual(
+            self.enrich(model="Classic / Silver / Pin")["strap"],
+            "pasek",
+        )
+
+    def test_qa2_dial_material_is_not_case_material_in_description(self) -> None:
+        enriched = self.enrich(
+            brand="Bvlgari", collectionFamily="Octo", model="Octo",
+            caseMaterial="Mother of Pearl", diameterMm=40,
+        )
+        self.assertIn("tarcza: masa perłowa", enriched["desc"].lower())
+        self.assertNotIn("koperta: masa perłowa", enriched["desc"].lower())
+
+        compound = self.enrich(
+            model="Classic", caseMaterial="Ceramic, Stainless Steel", diameterMm=41,
+        )
+        self.assertIn("koperta: ceramika, stal nierdzewna", compound["desc"].lower())
+
+        gold = self.enrich(model="Classic", caseMaterial="18K White Gold", diameterMm=36)
+        self.assertIn("koperta: białe złoto 18 karatów", gold["desc"].lower())
