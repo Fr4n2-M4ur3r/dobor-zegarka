@@ -409,3 +409,35 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
 
         gold = self.enrich(model="Classic", caseMaterial="18K White Gold", diameterMm=36)
         self.assertIn("koperta: białe złoto 18 karatów", gold["desc"].lower())
+
+    def test_toolwatch_category_from_unambiguous_collections(self) -> None:
+        cases = [
+            ({"brand": "Damasko", "model": "DS30 Olive", "category": "gada"}, "toolwatch"),
+            ({"brand": "Sinn", "model": "556 I", "category": "gada"}, "toolwatch"),
+            ({"brand": "Sinn", "collectionFamily": "Diving Watches", "model": "Diving Watch U1"}, "toolwatch"),
+            ({"brand": "Hamilton", "model": "Khaki Field Mechanical 38mm", "category": "gada"}, "toolwatch"),
+            ({"brand": "Seiko", "model": "5 Sports Field SRPG27"}, "toolwatch"),
+            ({"brand": "Citizen", "model": "Promaster Diver BN0150-28E"}, "toolwatch"),
+            ({"brand": "Casio", "collectionFamily": "Mudmaster", "model": "G-Shock Mudmaster"}, "toolwatch"),
+            ({"brand": "Victorinox", "collectionFamily": "I.N.O.X.", "model": "I.N.O.X. Black"}, "toolwatch"),
+            ({"brand": "Timex", "model": "Expedition Scout 40mm"}, "toolwatch"),
+            ({"brand": "Marathon", "model": "GSAR"}, "toolwatch"),
+        ]
+        for record, expected in cases:
+            enriched = self.enrich(**record)
+            self.assertEqual(enriched["category"], expected, record)
+            self.assertIn("toolwatch", enriched["dataProvenance"]["category"]["basis"])
+
+    def test_toolwatch_does_not_guess_from_diver_or_sport_alone(self) -> None:
+        self.assertEqual(
+            self.enrich(brand="Sinn", collectionFamily="Classic Timepieces", model="1736 Classic")["category"],
+            "garniturowy",
+        )
+        self.assertEqual(
+            self.enrich(brand="Seiko", collectionFamily="Prospex Divers", model="Prospex Diver")["category"],
+            "diver",
+        )
+        self.assertEqual(
+            self.enrich(brand="Hamilton", collectionFamily="Jazzmaster", model="Jazzmaster Viewmatic", category="garniturowy")["category"],
+            "garniturowy",
+        )

@@ -1860,8 +1860,8 @@
       },
       "category": {
         "source": "derived",
-        "basis": "waterResistanceM>=200",
-        "confidence": "medium"
+        "basis": "collectionFamily/model/toolwatch",
+        "confidence": "high"
       },
       "condition": {
         "source": "derived",
@@ -1874,7 +1874,7 @@
         "confidence": "high"
       }
     },
-    "category": "diver",
+    "category": "toolwatch",
     "condition": [
       "nowy",
       "uzywany"
@@ -2562,7 +2562,7 @@
       },
       "category": {
         "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
+        "basis": "collectionFamily/model/toolwatch",
         "confidence": "high"
       },
       "strap": {
@@ -2586,7 +2586,7 @@
         "confidence": "high"
       }
     },
-    "category": "gmt",
+    "category": "toolwatch",
     "strap": "guma",
     "complications": [
       "gmt"

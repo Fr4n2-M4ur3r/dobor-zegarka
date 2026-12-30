@@ -344,6 +344,9 @@ test('purpose, strap and unknown-data filters cover all catalog values', () => {
   assert.equal(page.context.matchesPurposeFilter({ category: 'garniturowy' }, 'any'), true);
   assert.equal(page.context.matchesPurposeFilter({ category: 'diver' }, 'sportowy'), true);
   assert.equal(page.context.matchesPurposeFilter({ category: 'chronograf' }, 'sportowy'), true);
+  assert.equal(page.context.matchesPurposeFilter({ category: 'toolwatch' }, 'toolwatch'), true);
+  assert.equal(page.context.matchesPurposeFilter({ category: 'toolwatch' }, 'sportowy'), true);
+  assert.equal(page.context.matchesPurposeFilter({ category: 'diver' }, 'toolwatch'), false);
   assert.equal(page.context.matchesPurposeFilter({}, 'unknown'), true);
   assert.equal(page.context.matchesStrapFilter({ strap: 'skora' }, 'pasek'), true);
   assert.equal(page.context.matchesStrapFilter({ strap: 'guma' }, 'pasek'), true);

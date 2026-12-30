@@ -32,6 +32,8 @@ CANONICAL_CATEGORIES = {
     "sports": "sportowy",
     "dress": "garniturowy",
     "everyday": "codzienny",
+    "tool watch": "toolwatch",
+    "tool-watch": "toolwatch",
 }
 
 # Brands already marked as microbrands in the curated part of the catalog.
@@ -434,6 +436,86 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
 )
 
 
+# Toolwatch: a robust, highly legible instrument watch built for work in
+# the field (military, rescue, diving or outdoor duty), not merely a
+# sporty or diver-styled watch.  The category is assigned only from an
+# unambiguous brand/collection/model signal listed below; a generic
+# diver/sport category or high water resistance alone never qualifies.
+# Because the signal names the collection itself, it also reclassifies a
+# stored category (e.g. a curated Sinn 556 filed as gada); complication
+# tags and the water-resistance filter keep the chrono/diver character
+# discoverable.  Brands whose whole range is tool watches are listed
+# even when the current catalog has no records for them yet.
+_TOOLWATCH_BRANDS = {
+    "marathon",
+    "cwc",
+    "luminox",
+    "traser",
+    "elliot brown",
+    "vaer",
+    "bertucci",
+    "resco",
+    "mkii",
+    "helm",
+}
+
+
+def derive_toolwatch(record: dict[str, Any]) -> str | None:
+    """Return the provenance basis when the record is a toolwatch."""
+    brand = _fold(record.get("brand"))
+    collection = _fold(record.get("collectionFamily"))
+    model = _fold(record.get("model"))
+    text = " ".join((brand, collection, model))
+    if brand in _TOOLWATCH_BRANDS:
+        return "brand/toolwatch"
+    if brand == "damasko":
+        # Hardened-steel instrument range (DS/DA/DK three-handers and
+        # DC chronographs); Sebastian considered toolwatch for the DS30.
+        return "brand/toolwatch"
+    if brand == "sinn" and (
+        collection
+        in {"diving watches", "instrument watches", "instrument chronographs"}
+        or re.search(
+            r"\b(556|856|857|104|144|155|356|103|212|240|836|"
+            r"u1|u50|u2|u1000|ezm)\b",
+            model,
+        )
+    ):
+        # Classic Timepieces and Frankfurt Financial District stay out.
+        return "collectionFamily/model/toolwatch"
+    if brand == "hamilton" and re.search(
+        r"\bkhaki (?:field|aviation)\b|\bmurph\b", text
+    ):
+        return "collectionFamily/model/toolwatch"
+    if brand == "seiko" and re.search(
+        r"\balpinist\b|\b5 sports field\b|\bfield srpg", text
+    ):
+        return "collectionFamily/model/toolwatch"
+    if brand == "citizen" and re.search(r"\b(?:promaster|garrison)\b", text):
+        return "collectionFamily/model/toolwatch"
+    if brand == "casio" and re.search(
+        r"g-?shock|mudmaster|rangeman|frogman|gulfmaster|pro trek|"
+        r"\bmr-?g\b|\bmt-?g\b",
+        text,
+    ):
+        return "collectionFamily/model/toolwatch"
+    if brand == "victorinox" and "i.n.o.x" in text:
+        return "collectionFamily/model/toolwatch"
+    if brand == "boldr" and re.search(r"\bventure\b", text):
+        return "collectionFamily/model/toolwatch"
+    if brand == "timex" and "expedition" in text:
+        return "collectionFamily/model/toolwatch"
+    if brand == "alba" and re.search(r"\bfield\b", text):
+        return "collectionFamily/model/toolwatch"
+    if brand == "archimede" and re.search(r"\boutdoor\b", text):
+        return "collectionFamily/model/toolwatch"
+    if re.search(
+        r"\b(?:toolwatch|tool watch|military issue|mil-spec|milspec)\b", text
+    ):
+        return "collectionFamily/model/toolwatch"
+    return None
+
+
 # Explicit category words in a free-text description.  Used only when the
 # description names exactly one category; a description mentioning two
 # (e.g. "diver w stylu garniturowym") is ambiguous and is ignored.
@@ -455,6 +537,7 @@ _DESC_CATEGORY_WORDS = {
     "gmt": "gmt",
     "smartwatch": "smartwatch",
     "gada": "gada",
+    "toolwatch": "toolwatch",
 }
 
 
@@ -1086,6 +1169,7 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
             enriched, "category", category, category_basis, category_confidence
         )
 
+
     color, color_basis = derive_color(enriched)
     if color_basis == "manualDecision" and color:
         # A manual decision wins even over a colour already stored on the
@@ -1153,6 +1237,21 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
             }
     else:
         enriched.pop("finishStyles", None)
+
+# Toolwatch is defined by the collection itself, so an unambiguous
+    # signal reclassifies even a stored category; provenance records why.
+    # Applied after complication tags so a tool chronograph/GMT keeps
+    # its chronograph/GMT tag from the previous category.
+    toolwatch_basis = derive_toolwatch(enriched)
+    if toolwatch_basis and enriched.get("category") != "toolwatch":
+        enriched["category"] = "toolwatch"
+        provenance = enriched.setdefault("dataProvenance", {})
+        if isinstance(provenance, dict):
+            provenance["category"] = {
+                "source": "derived",
+                "basis": toolwatch_basis,
+                "confidence": "high",
+            }
 
     years = _production_years(enriched)
     if years:

@@ -32,6 +32,7 @@ const CATEGORY_LABELS = {
   pilot: 'Pilot',
   chronograf: 'Chronograf',
   field: 'Field',
+  toolwatch: 'Toolwatch',
   gmt: 'GMT',
   luksusowy: 'Luksusowy',
   smartwatch: 'Smartwatch'
@@ -161,6 +162,7 @@ const PLACEHOLDER_CATEGORY_LABELS = {
   pilot: 'Pilot',
   chronograf: 'Chronograf',
   field: 'Field',
+  toolwatch: 'Toolwatch',
   gmt: 'GMT',
   luksusowy: 'Luksusowy',
   smartwatch: 'Smartwatch'
@@ -716,7 +718,7 @@ function matchesPurposeFilter(w, purpose) {
   if (!purpose || purpose === 'any') return true;
   if (purpose === 'unknown') return !w.category;
   if (purpose === 'sportowy') {
-    return ['sportowy', 'diver', 'chronograf'].includes(w.category);
+    return ['sportowy', 'diver', 'chronograf', 'toolwatch'].includes(w.category);
   }
   return w.category === purpose;
 }
@@ -1898,7 +1900,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=83').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=84').catch(() => {});
   }
 }
 
