@@ -56,6 +56,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -78,6 +83,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -85,7 +91,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: copper, średnica 41,5 mm, wodoszczelność 300 m. Rok produkcji: 2020.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-universal-geneve-871-101-117m",
@@ -110,6 +116,11 @@
         "evidence": "LoupeLab (brak producent/WatchBase): UG 71.1 Automatic, base ETA 2892-A2",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -122,12 +133,13 @@
       }
     },
     "rawBrand": "Universal Geneve",
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Okeanos. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-vacheron-constantin-2000v-120g-b122",
@@ -432,6 +444,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -449,13 +466,14 @@
       }
     },
     "category": "gada",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Tarcza: sodalite, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2022.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10111-aka-moa10111-m0a10111",
@@ -541,6 +559,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -558,13 +581,14 @@
       }
     },
     "category": "pilot",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-blancpain-5008-1130-b52a",
@@ -1088,6 +1112,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1104,13 +1133,14 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DS-2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-chopard-161290-5001",
@@ -1552,6 +1582,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1563,12 +1598,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Carree. Tarcza: masa perłowa, średnica 26 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-girard-perregaux-80189d56a132-56a",
@@ -2508,6 +2544,11 @@
         "evidence": "MB 23.03 Movement type Manual Winding",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -2524,13 +2565,14 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2015 - 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-25-59-mb",
@@ -3726,6 +3768,11 @@
         "evidence": "A&S1101 hand-wound (dowód wtórny)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -3737,12 +3784,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Collection. Koperta: różowe złoto, średnica 34 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-audemars-piguet-15210bc-oo-a068cr-01",
@@ -3770,6 +3818,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3787,13 +3840,14 @@
       }
     },
     "category": "gada",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: białe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2020 - 2022.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10112-aka-moa10112-m0a10112",
@@ -3910,6 +3964,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3927,13 +3986,14 @@
       }
     },
     "category": "pilot",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-breguet-5335br-42-9w6",
@@ -4219,6 +4279,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4236,13 +4301,14 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manero. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w2ca0002",
@@ -4400,6 +4466,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -4421,6 +4492,7 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -4428,7 +4500,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji DS-2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-chopard-161291-5001",
@@ -4598,6 +4670,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4614,13 +4691,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Kinetik. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-doxa-840-10-201-32",
@@ -4648,6 +4726,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4665,13 +4748,14 @@
       }
     },
     "category": "diver",
+    "strap": "guma",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji SUB 300. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 1200 m. Rok produkcji: 2019.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-eterna-7740-43-41-1289",
@@ -4753,6 +4837,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4764,12 +4853,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Carree. Tarcza: masa perłowa, średnica 26 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-girard-perregaux-81000-11-131-11a",
@@ -5726,6 +5816,11 @@
         "evidence": "MB 23.03 Movement type Manual Winding",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -5747,6 +5842,7 @@
         "confidence": "high"
       }
     },
+    "category": "field",
     "strap": "bransoleta",
     "isVintage": false,
     "condition": [
@@ -5754,7 +5850,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji 1858. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-muhle-glashutte-m1-25-63-lb",
@@ -7192,6 +7288,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7214,6 +7315,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -7221,7 +7323,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: copper, średnica 41,5 mm, wodoszczelność 300 m. Rok produkcji: 2020.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-universal-geneve-871-101-917a",
@@ -7245,6 +7347,11 @@
         "evidence": "LoupeLab (brak producent/WatchBase): UG 71.1 Automatic, base ETA 2892-A2",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7257,12 +7364,13 @@
       }
     },
     "rawBrand": "Universal Geneve",
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Okeanos. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-vacheron-constantin-2010c-000g-b684",
@@ -7336,6 +7444,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7347,12 +7460,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Arkade. Średnica 29 mm, wodoszczelność 30 m. Rok produkcji: 1997 - 2004.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-anonimo-am-4000-02-229-k19",
@@ -7541,6 +7655,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7558,13 +7677,14 @@
       }
     },
     "category": "gada",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: białe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2019.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10195-aka-moa10195-m0a10195",
@@ -8216,6 +8336,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8232,13 +8357,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Kinetik. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-doxa-840-10-241-10",
@@ -8538,6 +8664,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8549,12 +8680,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Carree. Tarcza: masa perłowa, średnica 26 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-girard-perregaux-81000-11-431-11a",
@@ -8860,6 +8992,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "category",
@@ -8883,6 +9020,7 @@
     },
     "category": "chronograf",
     "color": "czarny",
+    "strap": "guma",
     "complications": [
       "chronograph"
     ],
@@ -8892,7 +9030,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: tytan, ceramika, czerwone złoto, aluminium, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-iwc-iw3233-10-aka-3233-10-iw323310",
@@ -9137,6 +9275,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9149,12 +9292,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 32,7 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-leroy-ll202-2",
@@ -9692,6 +9836,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -9708,13 +9857,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Minimatik. Koperta: stal nierdzewna, średnica 35,5 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-omega-1192-30-00",
@@ -10752,6 +10902,11 @@
         "evidence": "producent Freak X UN-230 self-winding",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10799,13 +10954,14 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
+    "category": "luksusowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Freak. Koperta: tytan, ceramika, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-unimatic-u1-pa",
@@ -10864,6 +11020,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -10886,6 +11047,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -10893,7 +11055,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 300 m. Rok produkcji: 2022.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-universal-geneve-871-101-917m",
@@ -10918,6 +11080,11 @@
         "evidence": "LoupeLab (brak producent/WatchBase): UG 71.1 Automatic, base ETA 2892-A2",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -10930,12 +11097,13 @@
       }
     },
     "rawBrand": "Universal Geneve",
+    "category": "diver",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Okeanos. Koperta: stal nierdzewna, średnica 42,4 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-vacheron-constantin-2010c-000r-b681",
@@ -11283,6 +11451,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11300,13 +11473,14 @@
       }
     },
     "category": "gada",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Tarcza: emalia, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2019.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10232-aka-moa10232-m0a10232",
@@ -11424,6 +11598,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -11446,6 +11625,7 @@
       }
     },
     "category": "gmt",
+    "strap": "skora",
     "complications": [
       "gmt"
     ],
@@ -11455,7 +11635,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-blancpain-5008-11b40-52a",
@@ -11731,6 +11911,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11748,13 +11933,14 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manero. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 30 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w2ca0008",
@@ -11888,6 +12074,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11904,13 +12095,14 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DS-2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-chopard-161295-5001",
@@ -11985,6 +12177,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12001,13 +12198,14 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Anomaly-01. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-corum-l390-03634",
@@ -12164,6 +12362,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12180,13 +12383,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Kinetik. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-doxa-840-10-241-25",
@@ -12214,6 +12418,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12231,13 +12440,14 @@
       }
     },
     "category": "diver",
+    "strap": "guma",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji SUB 300. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 1200 m. Rok produkcji: 2019.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-elka-watch-co-x12-0804",
@@ -12805,6 +13015,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "category",
@@ -12828,6 +13043,7 @@
     },
     "category": "chronograf",
     "color": "czarny",
+    "strap": "guma",
     "complications": [
       "chronograph"
     ],
@@ -12837,7 +13053,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: tytan, ceramika, czerwone złoto, aluminium, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-iwc-iw3233-11",
@@ -12993,6 +13209,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13005,12 +13226,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 32,7 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-leroy-ll202-3",
@@ -13573,6 +13795,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -13589,13 +13816,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Minimatik. Koperta: stal nierdzewna, średnica 35,5 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-omega-1203-15-00",
@@ -14603,6 +14831,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -14625,6 +14858,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -14632,7 +14866,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 300 m. Rok produkcji: 2022.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-universal-geneve-ju281121a1x1",
@@ -15066,6 +15300,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15083,13 +15322,14 @@
       }
     },
     "category": "gada",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Tarcza: sodalite, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2026.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10278-aka-moa10278-m0a10278",
@@ -15611,6 +15851,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15627,13 +15872,14 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DS-2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-chopard-161296-5001",
@@ -16013,6 +16259,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -16030,13 +16281,14 @@
       }
     },
     "category": "gada",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Laureato. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-glashutte-original-100-14-02-02-05",
@@ -16289,6 +16541,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "category",
@@ -16312,6 +16569,7 @@
     },
     "category": "chronograf",
     "color": "zloty",
+    "strap": "skora",
     "complications": [
       "chronograph"
     ],
@@ -16321,7 +16579,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: czerwone złoto, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-iwc-iw3233-12",
@@ -16460,6 +16718,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16472,12 +16735,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 32,7 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-leroy-ll203-1",
@@ -17807,6 +18071,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17824,13 +18093,14 @@
       }
     },
     "category": "diver",
+    "strap": "nato",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Scuba Fifty Fathoms. Koperta: bioceramika, średnica 42,3 mm, wodoszczelność 91 m. Rok produkcji: 2024.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-sye-mcfe-si-hi",
@@ -18241,6 +18511,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18263,6 +18538,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -18270,7 +18546,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 300 m. Rok produkcji: 2024.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-universal-geneve-ju281121b1x1",
@@ -18880,6 +19156,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -18902,6 +19183,7 @@
       }
     },
     "category": "chronograf",
+    "strap": "skora",
     "complications": [
       "chronograph"
     ],
@@ -18911,7 +19193,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-blancpain-5008c-1130-b64a",
@@ -19213,6 +19495,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -19235,6 +19522,7 @@
       }
     },
     "category": "luksusowy",
+    "strap": "skora",
     "complications": [
       "tourbillon"
     ],
@@ -19244,7 +19532,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Manero. Koperta: różowe złoto, średnica 41,8 mm, wodoszczelność 30 m. Rok produkcji: 2013.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w2cl0002",
@@ -19299,6 +19587,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19315,13 +19608,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clé de Cartier. Koperta: różowe złoto, stal nierdzewna, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-casio-dw-6900nb-1",
@@ -19985,6 +20279,11 @@
         "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20001,13 +20300,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-hublot-411-ox-9910-lr-0999",
@@ -20038,6 +20338,11 @@
         "basis": "model",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "category",
@@ -20061,6 +20366,7 @@
     },
     "category": "chronograf",
     "color": "zloty",
+    "strap": "skora",
     "complications": [
       "chronograph"
     ],
@@ -20070,7 +20376,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: czerwone złoto, żywica, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2019.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-iwc-iw3233-13",
@@ -20209,6 +20515,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -20221,12 +20532,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 32,7 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-leroy-ll203-2",
@@ -20832,6 +21144,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20848,13 +21165,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Minimatik. Koperta: stal nierdzewna, średnica 35,5 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-omega-121-57-35-50-02-001",
@@ -21648,6 +21966,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21665,13 +21988,14 @@
       }
     },
     "category": "diver",
+    "strap": "nato",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Scuba Fifty Fathoms. Koperta: bioceramika, średnica 42,3 mm, wodoszczelność 91 m. Rok produkcji: 2025.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-sye-mcfe-si-im",
@@ -22007,6 +22331,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22029,6 +22358,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -22036,7 +22366,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 500 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-universal-geneve-ju281121c1x1",
@@ -22333,6 +22663,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22350,13 +22685,14 @@
       }
     },
     "category": "gada",
+    "strap": "bransoleta",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: białe złoto, diament, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2022.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-baume-mercier-10280-aka-moa10280-m0a10280",
@@ -22509,6 +22845,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -22531,6 +22872,7 @@
       }
     },
     "category": "chronograf",
+    "strap": "skora",
     "complications": [
       "chronograph"
     ],
@@ -22540,7 +22882,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji BR-03. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-blancpain-5008d-1130-b64a",
@@ -22768,6 +23110,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22784,13 +23131,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Martin-Baker. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bulgari-103050",
@@ -22871,6 +23219,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -22893,6 +23246,7 @@
       }
     },
     "category": "luksusowy",
+    "strap": "skora",
     "complications": [
       "tourbillon"
     ],
@@ -22902,7 +23256,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Manero. Koperta: różowe złoto, średnica 41,8 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w2cl0003",
@@ -22957,6 +23311,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -22973,13 +23332,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Clé de Cartier. Koperta: różowe złoto, stal nierdzewna, średnica 35 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-casio-dw-6900nb-3",
@@ -23492,6 +23852,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23509,13 +23874,14 @@
       }
     },
     "category": "gada",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Laureato. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-glashutte-original-100-14-02-02-14",
@@ -23710,6 +24076,11 @@
         "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23757,13 +24128,14 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-hublot-411-qx-1170-rx",
@@ -25117,6 +25489,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25133,13 +25510,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prospex Sky. Koperta: stal nierdzewna, średnica 44,7 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-sinn-1010-010",
@@ -25320,6 +25698,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25337,13 +25720,14 @@
       }
     },
     "category": "diver",
+    "strap": "nato",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Scuba Fifty Fathoms. Koperta: bioceramika, średnica 42,3 mm, wodoszczelność 91 m. Rok produkcji: 2023.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-sye-mcfe-si-pe",
@@ -25710,6 +26094,11 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -25732,6 +26121,7 @@
       }
     },
     "category": "diver",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
@@ -25739,7 +26129,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 300 m. Rok produkcji: 2019.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-universal-geneve-ru281121a1x1",
@@ -25957,6 +26347,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25968,12 +26363,13 @@
         "confidence": "high"
       }
     },
+    "category": "gada",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Engineer II. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-baume-mercier-10306-aka-moa10306-m0a10306",
@@ -26247,6 +26643,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26263,13 +26664,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Martin-Baker. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-bulgari-103051",
@@ -26350,6 +26752,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -26372,6 +26779,7 @@
       }
     },
     "category": "luksusowy",
+    "strap": "skora",
     "complications": [
       "tourbillon"
     ],
@@ -26381,7 +26789,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Manero. Koperta: różowe złoto, średnica 41,8 mm, wodoszczelność 30 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w2rn0005",
@@ -26627,6 +27035,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26639,12 +27052,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji L.U.C. Koperta: białe złoto, średnica 39,5 mm, wodoszczelność 30 m. Rok produkcji: 2008.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-corum-l390-03638",
@@ -27028,6 +27442,11 @@
         "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -27044,13 +27463,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Tarcza: masa perłowa, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-hublot-411-yl-5190-nr-iti15",
@@ -27076,6 +27496,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "category",
@@ -27098,6 +27523,7 @@
       }
     },
     "category": "chronograf",
+    "strap": "guma",
     "complications": [
       "chronograph"
     ],
@@ -27107,7 +27533,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: karbon, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-iwc-iw3234-02-aka-3234-02-iw323402",
@@ -27263,6 +27689,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -27275,12 +27706,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 32,7 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-limes-u6282c-lh1-1",
@@ -28293,6 +28725,11 @@
         "evidence": "Piaget: 530P self-winding mechanical",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -28304,12 +28741,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Emperador. Koperta: białe złoto, średnica 32 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-rado-r15378159",
@@ -28523,6 +28961,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -28539,13 +28982,14 @@
         "confidence": "high"
       }
     },
+    "category": "pilot",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Prospex Sky. Koperta: stal nierdzewna, średnica 44,7 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-sinn-1010-020",
@@ -28961,6 +29405,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model",
@@ -28988,6 +29437,7 @@
       }
     },
     "category": "gmt",
+    "strap": "pasek",
     "complications": [
       "gmt"
     ],
@@ -28998,7 +29448,7 @@
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Uno. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 300 m. Rok produkcji: 2022.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-universal-geneve-ru281121b1x1",
@@ -29268,6 +29718,11 @@
         "evidence": "WatchBase: A&S5003 Ruthenium Handwound",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -29279,12 +29734,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Royal Collection. Koperta: różowe złoto, średnica 46 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-audemars-piguet-15210cr-oo-a002cr-01",
@@ -29343,6 +29799,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -29360,13 +29821,14 @@
       }
     },
     "category": "gada",
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji CODE 11.59. Koperta: białe złoto, różowe złoto, średnica 41 mm, wodoszczelność 30 m. Rok produkcji: 2020 - 2022.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-baume-mercier-10337-aka-moa10337-m0a10337",
@@ -29847,6 +30309,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "complications": {
         "source": "derived",
         "basis": "collectionFamily/model/category",
@@ -29869,6 +30336,7 @@
       }
     },
     "category": "chronograf",
+    "strap": "skora",
     "complications": [
       "flyback",
       "chronograph"
@@ -29879,7 +30347,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Manero. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-cartier-w2sa0027",
@@ -30100,6 +30568,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30117,13 +30590,14 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji L.U.C. Koperta: białe złoto, średnica 39,5 mm, wodoszczelność 30 m. Rok produkcji: 2011.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-corum-l390-03639",
@@ -30389,6 +30863,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30406,13 +30885,14 @@
       }
     },
     "category": "gada",
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Laureato. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-grand-seiko-sbgd207",
@@ -30518,6 +30998,11 @@
         "evidence": "Hamilton Lady Hamilton Necklace H31271160: Caliber 280.002, Movement Quartz (same caliber group)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30565,13 +31050,14 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lady Hamilton. Koperta: stal nierdzewna, średnica 15 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-hublot-414-ci-4010-lr-4096-nja19",
@@ -30593,6 +31079,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30609,13 +31100,14 @@
         "confidence": "high"
       }
     },
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: ceramika, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2018.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-iwc-iw3234-04",
@@ -30766,6 +31258,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -30778,12 +31275,13 @@
       }
     },
     "category": "garniturowy",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 32,7 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-limes-u6282c-lh1-2",

@@ -713,9 +713,7 @@ test('complications filter is last, modal shows chips, lug-to-lug has counts', (
   // Dropdown wielokrotnego wyboru: tylko prawdziwe komplikacje.
   assert.match(html, /id="complicationsToggle"/);
   assert.match(html, /id="complicationsToggleLabel">Komplikacje</);
-  for (const tag of ['skeleton', 'open-heart', 'day-date']) {
-    assert.doesNotMatch(html, new RegExp(`value="${tag}"`));
-  }
+  assert.doesNotMatch(html, /value="day-date"/);
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /COMPLICATION_LABELS\[tag\]/);
   assert.match(app, /lugToLug: \(w, value\) =>/);
@@ -794,4 +792,37 @@ test('sorting puts models without price last in both price directions', () => {
   assert.match(html, /Domyślne \(kolejność katalogu\)/);
   assert.match(html, /value="diameter-asc">Średnica: rosnąco</);
   assert.match(html, /modele bez ceny są zawsze na końcu listy/);
+});
+
+
+test('finish styles dropdown filter and MSRP source meta', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.indexOf('id="complications"') < html.indexOf('id="finishStyles"'));
+  assert.ok(html.indexOf('id="finishStyles"') < html.indexOf('id="sortBy"'));
+  assert.match(html, /id="finishStylesToggleLabel">Style wykończenia</);
+  for (const tag of ['skeleton', 'open-heart', 'guilloche']) {
+    assert.match(html, new RegExp(`value="${tag}"`));
+  }
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  // OR: kilka stylow to suma, bo zbiory sa rozlaczne.
+  assert.equal(page.context.matchesFinishStylesFilter({ finishStyles: ['skeleton'] }, ['skeleton', 'guilloche']), true);
+  assert.equal(page.context.matchesFinishStylesFilter({ finishStyles: [] }, ['skeleton']), false);
+  assert.equal(page.context.matchesFinishStylesFilter({}, []), true);
+  const msrp = {
+    pricePln: 43000, priceType: 'msrp', condition: ['nowy', 'uzywany'],
+    priceEstimate: { sources: [{ source: 'Producent', priceType: 'msrp', condition: 'nowy', originalAmount: 10000, originalCurrency: 'EUR', rateDate: '2026-12-29', checkedAt: '2026-12-30', url: 'https://example.test' }] },
+  };
+  const meta = page.context.formatPriceMetaForCondition(msrp, 'nowy');
+  assert.match(meta, /cena katalogowa \(MSRP\)/);
+  assert.match(meta, /źródło: Producent/);
+  assert.match(meta, /migawka z 30\.12\.2026/);
+  assert.match(meta, /10.000 EUR/);
+  assert.equal(page.context.formatPriceMetaForCondition(msrp, 'uzywany'), '');
+  assert.match(
+    page.context.formatPriceMetaForCondition({ pricePln: 1000, priceType: 'msrp', condition: ['nowy'] }, 'nowy'),
+    /brak źródła i daty migawki/
+  );
 });

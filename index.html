@@ -407,6 +407,20 @@
         <p class="text-[11px] text-slate-500 mt-1">Zaznaczenie kilku komplikacji pokazuje modele mające wszystkie zaznaczone.</p>
       </div>
 
+      <div class="mt-4 relative" id="finishStylesDropdown">
+        <span class="block text-xs font-medium text-slate-400 mb-1">13. Style wykończenia</span>
+        <button id="finishStylesToggle" type="button" aria-haspopup="true" aria-expanded="false" class="min-h-[44px] w-full sm:w-80 flex items-center justify-between gap-2 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 cursor-pointer">
+          <span id="finishStylesToggleLabel">Style wykończenia</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div id="finishStyles" class="hidden absolute z-30 mt-1 w-full sm:w-80 max-h-80 overflow-y-auto rounded-lg bg-slate-950 border border-slate-700 shadow-xl p-1.5">
+          <label class="flex items-center gap-2 min-h-[44px] px-3 rounded-lg hover:bg-slate-800 text-sm cursor-pointer"><input type="checkbox" value="skeleton" class="accent-teal-500" /><span data-finish-style-label>Skeleton</span></label>
+          <label class="flex items-center gap-2 min-h-[44px] px-3 rounded-lg hover:bg-slate-800 text-sm cursor-pointer"><input type="checkbox" value="open-heart" class="accent-teal-500" /><span data-finish-style-label>Open Heart</span></label>
+          <label class="flex items-center gap-2 min-h-[44px] px-3 rounded-lg hover:bg-slate-800 text-sm cursor-pointer"><input type="checkbox" value="guilloche" class="accent-teal-500" /><span data-finish-style-label>Guilloché</span></label>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1">Zaznaczenie kilku stylów pokazuje modele mające którykolwiek z zaznaczonych.</p>
+      </div>
+
       <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-2">
           <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>

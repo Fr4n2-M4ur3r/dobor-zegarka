@@ -460,3 +460,29 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             self.enrich(brand="Seiko", model="5 Sports Field SRPG27")["category"],
             "toolwatch",
         )
+
+    def test_trio_gap_rules(self) -> None:
+        self.assertEqual(
+            self.enrich(brand="A. Lange & Söhne", collectionFamily="Lange 1", model="Lange 1")["category"],
+            "garniturowy",
+        )
+        self.assertEqual(
+            self.enrich(brand="Patek Philippe", collectionFamily="Aquanaut", model="Aquanaut")["category"],
+            "gada",
+        )
+        self.assertEqual(
+            self.enrich(brand="Nivada Grenchen", collectionFamily="F77", model="F77")["category"],
+            "diver",
+        )
+        self.assertEqual(
+            self.enrich(brand="Swatch", collectionFamily="Sistem 51", model="Sistem51")["strap"],
+            "pasek",
+        )
+        self.assertEqual(
+            self.enrich(brand="Unimatic", collectionFamily="Modello Uno", model="Modello Uno")["strap"],
+            "pasek",
+        )
+        self.assertEqual(
+            self.enrich(brand="Hamilton", model="Jazzmaster Quartz 32 Stainless Steel / Rose / Bracelet")["color"],
+            "rozowy",
+        )

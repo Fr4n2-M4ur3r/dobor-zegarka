@@ -433,6 +433,55 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
         "medium",
         r"\b(khaki|murph|scout|expedition north|alpinist)\b",
     ),
+    # --- Kolejne jednoznaczne kolekcje (trio 2026-12-30). Tylko nazwy,
+    # ktorych charakter nie budzi watpliwosci; chrono/diver/GMT wyzej
+    # zachowuja pierwszenstwo dla wariantow z komplikacja.
+    (
+        "garniturowy",
+        "medium",
+        r"\b(lange 1|arkade|rotonde de cartier|le locle|linea|purist|"
+        r"kalpa|emperador|royal collection|1966|manometro classic)\b",
+    ),
+    (
+        "gada",
+        "medium",
+        r"\b(aquanaut|deckwatch|29er|pioneer|iron walker|transocean|"
+        r"carrera date|carrera day date|carrera calibre|carrera quartz|"
+        r"maestro|pure)\b",
+    ),
+    ("diver", "medium", r"\b(f77|okeanos)\b"),
+    ("sportowy", "medium", r"\b(manometro|ds-2|ds 2)\b"),
+    # Tokeny i kolekcje z analizy brakow (trio): po regulach komplikacji,
+    # wiec warianty chrono/GMT/diver zachowuja swoja kategorie.
+    ("garniturowy", "medium", r"\bopen heart\b"),
+    ("luksusowy", "medium", r"\b(carrousel|jumping hours)\b"),
+    (
+        "garniturowy",
+        "medium",
+        r"\b(maestro|lundis bleus|chyros|arceau|metiers d'art|"
+        r"cle de cartier|ds prime|rue royale|lady hamilton|villeret|"
+        r"cabriolet|mirage|kinetik|form|eichi|golden ellipse|boulton|"
+        r"master control|paris royal|minimatik|carree|classima|"
+        r"disco volante|avantgarde|1815)\b",
+    ),
+    (
+        "gada",
+        "medium",
+        r"\b(anomaly|turbulent|engineer ii|roswell|oval|hyperchrome|"
+        r"duopod|ingenieur|step one|lab 01|type 3|runwell|ripples|"
+        r"ds-1|terrascope)\b",
+    ),
+    ("sportowy", "medium", r"\b(ds podium|autobahn|prs 516|reservoir cars)\b"),
+    (
+        "luksusowy",
+        "medium",
+        r"\b(chronometre contemporain|tambour|opus|logical one|j-class|"
+        r"freak|ur-110|skull|simplicity|prestige hms)\b",
+    ),
+    ("field", "medium", r"\b(pure|safari|1858)\b"),
+    ("pilot", "medium", r"\b(martin-baker|prospex sky|boeing)\b"),
+    ("diver", "medium", r"\bpre-vendome\b"),
+    ("chronograf", "medium", r"\b(sea-gull 1963|strela)\b"),
 )
 
 
@@ -757,6 +806,8 @@ _COLOR_WORDS = {
     "sienna": "brazowy",
     "castagna": "brazowy",
     "salmone": "rozowy",
+    "opaline": "bialy",
+    "taupe": "brazowy",
 }
 
 _MATERIAL_COLOR_PHRASES = (
@@ -849,6 +900,13 @@ def _segment_colors(segment: str) -> list[str]:
         color = "brazowy" if word == "bronze" else _COLOR_WORDS.get(word)
         if color and color not in colors:
             colors.append(color)
+    if segment.endswith(" index"):
+        # "Silver Index" / "Rose Index" to kolor indeksow, nie tarczy.
+        return []
+    if segment == "rose":
+        # Samodzielny segment "Rose" nazywa kolor tarczy; "rose gold"
+        # jako material koperty jest usuwany wyzej i tu nie trafia.
+        return ["rozowy"]
     if not colors:
         # Dial-material phrases whose colour is unambiguous in a dial
         # segment; an explicit colour word ("Turquoise Lapis Lazuli",
@@ -908,6 +966,9 @@ def derive_color(record: dict[str, Any]) -> tuple[str | None, str | None]:
     # Dial-material phrases in the whole name (explicit colour words above
     # already had their chance in the slash segments).
     for phrase, color in (
+        ("midnight planetarium", "niebieski"),
+        ("ice bang", "bialy"),
+        ("all black", "czarny"),
         ("mother of pearl", "bialy"),
         ("lapis lazuli", "niebieski"),
         ("lapis lazulli", "niebieski"),
@@ -1026,6 +1087,12 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
     # MoonSwatch is sold on a Velcro strap; G-Shock 6900 on a resin strap.
     if "moonswatch" in model:
         return "pasek", "model"
+    # Kolekcje sprzedawane wylacznie na pasku (material wariantowy,
+    # wiec generyczne "pasek", nie zgadujemy skora/guma): Swatch Sistem 51
+    # i Unimatic Modello Uno/Due nie maja wersji na bransolecie.
+    collection = _fold(record.get("collectionFamily"))
+    if collection in {"sistem 51", "modello uno", "modello due"}:
+        return "pasek", "collectionFamily"
     if _fold(record.get("collectionFamily")).startswith("g-shock"):
         return "guma", "collectionFamily"
     # A pin/folding/deployant slash segment means a strap (material
@@ -1035,6 +1102,76 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
         for segment in [part.strip() for part in model.split("/")[1:]]
     ):
         return "pasek", "model"
+
+    # Kody referencji kodujace pasek (analiza brakow trio). Ref czyscimy
+    # z dopisku "(aka: ...)", ktory psul dopasowania koncowek.
+    ref_clean = re.sub(r"\s*\(aka:.*$", "", ref).strip()
+    ref_upper = ref_clean.upper()
+    segments_ref = [part for part in re.split(r"[./\- ]", ref_upper) if part]
+    if brand == "audemars piguet" and ".OO." in ref_upper:
+        return "pasek", "ref"
+    if brand == "audemars piguet" and re.search(r"\.(ZZ|GG)\.", ref_upper):
+        return "bransoleta", "ref"
+    if brand == "carl f. bucherer" and re.match(r"00\.\d+\.\d+\.\d+\.(?!21\b)\d+", ref_clean):
+        return "skora", "ref"
+    if brand == "breguet" and re.search(r"/9\d\d", ref_clean):
+        return "skora", "ref"
+    if brand == "breguet" and "marine" in model and re.search(r"/5\d\d", ref_clean):
+        return "guma", "ref"
+    if brand == "junghans" and ref_clean.endswith(".00"):
+        return "skora", "ref"
+    if brand == "junghans" and ref_clean.endswith(".04"):
+        return "bransoleta", "ref"
+    if brand in {"tissot", "mido", "certina"}:
+        parts = ref_clean.split(".")
+        if len(parts) >= 3 and parts[1].isdigit():
+            code = parts[1][-2:]
+            if code in {"11", "22", "33", "44"}:
+                return "bransoleta", "ref"
+            if code in {"16", "36"}:
+                return "pasek", "ref"
+            if code in {"17", "37", "47", "97"}:
+                return "guma", "ref"
+    if brand == "hublot" and any(seg in {"RX", "RT", "VR", "NR"} for seg in segments_ref):
+        return "guma", "ref"
+    if brand == "hublot" and "LR" in segments_ref:
+        return "skora", "ref"
+    if brand == "doxa" and re.search(r"\.10\.\d+\.(2\d|31|32)$", ref_clean):
+        return "guma", "ref"
+    if brand == "parmigiani" and re.search(r"-(HA|XA|HC)\d", ref_upper):
+        return "skora", "ref"
+    if brand == "parmigiani" and re.search(r"-HE\d", ref_upper):
+        return "pasek", "ref"
+    if brand == "chopard" and re.search(r"-[19]\d{3}$", ref_clean):
+        return "skora", "ref"
+    if brand == "chopard" and re.search(r"-6\d{3}$", ref_clean):
+        return "bransoleta", "ref"
+    if brand == "bell & ross" and ref_upper.endswith("/SCA"):
+        return "skora", "ref"
+    if brand == "bell & ross" and ref_upper.endswith("/SRB"):
+        return "guma", "ref"
+    if brand == "bell & ross" and ref_upper.endswith("/SST"):
+        return "bransoleta", "ref"
+    if brand == "girard-perregaux" and re.search(r"-B[A-Z]\d", ref_upper):
+        return "skora", "ref"
+    if brand == "girard-perregaux" and re.search(r"-F[A-Z]\d", ref_upper):
+        return "guma", "ref"
+    if brand == "longines" and re.search(r"\.[2345]$", ref_clean):
+        return "skora", "ref"
+    if brand == "longines" and re.search(r"\.6$", ref_clean):
+        return "bransoleta", "ref"
+    if brand == "casio" and re.search(r"\b(mudmaster|rangeman|frogman|gulfmaster|pro trek)\b", model):
+        return "guma", "model"
+    if "scuba fifty fathoms" in model:
+        return "nato", "model"
+    if "paracord" in model:
+        return "pasek", "model"
+    # Material koperty nazwany materialem paska (SevenFriday, Diagono).
+    case_material = _fold(record.get("caseMaterial"))
+    if "leather" in case_material:
+        return "skora", "caseMaterial"
+    if re.search(r"\b(silicone|polyurethane|rubber)\b", case_material):
+        return "guma", "caseMaterial"
 
     # No specific material: a generic strap/band mention still tells us it
     # is a strap rather than a bracelet.

@@ -152,6 +152,33 @@ function closeComplicationsDropdown() {
   el('complicationsToggle')?.setAttribute?.('aria-expanded', 'false');
 }
 
+function getSelectedFinishStyles() {
+  if (typeof document.querySelectorAll !== 'function') return [];
+  return Array.from(
+    document.querySelectorAll('#finishStyles input[type="checkbox"]:checked')
+  ).map((input) => input.value);
+}
+
+function matchesFinishStylesFilter(w, selected) {
+  if (!selected?.length) return true;
+  const tags = Array.isArray(w.finishStyles) ? w.finishStyles : [];
+  // Style sa rozlaczne w danych, wiec kilka zaznaczen to suma (OR),
+  // inaczej wybor dwoch stylow zawsze dawalby zero wynikow.
+  return selected.some((tag) => tags.includes(tag));
+}
+
+function updateFinishStylesToggleLabel() {
+  const label = el('finishStylesToggleLabel');
+  if (!label) return;
+  const count = getSelectedFinishStyles().length;
+  label.textContent = count ? `Style wykończenia (${count})` : 'Style wykończenia';
+}
+
+function closeFinishStylesDropdown() {
+  el('finishStyles')?.classList?.add('hidden');
+  el('finishStylesToggle')?.setAttribute?.('aria-expanded', 'false');
+}
+
 const PLACEHOLDER_CATEGORY_LABELS = {
   gada: 'GADA',
   codzienny: 'Codzienny',
@@ -759,6 +786,7 @@ function matchesOtherFilters(w, exceptId) {
   if (exceptId !== 'lugToLug' && !matchesLugToLugFilter(w, el('lugToLug')?.value || 'any', Boolean(el('l2lMeasuredOnly')?.checked))) return false;
   if (exceptId !== 'cuff' && el('cuff')?.value === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
   if (exceptId !== 'complications' && !matchesComplicationsFilter(w, getSelectedComplications())) return false;
+  if (exceptId !== 'finishStyles' && !matchesFinishStylesFilter(w, getSelectedFinishStyles())) return false;
   if (exceptId !== 'microOnly' && el('microOnly')?.checked && !w.isMicrobrand) return false;
   const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
   if (!matchesWatchSearch(w, searchQuery)) return false;
@@ -832,6 +860,21 @@ function populateFilterCounts() {
           (w) =>
             matchesComplicationsFilter(w, [input.value]) &&
             matchesOtherFilters(w, 'complications')
+        ).length;
+        label.textContent = `${baseLabel} (${count})`;
+      });
+    document
+      .querySelectorAll('#finishStyles input[type="checkbox"]')
+      .forEach((input) => {
+        const label = input.closest?.('label')?.querySelector?.('[data-finish-style-label]');
+        if (!label) return;
+        const baseLabel =
+          label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
+        if (label.dataset) label.dataset.label = baseLabel;
+        const count = WATCHES.filter(
+          (w) =>
+            matchesFinishStylesFilter(w, [input.value]) &&
+            matchesOtherFilters(w, 'finishStyles')
         ).length;
         label.textContent = `${baseLabel} (${count})`;
       });
@@ -1101,16 +1144,33 @@ function formatPriceSummaryForCondition(w, condition) {
 function formatPriceMetaForCondition(w, condition) {
   if (!hasPriceForCondition(w, condition)) return '';
   const sources = (w.priceEstimate?.sources || []).filter((src) => src.condition === condition);
-  if (!sources.length) return formatPriceMeta(w);
+  if (!sources.length) {
+    // Cena bez migawki zrodlowej: jawnie mowimy, czego brakuje, zamiast
+    // udawac zweryfikowane zrodlo i date (zwlaszcza przy MSRP).
+    const base = formatPriceMeta(w);
+    return base ? `${base} · brak źródła i daty migawki` : base;
+  }
   const parts = [PRICE_TYPE_LABELS[sources[0].priceType] || PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
   if (sources.length > 1) parts.push(`${sources.length} oferty`);
+  const sourceNames = [...new Set(sources.map((src) => src.source).filter(Boolean))];
+  if (sourceNames.length) parts.push(`źródło: ${sourceNames.join(', ')}`);
+  else parts.push('brak nazwy źródła migawki');
   const updated = formatUpdatedAt(sources[0].checkedAt || w.priceEstimate?.checkedAt || w.priceUpdatedAt);
-  if (updated) parts.push(`sprawdzono ${updated}`);
-  const converted = sources.find((src) => src.originalCurrency && src.originalCurrency !== 'PLN');
-  if (converted) {
-    const original = new Intl.NumberFormat('pl-PL').format(converted.originalAmount);
-    const rateDate = formatUpdatedAt(converted.rateDate);
-    parts.push(`${original} ${converted.originalCurrency} · kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
+  if (updated) parts.push(`migawka z ${updated}`);
+  else parts.push('brak daty migawki');
+  const originals = sources.filter(
+    (src) => src.originalCurrency && isFiniteNumber(src.originalAmount)
+  );
+  if (originals.length) {
+    const shown = [...new Set(originals.map(
+      (src) => `${new Intl.NumberFormat('pl-PL').format(src.originalAmount)} ${src.originalCurrency}`
+    ))];
+    parts.push(shown.join(' / '));
+    const converted = originals.find((src) => src.originalCurrency !== 'PLN');
+    if (converted) {
+      const rateDate = formatUpdatedAt(converted.rateDate);
+      parts.push(`kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
+    }
   }
   return parts.join(' · ');
 }
@@ -1549,6 +1609,7 @@ function renderResults() {
     if (cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
     if (!matchesWaterResistanceFilter(w, wr)) return false;
     if (!matchesComplicationsFilter(w, getSelectedComplications())) return false;
+    if (!matchesFinishStylesFilter(w, getSelectedFinishStyles())) return false;
     if (microOnly && !w.isMicrobrand) return false;
     return true;
   });
@@ -1847,10 +1908,25 @@ async function init() {
     panel.classList.toggle('hidden', !opening);
     el('complicationsToggle')?.setAttribute?.('aria-expanded', String(opening));
   });
+  el('finishStyles')?.addEventListener('change', () => {
+    updateFinishStylesToggleLabel();
+    renderResults();
+  });
+  el('finishStylesToggle')?.addEventListener('click', () => {
+    const panel = el('finishStyles');
+    if (!panel) return;
+    const opening = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !opening);
+    el('finishStylesToggle')?.setAttribute?.('aria-expanded', String(opening));
+  });
   document.addEventListener('click', (e) => {
     const dropdown = el('complicationsDropdown');
     if (dropdown && e.target && !dropdown.contains?.(e.target)) {
       closeComplicationsDropdown();
+    }
+    const stylesDropdown = el('finishStylesDropdown');
+    if (stylesDropdown && e.target && !stylesDropdown.contains?.(e.target)) {
+      closeFinishStylesDropdown();
     }
   });
 
@@ -1872,9 +1948,14 @@ async function init() {
       document
         .querySelectorAll('#complications input[type="checkbox"]')
         .forEach((input) => { input.checked = false; });
+      document
+        .querySelectorAll('#finishStyles input[type="checkbox"]')
+        .forEach((input) => { input.checked = false; });
     }
     updateComplicationsToggleLabel();
     closeComplicationsDropdown();
+    updateFinishStylesToggleLabel();
+    closeFinishStylesDropdown();
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
@@ -1894,13 +1975,14 @@ async function init() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeComplicationsDropdown();
+      closeFinishStylesDropdown();
       el('similarModal').classList.add('hidden');
       el('detailModal')?.classList.add('hidden');
     }
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=86').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=87').catch(() => {});
   }
 }
 
