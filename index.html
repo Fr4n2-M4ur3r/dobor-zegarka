@@ -199,9 +199,13 @@
     .watch-card-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-overflow: ellipsis; overflow-wrap: break-word; }
     #detailDesc { display: block; overflow: visible; overflow-wrap: break-word; white-space: pre-line; }
     @media (prefers-reduced-motion: reduce) { .condition-slider-thumb { transition: none; } }
+    /* Cele dotyku min. 44x44 px: zamykanie modala, czyszczenie filtrów,
+       „Podobne” na karcie i etykiety checkboxów (cała etykieta jest celem). */
+    #closeDetailModal, #closeModal, #resetBtn, #detailSimilarBtn { min-height: 44px; min-width: 44px; }
+    label:has(> input[type="checkbox"]) { min-height: 44px; }
+    input[type="checkbox"] { width: 24px; height: 24px; flex: none; }
     @media (max-width: 640px) {
       select, input[type="search"], button, #detailOfferLinks a, #detailOfficialLink { min-height: 44px; }
-      input[type="checkbox"] { width: 20px; height: 20px; }
     }
   </style>
 </head>
@@ -302,7 +306,7 @@
             <option value="48-50">powyżej 48 – 50 mm</option>
             <option value="gt50">powyżej 50 mm</option>
           </select>
-          <label class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer select-none">
+          <label class="mt-1.5 flex items-center gap-2 min-h-[44px] px-1 text-[11px] text-slate-400 cursor-pointer select-none">
             <input id="l2lMeasuredOnly" type="checkbox" class="accent-indigo-500 rounded" />
             <span>Tylko zmierzone L2L (bez szacunków)</span>
           </label>
@@ -369,7 +373,7 @@
         </div>
 
         <div class="flex items-end">
-          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 w-full">
+          <label class="flex items-center gap-2 min-h-[44px] text-sm text-slate-300 cursor-pointer bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 w-full">
             <input id="microOnly" type="checkbox" class="accent-indigo-500" />
             <span id="microOnlyLabel">Tylko mikrobrandy</span>
           </label>
@@ -531,6 +535,7 @@
           <button id="detailCondUzywany" type="button" role="radio" aria-checked="false">Używany</button>
         </div>
         <p id="detailConditionNote" class="text-xs text-slate-400 mt-1.5"></p>
+        <p id="detailPriceHeading" class="hidden text-xs uppercase tracking-wider text-slate-400 font-semibold mt-3"></p>
         <p id="detailPrice" class="text-base font-semibold text-emerald-400 mt-2"></p>
       </div>
 

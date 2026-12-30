@@ -174,7 +174,7 @@ test('page uses the generated index for search, filters and quiz; details load o
 
   assert.match(
     page.elements.get('dbStats').textContent,
-    new RegExp(`${expectedCount} modeli`),
+    new RegExp(`${expectedCount} modele`),
     JSON.stringify({ listeners: Object.keys(page.documentListeners), requests: page.requests })
   );
   assert.equal(
@@ -185,7 +185,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const search = page.elements.get('watchSearch');
   search.value = 'casio f-91w';
   search.dispatch('input');
-  assert.match(page.elements.get('resultsCount').textContent, /: 2$/);
+  assert.match(page.elements.get('resultsCount').textContent, /: 2 modele$/);
   assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w'\)/);
   assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w-1'\)/);
 
@@ -826,7 +826,7 @@ test('finish styles dropdown filter and MSRP source meta', () => {
   assert.match(meta, /źródło: Producent/);
   assert.match(meta, /migawka z 30\.12\.2026/);
   assert.match(meta, /10.000 EUR/);
-  assert.equal(page.context.formatPriceMetaForCondition(msrp, 'uzywany'), '');
+  assert.equal(page.context.formatPriceMetaForCondition(msrp, 'uzywany'), 'Mediana ofert używanych: jeszcze nie sprawdzono');
   assert.match(
     page.context.formatPriceMetaForCondition({ pricePln: 1000, priceType: 'msrp', condition: ['nowy'] }, 'nowy'),
     /brak źródła i daty migawki/
@@ -858,4 +858,42 @@ test('lowest new price button label', () => {
   assert.equal(page.context.buildLowestNewHtml(w,'uzywany'), '');
   const none = { condition:['nowy'], lowestNew:{status:'none',checkedAt:'2026-12-30',offerCount:0,lowest:null} };
   assert.match(page.context.buildLowestNewHtml(none,'nowy'), /Brak ofert nowych/);
+});
+
+test('QA3: median presentation, unchecked note, Polish plurals, touch targets, ref search', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const ctx = page.context;
+  // Odmiana liczebników 1 / 2-4 / 5+, z wyjątkami 12-14 i 22-24.
+  assert.equal(ctx.pluralCount(1, 'marka', 'marki', 'marek'), '1 marka');
+  assert.equal(ctx.pluralCount(2, 'model', 'modele', 'modeli'), '2 modele');
+  assert.equal(ctx.pluralCount(5, 'oferta', 'oferty', 'ofert'), '5 ofert');
+  assert.equal(ctx.pluralCount(12, 'oferta', 'oferty', 'ofert'), '12 ofert');
+  assert.equal(ctx.pluralCount(22, 'oferta', 'oferty', 'ofert'), '22 oferty');
+  // Model spoza pilota mediany: uczciwy dopisek zamiast samej ciszy.
+  const unchecked = { condition: ['nowy', 'uzywany'] };
+  assert.equal(ctx.formatPriceSummaryForCondition(unchecked, 'uzywany'), 'cena nie została podana');
+  assert.equal(ctx.formatPriceMetaForCondition(unchecked, 'uzywany'),
+    'Mediana ofert używanych: jeszcze nie sprawdzono');
+  // Wyszukiwanie referencji: dokładny ref niezależnie od myślników,
+  // GA-2100 znajduje GA-B2100, ale nie Ligure z 2100 w referencji.
+  const casio = { brand: 'Casio', model: 'G-Shock GA-B2100-1AER', ref: 'GA-B2100-1AER' };
+  const ligure = { brand: 'Ligure', model: 'Tartaruga Scuba Diver', ref: 'LWT21001', searchText: 'ligure tartaruga garniturowy' };
+  assert.equal(ctx.matchesWatchSearch(casio, ctx.normalizeSearchQuery('GA-B2100-1AER')), true);
+  assert.equal(ctx.matchesWatchSearch(casio, ctx.normalizeSearchQuery('gab21001aer')), true);
+  assert.equal(ctx.matchesWatchSearch(casio, ctx.normalizeSearchQuery('GA-2100')), true);
+  assert.equal(ctx.matchesWatchSearch(ligure, ctx.normalizeSearchQuery('GA-2100')), false);
+  assert.ok(ctx.searchScoreWatch(casio, ctx.normalizeSearchQuery('GA-B2100-1AER'))
+    > ctx.searchScoreWatch(casio, ctx.normalizeSearchQuery('GA-2100')));
+  // Prezentacja mediany i cele dotyku w HTML/CSS.
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.match(html, /id="detailPriceHeading"/);
+  assert.match(app, /Mediana cen ofertowych używanych \(orientacyjna\)/);
+  assert.match(app, /isMedianPrice[\s\S]*text-slate-100/);
+  assert.match(html, /#closeDetailModal, #closeModal, #resetBtn, #detailSimilarBtn \{ min-height: 44px; min-width: 44px; \}/);
+  assert.match(html, /label:has\(> input\[type="checkbox"\]\) \{ min-height: 44px; \}/);
+  assert.match(html, /input\[type="checkbox"\] \{ width: 24px; height: 24px;/);
 });

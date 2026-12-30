@@ -840,7 +840,7 @@ function populateFilterCounts() {
     budgetHint.textContent =
       'Pokazujemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie.' +
       (straddling
-        ? ` ${straddling} modeli ma zakres ceny przekraczający granicę przedziałów, więc nie pojawia się w żadnym płatnym przedziale.`
+        ? ` ${pluralCount(straddling, 'model ma', 'modele mają', 'modeli ma')} zakres ceny przekraczający granicę przedziałów, więc nie pojawia się w żadnym płatnym przedziale.`
         : '');
   }
 
@@ -888,19 +888,49 @@ function normalizeSearchQuery(value) {
     .trim();
 }
 
-function matchesWatchSearch(watch, query) {
-  if (!query) return true;
+function compactSearchText(value) {
+  return normalizeSearchQuery(value).replace(/\s+/g, '');
+}
+
+// Punktacja trafności wyszukiwarki: dokładna referencja (niezależnie od
+// myślników i spacji) najwyżej, potem początek referencji, potem dopasowanie
+// wyrazowe. Krótkie człony (np. „ga”) muszą być całym wyrazem, żeby
+// „GA-2100” nie łapało przypadkowych „ga” w innych słowach (np. Ligure).
+function searchScoreWatch(watch, query) {
+  if (!query) return 0;
   const searchText = normalizeSearchQuery(
     [watch.searchText, watch.brand, watch.model, watch.ref]
       .filter(Boolean)
       .join(' ')
   );
+  const tokens = searchText.split(/\s+/).filter(Boolean);
   const compactText = searchText.replace(/\s+/g, '');
   const compactQuery = query.replace(/\s+/g, '');
-  return (
-    compactText.includes(compactQuery) ||
-    query.split(/\s+/).every((term) => searchText.includes(term))
-  );
+  const compactRef = compactSearchText(watch.ref || '');
+  const compactModel = compactSearchText(watch.model || '');
+
+  if (compactRef && compactRef === compactQuery) return 100;
+  if (compactModel && compactModel === compactQuery) return 95;
+  if (compactRef && compactQuery.length >= 4 && compactRef.startsWith(compactQuery)) return 90;
+  if (compactQuery.length >= 5 && compactText.includes(compactQuery)) return 80;
+
+  const terms = query.split(/\s+/).filter(Boolean);
+  const termMatches = (term) => tokens.some((token) => {
+    if (token === term) return true;
+    if (term.length <= 2) return false;
+    if (token.startsWith(term)) return true;
+    return term.length >= 4 && token.includes(term);
+  });
+  if (terms.length && terms.every(termMatches)) {
+    const exactTerms = terms.filter((term) => tokens.includes(term)).length;
+    return 50 + exactTerms;
+  }
+  return -1;
+}
+
+function matchesWatchSearch(watch, query) {
+  if (!query) return true;
+  return searchScoreWatch(watch, query) >= 0;
 }
 
 function getWatchDiameter(w) {
@@ -1015,6 +1045,21 @@ function formatPrice(val) {
   return new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(val) + ' zł';
 }
 
+// Polska odmiana liczebników: 1 marka/model/oferta, 2-4 marki/modele/oferty
+// (poza 12-14), 5+ marek/modeli/ofert; 22-24 znów forma „few”.
+function polishPlural(count, one, few, many) {
+  const n = Math.abs(Number(count));
+  if (n === 1) return one;
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+function pluralCount(count, one, few, many) {
+  return `${count} ${polishPlural(count, one, few, many)}`;
+}
+
 function formatUpdatedAt(value) {
   if (!value) return null;
   const full = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -1039,7 +1084,7 @@ function formatPriceMeta(w) {
   if (getWatchPrice(w) <= 0) return '';
   const parts = [PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
   const offerCount = w.priceEstimate?.offerCount;
-  if (offerCount > 1) parts.push(`${offerCount} oferty`);
+  if (offerCount > 1) parts.push(pluralCount(offerCount, 'oferta', 'oferty', 'ofert'));
   const updated = formatUpdatedAt(w.priceEstimate?.checkedAt || w.priceUpdatedAt);
   if (updated) parts.push(`sprawdzono ${updated}`);
   const converted = (w.priceEstimate?.sources || []).find((src) => src.originalCurrency && src.originalCurrency !== 'PLN');
@@ -1148,12 +1193,16 @@ function formatPriceMetaForCondition(w, condition) {
     if (m.status === 'median') {
       const range = isFiniteNumber(m.q1Pln) && isFiniteNumber(m.q3Pln)
         ? ` · typowy zakres ${formatPrice(m.q1Pln)}–${formatPrice(m.q3Pln)}` : '';
-      return `Mediana cen ofertowych używanych z ${date} · ${m.offerCount} ofert · ${(m.sources || []).join('/')}${range}`;
+      return `Mediana cen ofertowych używanych z ${date} · ${pluralCount(m.offerCount, 'oferta', 'oferty', 'ofert')} · ${(m.sources || []).join('/')}${range}`;
     }
     if (m.status === 'too_few') return `Za mało ofert do mediany (${m.offerCount} z ${date})`;
     if (m.status === 'none') return `Brak ofert używanych z ${date}`;
   }
-  if (!hasPriceForCondition(w, condition)) return '';
+  if (!hasPriceForCondition(w, condition)) {
+    // Model spoza pilota mediany: uczciwie mówimy, że mediany jeszcze
+    // nie sprawdzono, zamiast samego „cena nie została podana”.
+    return condition === 'uzywany' ? 'Mediana ofert używanych: jeszcze nie sprawdzono' : '';
+  }
   const sources = (w.priceEstimate?.sources || []).filter((src) => src.condition === condition);
   if (!sources.length) {
     // Cena bez migawki zrodlowej: jawnie mowimy, czego brakuje, zamiast
@@ -1162,7 +1211,7 @@ function formatPriceMetaForCondition(w, condition) {
     return base ? `${base} · brak źródła i daty migawki` : base;
   }
   const parts = [PRICE_TYPE_LABELS[sources[0].priceType] || PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
-  if (sources.length > 1) parts.push(`${sources.length} oferty`);
+  if (sources.length > 1) parts.push(pluralCount(sources.length, 'oferta', 'oferty', 'ofert'));
   const sourceNames = [...new Set(sources.map((src) => src.source).filter(Boolean))];
   if (sourceNames.length) parts.push(`źródło: ${sourceNames.join(', ')}`);
   else parts.push('brak nazwy źródła migawki');
@@ -1182,6 +1231,9 @@ function formatPriceMetaForCondition(w, condition) {
       const rateDate = formatUpdatedAt(converted.rateDate);
       parts.push(`kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
     }
+  }
+  if (condition === 'uzywany' && !w.usedMedian) {
+    parts.push('mediana ofert używanych: jeszcze nie sprawdzono');
   }
   return parts.join(' · ');
 }
@@ -1231,10 +1283,23 @@ function renderDetailCondition(condition) {
   }
 
   const detailPriceEl = el('detailPrice');
+  const isMedianPrice = detailCondition === 'uzywany' && w.usedMedian?.status === 'median'
+    && isFiniteNumber(w.usedMedian.medianPln);
+  const priceHeadingEl = el('detailPriceHeading');
+  if (priceHeadingEl) {
+    // Mediana to wartość orientacyjna z ofert, nie cena zakupu:
+    // osobny nagłówek nad kwotą, żeby nie wyglądała jak zwykła cena.
+    priceHeadingEl.textContent = isMedianPrice
+      ? 'Mediana cen ofertowych używanych (orientacyjna)'
+      : '';
+    priceHeadingEl.classList.toggle('hidden', !isMedianPrice);
+  }
   detailPriceEl.textContent = formatPriceSummaryForCondition(w, detailCondition);
-  detailPriceEl.className = (hasPriceForCondition(w, detailCondition) || (detailCondition === 'uzywany' && w.usedMedian?.status === 'median'))
-    ? 'text-base font-semibold text-emerald-400 mt-2'
-    : 'text-sm font-normal text-slate-400 mt-2';
+  detailPriceEl.className = isMedianPrice
+    ? 'text-base font-semibold text-slate-100 mt-1'
+    : hasPriceForCondition(w, detailCondition)
+      ? 'text-base font-semibold text-emerald-400 mt-2'
+      : 'text-sm font-normal text-slate-400 mt-2';
   const metaEl = ensureDetailPriceMetaElement();
   if (metaEl) {
     const source = (w.priceEstimate?.sources || []).find((src) => src.condition === detailCondition && src.url);
@@ -1347,11 +1412,11 @@ function updateBrandDropdown() {
 
   const brands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pl'));
   el('brand').innerHTML =
-    `<option value="any">Dowolna (${brands.length} marek)</option>` +
+    `<option value="any">Dowolna (${pluralCount(brands.length, 'marka', 'marki', 'marek')})</option>` +
     brands.map((b) => `<option value="${b}">${b} (${counts[b]})</option>`).join('');
 
   el('brand').value = counts[prevBrand] ? prevBrand : 'any';
-  el('brandHint').textContent = `Dostępne marki przy bieżących filtrach: ${brands.length}`;
+  el('brandHint').textContent = `Dostępne ${polishPlural(brands.length, 'marka', 'marki', 'marek')} przy bieżących filtrach: ${brands.length}`;
 }
 
 function compareWatchName(a, b) {
@@ -1521,13 +1586,13 @@ function updateResultsCountLabel(meta) {
   const total = currentSortedList.length;
   const shown = Math.min(visibleCount, total);
   const prefix = meta?.fromQuiz
-    ? (meta?.fallback ? 'Najbliższe dopasowania (quiz)' : 'Znaleziono modeli (quiz)')
-    : 'Znaleziono modeli';
+    ? (meta?.fallback ? 'Najbliższe dopasowania (quiz)' : 'Znaleziono (quiz)')
+    : 'Znaleziono';
 
   el('resultsCount').textContent =
     (total > shown
-      ? `${prefix}: pokazano ${shown} z ${total}`
-      : `${prefix}: ${total}`) +
+      ? `${prefix}: pokazano ${shown} z ${pluralCount(total, 'modelu', 'modeli', 'modeli')}`
+      : `${prefix}: ${pluralCount(total, 'model', 'modele', 'modeli')}`) +
     (meta?.fromQuiz && meta?.summary ? ` — Twoje odpowiedzi: ${meta.summary}` : '');
 }
 
@@ -1643,7 +1708,13 @@ function renderResults() {
 
   updateBrandDropdown();
   populateFilterCounts();
-  const sorted = sortWatches(filtered);
+  let sorted = sortWatches(filtered);
+  if (searchQuery && (!el('sortBy')?.value || el('sortBy').value === 'default')) {
+    // Przy wyszukiwaniu dokładna referencja ma być na górze listy.
+    sorted = [...sorted].sort((a, b) =>
+      searchScoreWatch(b, searchQuery) - searchScoreWatch(a, searchQuery)
+      || compareWatchName(a, b));
+  }
   renderPaginatedList(sorted, { fromQuiz: false });
 }
 
@@ -1832,7 +1903,7 @@ async function init() {
     L2L_ESTIMATED_MAP = l2lMap;
     MEDIA_OVERRIDES = overridesMap;
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
-    el('dbStats').textContent = `Baza: ${WATCHES.length} modeli / ${brandCount} marek${catalog.source === 'fallback' ? ' (tryb awaryjny)' : ''}`;
+    el('dbStats').textContent = `Baza: ${pluralCount(WATCHES.length, 'model', 'modele', 'modeli')} / ${pluralCount(brandCount, 'marka', 'marki', 'marek')}${catalog.source === 'fallback' ? ' (tryb awaryjny)' : ''}`;
     if (catalog.source === 'fallback') {
       console.warn('Użyto awaryjnego watches.json:', catalog.indexError);
     }
