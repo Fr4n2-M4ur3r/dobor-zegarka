@@ -1,5 +1,57 @@
 [
   {
+    "id": "timepiecepedia-bulgari-100995",
+    "brand": "Bvlgari",
+    "model": "Octo Finissimo Automatic Titanium / Green / Harrods",
+    "ref": "100995",
+    "caliberType": "Bulgari caliber BVL 138 Hours, Minutes, Small Seconds",
+    "caseMaterial": "Titanium",
+    "diameterMm": 40.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2018",
+    "collectionFamily": "Octo",
+    "sourceUrl": "https://timepiecepedia.com/bulgari/octo/100995",
+    "color": "zielony",
+    "thicknessMm": 5.15,
+    "rawBrand": "Bulgari",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Octo. Koperta: tytan, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
+    "dataCompleteness": 85
+  },
+  {
     "id": "timepiecepedia-bvlgari-103011",
     "brand": "Bvlgari",
     "model": "Octo Finissimo Automatic",
@@ -3010,6 +3062,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3026,13 +3083,14 @@
         "confidence": "high"
       }
     },
+    "color": "bezowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Navy Watches. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lang-1943-l4300102",
@@ -5160,6 +5218,11 @@
         "evidence": "Helveti Orlik 38: PRIM calibre 105.00 with automatic winding, Movement Automatic. Uwaga: zrodlo dla ref 105-001-487-00-1, ten sam kaliber 105.",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5171,12 +5234,13 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sport. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-rado-r32105103-aka-01-763-6105-3-010",
@@ -8177,6 +8241,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -8193,13 +8262,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Klassik. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-armin-strom-rg13-gf-90",
@@ -10175,6 +10245,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -10192,13 +10267,14 @@
       }
     },
     "category": "gada",
+    "strap": "skora",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "isMicrobrand": true,
     "desc": "Model z kolekcji Essence. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-fortis-f2040009",
@@ -11194,6 +11270,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11211,13 +11292,14 @@
       }
     },
     "category": "garniturowy",
+    "color": "bezowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Ultra Thin. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaquet-droz-j003033338",
@@ -11622,6 +11704,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -11638,13 +11725,14 @@
         "confidence": "high"
       }
     },
+    "color": "czarny",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Navy Watches. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lang-1943-l4300103",
@@ -12916,6 +13004,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -12932,13 +13025,14 @@
         "confidence": "high"
       }
     },
+    "strap": "pasek",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji F77. Koperta: lapis lazuli, średnica 37 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-nomos-glashutte-101-s15",
@@ -13655,6 +13749,11 @@
         "evidence": "dokladna ref: PRIM KALIBR 95 Movement type Automatic (dowod wtorny; producent potwierdza automatyczny Orlik 38 kal.95)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13666,12 +13765,13 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sport. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-rado-r32105153-aka-01-763-6105-3-015",
@@ -15830,6 +15930,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -15846,13 +15951,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Historiques. Koperta: białe złoto, średnica 36,5 mm, wodoszczelność 30 m. Rok produkcji: 2017.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-van-cleef-arpels-vcaro8ta00",
@@ -16350,6 +16456,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -16361,12 +16472,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Klassik. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-armin-strom-rg14-df-90",
@@ -17973,6 +18085,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -17990,13 +18107,14 @@
       }
     },
     "category": "chronograf",
+    "color": "brazowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji 1887. Koperta: stal nierdzewna, średnica 41,5 mm, wodoszczelność 50 m. Rok produkcji: 2024.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-elka-watch-co-d01-0901",
@@ -18903,6 +19021,11 @@
         "evidence": "Manual winding Cal. HUB5003",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18919,13 +19042,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: titanium, ceramic, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-itay-noy-idhebrew",
@@ -19068,6 +19192,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19085,13 +19214,14 @@
       }
     },
     "category": "garniturowy",
+    "color": "bezowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Ultra Thin. Koperta: różowe złoto, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-jaquet-droz-j003033339",
@@ -19465,6 +19595,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19481,13 +19616,14 @@
         "confidence": "high"
       }
     },
+    "color": "bialy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Navy Watches. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2016.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-lang-1943-l4300104",
@@ -23004,6 +23140,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23020,13 +23161,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Historiques. Koperta: różowe złoto, średnica 36,5 mm, wodoszczelność 30 m. Rok produkcji: 2017.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-van-cleef-arpels-vcaro8tm00",
@@ -23520,6 +23662,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23531,12 +23678,13 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Klassik. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-armin-strom-rg14-tf-m-90",
@@ -23989,6 +24137,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -24005,13 +24158,14 @@
         "confidence": "high"
       }
     },
+    "strap": "skora",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Transocean. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2011 - 2012.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-bremont-247bk",
@@ -26923,6 +27077,11 @@
         "evidence": "WatchBase caliber HUB5003: Movement Handwound",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -26970,13 +27129,14 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Big Bang. Koperta: ceramic, rose gold, średnica 45 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-itay-noy-idjapan",
@@ -28141,48 +28301,5 @@
     ],
     "desc": "Model z kolekcji Uni-Racer. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2021.",
     "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-maurice-lacroix-el1098-ss001-112-1",
-    "brand": "Maurice Lacroix",
-    "model": "Eliros Chronograph",
-    "ref": "EL1098-SS001-112-1",
-    "caliberType": "Quartz Chronograph",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 40.0,
-    "waterResistanceM": 50.0,
-    "productionYear": null,
-    "collectionFamily": "Eliros",
-    "sourceUrl": "https://timepiecepedia.com/maurice-lacroix/eliros/eliros-chronograph",
-    "movement": "kwarc",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "chronograf",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Eliros. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 69
   }
 ]

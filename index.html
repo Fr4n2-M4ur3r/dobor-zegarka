@@ -198,6 +198,10 @@
     .condition-slider button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; color: rgb(148 163 184); background: transparent; }
     .condition-slider button[aria-checked="true"] { color: #fff; }
     .condition-slider button:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+    /* Skrót opisu tylko na karcie: 3 linie z wielokropkiem.
+       Opis w modalu (#detailDesc) celowo nie ma żadnego ucinania. */
+    .watch-card-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-overflow: ellipsis; overflow-wrap: break-word; }
+    #detailDesc { display: block; overflow: visible; overflow-wrap: break-word; white-space: pre-line; }
     @media (prefers-reduced-motion: reduce) { .condition-slider-thumb { transition: none; } }
     @media (max-width: 640px) {
       select, input[type="search"], button, #detailOfferLinks a, #detailOfficialLink { min-height: 44px; }
@@ -229,8 +233,9 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">1. Budżet</label>
-          <select id="budget" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm"></select>
+          <label for="budget" class="block text-xs font-medium text-slate-400 mb-1">1. Budżet</label>
+          <select id="budget" aria-describedby="budgetHint" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm"></select>
+          <p id="budgetHint" class="text-[11px] leading-snug text-slate-500 mt-1">Pokazujemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie.</p>
         </div>
 
         <div>
@@ -476,7 +481,7 @@
       </div>
 
       <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
-      <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
+      <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5 break-words whitespace-pre-line"></p>
 
       <div class="border-t border-slate-800 pt-4 mb-5">
         <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Cena i sklepy dla stanu:</p>

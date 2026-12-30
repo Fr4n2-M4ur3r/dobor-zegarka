@@ -7,7 +7,7 @@
     {
       key: "budget",
       title: "Jaki masz budżet?",
-      subtitle: "Wybierz orientacyjny przedział cenowy (w PLN).",
+      subtitle: "Wybierz przedział cenowy (w PLN). Pokażemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie.",
       options: [
         { value: "0_1000", label: "Do 1 000 zł", test: (w) => priceRangeWithin(w, 0, 1000) },
         { value: "1000_3000", label: "1 000 – 3 000 zł", test: (w) => priceRangeWithin(w, 1000, 3000) },

@@ -569,3 +569,132 @@ test('edit quiz without saved answers opens fresh with warning, never dead click
   assert.equal(page.elements.get('quizModal').hidden, false);
   assert.match(page.elements.get('quizEditNotice').textContent, /Brak zapisanych odpowiedzi/);
 });
+
+test('budget hint explains whole price range must fit, in filter and quiz', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="budgetHint"[^>]*>Pokazujemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie\.</);
+  assert.match(html, /id="budget" aria-describedby="budgetHint"/);
+  // Podpowiedź jest zwykłym tekstem pod polem (zawija się na mobile),
+  // a nie nakładką zasłaniającą wyniki.
+  assert.doesNotMatch(html, /id="budgetHint"[^>]*class="[^"]*(absolute|fixed)/);
+  const quiz = fs.readFileSync(path.join(root, 'quiz/quiz.js'), 'utf8');
+  assert.match(quiz, /cały zakres ceny mieści się w wybranym budżecie/);
+});
+
+test('card description is a deliberate 3-line ellipsis, modal description is full', async () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const longDesc = 'Bardzo długi opis modelu. '.repeat(20).trim();
+  const card = page.context.renderWatchCards([{
+    id: 'long-desc', brand: 'Example', model: 'Long', desc: longDesc,
+    category: 'gada', movement: 'automatyczny', diameterMm: 38, pricePln: 1000,
+  }]);
+  // Cały tekst jest w HTML karty; skraca go wyłącznie CSS z wielokropkiem.
+  assert.match(card, /watch-card-desc[^"]*line-clamp-3/);
+  assert.ok(card.includes(longDesc));
+
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /\.watch-card-desc \{[^}]*-webkit-line-clamp: 3;[^}]*text-overflow: ellipsis;/s);
+  assert.match(html, /#detailDesc \{[^}]*overflow: visible;/s);
+  const detailDescTag = html.match(/<p id="detailDesc"[^>]*>/)[0];
+  assert.doesNotMatch(detailDescTag, /line-clamp/);
+
+  const watch = {
+    id: 'long-desc', brand: 'Example', model: 'Long', desc: longDesc,
+    condition: ['nowy', 'uzywany'], pricePln: 1000, priceType: 'retail',
+  };
+  vm.runInNewContext(`WATCHES = ${JSON.stringify([watch])}`, page.context);
+  page.window.WatchCatalog = { loadWatch: async (entry) => ({ ...entry }) };
+  await page.window.openDetails('long-desc');
+  assert.equal(page.elements.get('detailDesc').textContent, longDesc);
+});
+
+test('material labels are translated in UI for every catalog caseMaterial value', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const translate = page.context.translateMaterialLabel;
+  assert.equal(translate('Stainless Steel'), 'stal nierdzewna');
+  assert.equal(translate('Titanium, Ceramic, Aluminium'), 'tytan, ceramika, aluminium');
+  assert.equal(translate('Rose Gold, Stainless Steel'), 'różowe złoto, stal nierdzewna');
+  assert.equal(translate('Mother of Pearl'), 'masa perłowa');
+  assert.equal(translate('18k white gold, yellow gold, or platinum'), 'białe złoto 18 karatów, żółte złoto lub platyna');
+  assert.equal(translate('Titanium/Gold'), 'tytan/złoto');
+  assert.equal(translate('Unobtainium XYZ'), 'Unobtainium XYZ');
+  assert.equal(page.context.formatStrapLabel({ strap: 'skora' }), 'Pasek skórzany');
+  assert.equal(page.context.formatStrapLabel({ strap: 'bransoleta' }), 'Bransoleta');
+  assert.equal(page.context.formatStrapLabel({ strapMaterial: 'Alligator leather' }), 'Pasek: skóra aligatora');
+  assert.equal(page.context.formatStrapLabel({ braceletMaterial: 'Stainless Steel' }), 'Pasek: stal nierdzewna');
+  assert.equal(
+    page.context.translateDescriptionMaterials('Model z kolekcji Pilot. Koperta: titanium, stainless steel, średnica 46,5 mm.'),
+    'Model z kolekcji Pilot. Koperta: tytan, stal nierdzewna, średnica 46,5 mm.'
+  );
+  assert.equal(
+    page.context.translateDescriptionMaterials('Model z kolekcji X. Koperta: stal nierdzewna, średnica 40 mm.'),
+    'Model z kolekcji X. Koperta: stal nierdzewna, średnica 40 mm.'
+  );
+
+  // Pokrycie słownika na prawdziwym katalogu, nie tylko przykładach.
+  const values = new Set();
+  let recordsWithMaterial = 0;
+  for (let i = 1; i <= 14; i += 1) {
+    const chunk = JSON.parse(fs.readFileSync(
+      path.join(root, `data/generated-watch-catalog/watches-${String(i).padStart(3, '0')}.json`), 'utf8'
+    ));
+    for (const record of chunk) {
+      if (record.caseMaterial) {
+        values.add(record.caseMaterial);
+        recordsWithMaterial += 1;
+      }
+    }
+  }
+  assert.ok(recordsWithMaterial > 5000);
+  assert.ok(values.size > 150);
+  const english = /\b(steel|gold|titanium|ceramic|resin|brass|bronze|silver|platinum|mother|pearl|enamel|plastic|diamond|diamonds|sapphire|carbon|wood|leather|rubber|silicone|acrylic|tungsten|copper|marble|ivory|quartz|and|or|with)\b/i;
+  for (const value of values) {
+    assert.doesNotMatch(translate(value), english, `${value} -> ${translate(value)}`);
+  }
+});
+
+test('vintage and used-only models never show the manufacturer button', async () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const show = page.context.shouldShowOfficialLink;
+  const vintagePoljot = { brand: 'Poljot', model: 'De Luxe 23 Jewels (Vintage)', isVintage: true, condition: ['uzywany', 'vintage'] };
+  assert.equal(show(vintagePoljot, 'nowy'), false);
+  assert.equal(show(vintagePoljot, 'uzywany'), false);
+  // Samo oznaczenie vintage w condition (bez isVintage) też blokuje.
+  assert.equal(show({ condition: ['uzywany', 'vintage'] }, 'nowy'), false);
+  assert.equal(show({ condition: ['uzywany'] }, 'nowy'), false);
+  assert.equal(show({ condition: ['uzywany'] }, 'uzywany'), false);
+  assert.equal(show({ condition: ['nowy', 'uzywany'] }, 'nowy'), true);
+  assert.equal(show({ condition: ['nowy', 'uzywany'] }, 'uzywany'), false);
+  assert.equal(show({ condition: ['nowy'] }, 'nowy'), true);
+
+  // Integracja: modal vintage Poljota — przycisk ukryty jawnie (display:none),
+  // bez adresu producenta, z przetłumaczonym materiałem i pełnym opisem.
+  const watch = {
+    ...vintagePoljot, id: 'poljot-de-luxe-vintage', pricePln: 900, priceType: 'market',
+    caseMaterial: 'Stainless Steel', strap: 'skora',
+    desc: 'Model vintage. Koperta: brass, średnica 36 mm.',
+  };
+  vm.runInNewContext(`WATCHES = ${JSON.stringify([watch])}`, page.context);
+  page.window.WatchCatalog = { loadWatch: async (entry) => ({ ...entry }) };
+  const official = page.elements.get('detailOfficialLink');
+  official.parentElement = { classList: new FakeClassList(), style: {} };
+  await page.window.openDetails('poljot-de-luxe-vintage');
+  assert.equal(official.classList.contains('hidden'), true);
+  assert.equal(official.style.display, 'none');
+  assert.equal(official.parentElement.style.display, 'none');
+  assert.equal(official.href, '#');
+  assert.match(page.elements.get('detailBadges').innerHTML, /Koperta: stal nierdzewna/);
+  assert.match(page.elements.get('detailBadges').innerHTML, /Pasek skórzany/);
+  assert.doesNotMatch(page.elements.get('detailBadges').innerHTML, /Stainless Steel/);
+  assert.equal(page.elements.get('detailDesc').textContent, 'Model vintage. Koperta: mosiądz, średnica 36 mm.');
+  assert.doesNotMatch(page.elements.get('detailOfferLinks').innerHTML, /Ceneo|Zegarownia/);
+});

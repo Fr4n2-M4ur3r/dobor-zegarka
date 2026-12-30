@@ -61,6 +61,205 @@ const PRICE_TYPE_LABELS = {
   secondary: 'rynek wtórny'
 };
 
+
+// Etykiety materiałów tłumaczymy tylko w UI; dane źródłowe zostają bez zmian.
+// Słownik pokrywa wszystkie wartości caseMaterial z katalogu (także złożone,
+// rozdzielane przecinkami/ukośnikami) oraz typowe wartości strapMaterial,
+// gdyby pojawiły się w danych. Nieznane nazwy zostają jak w źródle.
+const MATERIAL_LABELS_PL = {
+  'stainless steel': 'stal nierdzewna',
+  'stainless steel 316l': 'stal nierdzewna 316L',
+  'stainless steel 316l pvd': 'stal nierdzewna 316L z powłoką PVD',
+  'stainless steel pvd': 'stal nierdzewna z powłoką PVD',
+  'steel': 'stal',
+  'black pvd steel': 'stal z czarną powłoką PVD',
+  'pvd coated steel': 'stal z powłoką PVD',
+  'pvd-coated steel': 'stal z powłoką PVD',
+  'pvd-coated steel with moon dust': 'stal z powłoką PVD i pyłem księżycowym',
+  'gold-plated steel': 'stal pozłacana',
+  'steel with titanic steel': 'stal ze stalą z Titanica',
+  'steel with moon dust': 'stal z pyłem księżycowym',
+  'steel with delorean dmc-12 steel': 'stal ze stalą z DeLoreana DMC-12',
+  'steel with diamonds': 'stal z diamentami',
+  'titanium': 'tytan',
+  'grade 5 titanium': 'tytan klasy 5',
+  'dlc-coated titanium': 'tytan z powłoką DLC',
+  'black titanium carbide': 'czarny węglik tytanu',
+  'black titanium carbide coated titanium': 'tytan pokryty czarnym węglikiem tytanu',
+  'ceramic': 'ceramika',
+  'black ceramic': 'czarna ceramika',
+  'bioceramic': 'bioceramika',
+  'white gold': 'białe złoto',
+  'rose gold': 'różowe złoto',
+  'pink gold': 'różowe złoto',
+  'yellow gold': 'żółte złoto',
+  'red gold': 'czerwone złoto',
+  'gold': 'złoto',
+  '18k gold': 'złoto 18 karatów',
+  '18k white gold': 'białe złoto 18 karatów',
+  '18k rose gold': 'różowe złoto 18 karatów',
+  '18k pink gold': 'różowe złoto 18 karatów',
+  '18k yellow gold': 'żółte złoto 18 karatów',
+  'sedna gold': 'złoto Sedna',
+  'magic gold': 'złoto Magic',
+  'king gold': 'złoto King',
+  'honey gold': 'miodowe złoto',
+  'bronze gold': 'brązowe złoto',
+  'white gold with hand-engraved gold': 'białe złoto z ręcznie grawerowanym złotem',
+  'white gold with mother-of-pearl dial': 'białe złoto z tarczą z masy perłowej',
+  'red gold with pvd treatment': 'czerwone złoto z powłoką PVD',
+  'mother of pearl': 'masa perłowa',
+  'mother-of-pearl': 'masa perłowa',
+  'enamel': 'emalia',
+  'platinum': 'platyna',
+  'platinum 950': 'platyna 950',
+  'resin': 'żywica',
+  'brass': 'mosiądz',
+  'bronze': 'brąz',
+  'carbon': 'karbon',
+  'forged carbon': 'kuty karbon',
+  'plastic': 'tworzywo sztuczne',
+  'superluminova': 'Super-LumiNova',
+  'luminova': 'LumiNova',
+  'silver': 'srebro',
+  'sapphire': 'szafir',
+  'sapphire crystal case': 'koperta ze szkła szafirowego',
+  'lapis lazuli': 'lapis lazuli',
+  'diamond': 'diament',
+  'diamonds': 'diamenty',
+  'meteorite': 'meteoryt',
+  'aventurine': 'awenturyn',
+  'aluminium': 'aluminium',
+  'aluminum': 'aluminium',
+  'onyx': 'onyks',
+  'tungsten': 'wolfram',
+  'acrylic': 'akryl',
+  'palladium': 'pallad',
+  'zirconium': 'cyrkon',
+  'malachite': 'malachit',
+  'silicone': 'silikon',
+  'zalium': 'Zalium',
+  "tiger's eye": 'tygrysie oko',
+  'jade': 'jadeit',
+  'fiber glass': 'włókno szklane',
+  'fiberglass': 'włókno szklane',
+  'opal': 'opal',
+  'jasper': 'jaspis',
+  'composite': 'kompozyt',
+  'wood': 'drewno',
+  'sodalite': 'sodalit',
+  'rhodium': 'rod',
+  'rubber': 'guma',
+  'copper': 'miedź',
+  'cermet': 'cermet',
+  'ceramos': 'Ceramos',
+  'tantalum': 'tantal',
+  'leather': 'skóra',
+  'agate': 'agat',
+  'hermalite specularite': 'Hermalite Specularite',
+  "bull's eye": 'bycze oko',
+  'bmg': 'BMG',
+  'polyurethane': 'poliuretan',
+  'pvd': 'powłoka PVD',
+  'sunstone': 'kamień słoneczny',
+  'quartz': 'kwarc',
+  'coeur de rubis': 'serce z rubinu',
+  'dumortierite': 'dumortieryt',
+  'marble': 'marmur',
+  'ivory': 'kość słoniowa',
+  'ruby': 'rubin',
+  'ceratanium': 'Ceratanium',
+  'bronzite': 'bronzyt',
+  'moon dust': 'pył księżycowy',
+  // Typowe materiały paska/bransolety (strapMaterial/braceletMaterial).
+  'stainless steel bracelet': 'bransoleta ze stali nierdzewnej',
+  'titanium bracelet': 'bransoleta tytanowa',
+  'ceramic bracelet': 'bransoleta ceramiczna',
+  'bracelet': 'bransoleta',
+  'alligator': 'skóra aligatora',
+  'alligator leather': 'skóra aligatora',
+  'crocodile': 'skóra krokodyla',
+  'crocodile leather': 'skóra krokodyla',
+  'calfskin': 'skóra cielęca',
+  'calf leather': 'skóra cielęca',
+  'suede': 'zamsz',
+  'nylon': 'nylon',
+  'nato': 'NATO',
+  'fabric': 'tkanina',
+  'canvas': 'płótno',
+  'textile': 'tekstylia',
+  'mesh': 'siateczka mesh',
+  'milanese': 'bransoleta mediolańska',
+  'synthetic': 'materiał syntetyczny',
+  'metal': 'metal',
+  // Wartości już polskie w opisach — zostają bez zmian.
+  'stal nierdzewna': 'stal nierdzewna',
+  'tytan': 'tytan',
+  'ceramika': 'ceramika',
+  'białe złoto': 'białe złoto',
+  'różowe złoto': 'różowe złoto',
+  'żółte złoto': 'żółte złoto',
+  'czerwone złoto': 'czerwone złoto',
+  'platyna': 'platyna',
+  'żywica': 'żywica',
+  'brąz': 'brąz',
+  'tworzywo': 'tworzywo',
+  'srebro': 'srebro'
+};
+
+const STRAP_LABELS_PL = {
+  bransoleta: 'Bransoleta',
+  skora: 'Pasek skórzany',
+  guma: 'Pasek gumowy',
+  nato: 'Pasek NATO',
+  pasek: 'Pasek'
+};
+
+function translateMaterialPart(part) {
+  const raw = String(part || '').trim();
+  if (!raw) return raw;
+  const direct = MATERIAL_LABELS_PL[raw.toLowerCase()];
+  if (direct) return direct;
+  // Złożone frazy typu „Titanium and carbon”, „18k gold or platinum”,
+  // „Yellow gold with diamonds”: tłumaczymy znane frazy i łączniki,
+  // nieznane fragmenty zostawiamy w oryginale.
+  const phrases = Object.keys(MATERIAL_LABELS_PL).sort((a, b) => b.length - a.length);
+  const pattern = new RegExp(
+    phrases.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'gi'
+  );
+  return raw
+    .replace(pattern, (match) => MATERIAL_LABELS_PL[match.toLowerCase()] || match)
+    .replace(/\band\b/gi, 'i')
+    .replace(/\bor\b/gi, 'lub')
+    .replace(/\bwith\b/gi, 'z');
+}
+
+function translateMaterialLabel(value) {
+  if (!value) return '';
+  return String(value)
+    .split(/(\s*,\s*|\s*\/\s*)/)
+    .map((part) => (/^[\s,/]+$/.test(part) ? part : translateMaterialPart(part)))
+    .join('')
+    .replace(/,\s*(lub|i)\s+/g, ' $1 ');
+}
+
+function formatStrapLabel(w) {
+  const material = w?.strapMaterial || w?.braceletMaterial;
+  if (material) return `Pasek: ${translateMaterialLabel(material)}`;
+  return STRAP_LABELS_PL[w?.strap] || '';
+}
+
+// Materiał koperty bywa też wpisany po angielsku w opisie
+// („Koperta: brass, średnica …”) — tłumaczymy tylko ten fragment.
+function translateDescriptionMaterials(desc) {
+  if (!desc) return '';
+  return String(desc).replace(
+    /(Koperta:\s*)(.+?)(?=,\s*średnica|\.(?:\s|$))/,
+    (_match, prefix, material) => prefix + translateMaterialLabel(material)
+  );
+}
+
 const BRAND_URLS = {
   'A. Lange & Söhne': 'https://www.alange-soehne.com',
   'Adriatica': 'https://www.adriaticawatches.ch',
@@ -418,8 +617,8 @@ function matchesKnownOrUnknownFilter(value, selected) {
 
 function matchesConditionFilter(w, cond) {
   if (!cond || cond === 'any') return true;
-  if (cond === 'nowy') return !w.isVintage && (w.condition || []).includes('nowy');
-  if (cond === 'vintage') return Boolean(w.isVintage) || (w.condition || []).includes('vintage');
+  if (cond === 'nowy') return !isVintageWatch(w) && (w.condition || []).includes('nowy');
+  if (cond === 'vintage') return isVintageWatch(w);
   return (w.condition || []).includes(cond);
 }
 
@@ -665,10 +864,23 @@ function getSelectedBudget() {
 
 // --- Stan nowy/używany w modalu szczegółów ---
 // Cena należy do stanu jej źródła; ceny nie przepisujemy między stanami.
+function isVintageWatch(w) {
+  return Boolean(w?.isVintage) || (w?.condition || []).includes('vintage');
+}
+
 function getAvailableDetailConditions(w) {
-  if (w.isVintage || (w.condition || []).includes('vintage')) return ['uzywany'];
+  if (isVintageWatch(w)) return ['uzywany'];
   const available = ['nowy', 'uzywany'].filter((c) => (w.condition || []).includes(c));
   return available.length ? available : ['nowy', 'uzywany'];
+}
+
+// Vintage i modele tylko używane nie mają oficjalnego sklepu producenta:
+// przycisk producenta pokazujemy wyłącznie dla stanu „nowy” modelu,
+// który faktycznie występuje jako nowy.
+function shouldShowOfficialLink(w, condition) {
+  return condition === 'nowy'
+    && !isVintageWatch(w)
+    && getAvailableDetailConditions(w).includes('nowy');
 }
 
 function getPriceConditions(w) {
@@ -753,7 +965,7 @@ function renderDetailCondition(condition) {
   if (note) {
     note.textContent = available.length === 1
       ? (available[0] === 'uzywany'
-        ? (w.isVintage ? 'Model vintage — dostępny tylko jako używany.' : 'Ten model jest dostępny tylko jako używany.')
+        ? (isVintageWatch(w) ? 'Model vintage — dostępny tylko jako używany.' : 'Ten model jest dostępny tylko jako używany.')
         : 'Ten model jest dostępny tylko jako nowy.')
       : '';
   }
@@ -773,9 +985,16 @@ function renderDetailCondition(condition) {
 
   const officialBtn = el('detailOfficialLink');
   if (officialBtn) {
-    const showOfficial = detailCondition === 'nowy';
+    const showOfficial = shouldShowOfficialLink(w, detailCondition);
     officialBtn.classList.toggle('hidden', !showOfficial);
-    if (officialBtn.parentElement) officialBtn.parentElement.classList.toggle('hidden', !showOfficial);
+    // Jawny display:none, niezależnie od kolejności klas flex/hidden
+    // w generowanym CSS Tailwinda.
+    officialBtn.style.display = showOfficial ? '' : 'none';
+    officialBtn.setAttribute('aria-hidden', String(!showOfficial));
+    if (officialBtn.parentElement) {
+      officialBtn.parentElement.classList.toggle('hidden', !showOfficial);
+      officialBtn.parentElement.style.display = showOfficial ? '' : 'none';
+    }
   }
 
   el('detailOfferLinks').innerHTML = buildOfferLinks(w, detailCondition)
@@ -821,7 +1040,7 @@ function initDetailConditionSlider() {
 
 function buildOfferLinks(w, conditionFilter) {
   const q = encodeURIComponent(`${w.brand} ${w.model}`);
-  const isUsed = conditionFilter === 'uzywany' || conditionFilter === 'vintage' || w.isVintage;
+  const isUsed = conditionFilter === 'uzywany' || conditionFilter === 'vintage' || isVintageWatch(w);
 
   if (isUsed) {
     return [
@@ -948,6 +1167,8 @@ function renderWatchPlaceholder(watch) {
     </div>`;
 }
 
+// Opis na karcie jest świadomie skracany CSS-em do 3 linii z wielokropkiem
+// (.watch-card-desc / line-clamp-3); pełny opis bez ucinania pokazuje modal.
 function renderWatchCards(list, options = {}) {
   return list
     .map((w) => {
@@ -976,9 +1197,9 @@ function renderWatchCards(list, options = {}) {
               ${l2lBadge}
               ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
               ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
-              ${w.isVintage ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+              ${isVintageWatch(w) ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
             </div>
-            <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
+            <p class="watch-card-desc text-xs text-slate-400 mt-3 line-clamp-3">${escapeHtml(translateDescriptionMaterials(w.desc))}</p>
           </div>
           <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
             <span class="inline-flex items-center min-h-[44px] px-2 -ml-2 text-xs text-slate-400">Szczegóły i oferty →</span>
@@ -1172,7 +1393,8 @@ window.openDetails = async function (id) {
   el('detailBrand').textContent = w.brand;
   el('detailModel').textContent = w.model;
 
-  el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
+  // Pełny opis w modalu: bez line-clamp i bez ucinania w JS.
+  el('detailDesc').textContent = translateDescriptionMaterials(w.desc) || 'Brak dodatkowego opisu.';
   renderDetailPlaceholder();
 
   el('detailBadges').innerHTML = `
@@ -1182,17 +1404,20 @@ window.openDetails = async function (id) {
     ${l2lBadge}
     ${w.waterResistanceM ? `<span class="px-2.5 py-1 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
     ${w.isMicrobrand ? '<span class="px-2.5 py-1 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
-    ${w.isVintage ? '<span class="px-2.5 py-1 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+    ${isVintageWatch(w) ? '<span class="px-2.5 py-1 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
     ${w.ref ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Ref. ${escapeHtml(w.ref)}</span>` : ''}
     ${w.color ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Kolor: ${escapeHtml(w.color)}</span>` : ''}
-    ${w.caseMaterial ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(w.caseMaterial)}</span>` : ''}
+    ${w.caseMaterial ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Koperta: ${escapeHtml(translateMaterialLabel(w.caseMaterial))}</span>` : ''}
+    ${formatStrapLabel(w) ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(formatStrapLabel(w))}</span>` : ''}
     ${w.caliberType ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${escapeHtml(w.caliberType)}</span>` : ''}
     ${w.productionYear ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Rok: ${escapeHtml(w.productionYear)}</span>` : ''}
   `;
 
   const officialBtn = el('detailOfficialLink');
   const resolvedBrandUrl = resolveBrandUrl(w.brand);
-  officialBtn.href = getOfficialUrl(w);
+  // Dla vintage/tylko używanych nie ustawiamy nawet adresu producenta;
+  // widocznością w pozostałych przypadkach steruje renderDetailCondition.
+  officialBtn.href = shouldShowOfficialLink(w, 'nowy') ? getOfficialUrl(w) : '#';
   officialBtn.textContent = w.officialUrl
     ? 'Strona modelu u producenta ↗'
     : resolvedBrandUrl
@@ -1438,7 +1663,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=76').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=77').catch(() => {});
   }
 }
 

@@ -1,5 +1,82 @@
 [
   {
+    "id": "timepiecepedia-longines-l2-843-4-93-2",
+    "brand": "Longines",
+    "model": "Master Collection 38.5 Small Seconds Steel / Salmon",
+    "ref": "L2.843.4.93.2",
+    "caliberType": "Longines caliber L893.5 Hours, Minutes, Small Seconds",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 38.5,
+    "waterResistanceM": 30,
+    "productionYear": "2023",
+    "collectionFamily": "Master Collection",
+    "sourceUrl": "https://timepiecepedia.com/longines/master-collection/l2-843-4-93-2",
+    "color": "rozowy",
+    "thicknessMm": 10.2,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/longines/master-collection/l2-843-4-93-2",
+        "evidence": "WatchBase: caliber L893.5, a self-winding movement",
+        "checkedAt": "2026-12-29"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 8411,
+      "max": 8411,
+      "offerCount": 1,
+      "checkedAt": "2026-12-28",
+      "sources": [
+        {
+          "source": "Chrono24",
+          "priceType": "dealer",
+          "amount": 8411,
+          "originalAmount": 2025,
+          "originalCurrency": "USD",
+          "ratePln": 4.1538,
+          "rateDate": "2026-12-29",
+          "url": "https://www.chrono24.com/longines/longines-the-longines-master-collection--id45645002.htm",
+          "checkedAt": "2026-12-28",
+          "condition": "nowy",
+          "note": "Cena negocjowalna, przeliczona przez Chrono24 z JPY na USD; nowy egzemplarz z pudełkiem i papierami, do sprowadzenia."
+        }
+      ]
+    },
+    "pricePln": 8411,
+    "price": 8411,
+    "priceRange": {
+      "min": 8411,
+      "max": 8411
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-28",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Master Collection. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
+    "dataCompleteness": 85
+  },
+  {
     "id": "timepiecepedia-louis-vuitton-q10h0",
     "brand": "Louis Vuitton",
     "model": "Tambour Jacquemart Minute Repeater 200 Years",
@@ -311,6 +388,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -327,13 +409,14 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Terrasport. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2011.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32041a16",
@@ -3757,6 +3840,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -3778,6 +3866,7 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -3785,7 +3874,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Terrasport. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2012.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-35013m40",
@@ -5900,6 +5989,11 @@
         "evidence": "DB2507 manual-wind modified version of DB2547; dowód pośredni wtórny",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5911,12 +6005,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji DB25. Koperta: białe złoto, średnica 45 mm.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-eterna-2945-53-41-1337",
@@ -7387,6 +7482,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -7430,12 +7530,13 @@
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
     "category": "diver",
+    "strap": "bransoleta",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Super Antarctic. Koperta: stal nierdzewna, średnica 35 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-nomos-glashutte-179-s2",
@@ -9581,6 +9682,11 @@
         "evidence": "Credor 7R series: manually wound spring drive",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9592,12 +9698,13 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Spring Drive 8 Day Power Reserve. Koperta: platyna, średnica 43 mm. Rok produkcji: 2006-2010.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-damasko-ds30-obo",
@@ -9934,6 +10041,11 @@
         "evidence": "Master Banker 6850/7880 MB automatic FM2800",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -9976,12 +10088,13 @@
     },
     "priceType": "secondary",
     "priceUpdatedAt": "2026-12-27",
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Master Banker. Koperta: stal nierdzewna, średnica 42 mm. Rok produkcji: 2002-2008.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-girard-perregaux-81040-11-631-bb6a",
@@ -10638,6 +10751,11 @@
         "evidence": "LV87 automatic",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -10659,6 +10777,7 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "color": "niebieski",
     "isVintage": false,
     "condition": [
@@ -10666,7 +10785,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Escale. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2014-2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-mb-f-hm9",
@@ -13321,6 +13440,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -13337,13 +13461,14 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Terrasport. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-32065a04",
@@ -13402,6 +13527,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "strap": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -13414,12 +13544,13 @@
       }
     },
     "category": "diver",
+    "strap": "bransoleta",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Super Antarctic. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-nomos-glashutte-139-s8",
@@ -16926,6 +17057,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -16947,6 +17083,7 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -16954,7 +17091,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Terrasport. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2011.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-nivada-grenchen-35013m17",
@@ -20559,6 +20696,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "strap": {
         "source": "derived",
         "basis": "model",
@@ -20580,6 +20722,7 @@
         "confidence": "high"
       }
     },
+    "category": "sportowy",
     "strap": "pasek",
     "isVintage": false,
     "condition": [
@@ -20587,7 +20730,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Terrasport. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2011.",
-    "dataCompleteness": 92
+    "dataCompleteness": 100
   },
   {
     "id": "timepiecepedia-nivada-grenchen-35013m15",
@@ -21207,6 +21350,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21218,12 +21366,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Frankfurt Financial District. Koperta: stal nierdzewna, średnica 38,5 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 85
+    "dataCompleteness": 92
   },
   {
     "id": "timepiecepedia-swatch-yis408",
@@ -21937,6 +22086,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -21948,12 +22102,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lange 1. Koperta: srebro, średnica 41,9 mm. Rok produkcji: 2005 - 2006.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-archimede-ua8239ca-a4-1-h",
@@ -23940,6 +24095,11 @@
         "evidence": "Źródło wtórne: Galet Annual Calendar hand-wound LF126.01 (kandydat FBN 912.01)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -23956,13 +24116,14 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Annual Calendar. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2015-2018.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-longines-l2-773-4-51-7-aka-l27734517-l001153435",
@@ -25476,6 +25637,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25487,12 +25653,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Gents. Koperta: różowe złoto, średnica 41 mm.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-vianney-halter-janvier",
@@ -26489,6 +26656,11 @@
         "evidence": "WatchBase: Damasko A35-2 Movement Automatic, self-winding",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -26500,12 +26672,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sporty Elegant Line. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-de-bethune-db25qpaps2",
@@ -27522,6 +27695,11 @@
         "evidence": "Źródło wtórne: Annual Calendar hand-wound LF126.01 (kandydat FBN 912.01)",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "color": {
         "source": "derived",
         "basis": "model",
@@ -27543,6 +27721,7 @@
         "confidence": "high"
       }
     },
+    "category": "garniturowy",
     "color": "niebieski",
     "isVintage": false,
     "condition": [
@@ -27550,7 +27729,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Galet Annual Calendar. Koperta: białe złoto, średnica 41 mm. Rok produkcji: 2016.",
-    "dataCompleteness": 62
+    "dataCompleteness": 69
   },
   {
     "id": "timepiecepedia-longines-l2-755-5-97-7-aka-l27555977",
@@ -28909,54 +29088,5 @@
     "isMicrobrand": true,
     "desc": "Model z kolekcji Modello Quattro. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 300 m. Rok produkcji: 2021.",
     "dataCompleteness": 85
-  },
-  {
-    "id": "timepiecepedia-van-cleef-arpels-vcaro85300",
-    "brand": "Van Cleef & Arpels",
-    "model": "Heure d'Ici & Heure d'Ailleurs",
-    "ref": "VCARO85300",
-    "caliberType": "Automatic dual time",
-    "caseMaterial": "Rose gold",
-    "diameterMm": 42,
-    "waterResistanceM": null,
-    "productionYear": "2011-2015",
-    "collectionFamily": "Midnight",
-    "sourceUrl": "https://timepiecepedia.com/van-cleef-and-arpels/midnight/vcaro85300",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gmt",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Midnight. Koperta: różowe złoto, średnica 42 mm. Rok produkcji: 2011-2015.",
-    "dataCompleteness": 62
   }
 ]

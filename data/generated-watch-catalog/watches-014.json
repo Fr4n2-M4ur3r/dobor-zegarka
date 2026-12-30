@@ -1,5 +1,54 @@
 [
   {
+    "id": "timepiecepedia-van-cleef-arpels-vcaro85300",
+    "brand": "Van Cleef & Arpels",
+    "model": "Heure d'Ici & Heure d'Ailleurs",
+    "ref": "VCARO85300",
+    "caliberType": "Automatic dual time",
+    "caseMaterial": "Rose gold",
+    "diameterMm": 42,
+    "waterResistanceM": null,
+    "productionYear": "2011-2015",
+    "collectionFamily": "Midnight",
+    "sourceUrl": "https://timepiecepedia.com/van-cleef-and-arpels/midnight/vcaro85300",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gmt",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Midnight. Koperta: różowe złoto, średnica 42 mm. Rok produkcji: 2011-2015.",
+    "dataCompleteness": 62
+  },
+  {
     "id": "timepiecepedia-van-der-gang-watches-20022",
     "brand": "Van der Gang Watches",
     "model": "20022 Stainless Steel / Black",
@@ -240,6 +289,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -256,13 +310,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Lange 1. Koperta: honey gold, średnica 41,9 mm. Rok produkcji: 2016/10/25.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-archimede-ua8239s-a2-1-h",
@@ -1028,6 +1083,11 @@
         "evidence": "WatchBase: Damasko A35-2 Movement Automatic, self-winding",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1039,12 +1099,13 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Sporty Elegant Line. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-de-bethune-db25qpaws1",
@@ -1217,6 +1278,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1233,13 +1299,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Souveraine. Koperta: żółte złoto, średnica 40 mm. Rok produkcji: 2010.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-franck-muller-1752-qp",
@@ -1304,6 +1371,11 @@
         "evidence": "FC-710 self-winding movement",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1346,12 +1418,13 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
+    "category": "garniturowy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Manufacture. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-girard-perregaux-81070-21-002-fb6a",
@@ -1618,6 +1691,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1630,12 +1708,13 @@
       }
     },
     "category": "garniturowy",
+    "color": "bialy",
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Jazzmaster. Koperta: mother of pearl, średnica 36 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 77
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-harry-winston-oceqmp42zz001",
@@ -4664,6 +4743,11 @@
         "basis": "caliberType",
         "confidence": "high"
       },
+      "category": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -4680,13 +4764,14 @@
         "confidence": "high"
       }
     },
+    "category": "gmt",
     "isVintage": false,
     "condition": [
       "nowy",
       "uzywany"
     ],
     "desc": "Model z kolekcji Souveraine. Koperta: żółte złoto, średnica 40 mm. Rok produkcji: 2010.",
-    "dataCompleteness": 69
+    "dataCompleteness": 77
   },
   {
     "id": "timepiecepedia-franck-muller-8880-ch",
@@ -6341,6 +6426,11 @@
         "evidence": "Quill & Pad / Phillips Grande et Petite Sonnerie Wristwatch No.1: Movement manual wound handmade caliber.",
         "checkedAt": "2026-12-29"
       },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -6357,13 +6447,14 @@
         "confidence": "high"
       }
     },
+    "category": "luksusowy",
     "isVintage": true,
     "condition": [
       "uzywany",
       "vintage"
     ],
     "desc": "Model z kolekcji Grande et Petite Sonnerie. Koperta: platyna, średnica 42 mm. Rok produkcji: 1992-present.",
-    "dataCompleteness": 54
+    "dataCompleteness": 62
   },
   {
     "id": "timepiecepedia-piaget-g0a38132",

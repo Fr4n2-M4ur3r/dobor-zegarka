@@ -98,7 +98,8 @@ COMPLETENESS_FIELDS = (
 def _fold(value: Any) -> str:
     text = unicodedata.normalize("NFD", str(value or ""))
     text = "".join(char for char in text if unicodedata.category(char) != "Mn")
-    return re.sub(r"\s+", " ", text.lower()).strip()
+    # Polish ł does not decompose under NFD.
+    return re.sub(r"\s+", " ", text.lower().replace("ł", "l")).strip()
 
 
 def _is_missing(value: Any) -> bool:
@@ -280,17 +281,24 @@ def derive_movement(record: dict[str, Any]) -> tuple[str | None, str | None]:
 
 _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
     # category, confidence, pattern matched against brand+collection+model+caliber
-    ("gmt", "high", r"\b(gmt|dual time|world ?timer|world time|travel time)\b"),
+    (
+        "gmt",
+        "high",
+        r"\b(gmt|dual[- ]time|world ?timer|world ?time|travel time|"
+        r"second time zone|twin zone|time ?zone|druga strefa czasowa)\b",
+    ),
+    ("smartwatch", "high", r"\b(smartwatch|smart watch)\b"),
     (
         "chronograf",
         "high",
-        r"\b(chronograph|chronographe|speedmaster|daytona|el primero)\b|"
+        r"\b(chronographs?|chronographe|chronograf|speedmaster|daytona|el primero)\b|"
         r"\bchrono\b(?!master)|chronograph",
     ),
     (
         "diver",
         "high",
-        r"\b(diver|divers|diving|fifty fathoms|submariner|seamaster diver|"
+        r"\b(diver|divers|diving|dive watch|diving watch|zegarek nurkowy|"
+        r"nurkowy|fifty fathoms|submariner|seamaster diver|"
         r"aquaracer|superocean|hydroconquest|prospex divers|turtle|samurai|"
         r"skx|marine master|pelagos|black bay|aquis|doxa sub|sinn u(?:1|50)|"
         r"ocean star|promaster dive|ecozilla)\b",
@@ -298,21 +306,23 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
     (
         "pilot",
         "high",
-        r"\b(pilot|flieger|aviator|aviation|big pilot|type 20|mark (?:xviii|xx|20)|"
+        r"\b(pilot|propilot|flieger|fliegeruhr|aviator|aviation|big pilot|"
+        r"pilot watch|zegarek lotniczy|lotniczy|type 20|mark (?:xviii|xx|20)|"
         r"navitimer|br-0[123])\b",
     ),
     (
         "field",
         "high",
         r"\b(field|khaki field|expedition|alpinist|venture|bertuc+ci|"
-        r"mechanical field|field watch)\b",
+        r"mechanical field|field watch|zegarek polowy|polowy)\b",
     ),
     (
         "garniturowy",
         "high",
         r"\b(tangente|saxonia|patrimony|calatrava|classique|tank|reverso|"
         r"portofino|cellini|clifton|master ultra thin|senator|"
-        r"ultra thin|dress watch|bambino|max bill)\b",
+        r"ultra thin|dress watch|zegarek garniturowy|garniturowy|"
+        r"bambino|max bill)\b",
     ),
     (
         "diver",
@@ -359,10 +369,76 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
         r"\b(g-shock|digital|weekender|easy reader|swatch|f-91|a168|"
         r"calculator watch)\b",
     ),
+    # --- Additional unambiguous keyword rules (appended after the generic
+    # rules above so existing derivations keep their priority).  Only words
+    # that name the category itself are used; collection names that would
+    # need outside knowledge (Bubble, Metro, Globemaster, ...) stay empty.
+    (
+        "sportowy",
+        "medium",
+        r"\b(sport|sports watch|sport watch|sporting|terrasport|grand sport|"
+        r"racing|zegarek sportowy|sportowy)\b",
+    ),
+    (
+        "garniturowy",
+        "medium",
+        r"\b(klassik|classics|klassische|traditionnelle|historiques|"
+        r"art deco|annual calendar|equation of time)\b",
+    ),
+    (
+        "luksusowy",
+        "medium",
+        r"\b(grande sonnerie|sonnerie|zegarek luksusowy|luksusowy)\b",
+    ),
+    ("gada", "medium", r"\bgada\b"),
+    (
+        "codzienny",
+        "medium",
+        r"\b(everyday watch|zegarek codzienny|codzienny)\b",
+    ),
 )
 
 
+# Explicit category words in a free-text description.  Used only when the
+# description names exactly one category; a description mentioning two
+# (e.g. "diver w stylu garniturowym") is ambiguous and is ignored.
+_DESC_CATEGORY_WORDS = {
+    "chronograf": "chronograf",
+    "chronograph": "chronograf",
+    "diver": "diver",
+    "nurkowy": "diver",
+    "garniturowy": "garniturowy",
+    "dress": "garniturowy",
+    "pilot": "pilot",
+    "flieger": "pilot",
+    "lotniczy": "pilot",
+    "polowy": "field",
+    "field": "field",
+    "sportowy": "sportowy",
+    "codzienny": "codzienny",
+    "luksusowy": "luksusowy",
+    "gmt": "gmt",
+    "smartwatch": "smartwatch",
+    "gada": "gada",
+}
+
+
+def _category_from_desc(record: dict[str, Any]) -> str | None:
+    desc = _fold(record.get("desc"))
+    if not desc:
+        return None
+    found = {
+        _DESC_CATEGORY_WORDS[word]
+        for word in re.findall(r"[a-z]+", desc)
+        if word in _DESC_CATEGORY_WORDS
+    }
+    return found.pop() if len(found) == 1 else None
+
+
 def derive_category(record: dict[str, Any]) -> tuple[str | None, str | None, str]:
+    desc_category = _category_from_desc(record)
+    if desc_category:
+        return desc_category, "desc", "high"
     text = " ".join(
         _fold(record.get(field))
         for field in ("brand", "collectionFamily", "model", "caliberType")
@@ -374,6 +450,28 @@ def derive_category(record: dict[str, Any]) -> tuple[str | None, str | None, str
     water = record.get("waterResistanceM")
     if isinstance(water, (int, float)) and water >= 200:
         return "diver", "waterResistanceM>=200", "medium"
+
+    # An adjustable additional 12/24-hour hand is a second time zone; a
+    # fixed 24-hour hand is only a day/night indicator and does not count.
+    # Checked after the water-resistance diver rule so a GMT diver stays a
+    # diver.
+    if re.search(
+        r"additional (?:12|24) hour hand \(adjustable\)",
+        _fold(record.get("caliberType")),
+    ):
+        return "gmt", "caliberType", "medium"
+
+    # "Military" names the category only in the collection or the first
+    # model segment; as a later slash segment it is a strap type
+    # (e.g. "Volcano Black / Military / Pin").
+    military_text = " ".join(
+        (
+            _fold(record.get("collectionFamily")),
+            _fold(record.get("model")).split("/")[0],
+        )
+    )
+    if re.search(r"\b(military|military issue|army watch)\b", military_text):
+        return "field", "collectionFamily/model", "medium"
     return None, None, "high"
 
 
@@ -403,6 +501,19 @@ _COLOR_WORDS = {
     "navy": "niebieski",
     "olive": "zielony",
     "anthracite": "szary",
+    # Unambiguous shade / dial-material words mapped onto the UI taxonomy.
+    "eggshell": "bezowy",
+    "bordeaux": "burgundowy",
+    "chocolate": "brazowy",
+    "slate": "szary",
+    "graphite": "szary",
+    "charcoal": "czarny",
+    "teal": "turkusowy",
+    "mint": "zielony",
+    "lavender": "fioletowy",
+    "violet": "fioletowy",
+    "onyx": "czarny",
+    "malachite": "zielony",
 }
 
 _MATERIAL_COLOR_PHRASES = (
@@ -417,27 +528,129 @@ _MATERIAL_COLOR_PHRASES = (
 )
 
 
+# Polish dial-colour adjectives (folded, so no diacritics) for explicit
+# phrases such as "czarna tarcza" / "tarcza: niebieska".
+_PL_DIAL_COLORS = {
+    "czarny": "czarny", "czarna": "czarny", "czarne": "czarny",
+    "niebieski": "niebieski", "niebieska": "niebieski",
+    "bialy": "bialy", "biala": "bialy",
+    "srebrny": "srebrny", "srebrna": "srebrny",
+    "zielony": "zielony", "zielona": "zielony",
+    "szary": "szary", "szara": "szary",
+    "czerwony": "czerwony", "czerwona": "czerwony",
+    "zloty": "zloty", "zlota": "zloty",
+    "bezowy": "bezowy", "bezowa": "bezowy",
+    "kremowy": "bezowy", "kremowa": "bezowy",
+    "pomaranczowy": "pomaranczowy", "pomaranczowa": "pomaranczowy",
+    "brazowy": "brazowy", "brazowa": "brazowy",
+    "burgundowy": "burgundowy", "burgundowa": "burgundowy",
+    "rozowy": "rozowy", "rozowa": "rozowy",
+    "fioletowy": "fioletowy", "fioletowa": "fioletowy",
+    "zolty": "zolty", "zolta": "zolty",
+    "turkusowy": "turkusowy", "turkusowa": "turkusowy",
+}
+
+# Slash segments that describe the strap or the case, never the dial.
+_NON_DIAL_SEGMENTS = {
+    "bracelet", "alligator", "rubber", "leather", "calf", "croco", "strap",
+    "milanese", "mesh", "nato", "pin", "folding", "oyster", "jubilee",
+    "tropic", "velcro", "sailcloth", "nylon", "canvas", "fabric", "textile",
+    "stainless steel", "titanium", "ceramic", "diamond", "diamonds",
+    "sapphire", "platinum", "bronze case", "closed case back",
+    "open case back", "skeleton", "openworked",
+}
+
+
+def _dial_phrase_color(text: str) -> str | None:
+    """Colour from an explicit dial phrase, e.g. "black dial"/"czarna tarcza".
+
+    Returns None when no phrase is present or when phrases disagree.
+    """
+    found: set[str] = set()
+    words = {**_COLOR_WORDS, **_PL_DIAL_COLORS}
+    for match in re.finditer(r"\b([a-z]+)\s+(?:dial|tarcza|cyferblat)\b", text):
+        color = words.get(match.group(1))
+        if color:
+            found.add(color)
+    for match in re.finditer(r"\b(?:dial|tarcza|cyferblat)\s*[:\-]?\s*([a-z]+)\b", text):
+        color = words.get(match.group(1))
+        if color:
+            found.add(color)
+    return found.pop() if len(found) == 1 else None
+
+
+# Words that make a slash segment describe the strap, so a colour adjective
+# in it is the strap colour, not the dial colour ("Black Strap",
+# "Yellow-Brown Matte", "Black Racing", "Military").
+_STRAP_SEGMENT_WORDS = {
+    "strap", "bracelet", "leather", "rubber", "alligator", "calf", "croco",
+    "suede", "nubuck", "nato", "mesh", "milanese", "canvas", "fabric",
+    "textile", "nylon", "velcro", "sailcloth", "tropic", "matte", "pin",
+    "folding", "buckle", "deployant", "bund", "military", "racing",
+    "oyster", "jubilee", "cordura", "silicone",
+}
+
+
+def _segment_colors(segment: str) -> list[str]:
+    segment = segment.strip()
+    if not segment or segment in _NON_DIAL_SEGMENTS:
+        return []
+    if _STRAP_SEGMENT_WORDS.intersection(re.findall(r"[a-z]+", segment)):
+        return []
+    for phrase in _MATERIAL_COLOR_PHRASES:
+        segment = segment.replace(phrase, " ")
+    colors: list[str] = []
+    for word in re.findall(r"[a-z]+", segment):
+        # "bronze" is a case material in the first segment, but in a slash
+        # segment after the case material it names the dial colour.
+        color = "brazowy" if word == "bronze" else _COLOR_WORDS.get(word)
+        if color and color not in colors:
+            colors.append(color)
+    if not colors:
+        # Dial-material phrases whose colour is unambiguous in a dial
+        # segment; an explicit colour word ("Turquoise Lapis Lazuli",
+        # "Black Mother of Pearl") takes precedence over the material.
+        if "mother of pearl" in segment or re.search(r"\bmop\b", segment):
+            colors.append("bialy")
+        elif "lapis lazuli" in segment:
+            colors.append("niebieski")
+    return colors
+
+
 def derive_color(record: dict[str, Any]) -> tuple[str | None, str | None]:
+    # Explicit dial phrases in the description or model name win, and only
+    # when they agree with each other.
+    for field in ("desc", "model", "collectionFamily"):
+        color = _dial_phrase_color(_fold(record.get(field)))
+        if color:
+            return color, field
+
     # Model names from the import often look like
-    # "Odysseus Honey Gold / Brown / Bracelet": segments after a slash tend to
-    # describe dial/strap, while material phrases must not become dial color.
+    # "Odysseus Honey Gold / Brown / Bracelet": segments after a slash tend
+    # to describe case material, dial and strap, in that order, while
+    # material phrases must not become dial color.
     model = _fold(record.get("model"))
     for phrase in _MATERIAL_COLOR_PHRASES:
         model = model.replace(phrase, " ")
-    # In "Model / Brown / Bracelet" the middle segment is the dial color,
-    # even when the first segment contains a case-material color such as
-    # "Honey Gold".
     segments = [segment.strip() for segment in model.split("/") if segment.strip()]
-    candidate_segments = segments[1:-1] if len(segments) >= 3 else segments
-    for segment in candidate_segments:
-        segment_colors = []
-        for word in re.findall(r"[a-z]+", segment):
-            color = _COLOR_WORDS.get(word)
-            if color and color not in segment_colors:
-                segment_colors.append(color)
-        if len(segment_colors) == 1:
-            return segment_colors[0], "model"
-    found: list[str] = []
+
+    if len(segments) >= 2:
+        # Look only at the slash segments: the first segment may contain a
+        # collection/theme word that is not the dial colour (e.g. "Navy
+        # Watch Navy / Stainless Steel / Creme" -> creme dial).  Strap and
+        # case segments are dropped; what remains must name one colour.
+        found: list[str] = []
+        for segment in segments[1:]:
+            for color in _segment_colors(segment):
+                if color not in found:
+                    found.append(color)
+        if len(found) == 1:
+            return found[0], "model"
+        if len(found) > 1:
+            return None, None
+        # No colour in the slash segments: fall through to the whole name.
+
+    found = []
     for word in re.findall(r"[a-z]+", model):
         color = _COLOR_WORDS.get(word)
         if color and color not in found:
@@ -447,18 +660,89 @@ def derive_color(record: dict[str, Any]) -> tuple[str | None, str | None]:
     return None, None
 
 
+# Strap signals, by canonical strap value.  Patterns are matched against the
+# folded model name and description.  A record is only filled when exactly
+# one specific signal is present; two different materials (e.g. "Calf NATO",
+# "Leather Rubber", "3 paski/bransoleta w zestawie") are ambiguous and stay
+# empty.  The generic "pasek" (a strap of unspecified material) is used only
+# when no specific material is named.
+_STRAP_SIGNALS: tuple[tuple[str, str], ...] = (
+    ("nato", r"\bnato\b"),
+    (
+        "bransoleta",
+        r"\b(bracelet|mesh|milanese|beads[- ]of[- ]rice|flat[- ]link|"
+        r"bonklip|bransolet\w*)\b|"
+        r"\b(oyster|jubilee|president) bracelet\b",
+    ),
+    (
+        "skora",
+        r"\b(leather|alligator|crocodile|croco|calfskin|calf|suede|nubuck|"
+        r"cordovan|skorzan\w*|skory|skora)\b|"
+        r"\b(ostrich|lizard|python|stingray|galuchat|sharkskin) strap\b|"
+        r"\bbund strap\b",
+    ),
+    (
+        "guma",
+        r"\b(rubber|silicone|caoutchouc|fkm|gumow\w*|gumy|guma)\b|"
+        r"\btropic strap\b|\b(polyurethane|resin) (?:strap|band)\b",
+    ),
+    (
+        "pasek",
+        r"\b(fabric|canvas|textile|cordura|nylon|sailcloth|velcro|perlon|"
+        r"kevlar|denim|tweed|materialow\w*|tekstyln\w*|nylonow\w*|"
+        r"plocienn\w*)\b",
+    ),
+)
+
+# Slash segments that name the strap type on their own, e.g.
+# "Datejust ... / Jubilee / Silver" or "... / Black / Tropic".  The same
+# word in the first segment is a model/collection name ("Oyster Perpetual",
+# "Golden Jubilee", "Tropical" dial) and does not count.
+_STRAP_SEGMENTS = {
+    "oyster": "bransoleta",
+    "jubilee": "bransoleta",
+    "president": "bransoleta",
+    "beads of rice": "bransoleta",
+    "flat link": "bransoleta",
+    "croco": "skora",
+    "bund": "skora",
+    "ostrich": "skora",
+    "lizard": "skora",
+    "python": "skora",
+    "tropic": "guma",
+    "velcro": "pasek",
+    "sailcloth": "pasek",
+    "nylon": "pasek",
+    "military": "pasek",
+}
+
+
 def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
-    text = _fold(record.get("model"))
-    if re.search(r"\b(nato)\b", text):
-        return "nato", "model"
-    if re.search(r"\b(bracelet|mesh|milanese)\b", text):
-        return "bransoleta", "model"
-    if re.search(r"\b(leather|alligator|crocodile|calfskin|calf|suede|nubuck)\b", text):
-        return "skora", "model"
-    if re.search(r"\b(rubber|silicone|caoutchouc)\b", text):
-        return "guma", "model"
-    if re.search(r"\b(strap|fabric|canvas|textile|cordura)\b", text):
-        return "pasek", "model"
+    signals: dict[str, str] = {}
+    for field in ("model", "desc"):
+        text = _fold(record.get(field))
+        if not text:
+            continue
+        for strap, pattern in _STRAP_SIGNALS:
+            if re.search(pattern, text):
+                signals.setdefault(strap, field)
+    model = _fold(record.get("model"))
+    for segment in [part.strip() for part in model.split("/")[1:]]:
+        strap = _STRAP_SEGMENTS.get(segment)
+        if strap:
+            signals.setdefault(strap, "model")
+
+    if len(signals) == 1:
+        strap, basis = next(iter(signals.items()))
+        return strap, basis
+    if len(signals) > 1:
+        return None, None
+
+    # No specific material: a generic strap/band mention still tells us it
+    # is a strap rather than a bracelet.
+    for field in ("model", "desc"):
+        if re.search(r"\b(strap|band|pasek|paska|paskiem)\b", _fold(record.get(field))):
+            return "pasek", field
     return None, None
 
 

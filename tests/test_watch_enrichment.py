@@ -135,3 +135,170 @@ class WatchMovementSecondStageTests(unittest.TestCase):
                     }
                 )
                 self.assertEqual(enriched["movement"], expected)
+
+
+class WatchCategoryStrapColorRuleTests(unittest.TestCase):
+    """Keyword rules for category/strap/colour: fill only when unambiguous."""
+
+    def enrich(self, **record):
+        return enrich_watch_record({"id": "example", "brand": "Example", **record})
+
+    def test_category_keywords_in_collection_and_model(self) -> None:
+        examples = {
+            ("ProPilot", "Big Crown ProPilot Calibre 111"): "pilot",
+            ("Klassik", "Klassik 36 Stainless Steel / Silver"): "garniturowy",
+            ("Terrasport", "Terrasport I Black"): "sportowy",
+            ("Sport", "Orlik 38 Black"): "sportowy",
+            ("Escale", "Escale Worldtime Blue"): "gmt",
+            ("Rotonde", "Rotonde Second Time Zone Day / Night"): "gmt",
+            ("Military", "Military 42 Black"): "field",
+            ("Chronographs", "Chronographs Steel"): "chronograf",
+            ("Dive", "Dive Watch 300"): "diver",
+            ("Art Deco", "Art Deco Oval Silver"): "garniturowy",
+            ("Historiques", "Historiques American 1921 Silver"): "garniturowy",
+        }
+        for (collection, model), expected in examples.items():
+            with self.subTest(model=model):
+                enriched = self.enrich(collectionFamily=collection, model=model)
+                self.assertEqual(enriched["category"], expected)
+                self.assertEqual(
+                    enriched["dataProvenance"]["category"]["source"], "derived"
+                )
+
+    def test_category_from_polish_description(self) -> None:
+        enriched = self.enrich(
+            model="Model X", desc="Klasyczny zegarek garniturowy z datownikiem."
+        )
+        self.assertEqual(enriched["category"], "garniturowy")
+        self.assertEqual(enriched["dataProvenance"]["category"]["basis"], "desc")
+
+    def test_adjustable_additional_hand_is_gmt_fixed_is_not(self) -> None:
+        enriched = self.enrich(
+            model="Model X",
+            caliberType="Example caliber 1 Hours, Minutes, Additional 24 Hour Hand (adjustable)",
+        )
+        self.assertEqual(enriched["category"], "gmt")
+
+        fixed = self.enrich(
+            model="Model X",
+            caliberType="Example caliber 1 Hours, Minutes, Additional 24 Hour Hand (fixed)",
+        )
+        self.assertNotIn("category", fixed)
+
+    def test_ambiguous_category_words_do_not_fill(self) -> None:
+        # "Diversity" is not a diver, "Chronometer" is not a chronograph,
+        # "Sporty Elegant" names two styles, and a bare collection name
+        # would need outside knowledge.
+        for collection, model in (
+            ("X-Series", "X Diversity Series Blue"),
+            ("Globemaster", "Globemaster Chronometer Silver"),
+            ("Sporty Elegant Line", "DK 105 Blue"),
+            ("Bubble", "Bubble 47 Silver"),
+            ("Metro", "Metro 38 Silver"),
+        ):
+            with self.subTest(model=model):
+                enriched = self.enrich(collectionFamily=collection, model=model)
+                self.assertNotIn("category", enriched)
+
+    def test_military_strap_segment_is_not_field_category(self) -> None:
+        enriched = self.enrich(
+            collectionFamily="Avenger",
+            model="Avenger Stainless Steel / Volcano Black / Military / Pin",
+            waterResistanceM=300,
+        )
+        self.assertEqual(enriched["category"], "diver")
+        self.assertEqual(enriched["strap"], "pasek")
+
+    def test_strap_segment_and_material_keywords(self) -> None:
+        examples = {
+            "Datejust 36 Domed / Jubilee / Silver": "bransoleta",
+            "Datejust 36 Domed / Oyster / Pink": "bransoleta",
+            "Super Antarctic Black / Stainless Steel / Beads of Rice": "bransoleta",
+            "Super Antarctic Black / Stainless Steel / Flat Link": "bransoleta",
+            "Essence Automatic Black / Croco": "skora",
+            "Geosphere Stainless Steel / Black / Bund": "skora",
+            "Chronomaster Black / Tropic": "guma",
+            "F77 Stainless Steel / Aventurine / Velcro": "pasek",
+            "Clifton Club Stainless Steel / White / Sailcloth": "pasek",
+            "Essence Leggera Cool Grey / Nylon": "pasek",
+            "Model Black FKM Strap": "guma",
+            "Model Cordovan Strap": "skora",
+        }
+        for model, expected in examples.items():
+            with self.subTest(model=model):
+                self.assertEqual(self.enrich(model=model)["strap"], expected)
+
+    def test_strap_from_polish_description(self) -> None:
+        examples = {
+            "Zegarek na skórzanym pasku.": "skora",
+            "Stalowa bransoleta z mikroregulacją.": "bransoleta",
+            "Pasek gumowy, wodoodporny.": "guma",
+            "Pasek materiałowy w zestawie.": "pasek",
+            "Pasek NATO w zestawie.": "nato",
+        }
+        for desc, expected in examples.items():
+            with self.subTest(desc=desc):
+                enriched = self.enrich(model="Model X", desc=desc)
+                self.assertEqual(enriched["strap"], expected)
+                self.assertEqual(enriched["dataProvenance"]["strap"]["basis"], "desc")
+
+    def test_ambiguous_strap_signals_do_not_fill(self) -> None:
+        for model in (
+            "Model Calf NATO",  # leather or NATO?
+            "Model / Black / Leather Rubber",  # two materials
+            "Oyster Perpetual 36 Blue",  # Oyster is the model line here
+            "Legacy Machine Golden Jubilee",  # anniversary, not a bracelet
+            "Model Tropical Black",  # tropical dial, not a tropic strap
+            "Model Year of the Horse",  # no strap material named
+        ):
+            with self.subTest(model=model):
+                self.assertNotIn("strap", self.enrich(model=model))
+
+    def test_color_from_dial_segment(self) -> None:
+        examples = {
+            "Master Ultra Thin Pink Gold / Eggshell / Alligator": "bezowy",
+            "Calatrava White Gold / Bordeaux": "burgundowy",
+            "Navy Watch Navy / Stainless Steel / Creme": "bezowy",
+            "Navy Watch Valencia / Stainless Steel / White": "bialy",
+            "Militare Stainless Steel / Bronze / Leather": "brazowy",
+            "Big Bang King Gold / Ceramic / Black": "czarny",
+            "Jazzmaster Skeleton Lady Stainless Steel / MOP": "bialy",
+            "Chronograph Stainless Steel / Salmon / Black Matte": "rozowy",
+        }
+        for model, expected in examples.items():
+            with self.subTest(model=model):
+                self.assertEqual(self.enrich(model=model)["color"], expected)
+
+    def test_color_from_explicit_dial_phrase(self) -> None:
+        self.assertEqual(
+            self.enrich(model="Model X", desc="Czarna tarcza z datownikiem.")["color"],
+            "czarny",
+        )
+        self.assertEqual(
+            self.enrich(model="Model X", desc="Tarcza: niebieska, pasek gumowy.")["color"],
+            "niebieski",
+        )
+        self.assertEqual(self.enrich(model="Model Green Dial")["color"], "zielony")
+
+    def test_ambiguous_color_signals_do_not_fill(self) -> None:
+        for model in (
+            "Model Black Blue",  # two colours, no dial segment
+            "Model White Gold / Diamond",  # case material, not dial colour
+            "Model Bronze",  # case material in the first segment
+            "Model Silver Numerals / Black Strap",  # numerals/strap colour
+            "Model Skeleton Titanium",  # no colour named
+        ):
+            with self.subTest(model=model):
+                self.assertNotIn("color", self.enrich(model=model))
+
+    def test_curated_values_still_win_over_new_rules(self) -> None:
+        enriched = self.enrich(
+            collectionFamily="ProPilot",
+            model="Big Crown ProPilot / Jubilee / Eggshell",
+            category="gada",
+            strap="skora",
+            color="czarny",
+        )
+        self.assertEqual(enriched["category"], "gada")
+        self.assertEqual(enriched["strap"], "skora")
+        self.assertEqual(enriched["color"], "czarny")
