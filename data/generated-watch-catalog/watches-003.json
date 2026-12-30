@@ -1,101 +1,5 @@
 [
   {
-    "id": "timepiecepedia-breva-genie-02-air",
-    "brand": "Breva",
-    "model": "Génie 02 Air",
-    "ref": "genie-02-air",
-    "caliberType": "Breva caliber Genie02 Hours, Minutes, Small Seconds | Altitude Indicator, Power Reserve Indicator",
-    "caseMaterial": "Sapphire",
-    "diameterMm": 44.7,
-    "waterResistanceM": 30.0,
-    "productionYear": "2014",
-    "collectionFamily": "Génie 02",
-    "sourceUrl": "https://timepiecepedia.com/breva/genie-02/genie-02-air",
-    "thicknessMm": 16.1,
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Génie 02. Koperta: sapphire, średnica 44,7 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 69
-  },
-  {
-    "id": "timepiecepedia-bulgari-100995",
-    "brand": "Bvlgari",
-    "model": "Octo Finissimo Automatic Titanium / Green / Harrods",
-    "ref": "100995",
-    "caliberType": "Bulgari caliber BVL 138 Hours, Minutes, Small Seconds",
-    "caseMaterial": "Titanium",
-    "diameterMm": 40.0,
-    "waterResistanceM": 30.0,
-    "productionYear": "2018",
-    "collectionFamily": "Octo",
-    "sourceUrl": "https://timepiecepedia.com/bulgari/octo/100995",
-    "color": "zielony",
-    "thicknessMm": 5.15,
-    "rawBrand": "Bulgari",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Octo. Koperta: tytan, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
-    "dataCompleteness": 85
-  },
-  {
     "id": "timepiecepedia-bvlgari-103011",
     "brand": "Bvlgari",
     "model": "Octo Finissimo Automatic",
@@ -28155,5 +28059,130 @@
     ],
     "desc": "Model z kolekcji 1100. Koperta: brass, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
     "dataCompleteness": 77
+  },
+  {
+    "id": "timepiecepedia-massena-lab-ur-001-saf",
+    "brand": "Massena LAB",
+    "model": "Uni-Racer Safari",
+    "ref": "UR-001-SAF",
+    "caliberType": "Sellita caliber SW510 M BH b Hours, Minutes, Small Seconds | Chronograph",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 39.0,
+    "waterResistanceM": 50.0,
+    "productionYear": "2021",
+    "collectionFamily": "Uni-Racer",
+    "sourceUrl": "https://timepiecepedia.com/massena-lab/uni-racer/ur-001-saf",
+    "color": "zielony",
+    "thicknessMm": 13.0,
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 14518,
+      "max": 14518,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Massena LAB",
+          "priceType": "retail",
+          "amount": 14518,
+          "originalAmount": 3495,
+          "originalCurrency": "USD",
+          "ratePln": 4.1538,
+          "rateDate": "2026-12-29",
+          "url": "https://massenalab.com/products/uni-racer-safari",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena producenta na karcie Uni-Racer Safari; model wyprzedany na stronie producenta."
+        }
+      ]
+    },
+    "pricePln": 14518,
+    "price": 14518,
+    "priceRange": {
+      "min": 14518,
+      "max": 14518
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Uni-Racer. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 50 m. Rok produkcji: 2021.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-maurice-lacroix-el1098-ss001-112-1",
+    "brand": "Maurice Lacroix",
+    "model": "Eliros Chronograph",
+    "ref": "EL1098-SS001-112-1",
+    "caliberType": "Quartz Chronograph",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 40.0,
+    "waterResistanceM": 50.0,
+    "productionYear": null,
+    "collectionFamily": "Eliros",
+    "sourceUrl": "https://timepiecepedia.com/maurice-lacroix/eliros/eliros-chronograph",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Eliros. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m.",
+    "dataCompleteness": 69
   }
 ]

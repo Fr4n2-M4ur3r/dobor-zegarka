@@ -10390,72 +10390,6 @@
     "dataCompleteness": 92
   },
   {
-    "id": "vostok-amphibia-420059",
-    "brand": "Vostok",
-    "model": "Amphibia Classic 420059 'Scuba Dude'",
-    "ref": "420059",
-    "category": "diver",
-    "movement": "automatyczny",
-    "caseDiameterMm": 40,
-    "waterResistanceM": 100,
-    "color": "niebieski",
-    "strap": "bransoleta",
-    "price": 644,
-    "priceType": "retail",
-    "priceRange": {
-      "min": 644,
-      "max": 664
-    },
-    "priceUpdatedAt": "2026-12-29",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Kultowy budżetowy diver z mechanizmem 2416B, szkłem akrylowym i unikalnym rozwiązaniem uszczelnienia dekla.",
-    "pricePln": 644,
-    "lugToLugEstimatedMm": 48.5,
-    "lugToLugSource": "estimated",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 644,
-      "max": 664,
-      "offerCount": 2,
-      "checkedAt": "2026-12-29",
-      "sources": [
-        {
-          "source": "Meranom",
-          "priceType": "dealer",
-          "amount": 644,
-          "originalAmount": 155,
-          "originalCurrency": "USD",
-          "ratePln": 4.1538,
-          "rateDate": "2026-12-29",
-          "url": "https://meranom.com/en/amphibian-classic/420/vostok-watch-amphibian-classic-420059.html",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "cena promocyjna"
-        },
-        {
-          "source": "ScubaDudeStore",
-          "priceType": "dealer",
-          "amount": 664,
-          "originalAmount": 159.95,
-          "originalCurrency": "USD",
-          "ratePln": 4.1538,
-          "rateDate": "2026-12-29",
-          "url": "https://scubadudestore.com/collections/scuba-dude/products/vostok-amphibia-420059",
-          "checkedAt": "2026-12-29",
-          "condition": "nowy",
-          "note": "Oficjalny dealer Vostok; strona oznacza wyprzedane, oferta wariantu dostępna."
-        }
-      ]
-    },
-    "dataCompleteness": 85
-  },
-  {
     "id": "vostok-komandirskie-650541",
     "brand": "Vostok",
     "model": "Komandirskie 24H 650541",
@@ -14326,59 +14260,6 @@
           "checkedAt": "2026-12-29",
           "condition": "nowy",
           "note": "Autoryzowany dealer; cena promocyjna -10% od ceny katalogowej 2900 EUR, backorder."
-        }
-      ]
-    },
-    "dataCompleteness": 100
-  },
-  {
-    "id": "casio-g-shock-gw-m5610u-1er",
-    "brand": "Casio",
-    "model": "G-Shock GW-M5610U",
-    "ref": "GW-M5610U-1ER",
-    "category": "sportowy",
-    "movement": "kwarc_solarny",
-    "diameterMm": 43.2,
-    "thicknessMm": 12.7,
-    "waterResistanceM": 100,
-    "color": "czarny",
-    "strap": "guma",
-    "price": 454,
-    "pricePln": 454,
-    "priceType": "retail",
-    "priceRange": {
-      "min": 454,
-      "max": 454
-    },
-    "priceUpdatedAt": "2026-12-27",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": false,
-    "isVintage": false,
-    "desc": "Kostka G-Shock z Tough Solar i synchronizacją radiową Multi-Band 6.",
-    "lugToLugMm": 46.7,
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 454,
-      "max": 454,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "CrazyTime.pl",
-          "priceType": "retail",
-          "amount": 454,
-          "originalAmount": 454,
-          "originalCurrency": "PLN",
-          "ratePln": null,
-          "rateDate": null,
-          "url": "https://www.crazytime.pl/product-pol-25845-Zegarek-meski-CASIO-G-SHOCK-GW-M5610U-1ER.html",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "promocja; cena katalogowa 715 zł"
         }
       ]
     },
@@ -24357,5 +24238,101 @@
     ],
     "desc": "Model z kolekcji Boeing. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
     "dataCompleteness": 77
+  },
+  {
+    "id": "timepiecepedia-breva-genie-02-air",
+    "brand": "Breva",
+    "model": "Génie 02 Air",
+    "ref": "genie-02-air",
+    "caliberType": "Breva caliber Genie02 Hours, Minutes, Small Seconds | Altitude Indicator, Power Reserve Indicator",
+    "caseMaterial": "Sapphire",
+    "diameterMm": 44.7,
+    "waterResistanceM": 30.0,
+    "productionYear": "2014",
+    "collectionFamily": "Génie 02",
+    "sourceUrl": "https://timepiecepedia.com/breva/genie-02/genie-02-air",
+    "thicknessMm": 16.1,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Génie 02. Koperta: sapphire, średnica 44,7 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
+    "dataCompleteness": 69
+  },
+  {
+    "id": "timepiecepedia-bulgari-100995",
+    "brand": "Bvlgari",
+    "model": "Octo Finissimo Automatic Titanium / Green / Harrods",
+    "ref": "100995",
+    "caliberType": "Bulgari caliber BVL 138 Hours, Minutes, Small Seconds",
+    "caseMaterial": "Titanium",
+    "diameterMm": 40.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2018",
+    "collectionFamily": "Octo",
+    "sourceUrl": "https://timepiecepedia.com/bulgari/octo/100995",
+    "color": "zielony",
+    "thicknessMm": 5.15,
+    "rawBrand": "Bulgari",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Octo. Koperta: tytan, średnica 40 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
+    "dataCompleteness": 85
   }
 ]
