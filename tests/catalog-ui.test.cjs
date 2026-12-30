@@ -143,7 +143,7 @@ function createPageContext() {
     'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr', 'microOnly', 'sortBy',
     'watchSearch', 'results', 'resultsCount', 'dbStats', 'brandHint', 'quizModal',
     'quizProgress', 'quizTitle', 'quizSubtitle', 'quizOptions', 'quizBack',
-    'quizNext', 'quizSkip', 'quizClose', 'openQuizBtn', 'themeToggleBtn',
+    'quizNext', 'quizSkip', 'quizClose', 'quizEditNotice', 'openQuizBtn', 'editQuizBtn', 'themeToggleBtn',
     'restoreQuizBtn', 'clearSavedQuizBtn', 'resetBtn', 'closeModal', 'similarModal',
     'closeDetailModal', 'detailModal', 'detailBrand', 'detailModel', 'detailPrice',
     'detailDesc', 'detailBadges', 'detailOfficialLink', 'detailOfferLinks',
@@ -456,4 +456,66 @@ test('condition slider markup supports drag and reduced motion', () => {
   assert.match(html, /prefers-reduced-motion/);
   assert.match(app, /pointerdown/);
   assert.match(app, /pointerup/);
+});
+
+test('mobile UX puts search before filters with 44px touch targets', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.indexOf('id="watchSearch"') < html.indexOf('id="budget"'));
+  assert.match(html, /id="watchSearch"[^>]*min-h-\[44px\]/s);
+  assert.match(html, /@media \(max-width: 640px\) \{[^}]*min-height: 44px/s);
+  assert.match(html, /id="editQuizBtn"/);
+  const quizCss = fs.readFileSync(path.join(root, 'quiz/quiz.css'), 'utf8');
+  assert.match(quizCss, /\.quiz-option \{[^}]*min-height: 44px/s);
+  assert.match(quizCss, /\.quiz-btn \{[^}]*min-height: 44px/s);
+});
+
+test('similar models keep ranking without similarity percentages', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const watches = [
+    { id: 'base', brand: 'A', model: 'Base', category: 'gada', movement: 'automatyczny', strap: 'skora', color: 'czarny', diameterMm: 38, pricePln: 1000 },
+    { id: 'close', brand: 'B', model: 'Close', category: 'gada', movement: 'automatyczny', strap: 'skora', color: 'czarny', diameterMm: 39, pricePln: 1100 },
+    { id: 'far', brand: 'C', model: 'Far', category: 'diver', movement: 'kwarc', strap: 'guma', color: 'niebieski', diameterMm: 45, pricePln: 9000 },
+  ];
+  vm.runInNewContext(`WATCHES = ${JSON.stringify(watches)}`, page.context);
+  page.window.openSimilar('base');
+  const html = page.elements.get('similarList').innerHTML;
+  assert.doesNotMatch(html, /% podobieństwa/);
+  assert.match(html, /Podobny model/);
+  assert.ok(html.indexOf('Close') < html.indexOf('Far'));
+});
+
+test('quiz answers can be edited after results without overwriting on close', async () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  for (const listener of page.documentListeners.DOMContentLoaded) {
+    await listener();
+  }
+  const quizNext = page.elements.get('quizNext');
+  for (let step = 0; step < 5; step += 1) {
+    await quizNext.onclick();
+  }
+  const resultsBefore = page.elements.get('resultsCount').textContent;
+  assert.equal(page.elements.get('editQuizBtn').classList.contains('hidden'), false);
+
+  page.elements.get('editQuizBtn').dispatch('click');
+  assert.equal(page.elements.get('quizModal').hidden, false);
+  assert.match(page.elements.get('quizEditNotice').textContent, /nadpisane dopiero/);
+  const options = page.elements.get('quizOptions').children;
+  assert.ok(options.some((option) => option.className.includes('selected')));
+
+  page.elements.get('quizClose').onclick();
+  assert.equal(page.elements.get('quizModal').hidden, true);
+  assert.equal(page.elements.get('resultsCount').textContent, resultsBefore);
+});
+
+test('quiz explains inclusive diameter ranges and soft size criterion', () => {
+  const quiz = fs.readFileSync(path.join(root, 'quiz/quiz.js'), 'utf8');
+  assert.match(quiz, /Przedziały są włączne/);
+  assert.match(quiz, /kryterium miękkie/);
+  assert.match(quiz, /budżet i mechanizm pozostają twarde/);
 });

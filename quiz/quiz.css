@@ -26,7 +26,11 @@
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+.quiz-edit-notice { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.45); color: #fde68a; font-size: 13px; }
+
 .quiz-close {
+  min-width: 44px;
+  min-height: 44px;
   position: absolute;
   top: 12px;
   right: 14px;
@@ -65,6 +69,7 @@
 .quiz-option {
   width: 100%;
   text-align: left;
+  min-height: 44px;
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -92,6 +97,7 @@
 
 .quiz-btn {
   border-radius: 10px;
+  min-height: 44px;
   padding: 10px 16px;
   font-size: 14px;
   cursor: pointer;

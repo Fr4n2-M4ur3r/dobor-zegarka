@@ -270,6 +270,7 @@ let L2L_ESTIMATED_MAP = {};
 let MEDIA_OVERRIDES = {};
 let lastQuizResults = null;
 let lastQuizMeta = null;
+let lastQuizAnswers = null;
 let currentSortedList = [];
 let visibleCount = PAGE_SIZE;
 
@@ -347,13 +348,20 @@ function clearQuizState() {
 function updateSavedQuizUI() {
   const restoreBtn = el('restoreQuizBtn');
   const clearBtn = el('clearSavedQuizBtn');
+  const editBtn = el('editQuizBtn');
   if (!restoreBtn) return;
 
   const saved = loadQuizState();
   if (!saved) {
     restoreBtn.classList.add('hidden');
     clearBtn?.classList.add('hidden');
+    editBtn?.classList.add('hidden');
     return;
+  }
+  if (saved.answers && Object.keys(saved.answers).length) {
+    editBtn?.classList.remove('hidden');
+  } else {
+    editBtn?.classList.add('hidden');
   }
 
   const dateLabel = saved.savedAt
@@ -1225,13 +1233,13 @@ window.openSimilar = function (id) {
 
   el('similarList').innerHTML = ranked
     .map(
-      ({ watch: w, score }) => `
+      ({ watch: w }) => `
       <div onclick="el('similarModal').classList.add('hidden'); openDetails('${w.id}');"
            class="cursor-pointer bg-slate-950 border border-slate-800 hover:border-indigo-500/70 rounded-xl p-3 flex flex-col justify-between gap-2 transition">
         <div>
           <div class="flex items-center justify-between">
             <span class="text-xs text-indigo-400 font-semibold">${w.brand}</span>
-            <span class="text-xs font-bold text-emerald-400">${score}% podobieństwa</span>
+            <span class="text-xs font-bold text-emerald-400">Podobny model</span>
           </div>
           <p class="text-sm font-bold">${w.model}</p>
           <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${formatSizeLabel(w)} • ${MOVEMENT_LABELS[w.movement] || w.movement || 'Brak informacji o mechanizmie'}</p>
@@ -1310,6 +1318,7 @@ async function init() {
       onApply: (answers, filtered, meta) => {
         lastQuizResults = filtered;
         lastQuizMeta = meta;
+        lastQuizAnswers = answers;
         saveQuizState(answers, filtered, meta);
         renderQuizResults(filtered, meta);
         scrollToQuizResults();
@@ -1337,14 +1346,26 @@ async function init() {
     if (!saved) return;
     lastQuizResults = saved.watches;
     lastQuizMeta = saved.meta;
+    lastQuizAnswers = saved.answers || null;
     renderQuizResults(saved.watches, saved.meta);
     scrollToQuizResults();
+  });
+
+  el('editQuizBtn')?.addEventListener('click', () => {
+    const saved = loadQuizState();
+    const answers = lastQuizAnswers || saved?.answers;
+    if (!answers || typeof window.openWatchQuiz !== 'function') return;
+    const confirmed = typeof window.confirm !== 'function' || window.confirm(
+      'Edycja odpowiedzi nadpisze obecne wyniki quizu dopiero po kliknięciu „Pokaż wyniki”. Zamknięcie quizu zostawi obecne wyniki bez zmian. Kontynuować?'
+    );
+    if (confirmed) window.openWatchQuiz(answers);
   });
 
   el('clearSavedQuizBtn')?.addEventListener('click', () => {
     clearQuizState();
     lastQuizResults = null;
     lastQuizMeta = null;
+    lastQuizAnswers = null;
     renderResults();
   });
 
@@ -1398,7 +1419,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=73').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=74').catch(() => {});
   }
 }
 

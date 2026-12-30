@@ -46,7 +46,7 @@
     {
       key: "diameter",
       title: "Jaki rozmiar koperty wolisz?",
-      subtitle: "W razie wątpliwości 38–41 mm leży najlepiej na większości nadgarstków.",
+      subtitle: "W razie wątpliwości 38–41 mm leży najlepiej na większości nadgarstków. Przedziały są włączne (38 mm pasuje do „do 38” i „38–41”), a rozmiar to kryterium miękkie: gdy żaden model nie spełnia wszystkich odpowiedzi, quiz może pokazać najbliższe dopasowania spoza wybranego przedziału, ale budżet i mechanizm pozostają twarde.",
       options: [
         { value: "small", label: "Kompaktowy (do 38 mm)", test: (w) => { const d = getDiameter(w); return d > 0 && d <= 38; } },
         { value: "medium", label: "Uniwersalny (38 – 41 mm)", test: (w) => { const d = getDiameter(w); return d >= 38 && d <= 41; } },
@@ -224,13 +224,29 @@
     const closeBtn = document.getElementById("quizClose");
 
     let stepIndex = 0;
-    const answers = {};
+    let answers = {};
+    let editingResults = false;
     let dataset = Array.isArray(watches) ? watches : [];
 
-    const open = () => {
+    const open = (presetAnswers = null, editing = false) => {
       stepIndex = 0;
+      editingResults = editing;
+      answers = presetAnswers && typeof presetAnswers === "object"
+        ? { ...presetAnswers }
+        : {};
+      const notice = document.getElementById("quizEditNotice");
+      if (notice) {
+        notice.hidden = !editing;
+        notice.textContent = editing
+          ? "Edytujesz odpowiedzi. Obecne wyniki zostaną nadpisane dopiero po kliknięciu „Pokaż wyniki”; zamknięcie quizu zostawi je bez zmian."
+          : "";
+      }
       modal.hidden = false;
       renderStep();
+    };
+
+    window.openWatchQuiz = (presetAnswers = null) => {
+      open(presetAnswers, Boolean(presetAnswers));
     };
 
     const close = (markDone = true) => {

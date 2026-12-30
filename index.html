@@ -199,6 +199,10 @@
     .condition-slider button[aria-checked="true"] { color: #fff; }
     .condition-slider button:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
     @media (prefers-reduced-motion: reduce) { .condition-slider-thumb { transition: none; } }
+    @media (max-width: 640px) {
+      select, input[type="search"], button { min-height: 44px; }
+      input[type="checkbox"] { width: 20px; height: 20px; }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
@@ -217,15 +221,21 @@
 
     <!-- Panel filtrów -->
     <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 mb-8">
+      <div class="mb-4 max-w-xl">
+        <label for="watchSearch" class="block text-xs font-medium text-slate-400 mb-1">Szukaj marki, modelu lub referencji</label>
+        <input id="watchSearch" type="search" autocomplete="off" placeholder="np. Casio F-91W"
+          class="w-full min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-base sm:text-sm" />
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">1. Budżet</label>
-          <select id="budget" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"></select>
+          <select id="budget" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm"></select>
         </div>
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">2. Nowy czy używany?</label>
-          <select id="condition" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="condition" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Obojętnie</option>
             <option value="nowy">Nowy (bez vintage)</option>
             <option value="uzywany">Używany</option>
@@ -235,7 +245,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">3. Marka</label>
-          <select id="brand" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="brand" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolna</option>
           </select>
           <p id="brandHint" class="text-[11px] text-slate-500 mt-1"></p>
@@ -243,7 +253,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">4. Do czego ma służyć?</label>
-          <select id="purpose" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="purpose" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny (wszystkie kategorie)</option>
             <option value="gada">Na co dzień / uniwersalny (GADA)</option>
             <option value="garniturowy">Elegancki / garniturowy</option>
@@ -261,7 +271,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">5. Mechanizm</label>
-          <select id="movement" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="movement" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
             <option value="kwarc">Kwarc</option>
             <option value="kwarc_solarny">Kwarc solarny</option>
@@ -274,7 +284,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">6. Rozmiar koperty</label>
-          <select id="size" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="size" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
             <option value="lt36">&lt; 36 mm</option>
             <option value="36-40">36 – 40 mm</option>
@@ -284,7 +294,7 @@
 
         <div>
           <label for="lugToLug" class="block text-xs font-medium text-slate-400 mb-1">7. Lug-to-lug</label>
-          <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
             <option value="lt46">do 46 mm (mały nadgarstek)</option>
             <option value="46-48">46 – 48 mm</option>
@@ -299,7 +309,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">8. Kolor tarczy</label>
-          <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
             <option value="czarny">Czarny</option>
             <option value="bialy">Biały / kremowy</option>
@@ -323,7 +333,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">9. Wodoszczelność</label>
-          <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolna</option>
             <option value="lt30">poniżej 30 m</option>
             <option value="30-49">30–49 m (3 ATM)</option>
@@ -336,7 +346,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">10. Pasek czy bransoleta?</label>
-          <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Obojętnie</option>
             <option value="pasek">Na pasku (skóra, guma, NATO)</option>
             <option value="skora">Pasek skórzany</option>
@@ -350,7 +360,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">11. Czy pod mankiet?</label>
-          <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Nie / obojętnie (11 mm+)</option>
             <option value="tak">Tak (≤ 11 mm)</option>
           </select>
@@ -364,16 +374,10 @@
         </div>
       </div>
 
-      <div class="mt-4 max-w-xl">
-        <label for="watchSearch" class="block text-xs font-medium text-slate-400 mb-1">Szukaj marki, modelu lub referencji</label>
-        <input id="watchSearch" type="search" autocomplete="off" placeholder="np. Casio F-91W"
-          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-      </div>
-
       <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-2">
           <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
-          <select id="sortBy" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-100">
+          <select id="sortBy" class="min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100">
             <option value="default">Domyślne</option>
             <option value="price-asc">Cena: rosnąco</option>
             <option value="price-desc">Cena: malejąco</option>
@@ -384,26 +388,30 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <button id="openQuizBtn" type="button"
-            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
+            class="min-h-[44px] px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
             Uruchom quiz
           </button>
           <button id="themeToggleBtn" type="button"
-            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition"
+            class="min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition"
             title="Przełącz motyw jasny/ciemny">
             ☀️ Przełącz na jasny
           </button>
           <button id="restoreQuizBtn" type="button"
-            class="hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
+            class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
             Ostatnie wyniki quizu
           </button>
+          <button id="editQuizBtn" type="button"
+            class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition">
+            Edytuj odpowiedzi quizu
+          </button>
           <button id="clearSavedQuizBtn" type="button"
-            class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
+            class="hidden min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
             title="Usuń zapisane wyniki quizu">
             ✕
           </button>
         </div>
 
-        <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
+        <button id="resetBtn" class="min-h-[44px] px-2 text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
           Wyczyść filtry
         </button>
       </div>
@@ -508,6 +516,7 @@
       <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
       <h2 id="quizTitle" class="quiz-title"></h2>
       <p id="quizSubtitle" class="quiz-subtitle"></p>
+      <p id="quizEditNotice" class="quiz-edit-notice" hidden></p>
       <div id="quizOptions" class="quiz-options"></div>
 
       <div class="quiz-footer">
