@@ -610,11 +610,6 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -632,9 +627,6 @@
       }
     },
     "category": "gada",
-    "complications": [
-      "day-date"
-    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -900,6 +892,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -912,6 +909,9 @@
       }
     },
     "category": "garniturowy",
+    "finishStyles": [
+      "guilloche"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -1247,7 +1247,12 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "isVintage": {
@@ -1268,8 +1273,10 @@
     },
     "category": "chronograf",
     "complications": [
-      "skeleton",
       "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [
@@ -1607,6 +1614,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -1625,7 +1637,9 @@
     },
     "category": "gada",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -2410,7 +2424,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -2427,7 +2441,7 @@
       }
     },
     "category": "gada",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -4839,7 +4853,12 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "isVintage": {
@@ -4861,8 +4880,10 @@
     "category": "chronograf",
     "color": "czerwony",
     "complications": [
-      "skeleton",
       "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [
@@ -10780,7 +10801,7 @@
         "basis": "model",
         "confidence": "high"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -10798,7 +10819,7 @@
     },
     "category": "garniturowy",
     "color": "fioletowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -15014,7 +15035,7 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
         "confidence": "high"
       },
       "condition": {
@@ -15030,8 +15051,7 @@
     },
     "category": "chronograf",
     "complications": [
-      "chronograph",
-      "day-date"
+      "chronograph"
     ],
     "condition": [
       "nowy",
@@ -22103,7 +22123,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -22120,7 +22140,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -22595,7 +22615,12 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "isVintage": {
@@ -22616,8 +22641,10 @@
     },
     "category": "chronograf",
     "complications": [
-      "skeleton",
       "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [
@@ -26102,7 +26129,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -26119,7 +26146,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -26328,7 +26355,7 @@
         "evidence": "Producent: Insight Micro-Rotor powered by automatic self-winding calibre",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -26349,7 +26376,7 @@
         "confidence": "high"
       }
     },
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -28429,7 +28456,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -28451,7 +28478,7 @@
       }
     },
     "category": "gada",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -29245,11 +29272,6 @@
         "evidence": "WatchBase: L636 Movement: Automatic",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -29261,9 +29283,6 @@
         "confidence": "high"
       }
     },
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"

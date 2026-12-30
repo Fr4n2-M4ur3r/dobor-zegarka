@@ -50,12 +50,15 @@ const COMPLICATION_LABELS = {
   'world-time': 'World Time',
   moonphase: 'Moonphase',
   'power-reserve': 'Power Reserve',
-  'open-heart': 'Open Heart',
-  skeleton: 'Skeleton',
   alarm: 'Alarm',
   gmt: 'GMT',
-  chronograph: 'Chronograph',
-  'day-date': 'Day-Date'
+  chronograph: 'Chronograph'
+};
+
+const FINISH_STYLE_LABELS = {
+  skeleton: 'Skeleton',
+  'open-heart': 'Open Heart',
+  guilloche: 'Guilloché'
 };
 
 function getSelectedComplications() {
@@ -69,6 +72,18 @@ function matchesComplicationsFilter(w, selected) {
   if (!selected?.length) return true;
   const tags = Array.isArray(w.complications) ? w.complications : [];
   return selected.every((tag) => tags.includes(tag));
+}
+
+function updateComplicationsToggleLabel() {
+  const label = el('complicationsToggleLabel');
+  if (!label) return;
+  const count = getSelectedComplications().length;
+  label.textContent = count ? `Komplikacje (${count})` : 'Komplikacje';
+}
+
+function closeComplicationsDropdown() {
+  el('complications')?.classList?.add('hidden');
+  el('complicationsToggle')?.setAttribute?.('aria-expanded', 'false');
 }
 
 const PLACEHOLDER_CATEGORY_LABELS = {
@@ -1473,6 +1488,10 @@ window.openDetails = async function (id) {
       .filter((tag) => COMPLICATION_LABELS[tag])
       .map((tag) => `<span class="px-2.5 py-1 rounded bg-indigo-950/70 text-indigo-300 border border-indigo-700/40">${COMPLICATION_LABELS[tag]}</span>`)
       .join('')}
+    ${(Array.isArray(w.finishStyles) ? w.finishStyles : [])
+      .filter((tag) => FINISH_STYLE_LABELS[tag])
+      .map((tag) => `<span class="px-2.5 py-1 rounded bg-teal-950/70 text-teal-300 border border-teal-700/40" title="Styl wykończenia">${FINISH_STYLE_LABELS[tag]}</span>`)
+      .join('')}
   `;
 
   const officialBtn = el('detailOfficialLink');
@@ -1686,7 +1705,23 @@ async function init() {
     el(id)?.addEventListener('change', renderResults)
   );
   el('watchSearch')?.addEventListener('input', renderResults);
-  el('complications')?.addEventListener('change', renderResults);
+  el('complications')?.addEventListener('change', () => {
+    updateComplicationsToggleLabel();
+    renderResults();
+  });
+  el('complicationsToggle')?.addEventListener('click', () => {
+    const panel = el('complications');
+    if (!panel) return;
+    const opening = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !opening);
+    el('complicationsToggle')?.setAttribute?.('aria-expanded', String(opening));
+  });
+  document.addEventListener('click', (e) => {
+    const dropdown = el('complicationsDropdown');
+    if (dropdown && e.target && !dropdown.contains?.(e.target)) {
+      closeComplicationsDropdown();
+    }
+  });
 
   el('sortBy')?.addEventListener('change', () => {
     if (Array.isArray(lastQuizResults)) {
@@ -1707,6 +1742,8 @@ async function init() {
         .querySelectorAll('#complications input[type="checkbox"]')
         .forEach((input) => { input.checked = false; });
     }
+    updateComplicationsToggleLabel();
+    closeComplicationsDropdown();
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
     updateBrandDropdown();
@@ -1725,13 +1762,14 @@ async function init() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      closeComplicationsDropdown();
       el('similarModal').classList.add('hidden');
       el('detailModal')?.classList.add('hidden');
     }
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=79').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=80').catch(() => {});
   }
 }
 

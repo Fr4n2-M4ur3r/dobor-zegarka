@@ -707,6 +707,12 @@ test('complications filter is last, modal shows chips, lug-to-lug has counts', (
   for (const tag of ['tourbillon', 'grand-complication', 'compressor', 'perpetual-calendar']) {
     assert.match(html, new RegExp(`value="${tag}"`));
   }
+  // Dropdown wielokrotnego wyboru: tylko prawdziwe komplikacje.
+  assert.match(html, /id="complicationsToggle"/);
+  assert.match(html, /id="complicationsToggleLabel">Komplikacje</);
+  for (const tag of ['skeleton', 'open-heart', 'day-date']) {
+    assert.doesNotMatch(html, new RegExp(`value="${tag}"`));
+  }
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /COMPLICATION_LABELS\[tag\]/);
   assert.match(app, /lugToLug: \(w, value\) =>/);
@@ -717,4 +723,11 @@ test('complications filter is last, modal shows chips, lug-to-lug has counts', (
   const tagged = index.items.filter((w) => Array.isArray(w.complications) && w.complications.length);
   assert.ok(tagged.length > 1500, `tagged=${tagged.length}`);
   assert.ok(index.items.some((w) => (w.complications || []).includes('compressor')));
+  assert.ok(index.items.every((w) => !(w.complications || []).some((t) => ['skeleton', 'open-heart', 'day-date'].includes(t))));
+  assert.ok(index.items.some((w) => (w.finishStyles || []).includes('skeleton')));
+  assert.ok(index.items.some((w) => (w.finishStyles || []).includes('guilloche')));
+  assert.match(app, /FINISH_STYLE_LABELS\[tag\]/);
+  assert.match(app, /Guilloché/);
+  assert.match(app, /updateComplicationsToggleLabel/);
+  assert.match(app, /closeComplicationsDropdown/);
 });

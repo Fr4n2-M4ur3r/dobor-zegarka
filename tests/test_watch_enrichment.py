@@ -339,6 +339,23 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
         chrono = self.enrich(model="Rallygraf Panda", category="chronograf")
         self.assertIn("chronograph", chrono["complications"])
 
+    def test_finish_styles_are_not_complications(self) -> None:
+        enriched = self.enrich(model="Classic Skeleton Open Heart Day-Date")
+        self.assertNotIn("complications", enriched)
+        self.assertEqual(enriched["finishStyles"], ["skeleton", "open-heart"])
+        self.assertEqual(
+            enriched["dataProvenance"]["finishStyles"]["source"], "derived"
+        )
+
+        guilloche = self.enrich(
+            model="Le Locle Powermatic 80",
+            desc="Klasyczny garniturowiec z giloszowaną tarczą.",
+        )
+        self.assertEqual(guilloche["finishStyles"], ["guilloche"])
+
+        named = self.enrich(model="Type 1 Guilloché")
+        self.assertEqual(named["finishStyles"], ["guilloche"])
+
     def test_complication_tags_do_not_guess_from_description(self) -> None:
         enriched = self.enrich(
             model="Classic Automatic",

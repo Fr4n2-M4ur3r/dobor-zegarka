@@ -2838,6 +2838,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -2851,7 +2856,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -8387,6 +8394,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8400,7 +8412,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -17882,7 +17896,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -17899,7 +17913,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -21725,7 +21739,7 @@
         "evidence": "Producent: Automatic mechanical in-house caliber F6724/F6B24",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -21741,7 +21755,7 @@
         "confidence": "high"
       }
     },
-    "complications": [
+    "finishStyles": [
       "open-heart"
     ],
     "condition": [
@@ -23879,7 +23893,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -23901,7 +23915,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -23938,7 +23952,12 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "condition": {
@@ -23954,8 +23973,10 @@
     },
     "category": "gmt",
     "complications": [
-      "skeleton",
       "gmt"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "condition": [
       "nowy",
@@ -24588,7 +24609,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -24610,7 +24631,7 @@
       }
     },
     "category": "gada",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -25471,11 +25492,6 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -25488,9 +25504,6 @@
       }
     },
     "category": "diver",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -27273,11 +27286,6 @@
         "basis": "caliberType",
         "confidence": "high"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -27289,9 +27297,6 @@
         "confidence": "high"
       }
     },
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -28230,7 +28235,7 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
         "confidence": "high"
       },
       "condition": {
@@ -28246,8 +28251,7 @@
     },
     "category": "chronograf",
     "complications": [
-      "chronograph",
-      "day-date"
+      "chronograph"
     ],
     "condition": [
       "nowy",
@@ -29024,7 +29028,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -29046,7 +29050,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -30226,11 +30230,6 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -30243,9 +30242,6 @@
       }
     },
     "category": "diver",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"

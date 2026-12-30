@@ -416,6 +416,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -429,7 +434,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -1442,11 +1449,6 @@
         "basis": "caliberType",
         "confidence": "high"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -1458,9 +1460,6 @@
         "confidence": "high"
       }
     },
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -2323,7 +2322,7 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
         "confidence": "high"
       },
       "condition": {
@@ -2339,8 +2338,7 @@
     },
     "category": "chronograf",
     "complications": [
-      "chronograph",
-      "day-date"
+      "chronograph"
     ],
     "condition": [
       "nowy",
@@ -3090,6 +3088,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -3108,7 +3111,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -4343,11 +4348,6 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -4360,9 +4360,6 @@
       }
     },
     "category": "diver",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -4995,6 +4992,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -5008,7 +5010,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -6846,7 +6850,7 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
         "confidence": "high"
       },
       "condition": {
@@ -6862,8 +6866,7 @@
     },
     "category": "chronograf",
     "complications": [
-      "chronograph",
-      "day-date"
+      "chronograph"
     ],
     "condition": [
       "nowy",
@@ -7488,6 +7491,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -7506,7 +7514,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -8070,7 +8080,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -8092,7 +8102,7 @@
       }
     },
     "category": "gada",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -8675,11 +8685,6 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -8692,9 +8697,6 @@
       }
     },
     "category": "diver",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -10927,7 +10929,7 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
         "confidence": "high"
       },
       "condition": {
@@ -10943,8 +10945,7 @@
     },
     "category": "chronograf",
     "complications": [
-      "chronograph",
-      "day-date"
+      "chronograph"
     ],
     "condition": [
       "nowy",
@@ -12259,7 +12260,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -12281,7 +12282,7 @@
       }
     },
     "category": "gada",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -12850,11 +12851,6 @@
         "basis": "waterResistanceM>=200",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -12867,9 +12863,6 @@
       }
     },
     "category": "diver",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -14517,6 +14510,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -14531,6 +14529,9 @@
     "category": "garniturowy",
     "complications": [
       "moonphase"
+    ],
+    "finishStyles": [
+      "guilloche"
     ],
     "condition": [
       "nowy",
@@ -18527,6 +18528,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -18541,6 +18547,9 @@
     "category": "garniturowy",
     "complications": [
       "moonphase"
+    ],
+    "finishStyles": [
+      "guilloche"
     ],
     "condition": [
       "nowy",
@@ -28150,7 +28159,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -28172,7 +28181,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,

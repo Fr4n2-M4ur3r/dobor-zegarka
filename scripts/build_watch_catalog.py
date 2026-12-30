@@ -41,6 +41,7 @@ MISSING_FIELDS = (
 )
 INDEX_FIELDS = (
     "complications",
+    "finishStyles",
     "category",
     "movement",
     "color",

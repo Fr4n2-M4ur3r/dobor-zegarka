@@ -82,6 +82,11 @@
         "basis": "collectionFamily/model/category",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -101,8 +106,10 @@
     "category": "chronograf",
     "complications": [
       "tourbillon",
-      "skeleton",
       "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [
@@ -3529,7 +3536,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -3546,7 +3553,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -3897,7 +3904,12 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "isVintage": {
@@ -3918,8 +3930,10 @@
     },
     "category": "chronograf",
     "complications": [
-      "skeleton",
       "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [
@@ -6226,7 +6240,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -6248,7 +6262,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "open-heart"
     ],
     "isVintage": false,
@@ -8280,11 +8294,6 @@
         "evidence": "TH31-02 Automatic self-winding; dowód wtórny",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -8332,9 +8341,6 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-27",
-    "complications": [
-      "day-date"
-    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -15118,11 +15124,6 @@
         "evidence": "WatchBase: L636 Movement: Automatic",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -15165,9 +15166,6 @@
     },
     "priceType": "retail",
     "priceUpdatedAt": "2026-12-28",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -15477,6 +15475,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -15489,6 +15492,9 @@
       }
     },
     "category": "gada",
+    "finishStyles": [
+      "guilloche"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -15876,11 +15882,6 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -15893,9 +15894,6 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -18808,7 +18806,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -18830,7 +18828,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -22672,11 +22670,6 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -22689,9 +22682,6 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -30748,6 +30738,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30766,7 +30761,9 @@
     },
     "category": "garniturowy",
     "complications": [
-      "moonphase",
+      "moonphase"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,

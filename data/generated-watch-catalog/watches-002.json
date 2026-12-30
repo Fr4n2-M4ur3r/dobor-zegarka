@@ -1160,6 +1160,16 @@
         }
       ]
     },
+    "finishStyles": [
+      "guilloche"
+    ],
+    "dataProvenance": {
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
+      }
+    },
     "dataCompleteness": 100
   },
   {
@@ -1772,11 +1782,11 @@
         }
       ]
     },
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "dataProvenance": {
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -2258,6 +2268,16 @@
     },
     "lugToLugEstimatedMm": 47.0,
     "lugToLugSource": "estimated",
+    "finishStyles": [
+      "guilloche"
+    ],
+    "dataProvenance": {
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
+      }
+    },
     "dataCompleteness": 92
   },
   {
@@ -3560,11 +3580,11 @@
         }
       ]
     },
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "dataProvenance": {
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -4434,8 +4454,16 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
       }
     },
+    "finishStyles": [
+      "guilloche"
+    ],
     "dataCompleteness": 92
   },
   {
@@ -5483,6 +5511,16 @@
           "note": "cena producenta od 545 EUR, pasek skórzany"
         }
       ]
+    },
+    "finishStyles": [
+      "guilloche"
+    ],
+    "dataProvenance": {
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 100
   },
@@ -9557,16 +9595,6 @@
         }
       ]
     },
-    "complications": [
-      "day-date"
-    ],
-    "dataProvenance": {
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      }
-    },
     "dataCompleteness": 100
   },
   {
@@ -9923,6 +9951,16 @@
     },
     "lugToLugEstimatedMm": 43.5,
     "lugToLugSource": "estimated",
+    "finishStyles": [
+      "guilloche"
+    ],
+    "dataProvenance": {
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
+      }
+    },
     "dataCompleteness": 92
   },
   {
@@ -13034,6 +13072,16 @@
           "note": ""
         }
       ]
+    },
+    "finishStyles": [
+      "guilloche"
+    ],
+    "dataProvenance": {
+      "finishStyles": {
+        "source": "derived",
+        "basis": "desc",
+        "confidence": "high"
+      }
     },
     "dataCompleteness": 92
   },
@@ -17126,11 +17174,11 @@
         }
       ]
     },
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "dataProvenance": {
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -18141,6 +18189,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -18159,7 +18212,9 @@
     },
     "category": "luksusowy",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -20524,6 +20579,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20543,7 +20603,9 @@
     "category": "garniturowy",
     "complications": [
       "tourbillon",
-      "perpetual-calendar",
+      "perpetual-calendar"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -20696,6 +20758,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -20714,7 +20781,9 @@
     },
     "category": "gada",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -24321,11 +24390,6 @@
         "evidence": "dokladna ref: AN 2846-9 mechanical automatic (dowod wtorny)",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -24337,9 +24401,6 @@
         "confidence": "high"
       }
     },
-    "complications": [
-      "day-date"
-    ],
     "condition": [
       "nowy",
       "uzywany"

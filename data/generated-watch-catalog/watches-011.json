@@ -1050,7 +1050,7 @@
         "basis": "model",
         "confidence": "high"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -1073,7 +1073,7 @@
     },
     "category": "garniturowy",
     "color": "rozowy",
-    "complications": [
+    "finishStyles": [
       "open-heart"
     ],
     "isVintage": false,
@@ -2607,7 +2607,7 @@
         "basis": "model",
         "confidence": "high"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -2630,7 +2630,7 @@
     },
     "category": "garniturowy",
     "strap": "pasek",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -17029,7 +17029,12 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "collectionFamily/model/category",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       },
       "isVintage": {
@@ -17050,8 +17055,10 @@
     },
     "category": "chronograf",
     "complications": [
-      "skeleton",
       "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [
@@ -21485,6 +21492,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -21503,7 +21515,9 @@
     },
     "category": "gada",
     "complications": [
-      "tourbillon",
+      "tourbillon"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,
@@ -21912,7 +21926,7 @@
         "basis": "model",
         "confidence": "high"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -21935,7 +21949,7 @@
     },
     "category": "garniturowy",
     "color": "rozowy",
-    "complications": [
+    "finishStyles": [
       "open-heart"
     ],
     "isVintage": false,
@@ -23113,6 +23127,11 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "condition": {
         "source": "derived",
         "basis": "defaultCondition",
@@ -23125,6 +23144,9 @@
       }
     },
     "category": "gada",
+    "finishStyles": [
+      "guilloche"
+    ],
     "condition": [
       "nowy",
       "uzywany"
@@ -29221,7 +29243,7 @@
         "basis": "collectionFamily/model/caliberType",
         "confidence": "medium"
       },
-      "complications": {
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -29238,7 +29260,7 @@
       }
     },
     "category": "garniturowy",
-    "complications": [
+    "finishStyles": [
       "skeleton"
     ],
     "condition": [
@@ -29581,11 +29603,6 @@
         "evidence": "TAG Heuer: TH31-02 Movement Automatic",
         "checkedAt": "2026-12-29"
       },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -29602,9 +29619,6 @@
         "confidence": "high"
       }
     },
-    "complications": [
-      "day-date"
-    ],
     "isVintage": false,
     "condition": [
       "nowy",
@@ -30043,6 +30057,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -30061,7 +30080,9 @@
     },
     "category": "gada",
     "complications": [
-      "perpetual-calendar",
+      "perpetual-calendar"
+    ],
+    "finishStyles": [
       "skeleton"
     ],
     "isVintage": false,

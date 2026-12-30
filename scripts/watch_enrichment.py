@@ -496,12 +496,9 @@ _COMPLICATION_RULES: tuple[tuple[str, str], ...] = (
     ("world-time", r"\bworld ?time\b|\bworldtimer\b|\bheure universelle\b"),
     ("moonphase", r"\bmoon ?phase\b"),
     ("power-reserve", r"\bpower reserve\b"),
-    ("open-heart", r"\bopen heart\b"),
-    ("skeleton", r"\bskeleton\b|\bsquelette\b"),
     ("alarm", r"\balarm\b|\breveil\b"),
     ("gmt", r"\bgmt\b"),
     ("chronograph", r"\bchronograph\b|\bchronograf\b"),
-    ("day-date", r"\bday[- ]date\b"),
 )
 
 # Reference families whose case design is a compressor case even when the
@@ -537,6 +534,39 @@ def derive_complications(
         basis_parts.append("desc")
 
     order = [tag for tag, _ in _COMPLICATION_RULES]
+    tags.sort(key=order.index)
+    return tags, "/".join(basis_parts) or None
+
+
+# Finish styles are not complications: skeleton/open-heart describe how the
+# movement or dial is exposed, guilloche how the dial is decorated.  They are
+# shown as separate chips in the detail modal and are not a filter.
+# Guilloche is also accepted from the description: curated descriptions state
+# it explicitly ("giloszowana tarcza") and derived descriptions never do.
+_FINISH_STYLE_RULES: tuple[tuple[str, str], ...] = (
+    ("skeleton", r"\bskeleton\b|\bsquelette\b"),
+    ("open-heart", r"\bopen heart\b"),
+    ("guilloche", r"\bguilloch\w*\b|\bgilosz\w*\b"),
+)
+
+
+def derive_finish_styles(
+    record: dict[str, Any],
+) -> tuple[list[str], str | None]:
+    """Return (styles, basis) from unambiguous name/collection/desc signals."""
+    text = " ".join(
+        _fold(record.get(field)) for field in ("collectionFamily", "model")
+    )
+    tags = [tag for tag, pattern in _FINISH_STYLE_RULES if re.search(pattern, text)]
+    basis_parts = ["collectionFamily/model"] if tags else []
+
+    if "guilloche" not in tags and re.search(
+        r"\bguilloch\w*\b|\bgilosz\w*\b", _fold(record.get("desc"))
+    ):
+        tags.append("guilloche")
+        basis_parts.append("desc")
+
+    order = [tag for tag, _ in _FINISH_STYLE_RULES]
     tags.sort(key=order.index)
     return tags, "/".join(basis_parts) or None
 
@@ -914,21 +944,54 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
     if strap_basis:
         _set_derived(enriched, "strap", strap, strap_basis)
 
+    # Only true complications stay in "complications"; finish styles
+    # (skeleton/open-heart/guilloche) live in "finishStyles" and legacy
+    # tags such as day-date are dropped on rebuild.
     complications, complications_basis = derive_complications(enriched)
-    if complications:
-        existing = enriched.get("complications")
-        merged = list(existing) if isinstance(existing, list) else []
-        for tag in complications:
-            if tag not in merged:
-                merged.append(tag)
+    allowed_complications = {tag for tag, _ in _COMPLICATION_RULES}
+    existing = enriched.get("complications")
+    merged = [
+        tag
+        for tag in (existing if isinstance(existing, list) else [])
+        if tag in allowed_complications
+    ]
+    for tag in complications:
+        if tag not in merged:
+            merged.append(tag)
+    if merged:
         enriched["complications"] = merged
         provenance = enriched.setdefault("dataProvenance", {})
         if isinstance(provenance, dict):
             provenance["complications"] = {
                 "source": "derived",
-                "basis": complications_basis,
+                "basis": complications_basis or "existing",
                 "confidence": "high",
             }
+    else:
+        enriched.pop("complications", None)
+
+    finish_styles, finish_styles_basis = derive_finish_styles(enriched)
+    allowed_styles = {tag for tag, _ in _FINISH_STYLE_RULES}
+    existing_styles = enriched.get("finishStyles")
+    merged_styles = [
+        tag
+        for tag in (existing_styles if isinstance(existing_styles, list) else [])
+        if tag in allowed_styles
+    ]
+    for tag in finish_styles:
+        if tag not in merged_styles:
+            merged_styles.append(tag)
+    if merged_styles:
+        enriched["finishStyles"] = merged_styles
+        provenance = enriched.setdefault("dataProvenance", {})
+        if isinstance(provenance, dict):
+            provenance["finishStyles"] = {
+                "source": "derived",
+                "basis": finish_styles_basis or "existing",
+                "confidence": "high",
+            }
+    else:
+        enriched.pop("finishStyles", None)
 
     years = _production_years(enriched)
     if years:
