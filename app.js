@@ -1186,6 +1186,20 @@ function formatPriceMetaForCondition(w, condition) {
   return parts.join(' · ');
 }
 
+function buildLowestNewHtml(w, condition) {
+  if (condition !== 'nowy' || !w.lowestNew) return '';
+  const n = w.lowestNew;
+  const date = formatUpdatedAt(n.checkedAt);
+  if (n.status === 'found' && n.lowest?.url && isFiniteNumber(n.lowest.pricePln)) {
+    const label = `Najniższa znaleziona cena z ${date} · ${n.lowest.shop} · ${formatPrice(n.lowest.pricePln)} ↗`;
+    return `<a href="${escapeHtml(n.lowest.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-h-[44px] w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">${escapeHtml(label)}</a>`;
+  }
+  if (n.status === 'none') {
+    return `<p class="text-xs text-slate-400">Brak ofert nowych w sprawdzonych polskich sklepach z ${escapeHtml(date)}</p>`;
+  }
+  return '';
+}
+
 let detailWatch = null;
 let detailCondition = 'nowy';
 
@@ -1243,6 +1257,8 @@ function renderDetailCondition(condition) {
     }
   }
 
+  const lowestEl = el('detailLowestNew');
+  if (lowestEl) lowestEl.innerHTML = buildLowestNewHtml(w, detailCondition);
   el('detailOfferLinks').innerHTML = buildOfferLinks(w, detailCondition)
     .map(
       (l) =>

@@ -847,3 +847,15 @@ test('used median labels', () => {
   const none = { condition:['uzywany'], usedMedian:{status:'none',offerCount:0,checkedAt:'2026-12-30'} };
   assert.match(page.context.formatPriceMetaForCondition(none,'uzywany'),/Brak ofert używanych z 30\.12\.2026/);
 });
+
+test('lowest new price button label', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const w = { condition:['nowy','uzywany'], lowestNew:{status:'found',checkedAt:'2026-12-30',offerCount:3,lowest:{shop:'Time Trend',pricePln:1234,url:'https://timetrend.pl/x'}} };
+  assert.match(page.context.buildLowestNewHtml(w,'nowy'), /Najniższa znaleziona cena z 30\.12\.2026 · Time Trend · 1.234/);
+  assert.equal(page.context.buildLowestNewHtml(w,'uzywany'), '');
+  const none = { condition:['nowy'], lowestNew:{status:'none',checkedAt:'2026-12-30',offerCount:0,lowest:null} };
+  assert.match(page.context.buildLowestNewHtml(none,'nowy'), /Brak ofert nowych/);
+});

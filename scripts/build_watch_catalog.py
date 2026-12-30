@@ -63,6 +63,7 @@ INDEX_FIELDS = (
     "priceUpdatedAt",
     "priceEstimate",
     "usedMedian",
+    "lowestNew",
     "dataCompleteness",
 )
 
@@ -1231,6 +1232,33 @@ def apply_used_medians(watches, document):
     return out, {"enabled": True, "matched": matched, "entries": len(entries)}
 
 
+def apply_lowest_new(watches, document):
+    if not document:
+        return watches, {"enabled": False, "matched": 0}
+    entries = document.get("entries") if isinstance(document, dict) else None
+    if not isinstance(entries, list):
+        raise ValueError("Plik najniższych cen musi zawierać tablicę 'entries'.")
+    by_id = {e.get("watchId"): e for e in entries if isinstance(e, dict)}
+    matched = 0
+    out = []
+    for w in watches:
+        if isinstance(w, dict) and w.get("id") in by_id:
+            w = dict(w)
+            e = by_id[w["id"]]
+            offers = [o for o in e.get("offers", []) if isinstance(o, dict) and o.get("pricePln")]
+            lowest = min(offers, key=lambda o: o["pricePln"]) if offers else None
+            w["lowestNew"] = {
+                "status": "found" if lowest else "none",
+                "checkedAt": e.get("checkedAt"),
+                "ref": e.get("ref"),
+                "offerCount": len(offers),
+                "lowest": ({k: lowest.get(k) for k in ("shop", "pricePln", "url", "availability") if lowest.get(k) is not None} if lowest else None),
+            }
+            matched += 1
+        out.append(w)
+    return out, {"enabled": True, "matched": matched, "entries": len(entries)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Generuje lekki indeks zegarków i pełne dane w porcjach JSON."
@@ -1401,6 +1429,9 @@ def main() -> int:
         medians_path = ROOT_DIR / "data/used-medians.json"
         medians_document = json.loads(medians_path.read_text(encoding="utf-8")) if medians_path.exists() else None
         merged_watches, median_report = apply_used_medians(merged_watches, medians_document)
+        lowest_path = ROOT_DIR / "data/lowest-new.json"
+        lowest_document = json.loads(lowest_path.read_text(encoding="utf-8")) if lowest_path.exists() else None
+        merged_watches, lowest_report = apply_lowest_new(merged_watches, lowest_document)
 
         export = build_export(
             merged_watches,
@@ -1409,6 +1440,7 @@ def main() -> int:
         )
         export["report"]["priceSnapshotReport"] = price_report
         export["report"]["usedMedianReport"] = median_report
+        export["report"]["lowestNewReport"] = lowest_report
         if price_warning:
             _add_issue(
                 export["report"],
