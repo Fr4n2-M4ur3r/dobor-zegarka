@@ -416,10 +416,10 @@
         <p class="text-[11px] text-slate-500 mt-1">Zaznaczenie kilku stylów pokazuje modele mające którykolwiek z zaznaczonych.</p>
       </div>
 
-      <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="flex items-center gap-2">
+      <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 min-w-0 max-w-full">
+        <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
-          <select id="sortBy" class="min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100">
+          <select id="sortBy" class="min-h-[44px] min-w-0 max-w-full flex-1 sm:flex-none bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100">
             <option value="default">Domyślne (kolejność katalogu)</option>
             <option value="price-asc">Cena: rosnąco</option>
             <option value="price-desc">Cena: malejąco</option>
@@ -428,10 +428,10 @@
             <option value="diameter-asc">Średnica: rosnąco</option>
             <option value="diameter-desc">Średnica: malejąco</option>
           </select>
-          <span class="text-[11px] text-slate-500">Przy sortowaniu cenowym modele bez ceny są zawsze na końcu listy.</span>
+          <span class="text-[11px] text-slate-500 min-w-0 max-w-full basis-full sm:basis-auto">Przy sortowaniu cenowym modele bez ceny są zawsze na końcu listy.</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           <button id="openQuizBtn" type="button"
             class="min-h-[44px] px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
             Uruchom quiz
