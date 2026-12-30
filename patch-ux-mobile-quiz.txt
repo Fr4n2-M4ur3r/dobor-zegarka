@@ -1,0 +1,444 @@
+diff --git a/app.js b/app.js
+index 911ed3f..7ae1fcf 100644
+--- a/app.js
++++ b/app.js
+@@ -270,6 +270,7 @@ let L2L_ESTIMATED_MAP = {};
+ let MEDIA_OVERRIDES = {};
+ let lastQuizResults = null;
+ let lastQuizMeta = null;
++let lastQuizAnswers = null;
+ let currentSortedList = [];
+ let visibleCount = PAGE_SIZE;
+ 
+@@ -347,14 +348,21 @@ function clearQuizState() {
+ function updateSavedQuizUI() {
+   const restoreBtn = el('restoreQuizBtn');
+   const clearBtn = el('clearSavedQuizBtn');
++  const editBtn = el('editQuizBtn');
+   if (!restoreBtn) return;
+ 
+   const saved = loadQuizState();
+   if (!saved) {
+     restoreBtn.classList.add('hidden');
+     clearBtn?.classList.add('hidden');
++    editBtn?.classList.add('hidden');
+     return;
+   }
++  if (saved.answers && Object.keys(saved.answers).length) {
++    editBtn?.classList.remove('hidden');
++  } else {
++    editBtn?.classList.add('hidden');
++  }
+ 
+   const dateLabel = saved.savedAt
+     ? new Date(saved.savedAt).toLocaleDateString('pl-PL', {
+@@ -1225,13 +1233,13 @@ window.openSimilar = function (id) {
+ 
+   el('similarList').innerHTML = ranked
+     .map(
+-      ({ watch: w, score }) => `
++      ({ watch: w }) => `
+       <div onclick="el('similarModal').classList.add('hidden'); openDetails('${w.id}');"
+            class="cursor-pointer bg-slate-950 border border-slate-800 hover:border-indigo-500/70 rounded-xl p-3 flex flex-col justify-between gap-2 transition">
+         <div>
+           <div class="flex items-center justify-between">
+             <span class="text-xs text-indigo-400 font-semibold">${w.brand}</span>
+-            <span class="text-xs font-bold text-emerald-400">${score}% podobieństwa</span>
++            <span class="text-xs font-bold text-emerald-400">Podobny model</span>
+           </div>
+           <p class="text-sm font-bold">${w.model}</p>
+           <p class="text-xs text-slate-400 mt-1">${formatPriceSummary(w)} • ${formatSizeLabel(w)} • ${MOVEMENT_LABELS[w.movement] || w.movement || 'Brak informacji o mechanizmie'}</p>
+@@ -1310,6 +1318,7 @@ async function init() {
+       onApply: (answers, filtered, meta) => {
+         lastQuizResults = filtered;
+         lastQuizMeta = meta;
++        lastQuizAnswers = answers;
+         saveQuizState(answers, filtered, meta);
+         renderQuizResults(filtered, meta);
+         scrollToQuizResults();
+@@ -1337,14 +1346,26 @@ async function init() {
+     if (!saved) return;
+     lastQuizResults = saved.watches;
+     lastQuizMeta = saved.meta;
++    lastQuizAnswers = saved.answers || null;
+     renderQuizResults(saved.watches, saved.meta);
+     scrollToQuizResults();
+   });
+ 
++  el('editQuizBtn')?.addEventListener('click', () => {
++    const saved = loadQuizState();
++    const answers = lastQuizAnswers || saved?.answers;
++    if (!answers || typeof window.openWatchQuiz !== 'function') return;
++    const confirmed = typeof window.confirm !== 'function' || window.confirm(
++      'Edycja odpowiedzi nadpisze obecne wyniki quizu dopiero po kliknięciu „Pokaż wyniki”. Zamknięcie quizu zostawi obecne wyniki bez zmian. Kontynuować?'
++    );
++    if (confirmed) window.openWatchQuiz(answers);
++  });
++
+   el('clearSavedQuizBtn')?.addEventListener('click', () => {
+     clearQuizState();
+     lastQuizResults = null;
+     lastQuizMeta = null;
++    lastQuizAnswers = null;
+     renderResults();
+   });
+ 
+@@ -1398,7 +1419,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=73').catch(() => {});
++    navigator.serviceWorker.register('./sw.js?v=74').catch(() => {});
+   }
+ }
+ 
+diff --git a/index.html b/index.html
+index 5fd7a2c..9a99c12 100644
+--- a/index.html
++++ b/index.html
+@@ -199,6 +199,10 @@
+     .condition-slider button[aria-checked="true"] { color: #fff; }
+     .condition-slider button:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+     @media (prefers-reduced-motion: reduce) { .condition-slider-thumb { transition: none; } }
++    @media (max-width: 640px) {
++      select, input[type="search"], button { min-height: 44px; }
++      input[type="checkbox"] { width: 20px; height: 20px; }
++    }
+   </style>
+ </head>
+ <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+@@ -217,15 +221,21 @@
+ 
+     <!-- Panel filtrów -->
+     <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 mb-8">
++      <div class="mb-4 max-w-xl">
++        <label for="watchSearch" class="block text-xs font-medium text-slate-400 mb-1">Szukaj marki, modelu lub referencji</label>
++        <input id="watchSearch" type="search" autocomplete="off" placeholder="np. Casio F-91W"
++          class="w-full min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-base sm:text-sm" />
++      </div>
++
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">1. Budżet</label>
+-          <select id="budget" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm"></select>
++          <select id="budget" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm"></select>
+         </div>
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">2. Nowy czy używany?</label>
+-          <select id="condition" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="condition" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Obojętnie</option>
+             <option value="nowy">Nowy (bez vintage)</option>
+             <option value="uzywany">Używany</option>
+@@ -235,7 +245,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">3. Marka</label>
+-          <select id="brand" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="brand" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolna</option>
+           </select>
+           <p id="brandHint" class="text-[11px] text-slate-500 mt-1"></p>
+@@ -243,7 +253,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">4. Do czego ma służyć?</label>
+-          <select id="purpose" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="purpose" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolny (wszystkie kategorie)</option>
+             <option value="gada">Na co dzień / uniwersalny (GADA)</option>
+             <option value="garniturowy">Elegancki / garniturowy</option>
+@@ -261,7 +271,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">5. Mechanizm</label>
+-          <select id="movement" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="movement" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolny</option>
+             <option value="kwarc">Kwarc</option>
+             <option value="kwarc_solarny">Kwarc solarny</option>
+@@ -274,7 +284,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">6. Rozmiar koperty</label>
+-          <select id="size" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="size" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolny</option>
+             <option value="lt36">&lt; 36 mm</option>
+             <option value="36-40">36 – 40 mm</option>
+@@ -284,7 +294,7 @@
+ 
+         <div>
+           <label for="lugToLug" class="block text-xs font-medium text-slate-400 mb-1">7. Lug-to-lug</label>
+-          <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolny</option>
+             <option value="lt46">do 46 mm (mały nadgarstek)</option>
+             <option value="46-48">46 – 48 mm</option>
+@@ -299,7 +309,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">8. Kolor tarczy</label>
+-          <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolny</option>
+             <option value="czarny">Czarny</option>
+             <option value="bialy">Biały / kremowy</option>
+@@ -323,7 +333,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">9. Wodoszczelność</label>
+-          <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Dowolna</option>
+             <option value="lt30">poniżej 30 m</option>
+             <option value="30-49">30–49 m (3 ATM)</option>
+@@ -336,7 +346,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">10. Pasek czy bransoleta?</label>
+-          <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Obojętnie</option>
+             <option value="pasek">Na pasku (skóra, guma, NATO)</option>
+             <option value="skora">Pasek skórzany</option>
+@@ -350,7 +360,7 @@
+ 
+         <div>
+           <label class="block text-xs font-medium text-slate-400 mb-1">11. Czy pod mankiet?</label>
+-          <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
++          <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
+             <option value="any">Nie / obojętnie (11 mm+)</option>
+             <option value="tak">Tak (≤ 11 mm)</option>
+           </select>
+@@ -364,16 +374,10 @@
+         </div>
+       </div>
+ 
+-      <div class="mt-4 max-w-xl">
+-        <label for="watchSearch" class="block text-xs font-medium text-slate-400 mb-1">Szukaj marki, modelu lub referencji</label>
+-        <input id="watchSearch" type="search" autocomplete="off" placeholder="np. Casio F-91W"
+-          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+-      </div>
+-
+       <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+         <div class="flex items-center gap-2">
+           <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
+-          <select id="sortBy" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-100">
++          <select id="sortBy" class="min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100">
+             <option value="default">Domyślne</option>
+             <option value="price-asc">Cena: rosnąco</option>
+             <option value="price-desc">Cena: malejąco</option>
+@@ -384,26 +388,30 @@
+ 
+         <div class="flex flex-wrap items-center gap-2">
+           <button id="openQuizBtn" type="button"
+-            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
++            class="min-h-[44px] px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
+             Uruchom quiz
+           </button>
+           <button id="themeToggleBtn" type="button"
+-            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition"
++            class="min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition"
+             title="Przełącz motyw jasny/ciemny">
+             ☀️ Przełącz na jasny
+           </button>
+           <button id="restoreQuizBtn" type="button"
+-            class="hidden px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
++            class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/70 text-emerald-300 text-xs font-medium transition">
+             Ostatnie wyniki quizu
+           </button>
++          <button id="editQuizBtn" type="button"
++            class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition">
++            Edytuj odpowiedzi quizu
++          </button>
+           <button id="clearSavedQuizBtn" type="button"
+-            class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
++            class="hidden min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
+             title="Usuń zapisane wyniki quizu">
+             ✕
+           </button>
+         </div>
+ 
+-        <button id="resetBtn" class="text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
++        <button id="resetBtn" class="min-h-[44px] px-2 text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
+           Wyczyść filtry
+         </button>
+       </div>
+@@ -508,6 +516,7 @@
+       <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
+       <h2 id="quizTitle" class="quiz-title"></h2>
+       <p id="quizSubtitle" class="quiz-subtitle"></p>
++      <p id="quizEditNotice" class="quiz-edit-notice" hidden></p>
+       <div id="quizOptions" class="quiz-options"></div>
+ 
+       <div class="quiz-footer">
+diff --git a/quiz/quiz.css b/quiz/quiz.css
+index 92a7a7e..d5bf63b 100644
+--- a/quiz/quiz.css
++++ b/quiz/quiz.css
+@@ -26,7 +26,11 @@
+   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+ }
+ 
++.quiz-edit-notice { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.45); color: #fde68a; font-size: 13px; }
++
+ .quiz-close {
++  min-width: 44px;
++  min-height: 44px;
+   position: absolute;
+   top: 12px;
+   right: 14px;
+@@ -65,6 +69,7 @@
+ .quiz-option {
+   width: 100%;
+   text-align: left;
++  min-height: 44px;
+   padding: 12px 14px;
+   border-radius: 10px;
+   border: 1px solid rgba(255, 255, 255, 0.14);
+@@ -92,6 +97,7 @@
+ 
+ .quiz-btn {
+   border-radius: 10px;
++  min-height: 44px;
+   padding: 10px 16px;
+   font-size: 14px;
+   cursor: pointer;
+diff --git a/quiz/quiz.js b/quiz/quiz.js
+index 305f375..fba8f14 100644
+--- a/quiz/quiz.js
++++ b/quiz/quiz.js
+@@ -46,7 +46,7 @@
+     {
+       key: "diameter",
+       title: "Jaki rozmiar koperty wolisz?",
+-      subtitle: "W razie wątpliwości 38–41 mm leży najlepiej na większości nadgarstków.",
++      subtitle: "W razie wątpliwości 38–41 mm leży najlepiej na większości nadgarstków. Przedziały są włączne (38 mm pasuje do „do 38” i „38–41”), a rozmiar to kryterium miękkie: gdy żaden model nie spełnia wszystkich odpowiedzi, quiz może pokazać najbliższe dopasowania spoza wybranego przedziału, ale budżet i mechanizm pozostają twarde.",
+       options: [
+         { value: "small", label: "Kompaktowy (do 38 mm)", test: (w) => { const d = getDiameter(w); return d > 0 && d <= 38; } },
+         { value: "medium", label: "Uniwersalny (38 – 41 mm)", test: (w) => { const d = getDiameter(w); return d >= 38 && d <= 41; } },
+@@ -224,15 +224,31 @@
+     const closeBtn = document.getElementById("quizClose");
+ 
+     let stepIndex = 0;
+-    const answers = {};
++    let answers = {};
++    let editingResults = false;
+     let dataset = Array.isArray(watches) ? watches : [];
+ 
+-    const open = () => {
++    const open = (presetAnswers = null, editing = false) => {
+       stepIndex = 0;
++      editingResults = editing;
++      answers = presetAnswers && typeof presetAnswers === "object"
++        ? { ...presetAnswers }
++        : {};
++      const notice = document.getElementById("quizEditNotice");
++      if (notice) {
++        notice.hidden = !editing;
++        notice.textContent = editing
++          ? "Edytujesz odpowiedzi. Obecne wyniki zostaną nadpisane dopiero po kliknięciu „Pokaż wyniki”; zamknięcie quizu zostawi je bez zmian."
++          : "";
++      }
+       modal.hidden = false;
+       renderStep();
+     };
+ 
++    window.openWatchQuiz = (presetAnswers = null) => {
++      open(presetAnswers, Boolean(presetAnswers));
++    };
++
+     const close = (markDone = true) => {
+       if (markDone) localStorage.setItem(STORAGE_KEY, "1");
+       modal.hidden = true;
+diff --git a/sw.js b/sw.js
+index 58d12b0..1b92fc3 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'watch-finder-v73';
++const CACHE_NAME = 'watch-finder-v74';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 1e31b67..7ef1040 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -143,7 +143,7 @@ function createPageContext() {
+     'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr', 'microOnly', 'sortBy',
+     'watchSearch', 'results', 'resultsCount', 'dbStats', 'brandHint', 'quizModal',
+     'quizProgress', 'quizTitle', 'quizSubtitle', 'quizOptions', 'quizBack',
+-    'quizNext', 'quizSkip', 'quizClose', 'openQuizBtn', 'themeToggleBtn',
++    'quizNext', 'quizSkip', 'quizClose', 'quizEditNotice', 'openQuizBtn', 'editQuizBtn', 'themeToggleBtn',
+     'restoreQuizBtn', 'clearSavedQuizBtn', 'resetBtn', 'closeModal', 'similarModal',
+     'closeDetailModal', 'detailModal', 'detailBrand', 'detailModel', 'detailPrice',
+     'detailDesc', 'detailBadges', 'detailOfficialLink', 'detailOfferLinks',
+@@ -457,3 +457,65 @@ test('condition slider markup supports drag and reduced motion', () => {
+   assert.match(app, /pointerdown/);
+   assert.match(app, /pointerup/);
+ });
++
++test('mobile UX puts search before filters with 44px touch targets', () => {
++  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
++  assert.ok(html.indexOf('id="watchSearch"') < html.indexOf('id="budget"'));
++  assert.match(html, /id="watchSearch"[^>]*min-h-\[44px\]/s);
++  assert.match(html, /@media \(max-width: 640px\) \{[^}]*min-height: 44px/s);
++  assert.match(html, /id="editQuizBtn"/);
++  const quizCss = fs.readFileSync(path.join(root, 'quiz/quiz.css'), 'utf8');
++  assert.match(quizCss, /\.quiz-option \{[^}]*min-height: 44px/s);
++  assert.match(quizCss, /\.quiz-btn \{[^}]*min-height: 44px/s);
++});
++
++test('similar models keep ranking without similarity percentages', () => {
++  const page = createPageContext();
++  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
++    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
++  }
++  const watches = [
++    { id: 'base', brand: 'A', model: 'Base', category: 'gada', movement: 'automatyczny', strap: 'skora', color: 'czarny', diameterMm: 38, pricePln: 1000 },
++    { id: 'close', brand: 'B', model: 'Close', category: 'gada', movement: 'automatyczny', strap: 'skora', color: 'czarny', diameterMm: 39, pricePln: 1100 },
++    { id: 'far', brand: 'C', model: 'Far', category: 'diver', movement: 'kwarc', strap: 'guma', color: 'niebieski', diameterMm: 45, pricePln: 9000 },
++  ];
++  vm.runInNewContext(`WATCHES = ${JSON.stringify(watches)}`, page.context);
++  page.window.openSimilar('base');
++  const html = page.elements.get('similarList').innerHTML;
++  assert.doesNotMatch(html, /% podobieństwa/);
++  assert.match(html, /Podobny model/);
++  assert.ok(html.indexOf('Close') < html.indexOf('Far'));
++});
++
++test('quiz answers can be edited after results without overwriting on close', async () => {
++  const page = createPageContext();
++  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
++    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
++  }
++  for (const listener of page.documentListeners.DOMContentLoaded) {
++    await listener();
++  }
++  const quizNext = page.elements.get('quizNext');
++  for (let step = 0; step < 5; step += 1) {
++    await quizNext.onclick();
++  }
++  const resultsBefore = page.elements.get('resultsCount').textContent;
++  assert.equal(page.elements.get('editQuizBtn').classList.contains('hidden'), false);
++
++  page.elements.get('editQuizBtn').dispatch('click');
++  assert.equal(page.elements.get('quizModal').hidden, false);
++  assert.match(page.elements.get('quizEditNotice').textContent, /nadpisane dopiero/);
++  const options = page.elements.get('quizOptions').children;
++  assert.ok(options.some((option) => option.className.includes('selected')));
++
++  page.elements.get('quizClose').onclick();
++  assert.equal(page.elements.get('quizModal').hidden, true);
++  assert.equal(page.elements.get('resultsCount').textContent, resultsBefore);
++});
++
++test('quiz explains inclusive diameter ranges and soft size criterion', () => {
++  const quiz = fs.readFileSync(path.join(root, 'quiz/quiz.js'), 'utf8');
++  assert.match(quiz, /Przedziały są włączne/);
++  assert.match(quiz, /kryterium miękkie/);
++  assert.match(quiz, /budżet i mechanizm pozostają twarde/);
++});
