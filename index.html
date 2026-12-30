@@ -409,12 +409,15 @@
         <div class="flex items-center gap-2">
           <label for="sortBy" class="text-xs text-slate-400">Sortowanie:</label>
           <select id="sortBy" class="min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100">
-            <option value="default">Domyślne</option>
+            <option value="default">Domyślne (kolejność katalogu)</option>
             <option value="price-asc">Cena: rosnąco</option>
             <option value="price-desc">Cena: malejąco</option>
-            <option value="name-asc">Nazwa: A–Z</option>
-            <option value="name-desc">Nazwa: Z–A</option>
+            <option value="name-asc">Marka i model: A–Z</option>
+            <option value="name-desc">Marka i model: Z–A</option>
+            <option value="diameter-asc">Średnica: rosnąco</option>
+            <option value="diameter-desc">Średnica: malejąco</option>
           </select>
+          <span class="text-[11px] text-slate-500">Przy sortowaniu cenowym modele bez ceny są zawsze na końcu listy.</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">

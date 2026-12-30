@@ -757,3 +757,38 @@ test('QA2: dynamic microbrand count, disjoint lug ranges, budget straddle hint, 
   assert.match(app, /Tarcza: /);
   assert.match(app, /formatMaterialBadges\(w\)/);
 });
+
+test('sorting puts models without price last in both price directions', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+      filename: file,
+    });
+  }
+  const watches = [
+    { id: 'no-price-b', brand: 'Beta', model: 'Bez ceny', diameterMm: 40 },
+    { id: 'cheap', brand: 'Alfa', model: 'Tani', pricePln: 500, diameterMm: 36 },
+    { id: 'no-price-a', brand: 'Alfa', model: 'Bez ceny', pricePln: 0 },
+    { id: 'pricey', brand: 'Gamma', model: 'Drogi', pricePln: 9000, diameterMm: 42 },
+    { id: 'tie-b', brand: 'Beta', model: 'Remis', pricePln: 500, diameterMm: 38 },
+    { id: 'negative', brand: 'Delta', model: 'Ujemna', pricePln: -10, diameterMm: 39 },
+  ];
+  const ids = (mode) => page.context.sortWatches(watches, mode).map((w) => w.id).join(',');
+
+  // Rosnąco: cena, remisy po marce/modelu, bez ceny na końcu (też A–Z).
+  assert.equal(ids('price-asc'), ['cheap', 'tie-b', 'pricey', 'no-price-a', 'no-price-b', 'negative',].join(','));
+  // Malejąco: bez ceny nadal na końcu, nigdy na początku.
+  assert.equal(ids('price-desc'), ['pricey', 'cheap', 'tie-b', 'no-price-a', 'no-price-b', 'negative',].join(','));
+  // Średnica: bez średnicy na końcu w obu kierunkach.
+  assert.equal(ids('diameter-asc'), ['cheap', 'tie-b', 'negative', 'no-price-b', 'pricey', 'no-price-a',].join(','));
+  assert.equal(ids('diameter-desc'), ['pricey', 'no-price-b', 'negative', 'tie-b', 'cheap', 'no-price-a',].join(','));
+  // Domyślne zachowuje kolejność wejściową (katalog / wyniki quizu).
+  assert.equal(ids('default'), watches.map((w) => w.id).join(','));
+  // Oryginalna lista bez zmian.
+  assert.equal(watches[0].id, 'no-price-b');
+
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /Domyślne \(kolejność katalogu\)/);
+  assert.match(html, /value="diameter-asc">Średnica: rosnąco</);
+  assert.match(html, /modele bez ceny są zawsze na końcu listy/);
+});

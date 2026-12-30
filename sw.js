@@ -1,4 +1,4 @@
-const CACHE_NAME = 'watch-finder-v82';
+const CACHE_NAME = 'watch-finder-v83';
 const IMAGE_CACHE = 'watch-images-v1';
 const MAX_IMAGE_ENTRIES = 200;
 

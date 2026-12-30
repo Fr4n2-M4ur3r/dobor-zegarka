@@ -1265,22 +1265,53 @@ function updateBrandDropdown() {
   el('brandHint').textContent = `Dostępne marki przy bieżących filtrach: ${brands.length}`;
 }
 
+function compareWatchName(a, b) {
+  return `${a.brand || ''} ${a.model || ''}`.localeCompare(
+    `${b.brand || ''} ${b.model || ''}`,
+    'pl',
+    { sensitivity: 'base' }
+  );
+}
+
 function sortWatches(list, mode = el('sortBy')?.value || 'default') {
   const copy = [...list];
   switch (mode) {
     case 'price-asc':
-      return copy.sort((a, b) => (getWatchPrice(a) || Infinity) - (getWatchPrice(b) || Infinity));
-    case 'price-desc':
-      return copy.sort((a, b) => getWatchPrice(b) - getWatchPrice(a));
+    case 'price-desc': {
+      // Modele bez ceny zawsze na końcu, w obu kierunkach; remisy
+      // i grupa bez ceny porządkowane stabilnie po marce i modelu.
+      const direction = mode === 'price-asc' ? 1 : -1;
+      return copy.sort((a, b) => {
+        const priceA = getWatchPrice(a);
+        const priceB = getWatchPrice(b);
+        const hasA = priceA > 0;
+        const hasB = priceB > 0;
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        if (hasA && priceA !== priceB) return direction * (priceA - priceB);
+        return compareWatchName(a, b);
+      });
+    }
+    case 'diameter-asc':
+    case 'diameter-desc': {
+      // Modele bez średnicy zawsze na końcu, w obu kierunkach.
+      const direction = mode === 'diameter-asc' ? 1 : -1;
+      return copy.sort((a, b) => {
+        const diameterA = getWatchDiameter(a);
+        const diameterB = getWatchDiameter(b);
+        const hasA = diameterA !== null;
+        const hasB = diameterB !== null;
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        if (hasA && diameterA !== diameterB) return direction * (diameterA - diameterB);
+        return compareWatchName(a, b);
+      });
+    }
     case 'name-asc':
-      return copy.sort((a, b) =>
-        `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`, 'pl', { sensitivity: 'base' })
-      );
+      return copy.sort(compareWatchName);
     case 'name-desc':
-      return copy.sort((a, b) =>
-        `${b.brand} ${b.model}`.localeCompare(`${a.brand} ${a.model}`, 'pl', { sensitivity: 'base' })
-      );
+      return copy.sort((a, b) => compareWatchName(b, a));
     default:
+      // Domyślnie zachowujemy kolejność wejściową: kolejność katalogu
+      // przy filtrach i kolejność wyników quizu po quizie.
       return copy;
   }
 }
@@ -1867,7 +1898,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=82').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=83').catch(() => {});
   }
 }
 
