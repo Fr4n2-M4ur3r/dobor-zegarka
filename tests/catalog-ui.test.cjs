@@ -832,3 +832,18 @@ test('finish styles dropdown filter and MSRP source meta', () => {
     /brak źródła i daty migawki/
   );
 });
+
+test('used median labels', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const w = { condition: ['nowy','uzywany'], usedMedian: { status:'median', medianPln: 5000, q1Pln:4500, q3Pln:5500, offerCount:12, checkedAt:'2026-12-30', sources:['Chrono24','eBay'] } };
+  assert.match(page.context.formatPriceSummaryForCondition(w,'uzywany'), /5.000/);
+  assert.match(page.context.formatPriceMetaForCondition(w,'uzywany'), /Mediana cen ofertowych używanych z 30\.12\.2026 · 12 ofert · Chrono24\/eBay/);
+  const few = { condition:['uzywany'], usedMedian:{status:'too_few',offerCount:3,checkedAt:'2026-12-30'} };
+  assert.equal(page.context.formatPriceSummaryForCondition(few,'uzywany'),'cena nie została podana');
+  assert.match(page.context.formatPriceMetaForCondition(few,'uzywany'),/Za mało ofert do mediany \(3 z 30\.12\.2026\)/);
+  const none = { condition:['uzywany'], usedMedian:{status:'none',offerCount:0,checkedAt:'2026-12-30'} };
+  assert.match(page.context.formatPriceMetaForCondition(none,'uzywany'),/Brak ofert używanych z 30\.12\.2026/);
+});

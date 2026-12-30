@@ -1125,6 +1125,9 @@ function getDefaultDetailCondition(w, conditionFilter) {
 }
 
 function formatPriceSummaryForCondition(w, condition) {
+  if (condition === 'uzywany' && w.usedMedian?.status === 'median' && isFiniteNumber(w.usedMedian.medianPln)) {
+    return formatPrice(w.usedMedian.medianPln);
+  }
   if (!hasPriceForCondition(w, condition)) return 'cena nie została podana';
   const amounts = (w.priceEstimate?.sources || [])
     .filter((src) => src.condition === condition && isFiniteNumber(src.amount) && src.amount > 0)
@@ -1139,6 +1142,17 @@ function formatPriceSummaryForCondition(w, condition) {
 }
 
 function formatPriceMetaForCondition(w, condition) {
+  if (condition === 'uzywany' && w.usedMedian) {
+    const m = w.usedMedian;
+    const date = formatUpdatedAt(m.checkedAt);
+    if (m.status === 'median') {
+      const range = isFiniteNumber(m.q1Pln) && isFiniteNumber(m.q3Pln)
+        ? ` · typowy zakres ${formatPrice(m.q1Pln)}–${formatPrice(m.q3Pln)}` : '';
+      return `Mediana cen ofertowych używanych z ${date} · ${m.offerCount} ofert · ${(m.sources || []).join('/')}${range}`;
+    }
+    if (m.status === 'too_few') return `Za mało ofert do mediany (${m.offerCount} z ${date})`;
+    if (m.status === 'none') return `Brak ofert używanych z ${date}`;
+  }
   if (!hasPriceForCondition(w, condition)) return '';
   const sources = (w.priceEstimate?.sources || []).filter((src) => src.condition === condition);
   if (!sources.length) {
@@ -1204,7 +1218,7 @@ function renderDetailCondition(condition) {
 
   const detailPriceEl = el('detailPrice');
   detailPriceEl.textContent = formatPriceSummaryForCondition(w, detailCondition);
-  detailPriceEl.className = hasPriceForCondition(w, detailCondition)
+  detailPriceEl.className = (hasPriceForCondition(w, detailCondition) || (detailCondition === 'uzywany' && w.usedMedian?.status === 'median'))
     ? 'text-base font-semibold text-emerald-400 mt-2'
     : 'text-sm font-normal text-slate-400 mt-2';
   const metaEl = ensureDetailPriceMetaElement();
@@ -1979,7 +1993,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=89').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=90').catch(() => {});
   }
 }
 

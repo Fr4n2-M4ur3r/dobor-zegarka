@@ -62,6 +62,7 @@ INDEX_FIELDS = (
     "priceType",
     "priceUpdatedAt",
     "priceEstimate",
+    "usedMedian",
     "dataCompleteness",
 )
 
@@ -1211,6 +1212,25 @@ def _print_stage_summary(staging: dict[str, Any], path: Path) -> int:
     return 1 if staging["errors"] else 0
 
 
+def apply_used_medians(watches, document):
+    if not document:
+        return watches, {"enabled": False, "matched": 0}
+    entries = document.get("medians") if isinstance(document, dict) else None
+    if not isinstance(entries, list):
+        raise ValueError("Plik median musi zawierać tablicę 'medians'.")
+    by_id = {e.get("watchId"): e for e in entries if isinstance(e, dict)}
+    matched = 0
+    out = []
+    for w in watches:
+        if isinstance(w, dict) and w.get("id") in by_id:
+            w = dict(w)
+            e = by_id[w["id"]]
+            w["usedMedian"] = {k: e.get(k) for k in ("status","medianPln","q1Pln","q3Pln","offerCount","checkedAt","sources","ref") if e.get(k) is not None}
+            matched += 1
+        out.append(w)
+    return out, {"enabled": True, "matched": matched, "entries": len(entries)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Generuje lekki indeks zegarków i pełne dane w porcjach JSON."
@@ -1378,6 +1398,9 @@ def main() -> int:
             normalized_watches + normalized_accepted,
             prices_document,
         )
+        medians_path = ROOT_DIR / "data/used-medians.json"
+        medians_document = json.loads(medians_path.read_text(encoding="utf-8")) if medians_path.exists() else None
+        merged_watches, median_report = apply_used_medians(merged_watches, medians_document)
 
         export = build_export(
             merged_watches,
@@ -1385,6 +1408,7 @@ def main() -> int:
             args.chunk_size,
         )
         export["report"]["priceSnapshotReport"] = price_report
+        export["report"]["usedMedianReport"] = median_report
         if price_warning:
             _add_issue(
                 export["report"],
