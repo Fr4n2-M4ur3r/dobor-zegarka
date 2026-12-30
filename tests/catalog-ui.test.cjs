@@ -519,3 +519,53 @@ test('quiz explains inclusive diameter ranges and soft size criterion', () => {
   assert.match(quiz, /kryterium miękkie/);
   assert.match(quiz, /budżet i mechanizm pozostają twarde/);
 });
+
+test('QA fixes: quiz label, neutral missing price, 44px targets', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const watch = { id: 'q1', brand: 'A', model: 'Quiz', category: 'gada', movement: 'kwarc', diameterMm: 38, pricePln: 500, priceType: 'retail', condition: ['nowy', 'uzywany'] };
+  const quizCard = page.context.renderWatchCards([watch], { fromQuiz: true });
+  assert.match(quizCard, /Podobny model/);
+  assert.doesNotMatch(quizCard, /% podobieństwa/);
+  assert.match(quizCard, /min-h-\[44px\][^>]*>\s*Podobne/);
+  assert.match(quizCard, /Szczegóły i oferty/);
+  const plainCard = page.context.renderWatchCards([watch]);
+  assert.doesNotMatch(plainCard, /Podobny model/);
+
+  vm.runInNewContext(`detailWatch = ${JSON.stringify({ ...watch, priceEstimate: { sources: [{ condition: 'nowy', priceType: 'retail', amount: 500 }] } })}`, page.context);
+  page.context.renderDetailCondition('uzywany');
+  assert.equal(page.elements.get('detailPrice').textContent, 'cena nie została podana');
+  assert.match(page.elements.get('detailPrice').className, /text-slate-400/);
+  assert.doesNotMatch(page.elements.get('detailPrice').className, /emerald|font-semibold/);
+  assert.match(page.elements.get('detailOfferLinks').innerHTML, /min-h-\[44px\]/);
+
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="resetBtn"[^>]*min-h-\[44px\]/s);
+  assert.match(html, /id="detailSimilarBtn"[^>]*min-h-\[44px\]/s);
+  const quizCss = fs.readFileSync(path.join(root, 'quiz/quiz.css'), 'utf8');
+  assert.match(quizCss, /\.quiz-btn \{[^}]*min-width: 44px/s);
+});
+
+test('edit quiz without saved answers opens fresh with warning, never dead click', async () => {
+  const page = createPageContext();
+  page.context.localStorage.setItem(
+    'dobor_zegarka_saved_quiz_v1',
+    JSON.stringify({ answers: {}, meta: {}, watchIds: ['casio-f91w'], savedAt: '2026-12-28T10:00:00Z' })
+  );
+  let confirmMessage = '';
+  page.window.confirm = (message) => { confirmMessage = message; return true; };
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  for (const listener of page.documentListeners.DOMContentLoaded) {
+    await listener();
+  }
+  assert.equal(page.elements.get('editQuizBtn').classList.contains('hidden'), false);
+  page.elements.get('editQuizBtn').dispatch('click');
+  assert.match(confirmMessage, /Nie ma zapisanych odpowiedzi/);
+  assert.match(confirmMessage, /nadpisane dopiero/);
+  assert.equal(page.elements.get('quizModal').hidden, false);
+  assert.match(page.elements.get('quizEditNotice').textContent, /Brak zapisanych odpowiedzi/);
+});

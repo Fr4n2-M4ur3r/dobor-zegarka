@@ -358,10 +358,13 @@ function updateSavedQuizUI() {
     editBtn?.classList.add('hidden');
     return;
   }
-  if (saved.answers && Object.keys(saved.answers).length) {
-    editBtn?.classList.remove('hidden');
-  } else {
-    editBtn?.classList.add('hidden');
+  // Przycisk edycji pokazujemy zawsze przy zapisanych wynikach; brak
+  // zapisanych odpowiedzi obsługuje handler komunikatem, nie martwym klikiem.
+  editBtn?.classList.remove('hidden');
+  if (editBtn) {
+    editBtn.title = saved.answers && Object.keys(saved.answers).length
+      ? 'Zmień odpowiedzi quizu'
+      : 'Brak zapisanych odpowiedzi — quiz otworzy się od zera';
   }
 
   const dateLabel = saved.savedAt
@@ -755,7 +758,11 @@ function renderDetailCondition(condition) {
       : '';
   }
 
-  el('detailPrice').textContent = formatPriceSummaryForCondition(w, detailCondition);
+  const detailPriceEl = el('detailPrice');
+  detailPriceEl.textContent = formatPriceSummaryForCondition(w, detailCondition);
+  detailPriceEl.className = hasPriceForCondition(w, detailCondition)
+    ? 'text-base font-semibold text-emerald-400 mt-2'
+    : 'text-sm font-normal text-slate-400 mt-2';
   const metaEl = ensureDetailPriceMetaElement();
   if (metaEl) {
     const source = (w.priceEstimate?.sources || []).find((src) => src.condition === detailCondition && src.url);
@@ -775,7 +782,7 @@ function renderDetailCondition(condition) {
     .map(
       (l) =>
         `<a href="${l.url}" target="_blank" rel="noopener"
-            class="text-xs text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 transition font-medium">
+            class="inline-flex items-center justify-center min-h-[44px] text-xs text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 transition font-medium">
           ${l.label} ↗
         </a>`
     )
@@ -941,7 +948,7 @@ function renderWatchPlaceholder(watch) {
     </div>`;
 }
 
-function renderWatchCards(list) {
+function renderWatchCards(list, options = {}) {
   return list
     .map((w) => {
       const sizeLabel = formatSizeLabel(w);
@@ -957,7 +964,8 @@ function renderWatchCards(list) {
                 <h3 class="text-base font-bold leading-snug break-words">${w.model}</h3>
               </div>
               <div class="text-right shrink-0 max-w-[45%]">
-                <span class="block text-sm font-semibold text-emerald-400 break-words">${formatPriceSummary(w)}</span>
+                ${options.fromQuiz ? '<span class="block text-xs font-bold text-emerald-400">Podobny model</span>' : ''}
+                <span class="block text-sm font-semibold ${getWatchPrice(w) > 0 ? 'text-emerald-400' : 'text-slate-400 font-normal'} break-words">${formatPriceSummary(w)}</span>
               </div>
             </div>
             <p class="text-[10px] text-slate-400 mt-1 break-words">${formatPriceMeta(w)}</p>
@@ -973,8 +981,8 @@ function renderWatchCards(list) {
             <p class="text-xs text-slate-400 mt-3 line-clamp-3">${w.desc || ''}</p>
           </div>
           <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-400">Szczegóły i oferty →</span>
-            <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+            <span class="inline-flex items-center min-h-[44px] px-2 -ml-2 text-xs text-slate-400">Szczegóły i oferty →</span>
+            <button onclick="event.stopPropagation(); openSimilar('${w.id}')" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 -mr-2 text-xs text-indigo-400 hover:text-indigo-300 font-medium">
               Podobne
             </button>
           </div>
@@ -1045,7 +1053,7 @@ function renderPaginationControls(meta) {
     const prevCount = visibleCount;
     visibleCount = Math.min(total, visibleCount + PAGE_SIZE);
     const chunk = currentSortedList.slice(prevCount, visibleCount);
-    el('results').insertAdjacentHTML('beforeend', renderWatchCards(chunk));
+    el('results').insertAdjacentHTML('beforeend', renderWatchCards(chunk, meta));
     updateResultsCountLabel(meta);
     renderPaginationControls(meta);
   });
@@ -1054,7 +1062,7 @@ function renderPaginationControls(meta) {
     const prevCount = visibleCount;
     visibleCount = total;
     const chunk = currentSortedList.slice(prevCount, visibleCount);
-    el('results').insertAdjacentHTML('beforeend', renderWatchCards(chunk));
+    el('results').insertAdjacentHTML('beforeend', renderWatchCards(chunk, meta));
     updateResultsCountLabel(meta);
     renderPaginationControls(meta);
   });
@@ -1077,7 +1085,7 @@ function renderPaginatedList(sorted, meta) {
     return;
   }
 
-  el('results').innerHTML = renderWatchCards(sorted.slice(0, visibleCount));
+  el('results').innerHTML = renderWatchCards(sorted.slice(0, visibleCount), meta);
   renderPaginationControls(meta);
 }
 
@@ -1249,7 +1257,7 @@ window.openSimilar = function (id) {
           <span class="text-xs text-emerald-400 font-medium">Otwórz model →</span>
           <button type="button"
                   onclick="event.stopPropagation(); openSimilar('${w.id}');"
-                  class="text-xs text-indigo-400 hover:text-indigo-300 text-left">
+                  class="inline-flex items-center min-h-[44px] px-2 -mr-2 text-xs text-indigo-400 hover:text-indigo-300 text-left">
             Ustaw jako bazę
           </button>
         </div>
@@ -1354,11 +1362,22 @@ async function init() {
   el('editQuizBtn')?.addEventListener('click', () => {
     const saved = loadQuizState();
     const answers = lastQuizAnswers || saved?.answers;
-    if (!answers || typeof window.openWatchQuiz !== 'function') return;
+    const hasAnswers = answers && Object.keys(answers).length > 0;
+    if (typeof window.openWatchQuiz !== 'function') {
+      window.alert('Quiz jeszcze się wczytuje. Spróbuj ponownie za chwilę.');
+      return;
+    }
     const confirmed = typeof window.confirm !== 'function' || window.confirm(
-      'Edycja odpowiedzi nadpisze obecne wyniki quizu dopiero po kliknięciu „Pokaż wyniki”. Zamknięcie quizu zostawi obecne wyniki bez zmian. Kontynuować?'
+      hasAnswers
+        ? 'Edycja odpowiedzi nadpisze obecne wyniki quizu dopiero po kliknięciu „Pokaż wyniki”. Zamknięcie quizu zostawi obecne wyniki bez zmian. Kontynuować?'
+        : 'Nie ma zapisanych odpowiedzi do edycji, więc quiz otworzy się od zera. Obecne wyniki zostaną nadpisane dopiero po kliknięciu „Pokaż wyniki”; zamknięcie quizu zostawi je bez zmian. Kontynuować?'
     );
-    if (confirmed) window.openWatchQuiz(answers);
+    if (!confirmed) return;
+    window.openWatchQuiz(
+      hasAnswers ? answers : null,
+      true,
+      hasAnswers ? null : 'Brak zapisanych odpowiedzi — odpowiadasz od zera. Obecne wyniki zostaną nadpisane dopiero po kliknięciu „Pokaż wyniki”; zamknięcie quizu zostawi je bez zmian.'
+    );
   });
 
   el('clearSavedQuizBtn')?.addEventListener('click', () => {
@@ -1419,7 +1438,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=74').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=75').catch(() => {});
   }
 }
 

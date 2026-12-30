@@ -200,7 +200,7 @@
     .condition-slider button:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
     @media (prefers-reduced-motion: reduce) { .condition-slider-thumb { transition: none; } }
     @media (max-width: 640px) {
-      select, input[type="search"], button { min-height: 44px; }
+      select, input[type="search"], button, #detailOfferLinks a, #detailOfficialLink { min-height: 44px; }
       input[type="checkbox"] { width: 20px; height: 20px; }
     }
   </style>
@@ -411,7 +411,7 @@
           </button>
         </div>
 
-        <button id="resetBtn" class="min-h-[44px] px-2 text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
+        <button id="resetBtn" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 text-xs text-slate-400 hover:text-white transition self-end sm:self-auto">
           Wyczyść filtry
         </button>
       </div>
@@ -430,7 +430,7 @@
           <h2 class="text-lg font-bold">Podobne do: <span id="baseWatchTitle" class="text-indigo-400"></span></h2>
           <p id="baseWatchMeta" class="text-xs text-slate-400 mt-1"></p>
         </div>
-        <button id="closeModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+        <button id="closeModal" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
       <div id="similarList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
@@ -444,7 +444,7 @@
           <p id="detailBrand" class="text-xs uppercase tracking-wider text-indigo-400 font-semibold"></p>
           <h2 id="detailModel" class="text-xl font-bold leading-snug"></h2>
         </div>
-        <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+        <button id="closeDetailModal" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
 
       <!-- Ukryte na razie miejsce na przyszłe zdjęcia użytkowników -->
@@ -462,14 +462,14 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex-1 min-w-[160px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
+          class="inline-flex items-center justify-center min-h-[44px] flex-1 min-w-[160px] text-center bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
         >
           Szukaj zdjęcia w Google ↗
         </a>
         <button
           id="detailCopyQueryBtn"
           type="button"
-          class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
+          class="inline-flex items-center justify-center min-h-[44px] bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium py-2 px-3 rounded-lg border border-slate-700 transition"
         >
           Kopiuj frazę
         </button>
@@ -491,7 +491,7 @@
 
       <div class="mb-5">
         <a id="detailOfficialLink" href="#" target="_blank" rel="noopener noreferrer"
-           class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition">
+           class="flex items-center justify-center min-h-[44px] w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition">
           Strona producenta ↗
         </a>
       </div>
@@ -502,7 +502,7 @@
       </div>
 
       <div class="border-t border-slate-800 mt-5 pt-4 flex items-center justify-between">
-        <button id="detailSimilarBtn" class="text-sm text-indigo-400 hover:text-indigo-300 font-medium">
+        <button id="detailSimilarBtn" class="inline-flex items-center min-h-[44px] px-2 -ml-2 text-sm text-indigo-400 hover:text-indigo-300 font-medium">
           Podobne do tego modelu →
         </button>
       </div>

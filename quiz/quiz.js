@@ -208,6 +208,9 @@
   let initialized = false;
 
   window.initWatchQuiz = function ({ watches = [], onApply, forceOpen = false } = {}) {
+    // Wczesna inicjalizacja bez onApply (timeout) nie może nadpisać tej
+    // z aplikacji, bo wyniki quizu nie miałyby dokąd wrócić.
+    if (initialized && typeof onApply !== "function") return;
     const modal = document.getElementById("quizModal");
     if (!modal) {
       console.warn("[WatchQuiz] Brak #quizModal w DOM.");
@@ -228,25 +231,27 @@
     let editingResults = false;
     let dataset = Array.isArray(watches) ? watches : [];
 
-    const open = (presetAnswers = null, editing = false) => {
+    const open = (presetAnswers = null, editing = false, noticeText = null) => {
       stepIndex = 0;
       editingResults = editing;
-      answers = presetAnswers && typeof presetAnswers === "object"
-        ? { ...presetAnswers }
-        : {};
+      const preset = presetAnswers && typeof presetAnswers === "object"
+        && QUIZ_STEPS.some((step) => step.key in presetAnswers)
+        ? presetAnswers
+        : null;
+      answers = preset ? { ...preset } : {};
       const notice = document.getElementById("quizEditNotice");
       if (notice) {
         notice.hidden = !editing;
         notice.textContent = editing
-          ? "Edytujesz odpowiedzi. Obecne wyniki zostaną nadpisane dopiero po kliknięciu „Pokaż wyniki”; zamknięcie quizu zostawi je bez zmian."
+          ? (noticeText || "Edytujesz odpowiedzi. Obecne wyniki zostaną nadpisane dopiero po kliknięciu „Pokaż wyniki”; zamknięcie quizu zostawi je bez zmian.")
           : "";
       }
       modal.hidden = false;
       renderStep();
     };
 
-    window.openWatchQuiz = (presetAnswers = null) => {
-      open(presetAnswers, Boolean(presetAnswers));
+    window.openWatchQuiz = (presetAnswers = null, editing = false, noticeText = null) => {
+      open(presetAnswers, editing, noticeText);
     };
 
     const close = (markDone = true) => {
@@ -322,9 +327,6 @@
 
     if (skipBtn) skipBtn.onclick = () => close(true);
     if (closeBtn) closeBtn.onclick = () => close(true);
-
-    const openBtn = document.getElementById("openQuizBtn");
-    if (openBtn) openBtn.onclick = open;
 
     initialized = true;
 
