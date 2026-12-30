@@ -1030,7 +1030,6 @@
     "diameterMm": 42,
     "thicknessMm": 11,
     "waterResistanceM": 200,
-    "color": "czarny",
     "strap": "guma",
     "condition": [
       "nowy",
@@ -1059,12 +1058,17 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
       }
     },
     "finishStyles": [
       "skeleton"
     ],
-    "dataCompleteness": 100
+    "dataCompleteness": 92
   },
   {
     "id": "glashutte-original-panomaticlunar",
@@ -2799,7 +2803,6 @@
     "diameterMm": 42,
     "thicknessMm": 10.7,
     "waterResistanceM": 200,
-    "color": "czarny",
     "strap": "guma",
     "condition": [
       "nowy",
@@ -2849,9 +2852,14 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
       }
     },
-    "dataCompleteness": 100
+    "dataCompleteness": 92
   },
   {
     "id": "roger-dubuis-excalibur-monobalancier",
@@ -10286,7 +10294,7 @@
     "brand": "Vratislavia Conceptum",
     "model": "Formmeister Sport",
     "ref": "FM-SPORT",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 39,
     "waterResistanceM": 100,
@@ -10462,7 +10470,7 @@
     "brand": "Xicorr",
     "model": "FSO M20 Warszawa",
     "ref": "M20-02",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 40,
     "waterResistanceM": 100,
@@ -10545,7 +10553,7 @@
     "brand": "Xicorr",
     "model": "Circle",
     "ref": "CIR-BK",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 42,
     "waterResistanceM": 100,
@@ -11381,7 +11389,7 @@
     "brand": "Ebel",
     "model": "1911",
     "ref": "1216535",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 42,
     "waterResistanceM": 100,
@@ -11411,7 +11419,7 @@
     "brand": "Ebel",
     "model": "Discovery Gent",
     "ref": "1216420",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 41,
     "waterResistanceM": 100,
@@ -11753,7 +11761,7 @@
     "brand": "Swatch",
     "model": "Sistem51 Blue",
     "ref": "SUTS401",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 42,
     "waterResistanceM": 30,
@@ -11853,7 +11861,7 @@
     "brand": "TAG Heuer",
     "model": "Carrera Date 39",
     "ref": "WBN2112.BA0639",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 39,
     "waterResistanceM": 100,
@@ -12143,7 +12151,7 @@
     "brand": "Traska",
     "model": "Commuter 38",
     "ref": "TRK-CM38",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 38,
     "waterResistanceM": 100,
@@ -12636,7 +12644,7 @@
     "brand": "Union Glashütte",
     "model": "Viro Date",
     "ref": "D011.407.11.051.00",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 41,
     "waterResistanceM": 100,
@@ -13136,7 +13144,7 @@
     "brand": "Venezianico",
     "model": "Arsenale 40",
     "ref": "6221501",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "caseDiameterMm": 40,
     "waterResistanceM": 100,
@@ -13484,7 +13492,7 @@
     "brand": "Omega",
     "model": "Seamaster Aqua Terra 150M 38",
     "ref": "220.10.38.20.03.001",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 38,
     "thicknessMm": 12.9,
@@ -13690,7 +13698,7 @@
     "brand": "Casio",
     "model": "Edifice EFB-108D",
     "ref": "EFB-108D-7AV",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "kwarc",
     "diameterMm": 40,
     "thicknessMm": 10.5,
@@ -13856,7 +13864,7 @@
     "brand": "Oris",
     "model": "Big Crown Pointer Date 40",
     "ref": "01-754-7741-4065-07-8-20-63",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 40,
     "thicknessMm": 11.7,
@@ -14511,7 +14519,7 @@
     "brand": "Frederique Constant",
     "model": "Highlife Automatic COSC",
     "ref": "FC-303N4NH6B",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 41,
     "thicknessMm": 10.8,
@@ -14649,7 +14657,7 @@
     "brand": "Balticus",
     "model": "Gwiezdny Pył (Aventurine)",
     "ref": "BLT-BALGP",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 42,
     "thicknessMm": 12.8,
@@ -14680,7 +14688,7 @@
     "brand": "Balticus",
     "model": "Volans Blue",
     "ref": "BLT-BALVOL",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 41,
     "thicknessMm": 11.2,
@@ -15305,7 +15313,7 @@
     "brand": "Panerai",
     "model": "Radiomir Officine 45",
     "ref": "PAM01382",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "mechaniczny",
     "diameterMm": 45,
     "thicknessMm": 13.7,
@@ -15812,7 +15820,7 @@
     "brand": "Orient Star",
     "model": "Contemporary Standard",
     "ref": "RE-AU0004B00B",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 38.5,
     "thicknessMm": 12.3,
@@ -15879,12 +15887,11 @@
     "brand": "Orient Star",
     "model": "Contemporary Semi Skeleton",
     "ref": "RE-AT0002E00B",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "automatyczny",
     "diameterMm": 39.3,
     "thicknessMm": 12.2,
     "waterResistanceM": 100,
-    "color": "zielony",
     "strap": "bransoleta",
     "price": 2682,
     "pricePln": 2682,
@@ -15934,9 +15941,14 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
       }
     },
-    "dataCompleteness": 100
+    "dataCompleteness": 92
   },
   {
     "id": "atlantic-worldmaster-original-53653-41-25",
@@ -16262,7 +16274,7 @@
     "brand": "Bulova",
     "model": "Jet Star 1973",
     "ref": "96B401",
-    "category": "codzienny",
+    "category": "gada",
     "movement": "kwarc",
     "diameterMm": 40,
     "thicknessMm": 12.6,
@@ -19188,7 +19200,6 @@
     "collectionFamily": "Manufacture",
     "sourceUrl": "https://timepiecepedia.com/frederique-constant/manufacture/fc-975s4h9",
     "id": "timepiecepedia-frederique-constant-fc-975s4h9",
-    "color": "srebrny",
     "thicknessMm": 11.3,
     "priceEstimate": {
       "basis": "retail_range",
@@ -19243,6 +19254,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
+      },
       "isVintage": {
         "source": "derived",
         "basis": "productionYear",
@@ -19273,7 +19289,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Manufacture. Koperta: różowe złoto, średnica 42 mm, wodoszczelność 30 m. Rok produkcji: 2019.",
-    "dataCompleteness": 92
+    "dataCompleteness": 85
   },
   {
     "brand": "Furlan Marri",

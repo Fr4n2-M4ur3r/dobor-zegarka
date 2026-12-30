@@ -18517,7 +18517,6 @@
     "productionYear": null,
     "collectionFamily": "Turbine",
     "sourceUrl": "https://timepiecepedia.com/perrelet/turbine/a1081-1",
-    "color": "czarny",
     "thicknessMm": 13.3,
     "movement": "automatyczny",
     "dataProvenance": {
@@ -18535,6 +18534,11 @@
       "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
         "confidence": "high"
       },
       "condition": {
@@ -18588,7 +18592,7 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Turbine. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 50 m.",
-    "dataCompleteness": 92
+    "dataCompleteness": 85
   },
   {
     "id": "timepiecepedia-piaget-g0a33073",

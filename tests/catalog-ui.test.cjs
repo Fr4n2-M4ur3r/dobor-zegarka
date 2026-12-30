@@ -350,6 +350,12 @@ test('purpose, strap and unknown-data filters cover all catalog values', () => {
   assert.equal(page.context.matchesPurposeFilter({}, 'unknown'), true);
   assert.equal(page.context.matchesStrapFilter({ strap: 'skora' }, 'pasek'), true);
   assert.equal(page.context.matchesStrapFilter({ strap: 'guma' }, 'pasek'), true);
+  assert.equal(page.context.matchesStrapFilter({ strap: 'pasek' }, 'pasek-inny'), true);
+  assert.equal(page.context.matchesStrapFilter({ strap: 'skora' }, 'pasek-inny'), false);
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /Na pasku — wszystkie rodzaje/);
+  assert.match(html, /↳ pasek skórzany/);
+  assert.doesNotMatch(html, /value="codzienny"/);
   assert.equal(page.context.matchesStrapFilter({}, 'unknown'), true);
   assert.equal(page.context.matchesKnownOrUnknownFilter(null, 'unknown'), true);
   assert.equal(page.context.matchesBudgetFilter({}, { id: 'no-price', min: 0, max: 0 }), true);

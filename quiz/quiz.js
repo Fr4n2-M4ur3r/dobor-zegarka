@@ -26,7 +26,7 @@
       title: "Do czego głównie szukasz zegarka?",
       subtitle: "Dopasujemy styl koperty i charakter tarczy.",
       options: [
-        { value: "gada", label: "Uniwersalny (na co dzień)", test: (w) => matchCategory(w, ["gada", "uniwersal", "codzien", "everyday", "field"]) },
+        { value: "gada", label: "Uniwersalny (na co dzień)", test: (w) => matchCategory(w, ["gada", "uniwersal", "everyday", "field"]) },
         { value: "sportowy", label: "Sportowy / diver / chrono / toolwatch", test: (w) => matchCategory(w, ["sport", "diver", "nurek", "chrono", "pilot", "toolwatch"]) },
         { value: "garniturowy", label: "Elegancki / do koszuli", test: (w) => matchCategory(w, ["garnitur", "dress", "elegan", "classic"]) },
         { value: "any", label: "Obojętnie, pokaż wszystko", test: () => true },

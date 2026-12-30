@@ -24,7 +24,6 @@ const MOVEMENT_LABELS = {
 
 const CATEGORY_LABELS = {
   gada: 'GADA / uniwersalny',
-  codzienny: 'Codzienny',
   garniturowy: 'Garniturowy',
   sportowy: 'Sportowy',
   sport: 'Sport',
@@ -181,7 +180,6 @@ function closeFinishStylesDropdown() {
 
 const PLACEHOLDER_CATEGORY_LABELS = {
   gada: 'GADA',
-  codzienny: 'Codzienny',
   garniturowy: 'Garniturowy',
   sportowy: 'Sportowy',
   sport: 'Sport',
@@ -601,7 +599,6 @@ function resolveBrandUrl(brand) {
 const L2L_OFFSETS = {
   garniturowy: 5.5,
   gada: 7.0,
-  codzienny: 7.2,
   field: 7.5,
   pilot: 8.0,
   chronograf: 8.2,
@@ -1982,7 +1979,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=87').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=88').catch(() => {});
   }
 }
 

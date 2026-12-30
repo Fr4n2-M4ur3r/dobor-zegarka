@@ -10952,7 +10952,6 @@
     "isMicrobrand": false,
     "category": "gada",
     "movement": "automatyczny",
-    "color": "niebieski",
     "strap": "bransoleta",
     "diameterMm": 42,
     "thicknessMm": 6.5,
@@ -10999,9 +10998,14 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
       }
     },
-    "dataCompleteness": 100
+    "dataCompleteness": 92
   },
   {
     "id": "girard-perregaux-bridges",
@@ -12364,7 +12368,6 @@
     "diameterMm": 43,
     "thicknessMm": 12,
     "waterResistanceM": 30,
-    "color": "srebrny",
     "strap": "skora",
     "condition": [
       "nowy",
@@ -12390,9 +12393,14 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
       }
     },
-    "dataCompleteness": 92
+    "dataCompleteness": 85
   },
   {
     "id": "roamer-deep-sea",
@@ -16051,7 +16059,6 @@
     "diameterMm": 41,
     "thicknessMm": 10.8,
     "waterResistanceM": 100,
-    "color": "zielony",
     "strap": "bransoleta",
     "condition": [
       "nowy",
@@ -16101,9 +16108,14 @@
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "skeleton-no-dial-colour",
+        "confidence": "high"
       }
     },
-    "dataCompleteness": 100
+    "dataCompleteness": 92
   },
   {
     "id": "glycine-airman-dc4",

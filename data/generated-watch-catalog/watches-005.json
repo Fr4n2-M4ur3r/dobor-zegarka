@@ -31211,10 +31211,15 @@
       },
       "color": {
         "source": "derived",
-        "basis": "model",
+        "basis": "manualDecision",
         "confidence": "high"
       },
       "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "finishStyles": {
         "source": "derived",
         "basis": "collectionFamily/model",
         "confidence": "high"
@@ -31236,10 +31241,13 @@
       }
     },
     "category": "luksusowy",
-    "color": "turkusowy",
+    "color": "srebrny",
     "complications": [
       "tourbillon",
       "retrograde"
+    ],
+    "finishStyles": [
+      "skeleton"
     ],
     "isVintage": false,
     "condition": [

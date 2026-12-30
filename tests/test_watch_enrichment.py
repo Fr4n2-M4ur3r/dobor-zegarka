@@ -261,7 +261,6 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             "Navy Watch Valencia / Stainless Steel / White": "bialy",
             "Militare Stainless Steel / Bronze / Leather": "brazowy",
             "Big Bang King Gold / Ceramic / Black": "czarny",
-            "Jazzmaster Skeleton Lady Stainless Steel / MOP": "bialy",
             "Chronograph Stainless Steel / Salmon / Black Matte": "rozowy",
         }
         for model, expected in examples.items():
@@ -486,3 +485,27 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             self.enrich(brand="Hamilton", model="Jazzmaster Quartz 32 Stainless Steel / Rose / Bracelet")["color"],
             "rozowy",
         )
+
+    def test_casual_category_merges_into_gada(self) -> None:
+        self.assertEqual(self.enrich(category="codzienny")["category"], "gada")
+        self.assertEqual(self.enrich(category="everyday")["category"], "gada")
+        self.assertEqual(
+            self.enrich(brand="Casio", model="Digital F-91")["category"], "gada"
+        )
+
+    def test_skeleton_accent_colour_is_not_dial_colour(self) -> None:
+        enriched = self.enrich(
+            brand="Bell & Ross",
+            model="BR 05 Stainless Steel / Skeleton Blue / Strap",
+            color="niebieski",
+        )
+        self.assertIn("skeleton", enriched["finishStyles"])
+        self.assertNotIn("color", enriched)
+        schwarz = self.enrich(
+            id="timepiecepedia-schwarz-etienne-wcf22tse03ss01aa",
+            brand="Schwarz Etienne",
+            model="La Chaux-de-Fonds Petite Seconde Retrograde Tourbillon White Gold / Turquoise Lapis Lazuli",
+            caseMaterial="Lapis Lazuli",
+        )
+        self.assertEqual(schwarz["color"], "srebrny")
+        self.assertIn("skeleton", schwarz["finishStyles"])

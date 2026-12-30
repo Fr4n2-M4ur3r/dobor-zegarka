@@ -31,7 +31,8 @@ CANONICAL_CATEGORIES = {
     "sport": "sportowy",
     "sports": "sportowy",
     "dress": "garniturowy",
-    "everyday": "codzienny",
+    "everyday": "gada",
+    "codzienny": "gada",
     "tool watch": "toolwatch",
     "tool-watch": "toolwatch",
 }
@@ -366,7 +367,7 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
     ("garniturowy","medium",r"\b(moonphase|skeleton|ultra-thin|slim)\b"),
     ("gada","medium",r"\b(automatic|three hand|time only)\b"),
     (
-        "codzienny",
+        "gada",
         "medium",
         r"\b(g-shock|digital|weekender|easy reader|swatch|f-91|a168|"
         r"calculator watch)\b",
@@ -394,7 +395,7 @@ _CATEGORY_RULES: tuple[tuple[str, str, str], ...] = (
     ),
     ("gada", "medium", r"\bgada\b"),
     (
-        "codzienny",
+        "gada",
         "medium",
         r"\b(everyday watch|zegarek codzienny|codzienny)\b",
     ),
@@ -604,7 +605,7 @@ _DESC_CATEGORY_WORDS = {
     "polowy": "field",
     "field": "field",
     "sportowy": "sportowy",
-    "codzienny": "codzienny",
+    "codzienny": "gada",
     "luksusowy": "luksusowy",
     "gmt": "gmt",
     "smartwatch": "smartwatch",
@@ -748,6 +749,9 @@ def derive_finish_styles(
         _fold(record.get(field)) for field in ("collectionFamily", "model")
     )
     tags = [tag for tag, pattern in _FINISH_STYLE_RULES if re.search(pattern, text)]
+    for tag in _FINISH_STYLE_OVERRIDES_BY_ID.get(str(record.get("id") or ""), []):
+        if tag not in tags:
+            tags.append(tag)
     basis_parts = ["collectionFamily/model"] if tags else []
 
     if "guilloche" not in tags and re.search(
@@ -924,6 +928,15 @@ def _segment_colors(segment: str) -> list[str]:
 # generic model-name rule must not turn it black again on rebuild.
 _COLOR_OVERRIDES_BY_ID = {
     "timepiecepedia-hublot-411-ox-1180-rx": "zloty",
+    # Sebastian (2026-12-30): openworked dial, silver-turquoise; the
+    # turquoise lapis lazuli is an accent/stone, not the dial colour.
+    "timepiecepedia-schwarz-etienne-wcf22tse03ss01aa": "srebrny",
+}
+
+# Manual finish-style decisions: openworked models whose name does not
+# literally say "skeleton".
+_FINISH_STYLE_OVERRIDES_BY_ID = {
+    "timepiecepedia-schwarz-etienne-wcf22tse03ss01aa": ["skeleton"],
 }
 
 
@@ -1397,6 +1410,23 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
             }
     else:
         enriched.pop("finishStyles", None)
+
+    # Skeleton/openworked dials: a colour word in the name usually names
+    # an accent, stone or strap (e.g. turquoise lapis lazuli), not a solid
+    # dial colour, so it must not become the dial colour.  Manual colour
+    # decisions (Hublot gold, Schwarz Etienne silver) still win; other
+    # skeletons simply have no dial colour rather than a guessed one.
+    if "skeleton" in (enriched.get("finishStyles") or []) and str(
+        enriched.get("id") or ""
+    ) not in _COLOR_OVERRIDES_BY_ID:
+        if enriched.pop("color", None) is not None:
+            provenance = enriched.setdefault("dataProvenance", {})
+            if isinstance(provenance, dict):
+                provenance["color"] = {
+                    "source": "derived",
+                    "basis": "skeleton-no-dial-colour",
+                    "confidence": "high",
+                }
 
 # Toolwatch is defined by the collection itself, so an unambiguous
     # signal reclassifies even a stored category; provenance records why.

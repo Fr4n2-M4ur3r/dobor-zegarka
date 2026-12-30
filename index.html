@@ -92,11 +92,6 @@
       --placeholder-bg-2: #042f2e;
       --placeholder-accent: #5eead4;
     }
-    .placeholder-theme-codzienny {
-      --placeholder-bg: #155e75;
-      --placeholder-bg-2: #082f49;
-      --placeholder-accent: #67e8f9;
-    }
     .watch-placeholder-kicker {
       color: var(--placeholder-accent);
       font-size: 0.625rem;
@@ -270,7 +265,6 @@
             <option value="pilot">Pilot</option>
             <option value="field">Field</option>
             <option value="toolwatch">Toolwatch (narzędziowy)</option>
-            <option value="codzienny">Codzienny</option>
             <option value="luksusowy">Luksusowy</option>
             <option value="unknown">Brak kategorii</option>
           </select>
@@ -355,14 +349,15 @@
           <label class="block text-xs font-medium text-slate-400 mb-1">10. Pasek czy bransoleta?</label>
           <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Obojętnie</option>
-            <option value="pasek">Na pasku (skóra, guma, NATO)</option>
-            <option value="skora">Pasek skórzany</option>
-            <option value="guma">Pasek gumowy</option>
-            <option value="nato">Pasek NATO</option>
-            <option value="pasek-inny">Pasek (inny/nieokreślony)</option>
+            <option value="pasek">Na pasku — wszystkie rodzaje</option>
+            <option value="skora">&nbsp;&nbsp;↳ pasek skórzany</option>
+            <option value="guma">&nbsp;&nbsp;↳ pasek gumowy</option>
+            <option value="nato">&nbsp;&nbsp;↳ pasek NATO</option>
+            <option value="pasek-inny">&nbsp;&nbsp;↳ pasek inny/nieokreślony</option>
             <option value="bransoleta">Na bransolecie</option>
             <option value="unknown">Brak danych o pasku</option>
           </select>
+          <p class="text-[11px] text-slate-500 mt-1">„Na pasku — wszystkie rodzaje” obejmuje podtypy oznaczone ↳; ich liczniki sumują się do tej grupy.</p>
         </div>
 
         <div>
