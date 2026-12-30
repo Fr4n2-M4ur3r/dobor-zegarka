@@ -486,6 +486,26 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             "rozowy",
         )
 
+    def test_strap_ref_codes_and_collections_kursy(self) -> None:
+        cases = [
+            # Swatch Group: trzecia grupa ref, tez format zwarty.
+            ({"brand": "Certina", "model": "DS Podium", "ref": "C0014271105700"}, "bransoleta"),
+            ({"brand": "Tissot", "model": "Seastar", "ref": "T066.427.17.057.01"}, "guma"),
+            ({"brand": "Certina", "model": "DS Pilot", "ref": "C024.617.16.042.00"}, "pasek"),
+            ({"brand": "Breguet", "model": "Tourbillon", "ref": "3795BR/1E/9WU"}, "skora"),
+            ({"brand": "Parmigiani Fleurier", "model": "Tonda", "ref": "PFC222-1200100-HA3141"}, "skora"),
+            ({"brand": "TAG Heuer", "model": "Aquaracer", "ref": "CAN1012.BA0821"}, "bransoleta"),
+            ({"brand": "Frederique Constant", "model": "Moonphase", "ref": "FC-712MN4H6"}, "pasek"),
+            ({"brand": "A. Lange & Söhne", "model": "Saxonia", "ref": "105.021"}, "skora"),
+            ({"brand": "Omega", "collectionFamily": "Constellation", "model": "Constellation", "ref": "111.10.36.20.52.001"}, "bransoleta"),
+            ({"brand": "NOMOS Glashütte", "collectionFamily": "Tangente", "model": "Tangente"}, "pasek"),
+            ({"brand": "Patek Philippe", "collectionFamily": "Aquanaut", "model": "Aquanaut"}, "guma"),
+            ({"brand": "MB&F", "collectionFamily": "Legacy Machines", "model": "Legacy Machine"}, "pasek"),
+        ]
+        for kwargs, expected in cases:
+            with self.subTest(**kwargs):
+                self.assertEqual(self.enrich(**kwargs)["strap"], expected)
+
     def test_casual_category_merges_into_gada(self) -> None:
         self.assertEqual(self.enrich(category="codzienny")["category"], "gada")
         self.assertEqual(self.enrich(category="everyday")["category"], "gada")

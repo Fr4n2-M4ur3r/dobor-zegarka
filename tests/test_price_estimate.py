@@ -332,6 +332,43 @@ class PriceEstimateTests(unittest.TestCase):
         self.assertEqual(export["report"]["watchCount"], len(watches))
         self.assertIn("priceEstimate", export["index"]["items"][0])
 
+    def test_converts_aud_and_cad_with_nbp_rates(self) -> None:
+        # AUD/CAD dopisane do update_rates.py 2026-12-29; migawki w tych
+        # walutach nie moga wpadac w missing_currency_rate.
+        rates = json.loads((Path(__file__).resolve().parent.parent / "data/rates.json").read_text(encoding="utf-8"))
+        for currency in ("AUD", "CAD"):
+            with self.subTest(currency=currency):
+                self.assertIn(currency, rates["rates"])
+                watches = _sample_watches()
+                prices_doc = {
+                    "schemaVersion": 1,
+                    "prices": [
+                        {
+                            "watchId": "longines-la-grande",
+                            "brand": "Longines",
+                            "ref": "L4.209.4.11.6",
+                            "amount": 1000,
+                            "currency": currency,
+                            "priceType": "msrp",
+                            "source": "manufacturer",
+                            "url": "https://longines.example.org/l4",
+                            "checkedAt": "2026-12-30",
+                        },
+                    ],
+                }
+                updated, report = apply_price_snapshots(watches, prices_doc)
+                longines = next(w for w in updated if w["id"] == "longines-la-grande")
+                self.assertEqual(
+                    longines["priceEstimate"]["min"],
+                    round(1000 * rates["rates"][currency]),
+                )
+                source = longines["priceEstimate"]["sources"][0]
+                self.assertEqual(source["originalCurrency"], currency)
+                self.assertEqual(source["ratePln"], rates["rates"][currency])
+                self.assertEqual(source["rateDate"], rates["effectiveDate"])
+                reasons = {item.get("reason") for item in report["rejectedObservations"]}
+                self.assertNotIn("missing_currency_rate", reasons)
+
 
 if __name__ == "__main__":
     unittest.main()

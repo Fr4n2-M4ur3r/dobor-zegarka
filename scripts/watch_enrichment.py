@@ -1063,6 +1063,84 @@ _STRAP_SEGMENTS = {
 }
 
 
+# Kolekcje bez wersji na bransolecie (albo bez wersji na pasku), zweryfikowane
+# na brakach 2026-12-30. Klucze to (marka, kolekcja) po _fold.
+_COLLECTION_STRAPS: dict[tuple[str, str], str] = {
+    ("mb&f", "legacy machines"): "pasek",
+    ("mb&f", "horological machines"): "pasek",
+    ("mb&f", "horological machine"): "pasek",
+    ("mb&f", "horological machine x"): "pasek",
+    ("mb&f", "collaborations"): "pasek",
+    ("nomos glashutte", "tangente"): "pasek",
+    ("nomos glashutte", "metro"): "pasek",
+    ("nomos glashutte", "autobahn"): "pasek",
+    ("nomos glashutte", "minimatik"): "pasek",
+    ("nomos glashutte", "lambda"): "pasek",
+    ("damasko", "three-hand models"): "pasek",
+    ("damasko", "chronographs"): "pasek",
+    ("panerai", "luminor"): "pasek",
+    ("panerai", "ferrari"): "pasek",
+    ("panerai", "pre-vendome"): "pasek",
+    ("panerai", "submersible"): "pasek",
+    ("panerai", "radiomir"): "pasek",
+    ("piaget", "altiplano"): "skora",
+    ("patek philippe", "calatrava"): "skora",
+    ("patek philippe", "complications"): "skora",
+    ("patek philippe", "grand complications"): "skora",
+    ("patek philippe", "golden ellipse"): "skora",
+    ("patek philippe", "gondolo"): "skora",
+    ("patek philippe", "twenty~4"): "bransoleta",
+    ("patek philippe", "nautilus"): "bransoleta",
+    ("patek philippe", "aquanaut"): "guma",
+    ("vacheron constantin", "patrimony"): "skora",
+    ("vacheron constantin", "historiques"): "skora",
+    ("vacheron constantin", "malte"): "skora",
+    ("vacheron constantin", "traditionnelle"): "skora",
+    ("vacheron constantin", "metiers d'art"): "skora",
+    ("vacheron constantin", "artelier cabinotiers special order"): "skora",
+    ("louis erard", "excellence"): "skora",
+    ("jaquet droz", "grande seconde"): "skora",
+    ("steinhart", "pilot"): "skora",
+    ("steinhart", "marine"): "skora",
+    ("steinhart", "racing"): "skora",
+    ("steinhart", "aviation"): "skora",
+    ("steinhart", "military"): "skora",
+    ("steinhart", "apollon"): "skora",
+    ("iwc", "vintage collection"): "pasek",
+    ("h. moser & cie", "endeavour"): "skora",
+    ("h. moser & cie", "pioneer"): "pasek",
+    ("laco", "pilot watches"): "pasek",
+    ("laco", "navy watches"): "pasek",
+    ("louis vuitton", "escale"): "skora",
+    ("sevenfriday", "p-series"): "guma",
+    ("sevenfriday", "v-series"): "guma",
+    ("sevenfriday", "m-series"): "skora",
+    ("czapek", "quai des bergues"): "skora",
+    ("montblanc", "villeret"): "skora",
+    ("de bethune", "db25"): "skora",
+    ("moritz grossmann", "atum"): "skora",
+    ("hermes", "arceau"): "pasek",
+    ("hermes", "slim d'hermes"): "pasek",
+    ("hermes", "etrier"): "pasek",
+    ("hermes", "cape cod"): "pasek",
+}
+
+# Marki sprzedawane wylacznie na pasku (material wariantowy albo skorzany).
+_BRAND_STRAPS: dict[str, str] = {
+    "schwarz etienne": "pasek",
+    "sye": "pasek",
+    "leroy": "skora",
+    "defakto": "pasek",
+    "zeitwinkel": "skora",
+    "armin strom": "pasek",
+    "furlan marri": "skora",
+    "arnold & son": "skora",
+    "credor": "pasek",
+    "van der gang": "skora",
+    "kari voutilainen": "skora",
+}
+
+
 def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
     signals: dict[str, str] = {}
     for field in ("model", "desc"):
@@ -1135,13 +1213,18 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
         return "skora", "ref"
     if brand == "junghans" and ref_clean.endswith(".04"):
         return "bransoleta", "ref"
+    # Swatch Group (Tissot/Mido/Certina): trzecia grupa ref to kod
+    # koperty+paska, np. T006.407.11.033.03 / C0014271105700.
+    # Poprzednia wersja czytala grupe mechanizmu (parts[1]) i mylila sie.
     if brand in {"tissot", "mido", "certina"}:
-        parts = ref_clean.split(".")
-        if len(parts) >= 3 and parts[1].isdigit():
-            code = parts[1][-2:]
-            if code in {"11", "22", "33", "44"}:
+        match = re.match(r"^[A-Z]\d{3}\.\d{3}\.(\d{2})\.", ref_clean) or re.match(
+            r"^[A-Z]\d{6}(\d{2})\d{5}$", ref_clean
+        )
+        if match:
+            code = match.group(1)
+            if code in {"11", "21", "22", "33", "44"}:
                 return "bransoleta", "ref"
-            if code in {"16", "36"}:
+            if code in {"16", "26", "36", "46", "18", "48"}:
                 return "pasek", "ref"
             if code in {"17", "37", "47", "97"}:
                 return "guma", "ref"
@@ -1151,10 +1234,16 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
         return "skora", "ref"
     if brand == "doxa" and re.search(r"\.10\.\d+\.(2\d|31|32)$", ref_clean):
         return "guma", "ref"
-    if brand == "parmigiani" and re.search(r"-(HA|XA|HC)\d", ref_upper):
-        return "skora", "ref"
-    if brand == "parmigiani" and re.search(r"-HE\d", ref_upper):
-        return "pasek", "ref"
+    # Marka w katalogu to "Parmigiani Fleurier" (samo "parmigiani" bylo martwe).
+    if brand == "parmigiani fleurier":
+        if re.search(r"-(HA|XA|HC)\d", ref_upper):
+            return "skora", "ref"
+        if re.search(r"-(HE|XC)\d", ref_upper):
+            return "pasek", "ref"
+        if re.search(r"-B\d", ref_upper) or re.search(r"B0\d{4}$", ref_upper):
+            return "bransoleta", "ref"
+        if re.search(r"-X0\d|X01402$", ref_upper):
+            return "guma", "ref"
     if brand == "chopard" and re.search(r"-[19]\d{3}$", ref_clean):
         return "skora", "ref"
     if brand == "chopard" and re.search(r"-6\d{3}$", ref_clean):
@@ -1185,6 +1274,112 @@ def derive_strap(record: dict[str, Any]) -> tuple[str | None, str | None]:
         return "skora", "caseMaterial"
     if re.search(r"\b(silicone|polyurethane|rubber)\b", case_material):
         return "guma", "caseMaterial"
+
+    # Kody referencji kodujace pasek, zweryfikowane na modelach ze znanym
+    # paskiem (analiza brakow 2026-12-30, poziom 1).
+    if brand == "breguet" and re.search(r"/9[A-Z0-9]{2}(/|$)", ref_clean):
+        return "skora", "ref"
+    if brand == "jaeger-lecoultre":
+        match = re.match(r"^Q?\d{3}\d([1456])", ref_clean)
+        if match:
+            return ("bransoleta" if match.group(1) == "1" else "pasek"), "ref"
+    if brand == "tag heuer":
+        if re.search(r"\.B[A-Z]\d", ref_clean) and not re.search(r"\.BT\d", ref_clean):
+            return "bransoleta", "ref"
+        if re.search(r"\.FC\d", ref_clean):
+            return "pasek", "ref"
+        if re.search(r"\.(FT|BT)\d", ref_clean):
+            return "guma", "ref"
+        if re.search(r"\.EB\d", ref_clean):
+            return "pasek", "ref"
+    if brand == "frederique constant":
+        return ("bransoleta" if re.search(r"B[23]?$", ref_clean) else "pasek"), "ref"
+    if brand == "oris":
+        match = re.search(r"(?:-07|Set)\s+([15])\b", ref_clean)
+        if match:
+            return ("skora" if match.group(1) == "1" else "pasek"), "ref"
+        if ref_clean.endswith("Set LS"):
+            return "skora", "ref"
+    if brand == "eterna":
+        match = re.search(r"\.(02|11|12|13)\d{2}$", ref_clean)
+        if match:
+            return ("bransoleta" if match.group(1) == "02" else "pasek"), "ref"
+    if brand == "rado" and re.match(r"^R\d{8}$", ref_clean):
+        if ref_clean[-1] in "23":
+            return "bransoleta", "ref"
+        if ref_clean[-1] in "56":
+            return "pasek", "ref"
+    if brand == "blancpain":
+        if re.search(r"-(55B|53B|63B)(\s|$)", ref_clean):
+            return "skora", "ref"
+        if ref_clean.endswith("-52B"):
+            return "pasek", "ref"
+        if ref_clean.endswith("NABA"):
+            return "nato", "ref"
+        if ref_clean.endswith("B64A"):
+            return "guma", "ref"
+    if brand.startswith("a. lange") and re.match(r"^\d{3}\.0", ref_clean):
+        return "skora", "ref"
+    if brand == "chopard":
+        if re.match(r"^16\d{4}-", ref_clean):
+            return ("guma" if collection == "classic racing" else "skora"), "ref"
+        if re.match(r"^(168|72|68)\d*-", ref_clean):
+            return "skora", "ref"
+    if brand == "girard-perregaux" and re.search(r"-B[A-Z]{2}[A-Z0-9]$", ref_upper):
+        return "skora", "ref"
+    if brand == "bell & ross":
+        if ref_upper.endswith("SCA") or "/SCA/" in ref_upper:
+            return "skora", "ref"
+        if ref_upper.endswith("SRB"):
+            return "guma", "ref"
+        if ref_upper.endswith("SST"):
+            return "bransoleta", "ref"
+    if brand == "bremont" and ref_clean.startswith("ALT1"):
+        return ("bransoleta" if ref_clean.endswith("br") else "pasek"), "ref"
+    if brand == "omega" and collection == "constellation":
+        return "bransoleta", "collectionFamily"
+    if brand == "omega" and collection == "globemaster":
+        parts = ref_clean.split(".")
+        if len(parts) > 1 and parts[1] in {"23", "33", "53", "93"}:
+            return "skora", "ref"
+    if brand == "rolex":
+        if collection == "cellini":
+            return "skora", "collectionFamily"
+        if collection in {
+            "oyster perpetual 34", "oyster perpetual 36",
+            "oyster perpetual 39", "milgauss", "explorer",
+            "submariner", "air-king",
+        }:
+            return "bransoleta", "collectionFamily"
+    if brand == "corum" and collection == "bubble":
+        return "guma", "collectionFamily"
+    if brand == "nivada grenchen" and ref_clean[-2:] in {
+        "02", "10", "14", "15", "16", "17", "23", "40", "41"
+    }:
+        return "skora", "ref"
+    if brand == "piaget" and collection == "polo":
+        if "polo s" in model:
+            return "bransoleta", "model"
+        if "fortyfive" in model:
+            return "guma", "model"
+    if brand == "cartier" and collection in {
+        "rotonde de cartier", "cle de cartier",
+        "drive de cartier", "ronde de cartier",
+    } and re.match(r"^(HPI|W15|W41)", ref_upper):
+        return "pasek", "ref"
+    if brand == "louis vuitton" and collection == "tambour" and ref_upper.startswith("Q"):
+        return "pasek", "ref"
+    if brand == "h. moser & cie" and collection == "streamliner":
+        if "undefeated" not in model:
+            return "bransoleta", "collectionFamily"
+
+    # Kolekcje sprzedawane tylko na pasku albo tylko na bransolecie
+    # (poziom 2). Generyczne "pasek" tam, gdzie material bywa rozny.
+    strap = _COLLECTION_STRAPS.get((brand, collection))
+    if strap:
+        return strap, "collectionFamily"
+    if brand in _BRAND_STRAPS:
+        return _BRAND_STRAPS[brand], "brand"
 
     # No specific material: a generic strap/band mention still tells us it
     # is a strap rather than a bracelet.
