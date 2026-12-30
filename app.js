@@ -1900,7 +1900,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=84').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=85').catch(() => {});
   }
 }
 

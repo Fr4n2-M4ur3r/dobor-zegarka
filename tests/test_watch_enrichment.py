@@ -441,3 +441,22 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
             self.enrich(brand="Hamilton", collectionFamily="Jazzmaster", model="Jazzmaster Viewmatic", category="garniturowy")["category"],
             "garniturowy",
         )
+
+    def test_seiko_5_sports_without_field_is_gada(self) -> None:
+        # Sebastian's decision 2026-12-30: Seiko 5 Sports is GADA,
+        # the Field variant stays a toolwatch.
+        enriched = self.enrich(
+            brand="Seiko",
+            collectionFamily="5 Sports",
+            model="5 Sports Sports Style SRPD51K1",
+            category="sportowy",
+        )
+        self.assertEqual(enriched["category"], "gada")
+        self.assertIn(
+            "gada-manualDecision",
+            enriched["dataProvenance"]["category"]["basis"],
+        )
+        self.assertEqual(
+            self.enrich(brand="Seiko", model="5 Sports Field SRPG27")["category"],
+            "toolwatch",
+        )

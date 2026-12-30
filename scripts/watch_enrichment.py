@@ -516,6 +516,29 @@ def derive_toolwatch(record: dict[str, Any]) -> str | None:
     return None
 
 
+def derive_seiko_5_sports_gada(record: dict[str, Any]) -> str | None:
+    """Seiko 5 Sports (non-Field) is GADA by Sebastian's decision.
+
+    2026-12-30, reviewing the toolwatch borderline cases: the remaining
+    groups stay as they are (Unimatic unchanged, field is its own
+    category, Sinn Classic Timepieces are not toolwatches, Seiko Prospex
+    Divers are divers, non-G-Shock Casio unchanged, Damasko stays
+    toolwatch, MR-G/MT-G are G-Shock lines, Promaster Navihawk GPS is a
+    toolwatch), but Seiko 5 Sports without "field" is GADA -- everyday
+    watches that are hard to wear out.  The Field variant stays a
+    toolwatch via derive_toolwatch.
+    """
+    brand = _fold(record.get("brand"))
+    collection = _fold(record.get("collectionFamily"))
+    model = _fold(record.get("model"))
+    text = " ".join((brand, collection, model))
+    if brand == "seiko" and re.search(r"\b5 sports\b", text) and not re.search(
+        r"\bfield\b", text
+    ):
+        return "collectionFamily/model/gada-manualDecision"
+    return None
+
+
 # Explicit category words in a free-text description.  Used only when the
 # description names exactly one category; a description mentioning two
 # (e.g. "diver w stylu garniturowym") is ambiguous and is ignored.
@@ -1250,6 +1273,19 @@ def enrich_watch_record(record: dict[str, Any]) -> dict[str, Any]:
             provenance["category"] = {
                 "source": "derived",
                 "basis": toolwatch_basis,
+                "confidence": "high",
+            }
+
+    # Sebastian's decision (2026-12-30): Seiko 5 Sports without "field"
+    # is GADA, not sportowy/toolwatch.  Field stays toolwatch above.
+    gada_basis = derive_seiko_5_sports_gada(enriched)
+    if gada_basis and enriched.get("category") != "gada":
+        enriched["category"] = "gada"
+        provenance = enriched.setdefault("dataProvenance", {})
+        if isinstance(provenance, dict):
+            provenance["category"] = {
+                "source": "derived",
+                "basis": gada_basis,
                 "confidence": "high",
             }
 
