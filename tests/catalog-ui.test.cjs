@@ -44,6 +44,10 @@ class FakeElement {
     this.classList = new FakeClassList();
     this.listeners = {};
     this.children = [];
+    this.dataset = {};
+    this.attributes = {};
+    this.parentElement = null;
+    this.disabled = false;
   }
 
   get id() {
@@ -65,7 +69,7 @@ class FakeElement {
     }
   }
 
-  setAttribute() {}
+  setAttribute(name, value) { this.attributes[name] = value; }
   insertAdjacentElement() {}
   insertAdjacentHTML(_position, html) {
     this.innerHTML += html;
@@ -144,6 +148,7 @@ function createPageContext() {
     'closeDetailModal', 'detailModal', 'detailBrand', 'detailModel', 'detailPrice',
     'detailDesc', 'detailBadges', 'detailOfficialLink', 'detailOfferLinks',
     'detailSimilarBtn', 'detailImageWrap', 'detailPriceMeta', 'similarList',
+    'detailConditionSlider', 'detailCondNowy', 'detailCondUzywany', 'detailConditionNote',
     'baseWatchTitle', 'baseWatchMeta',
   ]) {
     document.getElementById(id);
@@ -378,4 +383,77 @@ test('search matches compact references and card price meta wraps', () => {
   const html = page.context.renderWatchCards([{ id: 'x', brand: 'Steeldive', model: 'SD1953', pricePln: 744, priceType: 'retail' }]);
   assert.doesNotMatch(html, /whitespace-nowrap/);
   assert.match(html, /break-words/);
+});
+
+
+test('detail condition slider switches price and shops without copying price between states', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const watch = {
+    id: 'both-states', brand: 'Example', model: 'Both', condition: ['nowy', 'uzywany'],
+    pricePln: 1000, priceType: 'retail',
+    priceEstimate: { sources: [{ condition: 'nowy', priceType: 'retail', amount: 1000, url: 'https://example.com/new' }] },
+  };
+  vm.runInNewContext(`detailWatch = ${JSON.stringify(watch)}`, page.context);
+
+  page.context.renderDetailCondition('nowy');
+  assert.match(page.elements.get('detailPrice').textContent, /1.000 zł/);
+  assert.match(page.elements.get('detailOfferLinks').innerHTML, /Ceneo/);
+  assert.match(page.elements.get('detailOfferLinks').innerHTML, /Chrono24/);
+  assert.equal(page.elements.get('detailOfficialLink').classList.contains('hidden'), false);
+  assert.equal(page.elements.get('detailConditionSlider').dataset.state, 'nowy');
+
+  page.context.renderDetailCondition('uzywany');
+  assert.equal(page.elements.get('detailPrice').textContent, 'cena nie została podana');
+  assert.match(page.elements.get('detailOfferLinks').innerHTML, /OLX/);
+  assert.match(page.elements.get('detailOfferLinks').innerHTML, /eBay/);
+  assert.doesNotMatch(page.elements.get('detailOfferLinks').innerHTML, /Ceneo|Zegarownia/);
+  assert.equal(page.elements.get('detailOfficialLink').classList.contains('hidden'), true);
+  assert.equal(page.elements.get('detailConditionSlider').dataset.state, 'uzywany');
+});
+
+test('detail condition defaults come from filter, then verified price; vintage locks to used', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const usedPriced = {
+    condition: ['nowy', 'uzywany'], pricePln: 500, priceType: 'secondary',
+    priceEstimate: { sources: [{ condition: 'uzywany', priceType: 'secondary', amount: 500 }] },
+  };
+  assert.equal(page.context.getDefaultDetailCondition(usedPriced, 'any'), 'uzywany');
+  assert.equal(page.context.getDefaultDetailCondition(usedPriced, 'nowy'), 'nowy');
+  assert.equal(page.context.getDefaultDetailCondition(usedPriced, 'uzywany'), 'uzywany');
+  assert.equal(page.context.formatPriceSummaryForCondition(usedPriced, 'nowy'), 'cena nie została podana');
+  assert.match(page.context.formatPriceSummaryForCondition(usedPriced, 'uzywany'), /500 zł/);
+
+  const msrp = { condition: ['nowy', 'uzywany'], pricePln: 2000, priceType: 'msrp' };
+  assert.equal(page.context.getDefaultDetailCondition(msrp, 'any'), 'nowy');
+  assert.equal(page.context.formatPriceSummaryForCondition(msrp, 'uzywany'), 'cena nie została podana');
+
+  const vintage = { brand: 'Poljot', model: 'Vintage', condition: ['uzywany', 'vintage'], isVintage: true, pricePln: 300, priceType: 'market' };
+  assert.deepEqual([...page.context.getAvailableDetailConditions(vintage)], ['uzywany']);
+  assert.equal(page.context.getDefaultDetailCondition(vintage, 'nowy'), 'uzywany');
+  vm.runInNewContext(`detailWatch = ${JSON.stringify(vintage)}`, page.context);
+  page.context.renderDetailCondition('nowy');
+  assert.equal(page.elements.get('detailCondNowy').disabled, true);
+  assert.equal(page.elements.get('detailCondUzywany').disabled, false);
+  assert.match(page.elements.get('detailConditionNote').textContent, /vintage/);
+  assert.doesNotMatch(page.elements.get('detailOfferLinks').innerHTML, /Ceneo/);
+  assert.equal(page.elements.get('detailOfficialLink').classList.contains('hidden'), true);
+
+  const newOnly = { condition: ['nowy'], pricePln: 100, priceType: 'retail' };
+  assert.equal(page.context.getDefaultDetailCondition(newOnly, 'uzywany'), 'nowy');
+});
+
+test('condition slider markup supports drag and reduced motion', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.match(html, /id="detailConditionSlider"/);
+  assert.match(html, /Cena i sklepy dla stanu:/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.match(app, /pointerdown/);
+  assert.match(app, /pointerup/);
 });

@@ -191,6 +191,14 @@
     html.light #themeToggleBtn:hover {
       background-color: #cbd5e1 !important;
     }
+
+    .condition-slider { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: rgb(30 41 59); border: 1px solid rgb(51 65 85); border-radius: 999px; padding: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .condition-slider-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: rgb(79 70 229); transition: transform 0.25s ease; pointer-events: none; }
+    .condition-slider[data-state="uzywany"] .condition-slider-thumb { transform: translateX(100%); }
+    .condition-slider button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; color: rgb(148 163 184); background: transparent; }
+    .condition-slider button[aria-checked="true"] { color: #fff; }
+    .condition-slider button:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+    @media (prefers-reduced-motion: reduce) { .condition-slider-thumb { transition: none; } }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
@@ -427,7 +435,6 @@
         <div>
           <p id="detailBrand" class="text-xs uppercase tracking-wider text-indigo-400 font-semibold"></p>
           <h2 id="detailModel" class="text-xl font-bold leading-snug"></h2>
-          <p id="detailPrice" class="text-base font-semibold text-emerald-400 mt-1"></p>
         </div>
         <button id="closeDetailModal" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
@@ -462,6 +469,17 @@
 
       <div id="detailBadges" class="flex flex-wrap gap-1.5 text-xs mb-4"></div>
       <p id="detailDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
+
+      <div class="border-t border-slate-800 pt-4 mb-5">
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Cena i sklepy dla stanu:</p>
+        <div id="detailConditionSlider" class="condition-slider" data-state="nowy" role="radiogroup" aria-label="Stan zegarka: nowy albo używany">
+          <span class="condition-slider-thumb" aria-hidden="true"></span>
+          <button id="detailCondNowy" type="button" role="radio" aria-checked="true">Nowy</button>
+          <button id="detailCondUzywany" type="button" role="radio" aria-checked="false">Używany</button>
+        </div>
+        <p id="detailConditionNote" class="text-xs text-slate-400 mt-1.5"></p>
+        <p id="detailPrice" class="text-base font-semibold text-emerald-400 mt-2"></p>
+      </div>
 
       <div class="mb-5">
         <a id="detailOfficialLink" href="#" target="_blank" rel="noopener noreferrer"

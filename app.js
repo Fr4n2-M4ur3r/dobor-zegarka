@@ -651,6 +651,159 @@ function getSelectedBudget() {
   return BUDGET_RANGES.find((b) => b.id === el('budget').value) || BUDGET_RANGES[0];
 }
 
+
+// --- Stan nowy/używany w modalu szczegółów ---
+// Cena należy do stanu jej źródła; ceny nie przepisujemy między stanami.
+function getAvailableDetailConditions(w) {
+  if (w.isVintage || (w.condition || []).includes('vintage')) return ['uzywany'];
+  const available = ['nowy', 'uzywany'].filter((c) => (w.condition || []).includes(c));
+  return available.length ? available : ['nowy', 'uzywany'];
+}
+
+function getPriceConditions(w) {
+  if (getWatchPrice(w) <= 0) return [];
+  const fromSources = [...new Set((w.priceEstimate?.sources || [])
+    .map((src) => src.condition)
+    .filter((c) => c === 'nowy' || c === 'uzywany'))];
+  if (fromSources.length) return fromSources;
+  // Bez oznaczonego źródła typ ceny rozstrzyga stan: katalogowa/ofertowa
+  // sklepów dotyczy nowego, rynkowa rynku wtórnego dotyczy używanego.
+  if (['msrp', 'retail', 'dealer', 'street'].includes(w.priceType)) return ['nowy'];
+  if (['market', 'secondary'].includes(w.priceType)) return ['uzywany'];
+  return [];
+}
+
+function hasPriceForCondition(w, condition) {
+  return getPriceConditions(w).includes(condition);
+}
+
+function getDefaultDetailCondition(w, conditionFilter) {
+  const available = getAvailableDetailConditions(w);
+  if (available.length === 1) return available[0];
+  if (conditionFilter === 'vintage') return 'uzywany';
+  if (available.includes(conditionFilter)) return conditionFilter;
+  const priced = getPriceConditions(w).find((c) => available.includes(c));
+  return priced || 'nowy';
+}
+
+function formatPriceSummaryForCondition(w, condition) {
+  if (!hasPriceForCondition(w, condition)) return 'cena nie została podana';
+  const amounts = (w.priceEstimate?.sources || [])
+    .filter((src) => src.condition === condition && isFiniteNumber(src.amount) && src.amount > 0)
+    .map((src) => src.amount);
+  if (amounts.length) {
+    const min = Math.min(...amounts);
+    const max = Math.max(...amounts);
+    return min === max ? formatPrice(min)
+      : `${new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(min)}–${formatPrice(max)}`;
+  }
+  return formatPriceSummary(w);
+}
+
+function formatPriceMetaForCondition(w, condition) {
+  if (!hasPriceForCondition(w, condition)) return '';
+  const sources = (w.priceEstimate?.sources || []).filter((src) => src.condition === condition);
+  if (!sources.length) return formatPriceMeta(w);
+  const parts = [PRICE_TYPE_LABELS[sources[0].priceType] || PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
+  if (sources.length > 1) parts.push(`${sources.length} oferty`);
+  const updated = formatUpdatedAt(sources[0].checkedAt || w.priceEstimate?.checkedAt || w.priceUpdatedAt);
+  if (updated) parts.push(`sprawdzono ${updated}`);
+  const converted = sources.find((src) => src.originalCurrency && src.originalCurrency !== 'PLN');
+  if (converted) {
+    const original = new Intl.NumberFormat('pl-PL').format(converted.originalAmount);
+    const rateDate = formatUpdatedAt(converted.rateDate);
+    parts.push(`${original} ${converted.originalCurrency} · kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
+  }
+  return parts.join(' · ');
+}
+
+let detailWatch = null;
+let detailCondition = 'nowy';
+
+function renderDetailCondition(condition) {
+  if (!detailWatch) return;
+  const w = detailWatch;
+  const available = getAvailableDetailConditions(w);
+  detailCondition = available.includes(condition) ? condition : available[0];
+
+  const slider = el('detailConditionSlider');
+  if (slider) {
+    slider.dataset.state = detailCondition;
+    slider.setAttribute('data-state', detailCondition);
+  }
+  const buttons = { nowy: el('detailCondNowy'), uzywany: el('detailCondUzywany') };
+  for (const [state, btn] of Object.entries(buttons)) {
+    if (!btn) continue;
+    btn.disabled = !available.includes(state);
+    btn.setAttribute('aria-checked', String(state === detailCondition));
+    btn.setAttribute('aria-disabled', String(!available.includes(state)));
+  }
+  const note = el('detailConditionNote');
+  if (note) {
+    note.textContent = available.length === 1
+      ? (available[0] === 'uzywany'
+        ? (w.isVintage ? 'Model vintage — dostępny tylko jako używany.' : 'Ten model jest dostępny tylko jako używany.')
+        : 'Ten model jest dostępny tylko jako nowy.')
+      : '';
+  }
+
+  el('detailPrice').textContent = formatPriceSummaryForCondition(w, detailCondition);
+  const metaEl = ensureDetailPriceMetaElement();
+  if (metaEl) {
+    const source = (w.priceEstimate?.sources || []).find((src) => src.condition === detailCondition && src.url);
+    metaEl.innerHTML = escapeHtml(formatPriceMetaForCondition(w, detailCondition)) + (source
+      ? ` · <a class="text-indigo-400 hover:text-indigo-300 underline" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">źródło ceny</a>`
+      : '');
+  }
+
+  const officialBtn = el('detailOfficialLink');
+  if (officialBtn) {
+    const showOfficial = detailCondition === 'nowy';
+    officialBtn.classList.toggle('hidden', !showOfficial);
+    if (officialBtn.parentElement) officialBtn.parentElement.classList.toggle('hidden', !showOfficial);
+  }
+
+  el('detailOfferLinks').innerHTML = buildOfferLinks(w, detailCondition)
+    .map(
+      (l) =>
+        `<a href="${l.url}" target="_blank" rel="noopener"
+            class="text-xs text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 transition font-medium">
+          ${l.label} ↗
+        </a>`
+    )
+    .join('');
+}
+
+function initDetailConditionSlider() {
+  const slider = el('detailConditionSlider');
+  if (!slider || slider.dataset.ready) return;
+  slider.dataset.ready = '1';
+  let suppressClickUntil = 0;
+  const pick = (condition) => renderDetailCondition(condition);
+  const pickByTap = (condition) => {
+    if (Date.now() < suppressClickUntil) return;
+    pick(condition);
+  };
+  el('detailCondNowy')?.addEventListener('click', () => pickByTap('nowy'));
+  el('detailCondUzywany')?.addEventListener('click', () => pickByTap('uzywany'));
+  slider.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') pick('uzywany');
+    if (e.key === 'ArrowLeft') pick('nowy');
+  });
+
+  let dragStartX = null;
+  slider.addEventListener('pointerdown', (e) => { dragStartX = e.clientX; });
+  slider.addEventListener('pointerup', (e) => {
+    if (dragStartX === null) return;
+    const dx = e.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(dx) < 24) return;
+    suppressClickUntil = Date.now() + 350;
+    pick(dx > 0 ? 'uzywany' : 'nowy');
+  });
+  slider.addEventListener('pointercancel', () => { dragStartX = null; });
+}
+
 function buildOfferLinks(w, conditionFilter) {
   const q = encodeURIComponent(`${w.brand} ${w.model}`);
   const isUsed = conditionFilter === 'uzywany' || conditionFilter === 'vintage' || w.isVintage;
@@ -979,7 +1132,9 @@ window.openDetails = async function (id) {
   const requestId = ++detailRequestId;
   el('detailBrand').textContent = indexEntry.brand;
   el('detailModel').textContent = indexEntry.model;
-  el('detailPrice').textContent = formatPriceSummary(indexEntry);
+  detailWatch = indexEntry;
+  initDetailConditionSlider();
+  renderDetailCondition(getDefaultDetailCondition(indexEntry, el('condition')?.value));
   el('detailDesc').textContent = 'Wczytywanie pełnych danych modelu…';
   el('detailModal').classList.remove('hidden');
 
@@ -995,21 +1150,11 @@ window.openDetails = async function (id) {
   if (requestId !== detailRequestId) return;
   w = { ...w, brand: BRAND_ALIASES[w.brand] || w.brand };
 
-  const cond = el('condition').value;
   const sizeLabel = formatSizeLabel(w);
   const l2lBadge = formatLugToLugBadge(w);
 
   el('detailBrand').textContent = w.brand;
   el('detailModel').textContent = w.model;
-  el('detailPrice').textContent = formatPriceSummary(w);
-
-  const metaEl = ensureDetailPriceMetaElement();
-  if (metaEl) {
-    const source = w.priceEstimate?.sources?.[0];
-    metaEl.innerHTML = escapeHtml(formatPriceMeta(w)) + (source?.url
-      ? ` · <a class="text-indigo-400 hover:text-indigo-300 underline" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">źródło ceny</a>`
-      : '');
-  }
 
   el('detailDesc').textContent = w.desc || 'Brak dodatkowego opisu.';
   renderDetailPlaceholder();
@@ -1038,15 +1183,9 @@ window.openDetails = async function (id) {
       ? `Strona producenta (${BRAND_ALIASES[w.brand] || w.brand}) ↗`
       : `Szukaj ${w.brand} ${w.model} ↗`;
 
-  el('detailOfferLinks').innerHTML = buildOfferLinks(w, cond)
-    .map(
-      (l) =>
-        `<a href="${l.url}" target="_blank" rel="noopener"
-            class="text-xs text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 transition font-medium">
-          ${l.label} ↗
-        </a>`
-    )
-    .join('');
+  detailWatch = w;
+  initDetailConditionSlider();
+  renderDetailCondition(detailCondition);
 
   el('detailSimilarBtn').onclick = () => {
     el('detailModal').classList.add('hidden');
@@ -1259,7 +1398,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=72').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=73').catch(() => {});
   }
 }
 
