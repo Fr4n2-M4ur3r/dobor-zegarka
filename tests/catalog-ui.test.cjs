@@ -1003,7 +1003,7 @@ test('price freshness tiers, stale labels and promo detection', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
   assert.match(app, /very-stale[\s\S]*opacity-60/);
-  assert.match(app, /watch-finder-v96|sw\.js\?v=96/);
+  assert.match(app, /watch-finder-v97|sw\.js\?v=97/);
   // Notatka VAT przy cenie tylko dla ustalonego statusu migawki.
   const vatWatch = (vatStatus) => ({
     pricePln: 1000, priceType: 'msrp', condition: ['nowy'],

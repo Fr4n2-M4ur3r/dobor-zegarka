@@ -1,29 +1,29 @@
 {
   "enrichmentReport": {
-    "watchCount": 6597,
+    "watchCount": 6593,
     "fieldCoverageBefore": {
       "brand": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "model": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "ref": {
-        "count": 6308,
+        "count": 6304,
         "percent": 95.6
       },
       "category": {
-        "count": 918,
+        "count": 919,
         "percent": 13.9
       },
       "movement": {
-        "count": 1945,
+        "count": 1946,
         "percent": 29.5
       },
       "color": {
-        "count": 5797,
+        "count": 5796,
         "percent": 87.9
       },
       "strap": {
@@ -39,127 +39,127 @@
         "percent": 13.4
       },
       "diameterMm": {
-        "count": 6494,
+        "count": 6490,
         "percent": 98.4
       },
       "thicknessMm": {
-        "count": 4909,
+        "count": 4908,
         "percent": 74.4
       },
       "waterResistanceM": {
-        "count": 6143,
+        "count": 6139,
         "percent": 93.1
       },
       "pricePln": {
-        "count": 2855,
+        "count": 2854,
         "percent": 43.3
       }
     },
     "fieldCoverageAfter": {
       "brand": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "model": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "ref": {
-        "count": 6308,
+        "count": 6304,
         "percent": 95.6
       },
       "category": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "movement": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "color": {
-        "count": 6045,
-        "percent": 91.6
+        "count": 6044,
+        "percent": 91.7
       },
       "strap": {
-        "count": 6101,
+        "count": 6099,
         "percent": 92.5
       },
       "condition": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "desc": {
-        "count": 6597,
+        "count": 6593,
         "percent": 100.0
       },
       "diameterMm": {
-        "count": 6494,
+        "count": 6490,
         "percent": 98.4
       },
       "thicknessMm": {
-        "count": 4909,
+        "count": 4908,
         "percent": 74.4
       },
       "waterResistanceM": {
-        "count": 6143,
+        "count": 6139,
         "percent": 93.1
       },
       "pricePln": {
-        "count": 2855,
+        "count": 2854,
         "percent": 43.3
       }
     },
     "derivedFieldCounts": {
-      "category": 5679,
-      "color": 278,
-      "complications": 1888,
-      "condition": 5716,
-      "desc": 5716,
+      "category": 5674,
+      "color": 277,
+      "complications": 1887,
+      "condition": 5712,
+      "desc": 5712,
       "finishStyles": 119,
-      "isMicrobrand": 192,
-      "isVintage": 3525,
-      "movement": 4652,
-      "strap": 3860
+      "isMicrobrand": 191,
+      "isVintage": 3523,
+      "movement": 4647,
+      "strap": 3858
     },
     "categoryCounts": {
-      "chronograf": 976,
+      "chronograf": 975,
       "diver": 669,
       "field": 33,
       "gada": 1458,
-      "garniturowy": 1981,
+      "garniturowy": 1979,
       "gmt": 284,
       "luksusowy": 289,
       "pilot": 158,
       "smartwatch": 17,
-      "sportowy": 432,
+      "sportowy": 431,
       "toolwatch": 300
     },
     "movementCounts": {
-      "automatyczny": 4494,
-      "kwarc": 590,
+      "automatyczny": 4491,
+      "kwarc": 589,
       "kwarc_solarny": 38,
       "mechaniczny": 1458,
       "smartwatch": 17
     }
   },
-  "watchCount": 6597,
+  "watchCount": 6593,
   "brandCount": 297,
   "chunkSizeLimit": 500,
   "missingFieldCounts": {
-    "caliberType": 842,
-    "caseDiameterMm": 6514,
+    "caliberType": 840,
+    "caseDiameterMm": 6510,
     "diameterMm": 103,
-    "imageUrl": 6590,
-    "lugToLugEstimatedMm": 5766,
-    "lugToLugMm": 6545,
-    "lugToLugSource": 5767,
+    "imageUrl": 6586,
+    "lugToLugEstimatedMm": 5762,
+    "lugToLugMm": 6541,
+    "lugToLugSource": 5763,
     "ref": 289,
-    "thicknessMm": 1688
+    "thicknessMm": 1685
   },
   "errors": [],
   "warnings": [],
   "brandAliasConflicts": [],
-  "uniqueWatchIdCount": 6597,
+  "uniqueWatchIdCount": 6593,
   "unmatchedBrandLabels": {},
   "chunkCount": 14,
   "chunks": [
@@ -217,14 +217,14 @@
     },
     {
       "file": "watches-014.json",
-      "count": 97
+      "count": 93
     }
   ],
   "priceSnapshotReport": {
     "enabled": true,
     "snapshotCount": 2686,
-    "acceptedObservationCount": 2672,
-    "matchedWatches": 2525,
+    "acceptedObservationCount": 2675,
+    "matchedWatches": 2526,
     "skippedNonPln": [],
     "rejectedObservations": [
       {
@@ -293,19 +293,6 @@
         "reason": "ref_mismatch"
       },
       {
-        "index": 2367,
-        "watchId": "furlan-marri-castagna",
-        "brand": "Furlan Marri",
-        "ref": "1009-A",
-        "currency": "USD",
-        "priceType": "retail",
-        "source": "furlanmarri.com",
-        "url": "https://www.furlanmarri.com/products/1009-a-castagna",
-        "checkedAt": "2026-12-29",
-        "expectedRef": "1072-A",
-        "reason": "ref_mismatch"
-      },
-      {
         "index": 2491,
         "watchId": "tudor-black-bay-58",
         "brand": "Tudor",
@@ -355,32 +342,6 @@
         "url": "https://www.scheuble.de/en/rolex/watches/datejust-36-m126200-0002/",
         "checkedAt": "2026-12-29",
         "expectedRef": "126200-0001",
-        "reason": "ref_mismatch"
-      },
-      {
-        "index": 2604,
-        "watchId": "ulysse-nardin-blast-hourstriker",
-        "brand": "Ulysse Nardin",
-        "ref": "3713-260-3/03",
-        "currency": "EUR",
-        "priceType": "msrp",
-        "source": "Ulysse Nardin (producent)",
-        "url": "https://www.ulysse-nardin.com/en-gr/watches/blast/3713-260-3-03",
-        "checkedAt": "2026-12-29",
-        "expectedRef": "3713-260-3/BLACK",
-        "reason": "ref_mismatch"
-      },
-      {
-        "index": 2611,
-        "watchId": "ap-code-1159-steel",
-        "brand": "Audemars Piguet",
-        "ref": "15210ST.OO.A009KB.01",
-        "currency": "CHF",
-        "priceType": "msrp",
-        "source": "Waqt (cena producenta)",
-        "url": "https://waqt.com/en/article/audemars-piguet-expands-the-code-11-59-collection-with-two-steel-editions",
-        "checkedAt": "2026-12-29",
-        "expectedRef": "15210ST.OO.A056KB.01",
         "reason": "ref_mismatch"
       },
       {
@@ -476,19 +437,6 @@
         "reason": "ref_mismatch"
       },
       {
-        "index": 2367,
-        "watchId": "furlan-marri-castagna",
-        "brand": "Furlan Marri",
-        "ref": "1009-A",
-        "currency": "USD",
-        "priceType": "retail",
-        "source": "furlanmarri.com",
-        "url": "https://www.furlanmarri.com/products/1009-a-castagna",
-        "checkedAt": "2026-12-29",
-        "expectedRef": "1072-A",
-        "reason": "ref_mismatch"
-      },
-      {
         "index": 2491,
         "watchId": "tudor-black-bay-58",
         "brand": "Tudor",
@@ -538,32 +486,6 @@
         "url": "https://www.scheuble.de/en/rolex/watches/datejust-36-m126200-0002/",
         "checkedAt": "2026-12-29",
         "expectedRef": "126200-0001",
-        "reason": "ref_mismatch"
-      },
-      {
-        "index": 2604,
-        "watchId": "ulysse-nardin-blast-hourstriker",
-        "brand": "Ulysse Nardin",
-        "ref": "3713-260-3/03",
-        "currency": "EUR",
-        "priceType": "msrp",
-        "source": "Ulysse Nardin (producent)",
-        "url": "https://www.ulysse-nardin.com/en-gr/watches/blast/3713-260-3-03",
-        "checkedAt": "2026-12-29",
-        "expectedRef": "3713-260-3/BLACK",
-        "reason": "ref_mismatch"
-      },
-      {
-        "index": 2611,
-        "watchId": "ap-code-1159-steel",
-        "brand": "Audemars Piguet",
-        "ref": "15210ST.OO.A009KB.01",
-        "currency": "CHF",
-        "priceType": "msrp",
-        "source": "Waqt (cena producenta)",
-        "url": "https://waqt.com/en/article/audemars-piguet-expands-the-code-11-59-collection-with-two-steel-editions",
-        "checkedAt": "2026-12-29",
-        "expectedRef": "15210ST.OO.A056KB.01",
         "reason": "ref_mismatch"
       },
       {

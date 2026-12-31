@@ -7438,7 +7438,7 @@
     },
     "lugToLugEstimatedMm": 46.0,
     "lugToLugSource": "estimated",
-    "ref": "DS30",
+    "ref": "DS30.black",
     "dataProvenance": {
       "category": {
         "source": "derived",
@@ -7446,6 +7446,11 @@
         "confidence": "high"
       },
       "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "ref": {
         "source": "derived",
         "basis": "manualDecision",
         "confidence": "high"
@@ -7481,12 +7486,12 @@
       "sources": [
         "Chrono24"
       ],
-      "ref": "DS30"
+      "ref": "DS30.black"
     },
     "lowestNew": {
       "status": "found",
       "checkedAt": "2026-12-30",
-      "ref": "DS30",
+      "ref": "DS30.black",
       "offerCount": 1,
       "lowest": {
         "shop": "Chroneo",

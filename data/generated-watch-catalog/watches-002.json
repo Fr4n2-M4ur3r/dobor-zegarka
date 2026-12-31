@@ -1024,7 +1024,7 @@
     "id": "ulysse-nardin-blast-hourstriker",
     "brand": "Ulysse Nardin",
     "model": "Blast Skeleton X",
-    "pricePln": 115000,
+    "pricePln": 99179,
     "category": "sportowy",
     "movement": "automatyczny",
     "diameterMm": 42,
@@ -1037,17 +1037,17 @@
     ],
     "isMicrobrand": false,
     "isVintage": false,
-    "desc": "Geometryczny szkielet o wyrazistej, technicznej estetyce.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 115000,
+    "desc": "Geometryczny szkielet o wyrazistej, technicznej estetyce. Wcześniejsza nazwa: Executive Titanium / Blue.",
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "price": 99179,
     "priceRange": {
-      "min": 105800,
-      "max": 124200
+      "min": 99179,
+      "max": 99179
     },
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
-    "ref": "3713-260-3/BLACK",
+    "ref": "3713-260-3/03",
     "dataProvenance": {
       "ref": {
         "source": "derived",
@@ -1059,6 +1059,11 @@
         "basis": "collectionFamily/model",
         "confidence": "high"
       },
+      "desc": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
       "color": {
         "source": "derived",
         "basis": "skeleton-no-dial-colour",
@@ -1068,6 +1073,33 @@
     "finishStyles": [
       "skeleton"
     ],
+    "caliberType": "Ulysse Nardin caliber UN-171 Hours, Minutes, Small Seconds | Date | Chronograph, Column wheel",
+    "caseMaterial": "Titanium, Ceramic",
+    "productionYear": "2019",
+    "sourceUrl": "https://timepiecepedia.com/ulysse-nardin/executive/3713-260-3-03",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 99179,
+      "max": 99179,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Wrist Boutique",
+          "priceType": "dealer",
+          "amount": 99179,
+          "originalAmount": 23715,
+          "originalCurrency": "USD",
+          "ratePln": 4.1821,
+          "rateDate": "2026-12-30",
+          "url": "https://wristboutique.com/collections/ulysse-nardin-watches?page=3",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "cena dealera, nowy"
+        }
+      ]
+    },
     "dataCompleteness": 92
   },
   {
@@ -5490,8 +5522,8 @@
   {
     "id": "furlan-marri-castagna",
     "brand": "Furlan Marri",
-    "model": "Castagna Ref. 1072-A",
-    "pricePln": 4200,
+    "model": "Castagna Ref. 1009-A",
+    "pricePln": 2827,
     "category": "chronograf",
     "movement": "kwarc",
     "diameterMm": 38,
@@ -5506,16 +5538,16 @@
     "isMicrobrand": true,
     "isVintage": false,
     "desc": "Nagradzany chronograf inspirowany klasycznymi projektami z połowy XX wieku.",
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12",
-    "price": 4200,
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-29",
+    "price": 2827,
     "priceRange": {
-      "min": 3850,
-      "max": 4550
+      "min": 2827,
+      "max": 3555
     },
     "lugToLugEstimatedMm": 43.0,
     "lugToLugSource": "estimated",
-    "ref": "1072-A",
+    "ref": "1009-A",
     "lugToLugMm": 46,
     "dataProvenance": {
       "model": {
@@ -5555,9 +5587,50 @@
       },
       "complications": {
         "source": "derived",
-        "basis": "category",
+        "basis": "collectionFamily/model",
         "confidence": "high"
       }
+    },
+    "caliberType": "Time Module caliber VK64 ND Hours, Minutes, Small Seconds | Chronograph",
+    "caseMaterial": "Stainless Steel",
+    "productionYear": "2022",
+    "collectionFamily": "Chronograph Mecha-Quartz",
+    "sourceUrl": "https://timepiecepedia.com/furlan-marri/chronograph-mecha-quartz/1009-a",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 2827,
+      "max": 3555,
+      "offerCount": 2,
+      "checkedAt": "2026-12-29",
+      "sources": [
+        {
+          "source": "Time+Tide Watches",
+          "priceType": "dealer",
+          "amount": 3555,
+          "originalAmount": 850,
+          "originalCurrency": "USD",
+          "ratePln": 4.1821,
+          "rateDate": "2026-12-30",
+          "url": "https://shop.timeandtidewatches.com/collections/all/products/1009-a-castagna",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Strona produktowa dealera: Furlan Marri Mechaquartz Castagna Ref. 1009-A, 850.00 USD, out of stock."
+        },
+        {
+          "source": "furlanmarri.com",
+          "priceType": "retail",
+          "amount": 2827,
+          "originalAmount": 676,
+          "originalCurrency": "USD",
+          "ratePln": 4.1821,
+          "rateDate": "2026-12-30",
+          "url": "https://www.furlanmarri.com/products/1009-a-castagna",
+          "checkedAt": "2026-12-29",
+          "condition": "nowy",
+          "note": "Korekta ref 1009-A nie 1011-A; out of stock, restock zapowiadany."
+        }
+      ]
     },
     "complications": [
       "chronograph"

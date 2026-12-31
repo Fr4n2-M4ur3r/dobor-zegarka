@@ -3548,7 +3548,7 @@
     },
     "lugToLugEstimatedMm": 46.0,
     "lugToLugSource": "estimated",
-    "ref": "DS30",
+    "ref": "DS30.black",
     "dataProvenance": {
       "category": {
         "source": "derived",
@@ -3556,6 +3556,11 @@
         "confidence": "high"
       },
       "strap": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "ref": {
         "source": "derived",
         "basis": "manualDecision",
         "confidence": "high"
@@ -15638,7 +15643,7 @@
     ],
     "isMicrobrand": false,
     "isVintage": false,
-    "desc": "Geometryczny szkielet o wyrazistej, technicznej estetyce.",
+    "desc": "Geometryczny szkielet o wyrazistej, technicznej estetyce. Wcześniejsza nazwa: Executive Titanium / Blue.",
     "priceType": "msrp",
     "priceUpdatedAt": "2026-12",
     "price": 115000,
@@ -15648,7 +15653,7 @@
     },
     "lugToLugEstimatedMm": 50.5,
     "lugToLugSource": "estimated",
-    "ref": "3713-260-3/BLACK",
+    "ref": "3713-260-3/03",
     "dataProvenance": {
       "ref": {
         "source": "derived",
@@ -15659,11 +15664,20 @@
         "source": "derived",
         "basis": "manualDecision",
         "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
       }
     },
     "finishStyles": [
       "skeleton"
-    ]
+    ],
+    "caliberType": "Ulysse Nardin caliber UN-171 Hours, Minutes, Small Seconds | Date | Chronograph, Column wheel",
+    "caseMaterial": "Titanium, Ceramic",
+    "productionYear": "2019",
+    "sourceUrl": "https://timepiecepedia.com/ulysse-nardin/executive/3713-260-3-03"
   },
   {
     "id": "glashutte-original-panomaticlunar",
@@ -18696,7 +18710,7 @@
   {
     "id": "furlan-marri-castagna",
     "brand": "Furlan Marri",
-    "model": "Castagna Ref. 1072-A",
+    "model": "Castagna Ref. 1009-A",
     "pricePln": 4200,
     "category": "chronograf",
     "movement": "kwarc",
@@ -18721,7 +18735,7 @@
     },
     "lugToLugEstimatedMm": 43.0,
     "lugToLugSource": "estimated",
-    "ref": "1072-A",
+    "ref": "1009-A",
     "lugToLugMm": 46,
     "dataProvenance": {
       "model": {
@@ -18759,7 +18773,12 @@
         "basis": "manualDecision",
         "confidence": "high"
       }
-    }
+    },
+    "caliberType": "Time Module caliber VK64 ND Hours, Minutes, Small Seconds | Chronograph",
+    "caseMaterial": "Stainless Steel",
+    "productionYear": "2022",
+    "collectionFamily": "Chronograph Mecha-Quartz",
+    "sourceUrl": "https://timepiecepedia.com/furlan-marri/chronograph-mecha-quartz/1009-a"
   },
   {
     "id": "furlan-marri-disco-volante",
