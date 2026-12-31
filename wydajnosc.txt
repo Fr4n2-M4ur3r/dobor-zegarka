@@ -1,0 +1,1057 @@
+diff --git a/README.md b/README.md
+index f303394..33ea9d9 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,20 @@
+ # dobor-zegarka
+ 
++## Wersjonowanie zasobów i lokalny CSS
++
++Zasoby frontu i katalogu są wersjonowane parametrem `?v=` i serwowane
++cache-first przez service workera. Przy każdej zmianie katalogu lub frontu
++podbij wersję we wszystkich miejscach naraz: `CACHE_NAME` w `sw.js`,
++`ASSET_VERSION` w `app.js`, `CATALOG_VERSION` w `catalog-loader.js`
++oraz parametry `?v=` w `index.html` i liście `ASSETS` w `sw.js`.
++
++Style Tailwinda są zbudowane lokalnie do `styles.css` (bez CDN).
++Po dodaniu nowych klas w `index.html`/`app.js` regeneruj:
++
++```bash
++npx tailwindcss@3.4.17 -c tailwind.config.js -i styles.src.css -o styles.css --minify
++```
++
+ ## Zdjęcia producentów w ImageKit
+ 
+ Skrypt `scripts/upload_brand_images.py` tworzy przy pierwszym uruchomieniu
+diff --git a/app.js b/app.js
+index ae35e71..a2e93dc 100644
+--- a/app.js
++++ b/app.js
+@@ -609,6 +609,10 @@ const L2L_OFFSETS = {
+ };
+ 
+ const PAGE_SIZE = 48;
++// Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
++// CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
++const ASSET_VERSION = '101';
++const SEARCH_DEBOUNCE_MS = 200;
+ 
+ let WATCHES = [];
+ let L2L_ESTIMATED_MAP = {};
+@@ -618,6 +622,7 @@ let lastQuizMeta = null;
+ let lastQuizAnswers = null;
+ let currentSortedList = [];
+ let visibleCount = PAGE_SIZE;
++let searchDebounceTimer = null;
+ 
+ const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
+ const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
+@@ -783,31 +788,112 @@ function matchesConditionFilter(w, cond) {
+   return (w.condition || []).includes(cond);
+ }
+ 
+-function matchesOtherFilters(w, exceptId) {
+-  const budget = getSelectedBudget();
+-  if (exceptId !== 'budget' && !matchesBudgetFilter(w, budget)) return false;
+-  if (exceptId !== 'condition' && !matchesConditionFilter(w, el('condition')?.value || 'any')) return false;
+-  const brand = el('brand')?.value || 'any';
+-  if (exceptId !== 'brand' && brand !== 'any' && w.brand !== brand) return false;
+-  if (exceptId !== 'purpose' && !matchesPurposeFilter(w, el('purpose')?.value || 'any')) return false;
+-  if (exceptId !== 'movement' && !matchesKnownOrUnknownFilter(w.movement, el('movement')?.value || 'any')) return false;
+-  if (exceptId !== 'size' && !matchesSizeFilter(w, el('size')?.value || 'any')) return false;
+-  if (exceptId !== 'color' && !matchesKnownOrUnknownFilter(w.color, el('color')?.value || 'any')) return false;
+-  if (exceptId !== 'strap' && !matchesStrapFilter(w, el('strap')?.value || 'any')) return false;
+-  if (exceptId !== 'wr' && !matchesWaterResistanceFilter(w, el('wr')?.value || 'any')) return false;
+-  if (exceptId !== 'lugToLug' && !matchesLugToLugFilter(w, el('lugToLug')?.value || 'any', Boolean(el('l2lMeasuredOnly')?.checked))) return false;
+-  if (exceptId !== 'cuff' && el('cuff')?.value === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
+-  if (exceptId !== 'complications' && !matchesComplicationsFilter(w, getSelectedComplications())) return false;
+-  if (exceptId !== 'finishStyles' && !matchesFinishStylesFilter(w, getSelectedFinishStyles())) return false;
+-  if (exceptId !== 'microOnly' && el('microOnly')?.checked && !w.isMicrobrand) return false;
+-  const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
+-  if (!matchesWatchSearch(w, searchQuery)) return false;
+-  return true;
++// Migawka stanu filtrów czytana raz na render/liczenie, zamiast
++// odczytywania DOM i zaznaczeń checkboxów dla każdego modelu.
++function getFilterState() {
++  const state = {
++    budget: getSelectedBudget(),
++    condition: el('condition')?.value || 'any',
++    brand: el('brand')?.value || 'any',
++    purpose: el('purpose')?.value || 'any',
++    movement: el('movement')?.value || 'any',
++    size: el('size')?.value || 'any',
++    color: el('color')?.value || 'any',
++    strap: el('strap')?.value || 'any',
++    wr: el('wr')?.value || 'any',
++    lugToLug: el('lugToLug')?.value || 'any',
++    l2lMeasuredOnly: Boolean(el('l2lMeasuredOnly')?.checked),
++    cuff: el('cuff')?.value || 'any',
++    complications: getSelectedComplications(),
++    finishStyles: getSelectedFinishStyles(),
++    microOnly: Boolean(el('microOnly')?.checked),
++    searchQuery: normalizeSearchQuery(el('watchSearch')?.value)
++  };
++  // Klucz stanu bez zapytania: porażki filtrów innych niż wyszukiwanie
++  // cache'ujemy między literami zapytania.
++  state.key = [
++    state.budget.id, state.condition, state.brand, state.purpose,
++    state.movement, state.size, state.color, state.strap, state.wr,
++    state.lugToLug, state.l2lMeasuredOnly, state.cuff,
++    state.complications.join(','), state.finishStyles.join(','), state.microOnly
++  ].join('|');
++  return state;
++}
++
++// Zbiór filtrów, których model NIE spełnia przy danym stanie.
++// Liczniki opcji filtra X biorą modele, których jedyną porażką
++// może być X — dzięki temu wszystkie liczniki liczymy w jednym
++// przejściu katalogu, a nie osobnym filtrowaniem dla każdej opcji.
++let filterFailuresCacheKey = null;
++let filterFailuresCache = new WeakMap();
++
++function watchFilterFailures(w, state) {
++  const cacheable = w && typeof w === 'object' && state.key !== undefined;
++  // Rekordy katalogu są niezmienne po wczytaniu, więc cache po
++  // tożsamości obiektu i kluczu stanu filtrów jest bezpieczny.
++  let failures = null;
++  if (cacheable) {
++    if (filterFailuresCacheKey !== state.key) {
++      filterFailuresCacheKey = state.key;
++      filterFailuresCache = new WeakMap();
++    }
++    failures = filterFailuresCache.get(w) || null;
++  }
++  if (!failures) {
++    failures = [];
++    if (!matchesBudgetFilter(w, state.budget)) failures.push('budget');
++    if (!matchesConditionFilter(w, state.condition)) failures.push('condition');
++    if (state.brand !== 'any' && w.brand !== state.brand) failures.push('brand');
++    if (!matchesPurposeFilter(w, state.purpose)) failures.push('purpose');
++    if (!matchesKnownOrUnknownFilter(w.movement, state.movement)) failures.push('movement');
++    if (!matchesSizeFilter(w, state.size)) failures.push('size');
++    if (!matchesKnownOrUnknownFilter(w.color, state.color)) failures.push('color');
++    if (!matchesStrapFilter(w, state.strap)) failures.push('strap');
++    if (!matchesWaterResistanceFilter(w, state.wr)) failures.push('wr');
++    if (!matchesLugToLugFilter(w, state.lugToLug, state.l2lMeasuredOnly)) failures.push('lugToLug');
++    if (state.cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) failures.push('cuff');
++    if (!matchesComplicationsFilter(w, state.complications)) failures.push('complications');
++    if (!matchesFinishStylesFilter(w, state.finishStyles)) failures.push('finishStyles');
++    if (state.microOnly && !w.isMicrobrand) failures.push('microOnly');
++    if (cacheable) filterFailuresCache.set(w, failures);
++  }
++  if (!matchesWatchSearch(w, state.searchQuery)) {
++    return [...failures, 'search'];
++  }
++  return failures;
++}
++
++function passesExceptFilter(failures, exceptId) {
++  return failures.length === 0 || (failures.length === 1 && failures[0] === exceptId);
++}
++
++function matchesOtherFilters(w, exceptId, state = getFilterState()) {
++  return passesExceptFilter(watchFilterFailures(w, state), exceptId);
++}
++
++
++const filterOptionMembershipCache = new WeakMap();
++
++function getFilterOptionMemberships(w, key, matcher, values) {
++  if (!w || typeof w !== 'object' || !values.length) {
++    return values.filter((value) => matcher(w, value));
++  }
++  let perWatch = filterOptionMembershipCache.get(w);
++  if (!perWatch) {
++    perWatch = new Map();
++    filterOptionMembershipCache.set(w, perWatch);
++  }
++  if (!perWatch.has(key)) {
++    perWatch.set(key, values.filter((value) => matcher(w, value)));
++  }
++  return perWatch.get(key);
+ }
+ 
+ function populateFilterCounts() {
++  const state = getFilterState();
++  const budgetsById = new Map(BUDGET_RANGES.map((b) => [b.id, b]));
+   const counters = {
+-    budget: (w, value) => matchesBudgetFilter(w, BUDGET_RANGES.find((b) => b.id === value)),
++    budget: (w, value) => matchesBudgetFilter(w, budgetsById.get(value)),
+     condition: (w, value) => matchesConditionFilter(w, value),
+     purpose: (w, value) => matchesPurposeFilter(w, value),
+     movement: (w, value) => matchesKnownOrUnknownFilter(w.movement, value),
+@@ -816,42 +902,99 @@ function populateFilterCounts() {
+     wr: (w, value) => matchesWaterResistanceFilter(w, value),
+     strap: (w, value) => matchesStrapFilter(w, value),
+     lugToLug: (w, value) =>
+-      matchesLugToLugFilter(w, value, Boolean(el('l2lMeasuredOnly')?.checked)),
++      matchesLugToLugFilter(w, value, state.l2lMeasuredOnly),
+   };
+-  Object.entries(counters).forEach(([id, matcher]) => {
++
++  const selects = {};
++  const optionValues = {};
++  const counts = {};
++  Object.keys(counters).forEach((id) => {
+     const select = el(id);
++    selects[id] = select;
++    optionValues[id] = select?.querySelectorAll
++      ? Array.from(select.querySelectorAll('option')).map((option) => option.value)
++      : [];
++    counts[id] = new Map(optionValues[id].map((value) => [value, 0]));
++  });
++
++  const complicationInputs = typeof document.querySelectorAll === 'function'
++    ? Array.from(document.querySelectorAll('#complications input[type="checkbox"]'))
++    : [];
++  const finishStyleInputs = typeof document.querySelectorAll === 'function'
++    ? Array.from(document.querySelectorAll('#finishStyles input[type="checkbox"]'))
++    : [];
++  const complicationCounts = new Map(complicationInputs.map((input) => [input.value, 0]));
++  const finishStyleCounts = new Map(finishStyleInputs.map((input) => [input.value, 0]));
++
++  const paidBuckets = BUDGET_RANGES.filter(
++    (b) => b.id !== 'any' && b.id !== 'no-price'
++  );
++  let microCount = 0;
++  let straddling = 0;
++
++  // Jedno przejście katalogu dla wszystkich liczników. Przynależność
++  // modelu do opcji danego filtra jest stała, więc liczymy ją raz
++  // i cache'ujemy, zamiast sprawdzać każdą opcję przy każdym renderze.
++  const counterEntries = Object.entries(counters).map(([id, matcher]) => ({
++    id,
++    matcher,
++    values: optionValues[id],
++    key: `${id}:${id === 'lugToLug' ? state.l2lMeasuredOnly : ''}:${optionValues[id].join(',')}`
++  }));
++  for (const w of WATCHES) {
++    const failures = watchFilterFailures(w, state);
++    for (const { id, matcher, values, key } of counterEntries) {
++      if (!passesExceptFilter(failures, id)) continue;
++      const memberships = getFilterOptionMemberships(w, key, matcher, values);
++      for (const value of memberships) {
++        counts[id].set(value, counts[id].get(value) + 1);
++      }
++    }
++    // Licznik mikrobrandów: dynamiczny przy bieżących pozostałych filtrach
++    // i wyszukiwarce (wcześniej zawsze globalny).
++    if (w.isMicrobrand && passesExceptFilter(failures, 'microOnly')) microCount += 1;
++    // Modele, których zakres ceny przekracza granicę kubełków budżetu, nie
++    // wpadają do żadnego płatnego przedziału (reguła całego zakresu zostaje).
++    if (
++      getWatchPrice(w) > 0 &&
++      passesExceptFilter(failures, 'budget') &&
++      !paidBuckets.some((b) => matchesBudgetFilter(w, b))
++    ) {
++      straddling += 1;
++    }
++    if (passesExceptFilter(failures, 'complications')) {
++      for (const tag of Array.isArray(w.complications) ? w.complications : []) {
++        if (complicationCounts.has(tag)) {
++          complicationCounts.set(tag, complicationCounts.get(tag) + 1);
++        }
++      }
++    }
++    if (passesExceptFilter(failures, 'finishStyles')) {
++      for (const tag of Array.isArray(w.finishStyles) ? w.finishStyles : []) {
++        if (finishStyleCounts.has(tag)) {
++          finishStyleCounts.set(tag, finishStyleCounts.get(tag) + 1);
++        }
++      }
++    }
++  }
++
++  Object.keys(counters).forEach((id) => {
++    const select = selects[id];
+     if (!select?.querySelectorAll) return;
+     select.querySelectorAll('option').forEach((option) => {
+       const baseLabel = option.dataset?.label || option.textContent.replace(/ \(\d+\)$/, '');
+       if (option.dataset) option.dataset.label = baseLabel;
+-      const count = WATCHES.filter((w) => matcher(w, option.value) && matchesOtherFilters(w, id)).length;
+-      option.textContent = `${baseLabel} (${count})`;
++      option.textContent = `${baseLabel} (${counts[id].get(option.value) || 0})`;
+     });
+   });
+ 
+-  // Licznik mikrobrandów: dynamiczny przy bieżących pozostałych filtrach
+-  // i wyszukiwarce (wcześniej zawsze globalny).
+   const microLabel = el('microOnlyLabel');
+   if (microLabel) {
+-    const microCount = WATCHES.filter(
+-      (w) => w.isMicrobrand && matchesOtherFilters(w, 'microOnly')
+-    ).length;
+     microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
+   }
+ 
+-  // Modele, których zakres ceny przekracza granicę kubełków budżetu, nie
+-  // wpadają do żadnego płatnego przedziału (reguła całego zakresu zostaje);
+-  // pokazujemy ich liczbę przy bieżących pozostałych filtrach.
+   const budgetHint = el('budgetHint');
+   if (budgetHint) {
+-    const paidBuckets = BUDGET_RANGES.filter(
+-      (b) => b.id !== 'any' && b.id !== 'no-price'
+-    );
+-    const straddling = WATCHES.filter((w) => {
+-      if (getWatchPrice(w) <= 0) return false;
+-      if (!matchesOtherFilters(w, 'budget')) return false;
+-      return !paidBuckets.some((b) => matchesBudgetFilter(w, b));
+-    }).length;
+     budgetHint.textContent =
+       'Pokazujemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie.' +
+       (straddling
+@@ -859,38 +1002,18 @@ function populateFilterCounts() {
+         : '');
+   }
+ 
+-  if (typeof document.querySelectorAll === 'function') {
+-    document
+-      .querySelectorAll('#complications input[type="checkbox"]')
+-      .forEach((input) => {
+-        const label = input.closest?.('label')?.querySelector?.('[data-complication-label]');
+-        if (!label) return;
+-        const baseLabel =
+-          label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
+-        if (label.dataset) label.dataset.label = baseLabel;
+-        const count = WATCHES.filter(
+-          (w) =>
+-            matchesComplicationsFilter(w, [input.value]) &&
+-            matchesOtherFilters(w, 'complications')
+-        ).length;
+-        label.textContent = `${baseLabel} (${count})`;
+-      });
+-    document
+-      .querySelectorAll('#finishStyles input[type="checkbox"]')
+-      .forEach((input) => {
+-        const label = input.closest?.('label')?.querySelector?.('[data-finish-style-label]');
+-        if (!label) return;
+-        const baseLabel =
+-          label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
+-        if (label.dataset) label.dataset.label = baseLabel;
+-        const count = WATCHES.filter(
+-          (w) =>
+-            matchesFinishStylesFilter(w, [input.value]) &&
+-            matchesOtherFilters(w, 'finishStyles')
+-        ).length;
+-        label.textContent = `${baseLabel} (${count})`;
+-      });
+-  }
++  const applyCheckboxCounts = (inputs, inputCounts, labelSelector) => {
++    inputs.forEach((input) => {
++      const label = input.closest?.('label')?.querySelector?.(labelSelector);
++      if (!label) return;
++      const baseLabel =
++        label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
++      if (label.dataset) label.dataset.label = baseLabel;
++      label.textContent = `${baseLabel} (${inputCounts.get(input.value) || 0})`;
++    });
++  };
++  applyCheckboxCounts(complicationInputs, complicationCounts, '[data-complication-label]');
++  applyCheckboxCounts(finishStyleInputs, finishStyleCounts, '[data-finish-style-label]');
+ }
+ 
+ function normalizeSearchQuery(value) {
+@@ -907,40 +1030,76 @@ function compactSearchText(value) {
+   return normalizeSearchQuery(value).replace(/\s+/g, '');
+ }
+ 
++// Indeks wyszukiwania modelu budowany raz (przy starcie dla całego
++// katalogu), a nie normalizowany przy każdej literze zapytania.
++const watchSearchIndexCache = new WeakMap();
++let searchScoreCacheQuery = null;
++let searchScoreCache = new WeakMap();
++
++function prepareWatchSearchIndex(watch) {
++  if (!watch || typeof watch !== 'object') {
++    return { signature: '', tokens: [], tokenSet: new Set(), compactText: '', compactRef: '', compactModel: '' };
++  }
++  const signature = [watch.searchText, watch.brand, watch.model, watch.ref]
++    .filter(Boolean)
++    .join(' ');
++  const cached = watchSearchIndexCache.get(watch);
++  if (cached?.signature === signature) return cached;
++  const searchText = normalizeSearchQuery(signature);
++  const tokens = searchText.split(/\s+/).filter(Boolean);
++  const entry = {
++    signature,
++    tokens,
++    tokenSet: new Set(tokens),
++    compactText: searchText.replace(/\s+/g, ''),
++    compactRef: compactSearchText(watch.ref || ''),
++    compactModel: compactSearchText(watch.model || '')
++  };
++  watchSearchIndexCache.set(watch, entry);
++  return entry;
++}
++
+ // Punktacja trafności wyszukiwarki: dokładna referencja (niezależnie od
+ // myślników i spacji) najwyżej, potem początek referencji, potem dopasowanie
+ // wyrazowe. Krótkie człony (np. „ga”) muszą być całym wyrazem, żeby
+ // „GA-2100” nie łapało przypadkowych „ga” w innych słowach (np. Ligure).
++// Wynik dla bieżącego zapytania jest cache'owany, więc filtrowanie,
++// liczniki i sortowanie używają tej samej, raz policzonej punktacji.
+ function searchScoreWatch(watch, query) {
+   if (!query) return 0;
+-  const searchText = normalizeSearchQuery(
+-    [watch.searchText, watch.brand, watch.model, watch.ref]
+-      .filter(Boolean)
+-      .join(' ')
+-  );
+-  const tokens = searchText.split(/\s+/).filter(Boolean);
+-  const compactText = searchText.replace(/\s+/g, '');
++  if (searchScoreCacheQuery !== query) {
++    searchScoreCacheQuery = query;
++    searchScoreCache = new WeakMap();
++  }
++  const cacheable = watch && typeof watch === 'object';
++  if (cacheable && searchScoreCache.has(watch)) return searchScoreCache.get(watch);
++
++  const { tokens, tokenSet, compactText, compactRef, compactModel } =
++    prepareWatchSearchIndex(watch);
+   const compactQuery = query.replace(/\s+/g, '');
+-  const compactRef = compactSearchText(watch.ref || '');
+-  const compactModel = compactSearchText(watch.model || '');
+-
+-  if (compactRef && compactRef === compactQuery) return 100;
+-  if (compactModel && compactModel === compactQuery) return 95;
+-  if (compactRef && compactQuery.length >= 4 && compactRef.startsWith(compactQuery)) return 90;
+-  if (compactQuery.length >= 5 && compactText.includes(compactQuery)) return 80;
+-
+-  const terms = query.split(/\s+/).filter(Boolean);
+-  const termMatches = (term) => tokens.some((token) => {
+-    if (token === term) return true;
+-    if (term.length <= 2) return false;
+-    if (token.startsWith(term)) return true;
+-    return term.length >= 4 && token.includes(term);
+-  });
+-  if (terms.length && terms.every(termMatches)) {
+-    const exactTerms = terms.filter((term) => tokens.includes(term)).length;
+-    return 50 + exactTerms;
++
++  let score;
++  if (compactRef && compactRef === compactQuery) score = 100;
++  else if (compactModel && compactModel === compactQuery) score = 95;
++  else if (compactRef && compactQuery.length >= 4 && compactRef.startsWith(compactQuery)) score = 90;
++  else if (compactQuery.length >= 5 && compactText.includes(compactQuery)) score = 80;
++  else {
++    const terms = query.split(/\s+/).filter(Boolean);
++    const termMatches = (term) => tokens.some((token) => {
++      if (token === term) return true;
++      if (term.length <= 2) return false;
++      if (token.startsWith(term)) return true;
++      return term.length >= 4 && token.includes(term);
++    });
++    if (terms.length && terms.every(termMatches)) {
++      const exactTerms = terms.filter((term) => tokenSet.has(term)).length;
++      score = 50 + exactTerms;
++    } else {
++      score = -1;
++    }
+   }
+-  return -1;
++  if (cacheable) searchScoreCache.set(watch, score);
++  return score;
+ }
+ 
+ function matchesWatchSearch(watch, query) {
+@@ -1681,12 +1840,13 @@ function populateBudgets() {
+ 
+ function updateBrandDropdown() {
+   const prevBrand = el('brand').value;
+-  const eligible = WATCHES.filter((w) => matchesOtherFilters(w, 'brand'));
+-
++  const state = getFilterState();
+   const counts = {};
+-  eligible.forEach((w) => {
+-    counts[w.brand] = (counts[w.brand] || 0) + 1;
+-  });
++  for (const w of WATCHES) {
++    if (passesExceptFilter(watchFilterFailures(w, state), 'brand')) {
++      counts[w.brand] = (counts[w.brand] || 0) + 1;
++    }
++  }
+ 
+   const brands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pl'));
+   el('brand').innerHTML =
+@@ -1951,58 +2111,43 @@ function renderPaginatedList(sorted, meta) {
+ }
+ 
+ function renderResults() {
++  if (searchDebounceTimer !== null && typeof clearTimeout === 'function') {
++    clearTimeout(searchDebounceTimer);
++    searchDebounceTimer = null;
++  }
+   lastQuizResults = null;
+   lastQuizMeta = null;
+ 
+-  const budget = getSelectedBudget();
+-  const cond = el('condition').value;
+-  const brand = el('brand').value;
+-  const purpose = el('purpose').value;
+-  const movement = el('movement').value;
+-  const size = el('size').value;
+-  const lugToLug = el('lugToLug')?.value || 'any';
+-  const l2lMeasuredOnly = Boolean(el('l2lMeasuredOnly')?.checked);
+-  const color = el('color').value;
+-  const strap = el('strap').value;
+-  const cuff = el('cuff').value;
+-  const wr = el('wr')?.value || 'any';
+-  const microOnly = el('microOnly').checked;
+-  const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
+-
+-  const filtered = WATCHES.filter((w) => {
+-    const price = getWatchPrice(w);
+-    const diameter = getWatchDiameter(w);
+-
+-    if (!matchesWatchSearch(w, searchQuery)) return false;
+-    if (!matchesBudgetFilter(w, budget)) return false;
+-    if (!matchesConditionFilter(w, cond)) return false;
+-    if (brand !== 'any' && w.brand !== brand) return false;
+-    if (!matchesPurposeFilter(w, purpose)) return false;
+-    if (!matchesKnownOrUnknownFilter(w.movement, movement)) return false;
+-    if (!matchesSizeFilter(w, size)) return false;
+-    if (!matchesLugToLugFilter(w, lugToLug, l2lMeasuredOnly)) return false;
+-    if (!matchesKnownOrUnknownFilter(w.color, color)) return false;
+-    if (!matchesStrapFilter(w, strap)) return false;
+-    if (cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
+-    if (!matchesWaterResistanceFilter(w, wr)) return false;
+-    if (!matchesComplicationsFilter(w, getSelectedComplications())) return false;
+-    if (!matchesFinishStylesFilter(w, getSelectedFinishStyles())) return false;
+-    if (microOnly && !w.isMicrobrand) return false;
+-    return true;
+-  });
++  const state = getFilterState();
++  const filtered = WATCHES.filter(
++    (w) => watchFilterFailures(w, state).length === 0
++  );
+ 
+   updateBrandDropdown();
+   populateFilterCounts();
+   let sorted = sortWatches(filtered);
+-  if (searchQuery && (!el('sortBy')?.value || el('sortBy').value === 'default')) {
++  if (state.searchQuery && (!el('sortBy')?.value || el('sortBy').value === 'default')) {
+     // Przy wyszukiwaniu dokładna referencja ma być na górze listy.
++    // Punktacja pochodzi z cache'u bieżącego zapytania.
+     sorted = [...sorted].sort((a, b) =>
+-      searchScoreWatch(b, searchQuery) - searchScoreWatch(a, searchQuery)
++      searchScoreWatch(b, state.searchQuery) - searchScoreWatch(a, state.searchQuery)
+       || compareWatchName(a, b));
+   }
+   renderPaginatedList(sorted, { fromQuiz: false });
+ }
+ 
++// Debounce wyszukiwania: render dopiero po krótkiej pauzie w pisaniu,
++// zamiast filtrowania całego katalogu przy każdej literze.
++function scheduleSearchRender() {
++  if (searchDebounceTimer !== null && typeof clearTimeout === 'function') {
++    clearTimeout(searchDebounceTimer);
++  }
++  searchDebounceTimer = setTimeout(() => {
++    searchDebounceTimer = null;
++    renderResults();
++  }, SEARCH_DEBOUNCE_MS);
++}
++
+ function renderQuizResults(filtered, meta) {
+   const sorted = sortWatches(filtered);
+   renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true });
+@@ -2162,7 +2307,7 @@ function scrollToQuizResults() {
+ 
+ async function fetchOptionalJson(url) {
+   try {
+-    const res = await fetch(url, { cache: 'no-store' });
++    const res = await fetch(url, { cache: 'default' });
+     if (!res.ok) return {};
+     const data = await res.json();
+     return data && typeof data === 'object' ? data : {};
+@@ -2178,13 +2323,15 @@ async function init() {
+   try {
+     const [catalog, l2lMap, overridesMap] = await Promise.all([
+       window.WatchCatalog.loadCatalog(),
+-      fetchOptionalJson('./data/l2l_estimated.json'),
+-      fetchOptionalJson('./data/media_overrides.json')
++      fetchOptionalJson(`./data/l2l_estimated.json?v=${ASSET_VERSION}`),
++      fetchOptionalJson(`./data/media_overrides.json?v=${ASSET_VERSION}`)
+     ]);
+     WATCHES = catalog.watches.map((w) => ({
+       ...w,
+       brand: BRAND_ALIASES[w.brand] || w.brand
+     }));
++    // Indeks wyszukiwania raz przy starcie, nie przy każdej literze.
++    WATCHES.forEach(prepareWatchSearchIndex);
+     L2L_ESTIMATED_MAP = l2lMap;
+     MEDIA_OVERRIDES = overridesMap;
+     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
+@@ -2197,8 +2344,7 @@ async function init() {
+     console.error(err);
+   }
+ 
+-  updateBrandDropdown();
+-  populateFilterCounts();
++  // renderResults sam aktualizuje listę marek i liczniki filtrów.
+   renderResults();
+ 
+   if (typeof window.initWatchQuiz === 'function') {
+@@ -2279,7 +2425,7 @@ async function init() {
+   ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
+     el(id)?.addEventListener('change', renderResults)
+   );
+-  el('watchSearch')?.addEventListener('input', renderResults);
++  el('watchSearch')?.addEventListener('input', scheduleSearchRender);
+   el('complications')?.addEventListener('change', () => {
+     updateComplicationsToggleLabel();
+     renderResults();
+@@ -2365,7 +2511,7 @@ async function init() {
+   });
+ 
+   if ('serviceWorker' in navigator) {
+-    navigator.serviceWorker.register('./sw.js?v=98').catch(() => {});
++    navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION}`).catch(() => {});
+   }
+ }
+ 
+diff --git a/catalog-loader.js b/catalog-loader.js
+index 0c46d77..31fa9af 100644
+--- a/catalog-loader.js
++++ b/catalog-loader.js
+@@ -1,12 +1,16 @@
+ (function exposeWatchCatalog(global) {
+-  const DEFAULT_INDEX_URL = './data/generated-watch-catalog/search-index.json';
++  // Wersja katalogu w URL-u: normalny cache HTTP/service workera
++  // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
++  // ASSET_VERSION w app.js i parametrami ?v= w index.html.
++  const CATALOG_VERSION = '101';
++  const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
+   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
+-  const DEFAULT_FALLBACK_URL = './watches.json';
++  const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;
+   const chunkRequests = new Map();
+   let fallbackRequest = null;
+ 
+   async function fetchJson(url) {
+-    const response = await global.fetch(url, { cache: 'no-store' });
++    const response = await global.fetch(url, { cache: 'default' });
+     if (!response || !response.ok) {
+       throw new Error(`HTTP ${response?.status || 'błąd'} (${url})`);
+     }
+@@ -69,7 +73,7 @@
+ 
+     const fallbackUrl = options.fallbackUrl || DEFAULT_FALLBACK_URL;
+     const chunkBaseUrl = options.chunkBaseUrl || DEFAULT_CHUNK_BASE_URL;
+-    const chunkUrl = `${chunkBaseUrl}${encodeURIComponent(indexEntry.chunkFile)}`;
++    const chunkUrl = `${chunkBaseUrl}${encodeURIComponent(indexEntry.chunkFile)}?v=${CATALOG_VERSION}`;
+     try {
+       if (!chunkRequests.has(chunkUrl)) {
+         chunkRequests.set(chunkUrl, fetchJson(chunkUrl));
+@@ -95,5 +99,5 @@
+     fallbackRequest = null;
+   }
+ 
+-  global.WatchCatalog = { loadCatalog, loadWatch, clearCache };
++  global.WatchCatalog = { loadCatalog, loadWatch, clearCache, CATALOG_VERSION };
+ })(window);
+\ No newline at end of file
+diff --git a/index.html b/index.html
+index 60429fe..b7fbd18 100644
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,8 @@
+   <title>Dobór Zegarka – PWA</title>
+   <meta name="theme-color" content="#0f172a" />
+   <link rel="manifest" href="./manifest.json" />
+-  <script src="https://cdn.tailwindcss.com"></script>
+-  <link rel="stylesheet" href="quiz/quiz.css">
++  <link rel="stylesheet" href="./styles.css?v=101">
++  <link rel="stylesheet" href="quiz/quiz.css?v=101">
+   <style>
+     .watch-card-media {
+       width: 100%;
+@@ -579,9 +579,9 @@
+     </div>
+   </div>
+ 
+-  <script src="./quiz/quiz.js"></script>
+-  <script src="./catalog-loader.js"></script>
+-  <script src="./app.js"></script>
++  <script src="./quiz/quiz.js?v=101"></script>
++  <script src="./catalog-loader.js?v=101"></script>
++  <script src="./app.js?v=101"></script>
+   <script>
+     (() => {
+       const brandEl = document.getElementById("detailBrand");
+diff --git a/styles.css b/styles.css
+new file mode 100644
+index 0000000..6f99e1f
+--- /dev/null
++++ b/styles.css
+@@ -0,0 +1 @@
++*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.isolate{isolation:isolate}.z-30{z-index:30}.z-50{z-index:50}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-2{margin-right:-.5rem}.mb-1{margin-bottom:.25rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.max-h-80{max-height:20rem}.max-h-\[85vh\]{max-height:85vh}.min-h-\[132px\]{min-height:132px}.min-h-\[44px\]{min-height:44px}.min-h-screen{min-height:100vh}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[160px\]{min-width:160px}.min-w-\[44px\]{min-width:44px}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-\[45\%\]{max-width:45%}.max-w-full{max-width:100%}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.basis-full{flex-basis:100%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.self-end{align-self:flex-end}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.whitespace-pre-line{white-space:pre-line}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-amber-700\/40{border-color:rgba(180,83,9,.4)}.border-emerald-700\/60{border-color:rgba(4,120,87,.6)}.border-indigo-700\/40{border-color:rgba(67,56,202,.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-teal-700\/40{border-color:rgba(15,118,110,.4)}.bg-amber-950\/60{background-color:rgba(69,26,3,.6)}.bg-amber-950\/70{background-color:rgba(69,26,3,.7)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-950\/70{background-color:rgba(2,44,34,.7)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-indigo-950\/70{background-color:rgba(30,27,75,.7)}.bg-purple-950\/70{background-color:rgba(59,7,100,.7)}.bg-rose-950\/70{background-color:rgba(76,5,25,.7)}.bg-sky-950\/70{background-color:rgba(8,47,73,.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-teal-950\/70{background-color:rgba(4,47,46,.7)}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.accent-indigo-500{accent-color:#6366f1}.accent-teal-500{accent-color:#14b8a6}.opacity-60{opacity:.6}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-indigo-500\/70:hover{border-color:rgba(99,102,241,.7)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-emerald-900\/70:hover{background-color:rgba(6,78,59,.7)}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.hover\:bg-indigo-600:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:text-indigo-300:hover{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:w-80{width:20rem}.sm\:flex-none{flex:none}.sm\:basis-auto{flex-basis:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:self-auto{align-self:auto}.sm\:p-6{padding:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+\ No newline at end of file
+diff --git a/styles.src.css b/styles.src.css
+new file mode 100644
+index 0000000..b5c61c9
+--- /dev/null
++++ b/styles.src.css
+@@ -0,0 +1,3 @@
++@tailwind base;
++@tailwind components;
++@tailwind utilities;
+diff --git a/sw.js b/sw.js
+index baee847..b584a0c 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,16 +1,20 @@
+-const CACHE_NAME = 'watch-finder-v100';
++const CACHE_NAME = 'watch-finder-v101';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
++// Zasoby wersjonowane (?v=101): cache-first, nowa wersja = nowy URL.
++// Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
++// w catalog-loader.js i parametrami ?v= w index.html.
+ const ASSETS = [
+   './',
+   './index.html',
+-  './app.js',
+-  './catalog-loader.js',
+-  './data/generated-watch-catalog/search-index.json',
++  './styles.css?v=101',
++  './app.js?v=101',
++  './catalog-loader.js?v=101',
++  './data/generated-watch-catalog/search-index.json?v=101',
+   './manifest.json',
+-  './quiz/quiz.css',
+-  './quiz/quiz.js'
++  './quiz/quiz.css?v=101',
++  './quiz/quiz.js?v=101'
+ ];
+ 
+ async function trimCache(cacheName, maxEntries) {
+@@ -94,6 +98,13 @@ self.addEventListener('fetch', (event) => {
+ 
+   event.respondWith(
+     (async () => {
++      // Wersjonowane URL-e są niezmienne: najpierw cache, sieć tylko
++      // przy pierwszym pobraniu. Bez tego indeks katalogu był
++      // ściągany od nowa przy każdym wejściu.
++      if (url.searchParams.has('v')) {
++        const cached = await caches.match(request);
++        if (cached) return cached;
++      }
+       try {
+         const response = await fetch(request);
+         if (response && response.ok) {
+diff --git a/tailwind.config.js b/tailwind.config.js
+new file mode 100644
+index 0000000..96c2a83
+--- /dev/null
++++ b/tailwind.config.js
+@@ -0,0 +1,9 @@
++/** @type {import('tailwindcss').Config} */
++// Lokalny CSS zamiast Tailwind CDN (runtime w przeglądarce).
++// Regeneracja po dodaniu nowych klas w index.html/app.js:
++// npx tailwindcss@3.4.17 -c tailwind.config.js -i styles.src.css -o styles.css --minify
++module.exports = {
++  content: ['./index.html', './app.js'],
++  theme: { extend: {} },
++  plugins: []
++};
+diff --git a/tests/catalog-loader.test.cjs b/tests/catalog-loader.test.cjs
+index 357f1db..a795d5d 100644
+--- a/tests/catalog-loader.test.cjs
++++ b/tests/catalog-loader.test.cjs
+@@ -11,9 +11,11 @@ const loaderSource = fs.readFileSync(
+ 
+ function createCatalog(routes) {
+   const requests = [];
++  const requestOptions = [];
+   const window = {
+-    fetch: async (url) => {
++    fetch: async (url, options) => {
+       requests.push(url);
++      requestOptions.push(options);
+       if (!(url in routes)) throw new Error(`No route for ${url}`);
+       const route = routes[url];
+       if (route instanceof Error) throw route;
+@@ -25,7 +27,7 @@ function createCatalog(routes) {
+     },
+   };
+   vm.runInNewContext(loaderSource, { window, encodeURIComponent });
+-  return { catalog: window.WatchCatalog, requests };
++  return { catalog: window.WatchCatalog, requests, requestOptions };
+ }
+ 
+ test('loads the lightweight index first and fetches a chunk only on detail request', async () => {
+@@ -35,29 +37,32 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
+     chunks: [{ file: 'watches-001.json', count: 1 }],
+   };
+   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
+-  const { catalog, requests } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json': index,
+-    './data/generated-watch-catalog/watches-001.json': [fullWatch],
++  const { catalog, requests, requestOptions } = createCatalog({
++    './data/generated-watch-catalog/search-index.json?v=101': index,
++    './data/generated-watch-catalog/watches-001.json?v=101': [fullWatch],
+   });
+ 
+   const result = await catalog.loadCatalog();
+   assert.equal(result.source, 'index');
+   assert.equal(result.watches.length, 1);
+-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json']);
++  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=101']);
+ 
+   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
+   await catalog.loadWatch(result.watches[0]);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json',
+-    './data/generated-watch-catalog/watches-001.json',
++    './data/generated-watch-catalog/search-index.json?v=101',
++    './data/generated-watch-catalog/watches-001.json?v=101',
+   ]);
++  // Wersjonowane URL-e i normalny cache zamiast no-store.
++  assert.ok(requestOptions.every((options) => options?.cache === 'default'));
++  assert.equal(catalog.CATALOG_VERSION, '101');
+ });
+ 
+ test('falls back to watches.json if the generated index is unavailable', async () => {
+   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
+-  const { catalog, requests } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json': new Error('offline'),
+-    './watches.json': fallback,
++  const { catalog, requests, requestOptions } = createCatalog({
++    './data/generated-watch-catalog/search-index.json?v=101': new Error('offline'),
++    './watches.json?v=101': fallback,
+   });
+ 
+   const result = await catalog.loadCatalog();
+@@ -65,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
+   assert.equal(result.source, 'fallback');
+   assert.deepEqual(result.watches, fallback);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json',
+-    './watches.json',
++    './data/generated-watch-catalog/search-index.json?v=101',
++    './watches.json?v=101',
+   ]);
+ });
+ 
+ test('falls back to watches.json for a failed detail chunk', async () => {
+   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
+-  const { catalog, requests } = createCatalog({
+-    './data/generated-watch-catalog/watches-001.json': new Error('chunk offline'),
+-    './watches.json': [fallbackWatch],
++  const { catalog, requests, requestOptions } = createCatalog({
++    './data/generated-watch-catalog/watches-001.json?v=101': new Error('chunk offline'),
++    './watches.json?v=101': [fallbackWatch],
+   });
+ 
+   const result = await catalog.loadWatch({
+@@ -85,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
+ 
+   assert.deepEqual(result, fallbackWatch);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/watches-001.json',
+-    './watches.json',
++    './data/generated-watch-catalog/watches-001.json?v=101',
++    './watches.json?v=101',
+   ]);
+ });
+\ No newline at end of file
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 8f8cad8..05f2774 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -88,6 +88,7 @@ function createPageContext() {
+   const documentListeners = {};
+   const requests = [];
+   const localStorageValues = new Map();
++  const timers = [];
+   const document = {
+     documentElement: { classList: new FakeClassList() },
+     getElementById(id) {
+@@ -105,7 +106,7 @@ function createPageContext() {
+   };
+   const fetch = async (url) => {
+     requests.push(url);
+-    const filePath = path.resolve(root, url.replace(/^\.\//, ''));
++    const filePath = path.resolve(root, url.replace(/^\.\//, '').split('?')[0]);
+     if (!fs.existsSync(filePath)) {
+       return { ok: false, status: 404, url, json: async () => null };
+     }
+@@ -133,7 +134,15 @@ function createPageContext() {
+       removeItem: (key) => localStorageValues.delete(key),
+     },
+     requestAnimationFrame: (callback) => callback(),
+-    setTimeout: () => 0,
++    setTimeout: (callback, delay) => {
++      const id = timers.length + 1;
++      timers.push({ id, callback, delay, cleared: false });
++      return id;
++    },
++    clearTimeout: (id) => {
++      const timer = timers.find((t) => t.id === id);
++      if (timer) timer.cleared = true;
++    },
+     CustomEvent: class CustomEvent {},
+     encodeURIComponent,
+   };
+@@ -154,7 +163,12 @@ function createPageContext() {
+     document.getElementById(id);
+   }
+ 
+-  return { context, document, documentListeners, elements, requests, window };
++  const flushTimers = (delay) => {
++    timers
++      .filter((t) => !t.cleared && (delay === undefined || t.delay === delay))
++      .forEach((t) => { t.cleared = true; t.callback(); });
++  };
++  return { context, document, documentListeners, elements, requests, window, timers, flushTimers };
+ }
+ 
+ test('page uses the generated index for search, filters and quiz; details load on click', async () => {
+@@ -185,12 +199,14 @@ test('page uses the generated index for search, filters and quiz; details load o
+   const search = page.elements.get('watchSearch');
+   search.value = 'casio f-91w';
+   search.dispatch('input');
++  page.flushTimers(200);
+   assert.match(page.elements.get('resultsCount').textContent, /: 2 modele$/);
+   assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w'\)/);
+   assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w-1'\)/);
+ 
+   search.value = '';
+   search.dispatch('input');
++  page.flushTimers(200);
+   const movement = page.elements.get('movement');
+   movement.value = 'kwarc';
+   movement.dispatch('change');
+@@ -210,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   const requestsBeforeDetails = page.requests.length;
+   await page.window.openDetails('casio-f91w');
+   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
+-    './data/generated-watch-catalog/watches-001.json',
++    './data/generated-watch-catalog/watches-001.json?v=101',
+   ]);
+   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+@@ -222,6 +238,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   page.elements.get('movement').dispatch('change');
+   search.value = importedEntry.ref;
+   search.dispatch('input');
++  page.flushTimers(200);
+   assert.match(
+     page.elements.get('results').innerHTML,
+     new RegExp(`openDetails\\('${importedEntry.id}'\\)`)
+@@ -723,7 +740,7 @@ test('complications filter is last, modal shows chips, lug-to-lug has counts', (
+   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+   assert.match(app, /COMPLICATION_LABELS\[tag\]/);
+   assert.match(app, /lugToLug: \(w, value\) =>/);
+-  assert.match(app, /matchesComplicationsFilter\(w, getSelectedComplications\(\)\)/);
++  assert.match(app, /matchesComplicationsFilter\(w, state\.complications\)/);
+   const index = JSON.parse(
+     fs.readFileSync(path.join(root, 'data/generated-watch-catalog/search-index.json'), 'utf8')
+   );
+@@ -743,7 +760,7 @@ test('QA2: dynamic microbrand count, disjoint lug ranges, budget straddle hint,
+   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+   // Mikrobrandy liczone dynamicznie, nie globalnie.
+-  assert.match(app, /matchesOtherFilters\(w, 'microOnly'\)/);
++  assert.match(app, /passesExceptFilter\(failures, 'microOnly'\)/);
+   assert.doesNotMatch(app, /const microCount = WATCHES\.filter\(\(w\) => w\.isMicrobrand\)\.length/);
+   // Przedziały lug-to-lug rozłączne.
+   assert.match(app, /case '46-48':\s+return value > 46 && value <= 48/);
+@@ -1022,7 +1039,7 @@ test('price freshness tiers, stale labels and promo detection', () => {
+   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+   assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
+   assert.match(app, /very-stale[\s\S]*opacity-60/);
+-  assert.match(app, /watch-finder-v98|sw\.js\?v=98/);
++  assert.match(app, /sw\.js\?v=\$\{ASSET_VERSION\}/);
+   // Notatka VAT przy cenie tylko dla ustalonego statusu migawki.
+   const vatWatch = (vatStatus) => ({
+     pricePln: 1000, priceType: 'msrp', condition: ['nowy'],
+@@ -1033,3 +1050,31 @@ test('price freshness tiers, stale labels and promo detection', () => {
+   assert.match(ctx.formatPriceMetaForCondition(vatWatch('import_taxes_separate'), 'nowy', now), /podatki importowe osobno$/);
+   assert.doesNotMatch(ctx.formatPriceMetaForCondition(vatWatch(undefined), 'nowy', now), /VAT/);
+ });
++
++test('performance: debounce, cached search index, versioned assets, local CSS', () => {
++  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
++  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
++  const loader = fs.readFileSync(path.join(root, 'catalog-loader.js'), 'utf8');
++  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
++  // Lokalny CSS zamiast Tailwind CDN runtime.
++  assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
++  assert.match(html, /styles\.css\?v=101/);
++  const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
++  assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
++  assert.match(styles, /\.bg-slate-950/);
++  assert.match(styles, /\.min-h-\\\[44px\\\]/);
++  // Debounce wyszukiwania 150-250 ms.
++  assert.match(app, /SEARCH_DEBOUNCE_MS = 200/);
++  assert.match(app, /addEventListener\('input', scheduleSearchRender\)/);
++  // Indeks wyszukiwania raz przy starcie + cache punktacji zapytania.
++  assert.match(app, /WATCHES\.forEach\(prepareWatchSearchIndex\)/);
++  assert.match(app, /searchScoreCacheQuery/);
++  // Liczniki w jednym przejściu katalogu.
++  assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
++  // Wersjonowane URL-e, normalny cache, zgodna wersja v101 wszędzie.
++  assert.doesNotMatch(app + loader, /cache: 'no-store'/);
++  assert.match(app, /ASSET_VERSION = '101'/);
++  assert.match(loader, /CATALOG_VERSION = '101'/);
++  assert.match(sw, /watch-finder-v101/);
++  assert.match(sw, /searchParams\.has\('v'\)/);
++});
+diff --git a/tests/service-worker.test.cjs b/tests/service-worker.test.cjs
+index 324fb2e..52f0c47 100644
+--- a/tests/service-worker.test.cjs
++++ b/tests/service-worker.test.cjs
+@@ -55,12 +55,13 @@ test('install precaches app and index, not fallback or full-data chunks', async
+   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
+   await installPromise;
+ 
+-  assert.ok(worker.addedAssets.includes('./app.js'));
+-  assert.ok(worker.addedAssets.includes('./catalog-loader.js'));
+-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json'));
++  assert.ok(worker.addedAssets.includes('./styles.css?v=101'));
++  assert.ok(worker.addedAssets.includes('./app.js?v=101'));
++  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=101'));
++  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=101'));
+   assert.equal(worker.addedAssets.includes('./watches.json'), false);
+   assert.equal(
+-    worker.addedAssets.some((asset) => /watches-\d+\.json$/.test(asset)),
++    worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
+     false
+   );
+ });
+@@ -83,4 +84,30 @@ test('a later request fetches and caches only the requested watch chunk', async
+ 
+   assert.deepEqual(worker.networkRequests, [request.url]);
+   assert.deepEqual(worker.cachedRequests, [request.url]);
+-});
+\ No newline at end of file
++});
++test('versioned assets are cache-first after the first fetch', async () => {
++  const worker = createServiceWorker();
++  const request = {
++    method: 'GET',
++    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=101',
++    mode: 'cors',
++  };
++  let first;
++  worker.handlers.fetch({
++    request,
++    respondWith: (promise) => { first = promise; },
++    waitUntil: () => {},
++  });
++  await first;
++  assert.deepEqual(worker.networkRequests, [request.url]);
++
++  let second;
++  worker.handlers.fetch({
++    request,
++    respondWith: (promise) => { second = promise; },
++    waitUntil: () => {},
++  });
++  await second;
++  // Drugie pobranie z cache, bez sieci.
++  assert.deepEqual(worker.networkRequests, [request.url]);
++});
