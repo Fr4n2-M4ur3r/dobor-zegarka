@@ -569,6 +569,9 @@ def _validate_price_observation(
     if price_type in {"retail", "dealer", "msrp"} and condition == "uzywany":
         return False, None, {**base_info, "reason": "new_price_must_be_new"}
 
+    vat_status = str(entry.get("vatStatus") or "").strip().lower()
+    if vat_status and vat_status not in {"included", "excluded", "import_taxes_separate"}:
+        return False, None, {**base_info, "reason": "invalid_vat_status"}
     if price_type not in ALLOWED_PRICE_TYPES:
         return False, None, {**base_info, "reason": "invalid_price_type"}
 
@@ -618,6 +621,7 @@ def _validate_price_observation(
         "checkedAt": checked_at,
         "condition": condition or ("uzywany" if price_type == "secondary" else "nowy"),
         "note": str(entry.get("note") or "").strip(),
+        "vatStatus": str(entry.get("vatStatus") or "").strip().lower() or None,
     }
     return True, normalized_obs, None
 
@@ -697,6 +701,7 @@ def _build_price_estimate(
                 "checkedAt": o["checkedAt"],
                 "condition": o.get("condition"),
                 "note": o.get("note") or "",
+                **({"vatStatus": o["vatStatus"]} if o.get("vatStatus") else {}),
             }
             for o in selected
         ],

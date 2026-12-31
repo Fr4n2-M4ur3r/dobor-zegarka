@@ -1003,5 +1003,14 @@ test('price freshness tiers, stale labels and promo detection', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
   assert.match(app, /very-stale[\s\S]*opacity-60/);
-  assert.match(app, /watch-finder-v95|sw\.js\?v=95/);
+  assert.match(app, /watch-finder-v96|sw\.js\?v=96/);
+  // Notatka VAT przy cenie tylko dla ustalonego statusu migawki.
+  const vatWatch = (vatStatus) => ({
+    pricePln: 1000, priceType: 'msrp', condition: ['nowy'],
+    priceEstimate: { sources: [{ source: 'Producent', priceType: 'msrp', condition: 'nowy', amount: 1000, checkedAt: '2026-12-30', url: 'https://example.test', vatStatus }] },
+  });
+  assert.match(ctx.formatPriceMetaForCondition(vatWatch('included'), 'nowy', now), /· z VAT$/);
+  assert.match(ctx.formatPriceMetaForCondition(vatWatch('excluded'), 'nowy', now), /· bez VAT$/);
+  assert.match(ctx.formatPriceMetaForCondition(vatWatch('import_taxes_separate'), 'nowy', now), /podatki importowe osobno$/);
+  assert.doesNotMatch(ctx.formatPriceMetaForCondition(vatWatch(undefined), 'nowy', now), /VAT/);
 });

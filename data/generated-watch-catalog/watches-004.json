@@ -1,5 +1,280 @@
 [
   {
+    "id": "timepiecepedia-meistersinger-edat14",
+    "brand": "MeisterSinger",
+    "model": "Neo Ostarrichi",
+    "ref": "EDAT14",
+    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 36.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2014",
+    "collectionFamily": "Single-Hand Watches",
+    "sourceUrl": "https://timepiecepedia.com/meistersinger/single-hand-watches/edat14",
+    "color": "srebrny",
+    "thicknessMm": 9.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Single-Hand Watches. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-mido-m005-417-37-051-20",
+    "brand": "Mido",
+    "model": "Multifort Quartz Chronograph PVD / Black",
+    "ref": "M005.417.37.051.20",
+    "caliberType": "ETA caliber C07.611 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 42.0,
+    "waterResistanceM": 100.0,
+    "productionYear": "2024",
+    "collectionFamily": "Multifort",
+    "sourceUrl": "https://timepiecepedia.com/mido/multifort/m005-417-37-051-20",
+    "color": "czarny",
+    "thicknessMm": 10.8,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "strap": "guma",
+    "complications": [
+      "chronograph"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Multifort. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-milus-mih-02-001",
+    "brand": "Milus",
+    "model": "Snow Star Silver",
+    "ref": "MIH.02.001",
+    "caliberType": "ETA caliber 2892-A2 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 39.0,
+    "waterResistanceM": 100.0,
+    "productionYear": "2019",
+    "collectionFamily": "Snow Star",
+    "sourceUrl": "https://timepiecepedia.com/milus/snow-star/mih-02-001",
+    "color": "srebrny",
+    "thicknessMm": 9.45,
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 8626,
+      "max": 8626,
+      "offerCount": 1,
+      "checkedAt": "2026-12-28",
+      "sources": [
+        {
+          "source": "Milus",
+          "priceType": "retail",
+          "amount": 8626,
+          "originalAmount": 1790,
+          "originalCurrency": "CHF",
+          "ratePln": 4.8189,
+          "rateDate": "2026-12-30",
+          "url": "https://milus.com/products/snow-star-sky-silver",
+          "checkedAt": "2026-12-28",
+          "condition": "nowy",
+          "note": "Cena producenta na otwartej stronie produktu Snow Star Sky Silver w sklepie Milus; wariant kolorystyczny zgodny z referencją katalogową."
+        }
+      ]
+    },
+    "pricePln": 8626,
+    "price": 8626,
+    "priceRange": {
+      "min": 8626,
+      "max": 8626
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-28",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Snow Star. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2019.",
+    "dataCompleteness": 100
+  },
+  {
+    "id": "timepiecepedia-montblanc-107343",
+    "brand": "Montblanc",
+    "model": "Timewriter II Chronographe Bi-Fréquence 1.000",
+    "ref": "107343",
+    "caliberType": "Montblanc caliber MB M66.26 Hours, Minutes, Small Seconds | Chronograph, Column wheel, Monopoussoir | Power Reserve Indicator",
+    "caseMaterial": "White Gold",
+    "diameterMm": 45.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2012",
+    "collectionFamily": "Villeret",
+    "sourceUrl": "https://timepiecepedia.com/montblanc/villeret/107343",
+    "color": "czarny",
+    "thicknessMm": 15.1,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "strap": "skora",
+    "complications": [
+      "chronograph"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Villeret. Koperta: białe złoto, średnica 45 mm, wodoszczelność 30 m. Rok produkcji: 2012.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-muhle-glashutte-m1-08-11-mb",
     "brand": "Mühle Glashütte",
     "model": "Teutonia III Handaufzug Kleine Sekunde White / Bracelet",
@@ -32338,261 +32613,5 @@
     ],
     "desc": "Model z kolekcji Purist Type 2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
     "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-doxa-821-10-241-10",
-    "brand": "Doxa",
-    "model": "SUB 300 Aquamarine / Bracelet",
-    "ref": "821.10.241.10",
-    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 42.5,
-    "waterResistanceM": 300.0,
-    "productionYear": "2020",
-    "collectionFamily": "SUB 300",
-    "sourceUrl": "https://timepiecepedia.com/doxa/sub-300/821-10-241-10",
-    "color": "niebieski",
-    "thicknessMm": 13.4,
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 12086,
-      "max": 12086,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Exquisite Timepieces",
-          "priceType": "dealer",
-          "amount": 12086,
-          "originalAmount": 2890,
-          "originalCurrency": "USD",
-          "ratePln": 4.1821,
-          "rateDate": "2026-12-30",
-          "url": "https://www.exquisitetimepieces.com/products/doxa-sub-300-aquamarine-821-10-241-10",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena nowego modelu na stronie dealera/sklepu; referencja zgodna z katalogiem."
-        }
-      ]
-    },
-    "pricePln": 12086,
-    "price": 12086,
-    "priceRange": {
-      "min": 12086,
-      "max": 12086
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "diver",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji SUB 300. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 300 m. Rok produkcji: 2020.",
-    "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-eberhard-31156-02",
-    "brand": "Eberhard",
-    "model": "Contodat Chronographe Stainless Steel / Green",
-    "ref": "31156.02",
-    "caliberType": "Sellita caliber SW510 BH a Hours, Minutes, Small Seconds | Date | Chronograph",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 39.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2025",
-    "collectionFamily": "Contodat",
-    "sourceUrl": "https://timepiecepedia.com/eberhard/contodat/31156-02",
-    "color": "zielony",
-    "thicknessMm": 13.9,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "category",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "chronograf",
-    "strap": "pasek",
-    "complications": [
-      "chronograph"
-    ],
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Contodat. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m. Rok produkcji: 2025.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-elka-watch-co-d03-0806",
-    "brand": "Elka Watch Co.",
-    "model": "D-Series Stainless Steel / Grey / Leather",
-    "ref": "D03-0806",
-    "caliberType": "La Joux-Perret caliber G100 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 40.8,
-    "waterResistanceM": 30.0,
-    "productionYear": "2023",
-    "collectionFamily": "D-Series",
-    "sourceUrl": "https://timepiecepedia.com/elka-watch-co/d-series/d03-0806",
-    "color": "szary",
-    "thicknessMm": 10.8,
-    "strap": "skora",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji D-Series. Koperta: stal nierdzewna, średnica 40,8 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-eterna-1973-41-41-1230",
-    "brand": "Eterna",
-    "model": "Super Kontiki Limited Edition 1973",
-    "ref": "1973.41.41.1230",
-    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 44.0,
-    "waterResistanceM": 200.0,
-    "productionYear": "2010",
-    "collectionFamily": "Heritage",
-    "sourceUrl": "https://timepiecepedia.com/eterna/heritage/1973-41-41-1230",
-    "color": "czarny",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "ref",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "strap": "pasek",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 44 mm, wodoszczelność 200 m. Rok produkcji: 2010.",
-    "dataCompleteness": 85
   }
 ]

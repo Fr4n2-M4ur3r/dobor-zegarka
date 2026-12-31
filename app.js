@@ -1253,6 +1253,17 @@ function formatPriceSummary(w) {
   return price > 0 ? formatPrice(price) : 'cena nie została podana';
 }
 
+const VAT_STATUS_LABELS = {
+  included: 'z VAT',
+  excluded: 'bez VAT',
+  import_taxes_separate: 'podatki importowe osobno',
+};
+
+function vatStatusLabel(sources) {
+  const statuses = [...new Set((sources || []).map((src) => src.vatStatus).filter(Boolean))];
+  return statuses.length === 1 ? (VAT_STATUS_LABELS[statuses[0]] || '') : '';
+}
+
 function formatPriceMeta(w, now = new Date()) {
   if (getWatchPrice(w) <= 0) return '';
   const dateValue = w.priceEstimate?.checkedAt || w.priceUpdatedAt;
@@ -1278,6 +1289,8 @@ function formatPriceMeta(w, now = new Date()) {
     const rateDate = formatUpdatedAt(converted.rateDate);
     parts.push(`${original} ${converted.originalCurrency} · kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
   }
+  const vatLabel = vatStatusLabel(w.priceEstimate?.sources);
+  if (vatLabel) parts.push(vatLabel);
   return parts.join(' · ');
 }
 
@@ -1446,6 +1459,8 @@ function formatPriceMetaForCondition(w, condition, now = new Date()) {
       parts.push(`kurs NBP${rateDate ? ` z ${rateDate}` : ''}`);
     }
   }
+  const vatLabel = vatStatusLabel(sources);
+  if (vatLabel) parts.push(vatLabel);
   if (condition === 'uzywany' && !w.usedMedian) {
     parts.push('mediana ofert używanych: jeszcze nie sprawdzono');
   }
@@ -2328,7 +2343,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=95').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=96').catch(() => {});
   }
 }
 
