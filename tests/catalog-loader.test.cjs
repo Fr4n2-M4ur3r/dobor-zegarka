@@ -11,9 +11,11 @@ const loaderSource = fs.readFileSync(
 
 function createCatalog(routes) {
   const requests = [];
+  const requestOptions = [];
   const window = {
-    fetch: async (url) => {
+    fetch: async (url, options) => {
       requests.push(url);
+      requestOptions.push(options);
       if (!(url in routes)) throw new Error(`No route for ${url}`);
       const route = routes[url];
       if (route instanceof Error) throw route;
@@ -25,7 +27,7 @@ function createCatalog(routes) {
     },
   };
   vm.runInNewContext(loaderSource, { window, encodeURIComponent });
-  return { catalog: window.WatchCatalog, requests };
+  return { catalog: window.WatchCatalog, requests, requestOptions };
 }
 
 test('loads the lightweight index first and fetches a chunk only on detail request', async () => {
@@ -35,29 +37,32 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
     chunks: [{ file: 'watches-001.json', count: 1 }],
   };
   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
-  const { catalog, requests } = createCatalog({
-    './data/generated-watch-catalog/search-index.json': index,
-    './data/generated-watch-catalog/watches-001.json': [fullWatch],
+  const { catalog, requests, requestOptions } = createCatalog({
+    './data/generated-watch-catalog/search-index.json?v=101': index,
+    './data/generated-watch-catalog/watches-001.json?v=101': [fullWatch],
   });
 
   const result = await catalog.loadCatalog();
   assert.equal(result.source, 'index');
   assert.equal(result.watches.length, 1);
-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json']);
+  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=101']);
 
   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
   await catalog.loadWatch(result.watches[0]);
   assert.deepEqual(requests, [
-    './data/generated-watch-catalog/search-index.json',
-    './data/generated-watch-catalog/watches-001.json',
+    './data/generated-watch-catalog/search-index.json?v=101',
+    './data/generated-watch-catalog/watches-001.json?v=101',
   ]);
+  // Wersjonowane URL-e i normalny cache zamiast no-store.
+  assert.ok(requestOptions.every((options) => options?.cache === 'default'));
+  assert.equal(catalog.CATALOG_VERSION, '101');
 });
 
 test('falls back to watches.json if the generated index is unavailable', async () => {
   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
-  const { catalog, requests } = createCatalog({
-    './data/generated-watch-catalog/search-index.json': new Error('offline'),
-    './watches.json': fallback,
+  const { catalog, requests, requestOptions } = createCatalog({
+    './data/generated-watch-catalog/search-index.json?v=101': new Error('offline'),
+    './watches.json?v=101': fallback,
   });
 
   const result = await catalog.loadCatalog();
@@ -65,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
   assert.equal(result.source, 'fallback');
   assert.deepEqual(result.watches, fallback);
   assert.deepEqual(requests, [
-    './data/generated-watch-catalog/search-index.json',
-    './watches.json',
+    './data/generated-watch-catalog/search-index.json?v=101',
+    './watches.json?v=101',
   ]);
 });
 
 test('falls back to watches.json for a failed detail chunk', async () => {
   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
-  const { catalog, requests } = createCatalog({
-    './data/generated-watch-catalog/watches-001.json': new Error('chunk offline'),
-    './watches.json': [fallbackWatch],
+  const { catalog, requests, requestOptions } = createCatalog({
+    './data/generated-watch-catalog/watches-001.json?v=101': new Error('chunk offline'),
+    './watches.json?v=101': [fallbackWatch],
   });
 
   const result = await catalog.loadWatch({
@@ -85,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
 
   assert.deepEqual(result, fallbackWatch);
   assert.deepEqual(requests, [
-    './data/generated-watch-catalog/watches-001.json',
-    './watches.json',
+    './data/generated-watch-catalog/watches-001.json?v=101',
+    './watches.json?v=101',
   ]);
 });

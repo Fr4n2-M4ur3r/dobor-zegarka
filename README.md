@@ -1,5 +1,20 @@
 # dobor-zegarka
 
+## Wersjonowanie zasobów i lokalny CSS
+
+Zasoby frontu i katalogu są wersjonowane parametrem `?v=` i serwowane
+cache-first przez service workera. Przy każdej zmianie katalogu lub frontu
+podbij wersję we wszystkich miejscach naraz: `CACHE_NAME` w `sw.js`,
+`ASSET_VERSION` w `app.js`, `CATALOG_VERSION` w `catalog-loader.js`
+oraz parametry `?v=` w `index.html` i liście `ASSETS` w `sw.js`.
+
+Style Tailwinda są zbudowane lokalnie do `styles.css` (bez CDN).
+Po dodaniu nowych klas w `index.html`/`app.js` regeneruj:
+
+```bash
+npx tailwindcss@3.4.17 -c tailwind.config.js -i styles.src.css -o styles.css --minify
+```
+
 ## Zdjęcia producentów w ImageKit
 
 Skrypt `scripts/upload_brand_images.py` tworzy przy pierwszym uruchomieniu

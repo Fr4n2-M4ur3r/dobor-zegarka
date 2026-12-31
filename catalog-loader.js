@@ -1,12 +1,16 @@
 (function exposeWatchCatalog(global) {
-  const DEFAULT_INDEX_URL = './data/generated-watch-catalog/search-index.json';
+  // Wersja katalogu w URL-u: normalny cache HTTP/service workera
+  // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
+  // ASSET_VERSION w app.js i parametrami ?v= w index.html.
+  const CATALOG_VERSION = '101';
+  const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
-  const DEFAULT_FALLBACK_URL = './watches.json';
+  const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;
   const chunkRequests = new Map();
   let fallbackRequest = null;
 
   async function fetchJson(url) {
-    const response = await global.fetch(url, { cache: 'no-store' });
+    const response = await global.fetch(url, { cache: 'default' });
     if (!response || !response.ok) {
       throw new Error(`HTTP ${response?.status || 'błąd'} (${url})`);
     }
@@ -69,7 +73,7 @@
 
     const fallbackUrl = options.fallbackUrl || DEFAULT_FALLBACK_URL;
     const chunkBaseUrl = options.chunkBaseUrl || DEFAULT_CHUNK_BASE_URL;
-    const chunkUrl = `${chunkBaseUrl}${encodeURIComponent(indexEntry.chunkFile)}`;
+    const chunkUrl = `${chunkBaseUrl}${encodeURIComponent(indexEntry.chunkFile)}?v=${CATALOG_VERSION}`;
     try {
       if (!chunkRequests.has(chunkUrl)) {
         chunkRequests.set(chunkUrl, fetchJson(chunkUrl));
@@ -95,5 +99,5 @@
     fallbackRequest = null;
   }
 
-  global.WatchCatalog = { loadCatalog, loadWatch, clearCache };
+  global.WatchCatalog = { loadCatalog, loadWatch, clearCache, CATALOG_VERSION };
 })(window);

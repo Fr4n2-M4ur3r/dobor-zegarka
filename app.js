@@ -609,6 +609,10 @@ const L2L_OFFSETS = {
 };
 
 const PAGE_SIZE = 48;
+// Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
+// CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
+const ASSET_VERSION = '101';
+const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
 let L2L_ESTIMATED_MAP = {};
@@ -618,6 +622,7 @@ let lastQuizMeta = null;
 let lastQuizAnswers = null;
 let currentSortedList = [];
 let visibleCount = PAGE_SIZE;
+let searchDebounceTimer = null;
 
 const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
 const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
@@ -783,31 +788,112 @@ function matchesConditionFilter(w, cond) {
   return (w.condition || []).includes(cond);
 }
 
-function matchesOtherFilters(w, exceptId) {
-  const budget = getSelectedBudget();
-  if (exceptId !== 'budget' && !matchesBudgetFilter(w, budget)) return false;
-  if (exceptId !== 'condition' && !matchesConditionFilter(w, el('condition')?.value || 'any')) return false;
-  const brand = el('brand')?.value || 'any';
-  if (exceptId !== 'brand' && brand !== 'any' && w.brand !== brand) return false;
-  if (exceptId !== 'purpose' && !matchesPurposeFilter(w, el('purpose')?.value || 'any')) return false;
-  if (exceptId !== 'movement' && !matchesKnownOrUnknownFilter(w.movement, el('movement')?.value || 'any')) return false;
-  if (exceptId !== 'size' && !matchesSizeFilter(w, el('size')?.value || 'any')) return false;
-  if (exceptId !== 'color' && !matchesKnownOrUnknownFilter(w.color, el('color')?.value || 'any')) return false;
-  if (exceptId !== 'strap' && !matchesStrapFilter(w, el('strap')?.value || 'any')) return false;
-  if (exceptId !== 'wr' && !matchesWaterResistanceFilter(w, el('wr')?.value || 'any')) return false;
-  if (exceptId !== 'lugToLug' && !matchesLugToLugFilter(w, el('lugToLug')?.value || 'any', Boolean(el('l2lMeasuredOnly')?.checked))) return false;
-  if (exceptId !== 'cuff' && el('cuff')?.value === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
-  if (exceptId !== 'complications' && !matchesComplicationsFilter(w, getSelectedComplications())) return false;
-  if (exceptId !== 'finishStyles' && !matchesFinishStylesFilter(w, getSelectedFinishStyles())) return false;
-  if (exceptId !== 'microOnly' && el('microOnly')?.checked && !w.isMicrobrand) return false;
-  const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
-  if (!matchesWatchSearch(w, searchQuery)) return false;
-  return true;
+// Migawka stanu filtrów czytana raz na render/liczenie, zamiast
+// odczytywania DOM i zaznaczeń checkboxów dla każdego modelu.
+function getFilterState() {
+  const state = {
+    budget: getSelectedBudget(),
+    condition: el('condition')?.value || 'any',
+    brand: el('brand')?.value || 'any',
+    purpose: el('purpose')?.value || 'any',
+    movement: el('movement')?.value || 'any',
+    size: el('size')?.value || 'any',
+    color: el('color')?.value || 'any',
+    strap: el('strap')?.value || 'any',
+    wr: el('wr')?.value || 'any',
+    lugToLug: el('lugToLug')?.value || 'any',
+    l2lMeasuredOnly: Boolean(el('l2lMeasuredOnly')?.checked),
+    cuff: el('cuff')?.value || 'any',
+    complications: getSelectedComplications(),
+    finishStyles: getSelectedFinishStyles(),
+    microOnly: Boolean(el('microOnly')?.checked),
+    searchQuery: normalizeSearchQuery(el('watchSearch')?.value)
+  };
+  // Klucz stanu bez zapytania: porażki filtrów innych niż wyszukiwanie
+  // cache'ujemy między literami zapytania.
+  state.key = [
+    state.budget.id, state.condition, state.brand, state.purpose,
+    state.movement, state.size, state.color, state.strap, state.wr,
+    state.lugToLug, state.l2lMeasuredOnly, state.cuff,
+    state.complications.join(','), state.finishStyles.join(','), state.microOnly
+  ].join('|');
+  return state;
+}
+
+// Zbiór filtrów, których model NIE spełnia przy danym stanie.
+// Liczniki opcji filtra X biorą modele, których jedyną porażką
+// może być X — dzięki temu wszystkie liczniki liczymy w jednym
+// przejściu katalogu, a nie osobnym filtrowaniem dla każdej opcji.
+let filterFailuresCacheKey = null;
+let filterFailuresCache = new WeakMap();
+
+function watchFilterFailures(w, state) {
+  const cacheable = w && typeof w === 'object' && state.key !== undefined;
+  // Rekordy katalogu są niezmienne po wczytaniu, więc cache po
+  // tożsamości obiektu i kluczu stanu filtrów jest bezpieczny.
+  let failures = null;
+  if (cacheable) {
+    if (filterFailuresCacheKey !== state.key) {
+      filterFailuresCacheKey = state.key;
+      filterFailuresCache = new WeakMap();
+    }
+    failures = filterFailuresCache.get(w) || null;
+  }
+  if (!failures) {
+    failures = [];
+    if (!matchesBudgetFilter(w, state.budget)) failures.push('budget');
+    if (!matchesConditionFilter(w, state.condition)) failures.push('condition');
+    if (state.brand !== 'any' && w.brand !== state.brand) failures.push('brand');
+    if (!matchesPurposeFilter(w, state.purpose)) failures.push('purpose');
+    if (!matchesKnownOrUnknownFilter(w.movement, state.movement)) failures.push('movement');
+    if (!matchesSizeFilter(w, state.size)) failures.push('size');
+    if (!matchesKnownOrUnknownFilter(w.color, state.color)) failures.push('color');
+    if (!matchesStrapFilter(w, state.strap)) failures.push('strap');
+    if (!matchesWaterResistanceFilter(w, state.wr)) failures.push('wr');
+    if (!matchesLugToLugFilter(w, state.lugToLug, state.l2lMeasuredOnly)) failures.push('lugToLug');
+    if (state.cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) failures.push('cuff');
+    if (!matchesComplicationsFilter(w, state.complications)) failures.push('complications');
+    if (!matchesFinishStylesFilter(w, state.finishStyles)) failures.push('finishStyles');
+    if (state.microOnly && !w.isMicrobrand) failures.push('microOnly');
+    if (cacheable) filterFailuresCache.set(w, failures);
+  }
+  if (!matchesWatchSearch(w, state.searchQuery)) {
+    return [...failures, 'search'];
+  }
+  return failures;
+}
+
+function passesExceptFilter(failures, exceptId) {
+  return failures.length === 0 || (failures.length === 1 && failures[0] === exceptId);
+}
+
+function matchesOtherFilters(w, exceptId, state = getFilterState()) {
+  return passesExceptFilter(watchFilterFailures(w, state), exceptId);
+}
+
+
+const filterOptionMembershipCache = new WeakMap();
+
+function getFilterOptionMemberships(w, key, matcher, values) {
+  if (!w || typeof w !== 'object' || !values.length) {
+    return values.filter((value) => matcher(w, value));
+  }
+  let perWatch = filterOptionMembershipCache.get(w);
+  if (!perWatch) {
+    perWatch = new Map();
+    filterOptionMembershipCache.set(w, perWatch);
+  }
+  if (!perWatch.has(key)) {
+    perWatch.set(key, values.filter((value) => matcher(w, value)));
+  }
+  return perWatch.get(key);
 }
 
 function populateFilterCounts() {
+  const state = getFilterState();
+  const budgetsById = new Map(BUDGET_RANGES.map((b) => [b.id, b]));
   const counters = {
-    budget: (w, value) => matchesBudgetFilter(w, BUDGET_RANGES.find((b) => b.id === value)),
+    budget: (w, value) => matchesBudgetFilter(w, budgetsById.get(value)),
     condition: (w, value) => matchesConditionFilter(w, value),
     purpose: (w, value) => matchesPurposeFilter(w, value),
     movement: (w, value) => matchesKnownOrUnknownFilter(w.movement, value),
@@ -816,42 +902,99 @@ function populateFilterCounts() {
     wr: (w, value) => matchesWaterResistanceFilter(w, value),
     strap: (w, value) => matchesStrapFilter(w, value),
     lugToLug: (w, value) =>
-      matchesLugToLugFilter(w, value, Boolean(el('l2lMeasuredOnly')?.checked)),
+      matchesLugToLugFilter(w, value, state.l2lMeasuredOnly),
   };
-  Object.entries(counters).forEach(([id, matcher]) => {
+
+  const selects = {};
+  const optionValues = {};
+  const counts = {};
+  Object.keys(counters).forEach((id) => {
     const select = el(id);
+    selects[id] = select;
+    optionValues[id] = select?.querySelectorAll
+      ? Array.from(select.querySelectorAll('option')).map((option) => option.value)
+      : [];
+    counts[id] = new Map(optionValues[id].map((value) => [value, 0]));
+  });
+
+  const complicationInputs = typeof document.querySelectorAll === 'function'
+    ? Array.from(document.querySelectorAll('#complications input[type="checkbox"]'))
+    : [];
+  const finishStyleInputs = typeof document.querySelectorAll === 'function'
+    ? Array.from(document.querySelectorAll('#finishStyles input[type="checkbox"]'))
+    : [];
+  const complicationCounts = new Map(complicationInputs.map((input) => [input.value, 0]));
+  const finishStyleCounts = new Map(finishStyleInputs.map((input) => [input.value, 0]));
+
+  const paidBuckets = BUDGET_RANGES.filter(
+    (b) => b.id !== 'any' && b.id !== 'no-price'
+  );
+  let microCount = 0;
+  let straddling = 0;
+
+  // Jedno przejście katalogu dla wszystkich liczników. Przynależność
+  // modelu do opcji danego filtra jest stała, więc liczymy ją raz
+  // i cache'ujemy, zamiast sprawdzać każdą opcję przy każdym renderze.
+  const counterEntries = Object.entries(counters).map(([id, matcher]) => ({
+    id,
+    matcher,
+    values: optionValues[id],
+    key: `${id}:${id === 'lugToLug' ? state.l2lMeasuredOnly : ''}:${optionValues[id].join(',')}`
+  }));
+  for (const w of WATCHES) {
+    const failures = watchFilterFailures(w, state);
+    for (const { id, matcher, values, key } of counterEntries) {
+      if (!passesExceptFilter(failures, id)) continue;
+      const memberships = getFilterOptionMemberships(w, key, matcher, values);
+      for (const value of memberships) {
+        counts[id].set(value, counts[id].get(value) + 1);
+      }
+    }
+    // Licznik mikrobrandów: dynamiczny przy bieżących pozostałych filtrach
+    // i wyszukiwarce (wcześniej zawsze globalny).
+    if (w.isMicrobrand && passesExceptFilter(failures, 'microOnly')) microCount += 1;
+    // Modele, których zakres ceny przekracza granicę kubełków budżetu, nie
+    // wpadają do żadnego płatnego przedziału (reguła całego zakresu zostaje).
+    if (
+      getWatchPrice(w) > 0 &&
+      passesExceptFilter(failures, 'budget') &&
+      !paidBuckets.some((b) => matchesBudgetFilter(w, b))
+    ) {
+      straddling += 1;
+    }
+    if (passesExceptFilter(failures, 'complications')) {
+      for (const tag of Array.isArray(w.complications) ? w.complications : []) {
+        if (complicationCounts.has(tag)) {
+          complicationCounts.set(tag, complicationCounts.get(tag) + 1);
+        }
+      }
+    }
+    if (passesExceptFilter(failures, 'finishStyles')) {
+      for (const tag of Array.isArray(w.finishStyles) ? w.finishStyles : []) {
+        if (finishStyleCounts.has(tag)) {
+          finishStyleCounts.set(tag, finishStyleCounts.get(tag) + 1);
+        }
+      }
+    }
+  }
+
+  Object.keys(counters).forEach((id) => {
+    const select = selects[id];
     if (!select?.querySelectorAll) return;
     select.querySelectorAll('option').forEach((option) => {
       const baseLabel = option.dataset?.label || option.textContent.replace(/ \(\d+\)$/, '');
       if (option.dataset) option.dataset.label = baseLabel;
-      const count = WATCHES.filter((w) => matcher(w, option.value) && matchesOtherFilters(w, id)).length;
-      option.textContent = `${baseLabel} (${count})`;
+      option.textContent = `${baseLabel} (${counts[id].get(option.value) || 0})`;
     });
   });
 
-  // Licznik mikrobrandów: dynamiczny przy bieżących pozostałych filtrach
-  // i wyszukiwarce (wcześniej zawsze globalny).
   const microLabel = el('microOnlyLabel');
   if (microLabel) {
-    const microCount = WATCHES.filter(
-      (w) => w.isMicrobrand && matchesOtherFilters(w, 'microOnly')
-    ).length;
     microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
   }
 
-  // Modele, których zakres ceny przekracza granicę kubełków budżetu, nie
-  // wpadają do żadnego płatnego przedziału (reguła całego zakresu zostaje);
-  // pokazujemy ich liczbę przy bieżących pozostałych filtrach.
   const budgetHint = el('budgetHint');
   if (budgetHint) {
-    const paidBuckets = BUDGET_RANGES.filter(
-      (b) => b.id !== 'any' && b.id !== 'no-price'
-    );
-    const straddling = WATCHES.filter((w) => {
-      if (getWatchPrice(w) <= 0) return false;
-      if (!matchesOtherFilters(w, 'budget')) return false;
-      return !paidBuckets.some((b) => matchesBudgetFilter(w, b));
-    }).length;
     budgetHint.textContent =
       'Pokazujemy tylko modele, których cały zakres ceny mieści się w wybranym budżecie.' +
       (straddling
@@ -859,38 +1002,18 @@ function populateFilterCounts() {
         : '');
   }
 
-  if (typeof document.querySelectorAll === 'function') {
-    document
-      .querySelectorAll('#complications input[type="checkbox"]')
-      .forEach((input) => {
-        const label = input.closest?.('label')?.querySelector?.('[data-complication-label]');
-        if (!label) return;
-        const baseLabel =
-          label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
-        if (label.dataset) label.dataset.label = baseLabel;
-        const count = WATCHES.filter(
-          (w) =>
-            matchesComplicationsFilter(w, [input.value]) &&
-            matchesOtherFilters(w, 'complications')
-        ).length;
-        label.textContent = `${baseLabel} (${count})`;
-      });
-    document
-      .querySelectorAll('#finishStyles input[type="checkbox"]')
-      .forEach((input) => {
-        const label = input.closest?.('label')?.querySelector?.('[data-finish-style-label]');
-        if (!label) return;
-        const baseLabel =
-          label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
-        if (label.dataset) label.dataset.label = baseLabel;
-        const count = WATCHES.filter(
-          (w) =>
-            matchesFinishStylesFilter(w, [input.value]) &&
-            matchesOtherFilters(w, 'finishStyles')
-        ).length;
-        label.textContent = `${baseLabel} (${count})`;
-      });
-  }
+  const applyCheckboxCounts = (inputs, inputCounts, labelSelector) => {
+    inputs.forEach((input) => {
+      const label = input.closest?.('label')?.querySelector?.(labelSelector);
+      if (!label) return;
+      const baseLabel =
+        label.dataset?.label || label.textContent.replace(/ \(\d+\)$/, '');
+      if (label.dataset) label.dataset.label = baseLabel;
+      label.textContent = `${baseLabel} (${inputCounts.get(input.value) || 0})`;
+    });
+  };
+  applyCheckboxCounts(complicationInputs, complicationCounts, '[data-complication-label]');
+  applyCheckboxCounts(finishStyleInputs, finishStyleCounts, '[data-finish-style-label]');
 }
 
 function normalizeSearchQuery(value) {
@@ -907,40 +1030,76 @@ function compactSearchText(value) {
   return normalizeSearchQuery(value).replace(/\s+/g, '');
 }
 
+// Indeks wyszukiwania modelu budowany raz (przy starcie dla całego
+// katalogu), a nie normalizowany przy każdej literze zapytania.
+const watchSearchIndexCache = new WeakMap();
+let searchScoreCacheQuery = null;
+let searchScoreCache = new WeakMap();
+
+function prepareWatchSearchIndex(watch) {
+  if (!watch || typeof watch !== 'object') {
+    return { signature: '', tokens: [], tokenSet: new Set(), compactText: '', compactRef: '', compactModel: '' };
+  }
+  const signature = [watch.searchText, watch.brand, watch.model, watch.ref]
+    .filter(Boolean)
+    .join(' ');
+  const cached = watchSearchIndexCache.get(watch);
+  if (cached?.signature === signature) return cached;
+  const searchText = normalizeSearchQuery(signature);
+  const tokens = searchText.split(/\s+/).filter(Boolean);
+  const entry = {
+    signature,
+    tokens,
+    tokenSet: new Set(tokens),
+    compactText: searchText.replace(/\s+/g, ''),
+    compactRef: compactSearchText(watch.ref || ''),
+    compactModel: compactSearchText(watch.model || '')
+  };
+  watchSearchIndexCache.set(watch, entry);
+  return entry;
+}
+
 // Punktacja trafności wyszukiwarki: dokładna referencja (niezależnie od
 // myślników i spacji) najwyżej, potem początek referencji, potem dopasowanie
 // wyrazowe. Krótkie człony (np. „ga”) muszą być całym wyrazem, żeby
 // „GA-2100” nie łapało przypadkowych „ga” w innych słowach (np. Ligure).
+// Wynik dla bieżącego zapytania jest cache'owany, więc filtrowanie,
+// liczniki i sortowanie używają tej samej, raz policzonej punktacji.
 function searchScoreWatch(watch, query) {
   if (!query) return 0;
-  const searchText = normalizeSearchQuery(
-    [watch.searchText, watch.brand, watch.model, watch.ref]
-      .filter(Boolean)
-      .join(' ')
-  );
-  const tokens = searchText.split(/\s+/).filter(Boolean);
-  const compactText = searchText.replace(/\s+/g, '');
-  const compactQuery = query.replace(/\s+/g, '');
-  const compactRef = compactSearchText(watch.ref || '');
-  const compactModel = compactSearchText(watch.model || '');
-
-  if (compactRef && compactRef === compactQuery) return 100;
-  if (compactModel && compactModel === compactQuery) return 95;
-  if (compactRef && compactQuery.length >= 4 && compactRef.startsWith(compactQuery)) return 90;
-  if (compactQuery.length >= 5 && compactText.includes(compactQuery)) return 80;
-
-  const terms = query.split(/\s+/).filter(Boolean);
-  const termMatches = (term) => tokens.some((token) => {
-    if (token === term) return true;
-    if (term.length <= 2) return false;
-    if (token.startsWith(term)) return true;
-    return term.length >= 4 && token.includes(term);
-  });
-  if (terms.length && terms.every(termMatches)) {
-    const exactTerms = terms.filter((term) => tokens.includes(term)).length;
-    return 50 + exactTerms;
+  if (searchScoreCacheQuery !== query) {
+    searchScoreCacheQuery = query;
+    searchScoreCache = new WeakMap();
   }
-  return -1;
+  const cacheable = watch && typeof watch === 'object';
+  if (cacheable && searchScoreCache.has(watch)) return searchScoreCache.get(watch);
+
+  const { tokens, tokenSet, compactText, compactRef, compactModel } =
+    prepareWatchSearchIndex(watch);
+  const compactQuery = query.replace(/\s+/g, '');
+
+  let score;
+  if (compactRef && compactRef === compactQuery) score = 100;
+  else if (compactModel && compactModel === compactQuery) score = 95;
+  else if (compactRef && compactQuery.length >= 4 && compactRef.startsWith(compactQuery)) score = 90;
+  else if (compactQuery.length >= 5 && compactText.includes(compactQuery)) score = 80;
+  else {
+    const terms = query.split(/\s+/).filter(Boolean);
+    const termMatches = (term) => tokens.some((token) => {
+      if (token === term) return true;
+      if (term.length <= 2) return false;
+      if (token.startsWith(term)) return true;
+      return term.length >= 4 && token.includes(term);
+    });
+    if (terms.length && terms.every(termMatches)) {
+      const exactTerms = terms.filter((term) => tokenSet.has(term)).length;
+      score = 50 + exactTerms;
+    } else {
+      score = -1;
+    }
+  }
+  if (cacheable) searchScoreCache.set(watch, score);
+  return score;
 }
 
 function matchesWatchSearch(watch, query) {
@@ -1681,12 +1840,13 @@ function populateBudgets() {
 
 function updateBrandDropdown() {
   const prevBrand = el('brand').value;
-  const eligible = WATCHES.filter((w) => matchesOtherFilters(w, 'brand'));
-
+  const state = getFilterState();
   const counts = {};
-  eligible.forEach((w) => {
-    counts[w.brand] = (counts[w.brand] || 0) + 1;
-  });
+  for (const w of WATCHES) {
+    if (passesExceptFilter(watchFilterFailures(w, state), 'brand')) {
+      counts[w.brand] = (counts[w.brand] || 0) + 1;
+    }
+  }
 
   const brands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pl'));
   el('brand').innerHTML =
@@ -1951,56 +2111,41 @@ function renderPaginatedList(sorted, meta) {
 }
 
 function renderResults() {
+  if (searchDebounceTimer !== null && typeof clearTimeout === 'function') {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
+  }
   lastQuizResults = null;
   lastQuizMeta = null;
 
-  const budget = getSelectedBudget();
-  const cond = el('condition').value;
-  const brand = el('brand').value;
-  const purpose = el('purpose').value;
-  const movement = el('movement').value;
-  const size = el('size').value;
-  const lugToLug = el('lugToLug')?.value || 'any';
-  const l2lMeasuredOnly = Boolean(el('l2lMeasuredOnly')?.checked);
-  const color = el('color').value;
-  const strap = el('strap').value;
-  const cuff = el('cuff').value;
-  const wr = el('wr')?.value || 'any';
-  const microOnly = el('microOnly').checked;
-  const searchQuery = normalizeSearchQuery(el('watchSearch')?.value);
-
-  const filtered = WATCHES.filter((w) => {
-    const price = getWatchPrice(w);
-    const diameter = getWatchDiameter(w);
-
-    if (!matchesWatchSearch(w, searchQuery)) return false;
-    if (!matchesBudgetFilter(w, budget)) return false;
-    if (!matchesConditionFilter(w, cond)) return false;
-    if (brand !== 'any' && w.brand !== brand) return false;
-    if (!matchesPurposeFilter(w, purpose)) return false;
-    if (!matchesKnownOrUnknownFilter(w.movement, movement)) return false;
-    if (!matchesSizeFilter(w, size)) return false;
-    if (!matchesLugToLugFilter(w, lugToLug, l2lMeasuredOnly)) return false;
-    if (!matchesKnownOrUnknownFilter(w.color, color)) return false;
-    if (!matchesStrapFilter(w, strap)) return false;
-    if (cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) return false;
-    if (!matchesWaterResistanceFilter(w, wr)) return false;
-    if (!matchesComplicationsFilter(w, getSelectedComplications())) return false;
-    if (!matchesFinishStylesFilter(w, getSelectedFinishStyles())) return false;
-    if (microOnly && !w.isMicrobrand) return false;
-    return true;
-  });
+  const state = getFilterState();
+  const filtered = WATCHES.filter(
+    (w) => watchFilterFailures(w, state).length === 0
+  );
 
   updateBrandDropdown();
   populateFilterCounts();
   let sorted = sortWatches(filtered);
-  if (searchQuery && (!el('sortBy')?.value || el('sortBy').value === 'default')) {
+  if (state.searchQuery && (!el('sortBy')?.value || el('sortBy').value === 'default')) {
     // Przy wyszukiwaniu dokładna referencja ma być na górze listy.
+    // Punktacja pochodzi z cache'u bieżącego zapytania.
     sorted = [...sorted].sort((a, b) =>
-      searchScoreWatch(b, searchQuery) - searchScoreWatch(a, searchQuery)
+      searchScoreWatch(b, state.searchQuery) - searchScoreWatch(a, state.searchQuery)
       || compareWatchName(a, b));
   }
   renderPaginatedList(sorted, { fromQuiz: false });
+}
+
+// Debounce wyszukiwania: render dopiero po krótkiej pauzie w pisaniu,
+// zamiast filtrowania całego katalogu przy każdej literze.
+function scheduleSearchRender() {
+  if (searchDebounceTimer !== null && typeof clearTimeout === 'function') {
+    clearTimeout(searchDebounceTimer);
+  }
+  searchDebounceTimer = setTimeout(() => {
+    searchDebounceTimer = null;
+    renderResults();
+  }, SEARCH_DEBOUNCE_MS);
 }
 
 function renderQuizResults(filtered, meta) {
@@ -2162,7 +2307,7 @@ function scrollToQuizResults() {
 
 async function fetchOptionalJson(url) {
   try {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, { cache: 'default' });
     if (!res.ok) return {};
     const data = await res.json();
     return data && typeof data === 'object' ? data : {};
@@ -2178,13 +2323,15 @@ async function init() {
   try {
     const [catalog, l2lMap, overridesMap] = await Promise.all([
       window.WatchCatalog.loadCatalog(),
-      fetchOptionalJson('./data/l2l_estimated.json'),
-      fetchOptionalJson('./data/media_overrides.json')
+      fetchOptionalJson(`./data/l2l_estimated.json?v=${ASSET_VERSION}`),
+      fetchOptionalJson(`./data/media_overrides.json?v=${ASSET_VERSION}`)
     ]);
     WATCHES = catalog.watches.map((w) => ({
       ...w,
       brand: BRAND_ALIASES[w.brand] || w.brand
     }));
+    // Indeks wyszukiwania raz przy starcie, nie przy każdej literze.
+    WATCHES.forEach(prepareWatchSearchIndex);
     L2L_ESTIMATED_MAP = l2lMap;
     MEDIA_OVERRIDES = overridesMap;
     const brandCount = new Set(WATCHES.map((w) => w.brand)).size;
@@ -2197,8 +2344,7 @@ async function init() {
     console.error(err);
   }
 
-  updateBrandDropdown();
-  populateFilterCounts();
+  // renderResults sam aktualizuje listę marek i liczniki filtrów.
   renderResults();
 
   if (typeof window.initWatchQuiz === 'function') {
@@ -2279,7 +2425,7 @@ async function init() {
   ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
     el(id)?.addEventListener('change', renderResults)
   );
-  el('watchSearch')?.addEventListener('input', renderResults);
+  el('watchSearch')?.addEventListener('input', scheduleSearchRender);
   el('complications')?.addEventListener('change', () => {
     updateComplicationsToggleLabel();
     renderResults();
@@ -2365,7 +2511,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=98').catch(() => {});
+    navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION}`).catch(() => {});
   }
 }
 

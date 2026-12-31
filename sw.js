@@ -1,16 +1,20 @@
-const CACHE_NAME = 'watch-finder-v100';
+const CACHE_NAME = 'watch-finder-v101';
 const IMAGE_CACHE = 'watch-images-v1';
 const MAX_IMAGE_ENTRIES = 200;
 
+// Zasoby wersjonowane (?v=101): cache-first, nowa wersja = nowy URL.
+// Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
+// w catalog-loader.js i parametrami ?v= w index.html.
 const ASSETS = [
   './',
   './index.html',
-  './app.js',
-  './catalog-loader.js',
-  './data/generated-watch-catalog/search-index.json',
+  './styles.css?v=101',
+  './app.js?v=101',
+  './catalog-loader.js?v=101',
+  './data/generated-watch-catalog/search-index.json?v=101',
   './manifest.json',
-  './quiz/quiz.css',
-  './quiz/quiz.js'
+  './quiz/quiz.css?v=101',
+  './quiz/quiz.js?v=101'
 ];
 
 async function trimCache(cacheName, maxEntries) {
@@ -94,6 +98,13 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     (async () => {
+      // Wersjonowane URL-e są niezmienne: najpierw cache, sieć tylko
+      // przy pierwszym pobraniu. Bez tego indeks katalogu był
+      // ściągany od nowa przy każdym wejściu.
+      if (url.searchParams.has('v')) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+      }
       try {
         const response = await fetch(request);
         if (response && response.ok) {

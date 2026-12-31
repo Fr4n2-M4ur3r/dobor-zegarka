@@ -88,6 +88,7 @@ function createPageContext() {
   const documentListeners = {};
   const requests = [];
   const localStorageValues = new Map();
+  const timers = [];
   const document = {
     documentElement: { classList: new FakeClassList() },
     getElementById(id) {
@@ -105,7 +106,7 @@ function createPageContext() {
   };
   const fetch = async (url) => {
     requests.push(url);
-    const filePath = path.resolve(root, url.replace(/^\.\//, ''));
+    const filePath = path.resolve(root, url.replace(/^\.\//, '').split('?')[0]);
     if (!fs.existsSync(filePath)) {
       return { ok: false, status: 404, url, json: async () => null };
     }
@@ -133,7 +134,15 @@ function createPageContext() {
       removeItem: (key) => localStorageValues.delete(key),
     },
     requestAnimationFrame: (callback) => callback(),
-    setTimeout: () => 0,
+    setTimeout: (callback, delay) => {
+      const id = timers.length + 1;
+      timers.push({ id, callback, delay, cleared: false });
+      return id;
+    },
+    clearTimeout: (id) => {
+      const timer = timers.find((t) => t.id === id);
+      if (timer) timer.cleared = true;
+    },
     CustomEvent: class CustomEvent {},
     encodeURIComponent,
   };
@@ -154,7 +163,12 @@ function createPageContext() {
     document.getElementById(id);
   }
 
-  return { context, document, documentListeners, elements, requests, window };
+  const flushTimers = (delay) => {
+    timers
+      .filter((t) => !t.cleared && (delay === undefined || t.delay === delay))
+      .forEach((t) => { t.cleared = true; t.callback(); });
+  };
+  return { context, document, documentListeners, elements, requests, window, timers, flushTimers };
 }
 
 test('page uses the generated index for search, filters and quiz; details load on click', async () => {
@@ -185,12 +199,14 @@ test('page uses the generated index for search, filters and quiz; details load o
   const search = page.elements.get('watchSearch');
   search.value = 'casio f-91w';
   search.dispatch('input');
+  page.flushTimers(200);
   assert.match(page.elements.get('resultsCount').textContent, /: 2 modele$/);
   assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w'\)/);
   assert.match(page.elements.get('results').innerHTML, /openDetails\('casio-f91w-1'\)/);
 
   search.value = '';
   search.dispatch('input');
+  page.flushTimers(200);
   const movement = page.elements.get('movement');
   movement.value = 'kwarc';
   movement.dispatch('change');
@@ -210,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json',
+    './data/generated-watch-catalog/watches-001.json?v=101',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -222,6 +238,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   page.elements.get('movement').dispatch('change');
   search.value = importedEntry.ref;
   search.dispatch('input');
+  page.flushTimers(200);
   assert.match(
     page.elements.get('results').innerHTML,
     new RegExp(`openDetails\\('${importedEntry.id}'\\)`)
@@ -723,7 +740,7 @@ test('complications filter is last, modal shows chips, lug-to-lug has counts', (
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /COMPLICATION_LABELS\[tag\]/);
   assert.match(app, /lugToLug: \(w, value\) =>/);
-  assert.match(app, /matchesComplicationsFilter\(w, getSelectedComplications\(\)\)/);
+  assert.match(app, /matchesComplicationsFilter\(w, state\.complications\)/);
   const index = JSON.parse(
     fs.readFileSync(path.join(root, 'data/generated-watch-catalog/search-index.json'), 'utf8')
   );
@@ -743,7 +760,7 @@ test('QA2: dynamic microbrand count, disjoint lug ranges, budget straddle hint, 
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   // Mikrobrandy liczone dynamicznie, nie globalnie.
-  assert.match(app, /matchesOtherFilters\(w, 'microOnly'\)/);
+  assert.match(app, /passesExceptFilter\(failures, 'microOnly'\)/);
   assert.doesNotMatch(app, /const microCount = WATCHES\.filter\(\(w\) => w\.isMicrobrand\)\.length/);
   // Przedziały lug-to-lug rozłączne.
   assert.match(app, /case '46-48':\s+return value > 46 && value <= 48/);
@@ -1022,7 +1039,7 @@ test('price freshness tiers, stale labels and promo detection', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
   assert.match(app, /very-stale[\s\S]*opacity-60/);
-  assert.match(app, /watch-finder-v98|sw\.js\?v=98/);
+  assert.match(app, /sw\.js\?v=\$\{ASSET_VERSION\}/);
   // Notatka VAT przy cenie tylko dla ustalonego statusu migawki.
   const vatWatch = (vatStatus) => ({
     pricePln: 1000, priceType: 'msrp', condition: ['nowy'],
@@ -1032,4 +1049,32 @@ test('price freshness tiers, stale labels and promo detection', () => {
   assert.match(ctx.formatPriceMetaForCondition(vatWatch('excluded'), 'nowy', now), /· bez VAT$/);
   assert.match(ctx.formatPriceMetaForCondition(vatWatch('import_taxes_separate'), 'nowy', now), /podatki importowe osobno$/);
   assert.doesNotMatch(ctx.formatPriceMetaForCondition(vatWatch(undefined), 'nowy', now), /VAT/);
+});
+
+test('performance: debounce, cached search index, versioned assets, local CSS', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const loader = fs.readFileSync(path.join(root, 'catalog-loader.js'), 'utf8');
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  // Lokalny CSS zamiast Tailwind CDN runtime.
+  assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
+  assert.match(html, /styles\.css\?v=101/);
+  const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
+  assert.match(styles, /\.bg-slate-950/);
+  assert.match(styles, /\.min-h-\\\[44px\\\]/);
+  // Debounce wyszukiwania 150-250 ms.
+  assert.match(app, /SEARCH_DEBOUNCE_MS = 200/);
+  assert.match(app, /addEventListener\('input', scheduleSearchRender\)/);
+  // Indeks wyszukiwania raz przy starcie + cache punktacji zapytania.
+  assert.match(app, /WATCHES\.forEach\(prepareWatchSearchIndex\)/);
+  assert.match(app, /searchScoreCacheQuery/);
+  // Liczniki w jednym przejściu katalogu.
+  assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v101 wszędzie.
+  assert.doesNotMatch(app + loader, /cache: 'no-store'/);
+  assert.match(app, /ASSET_VERSION = '101'/);
+  assert.match(loader, /CATALOG_VERSION = '101'/);
+  assert.match(sw, /watch-finder-v101/);
+  assert.match(sw, /searchParams\.has\('v'\)/);
 });

@@ -55,12 +55,13 @@ test('install precaches app and index, not fallback or full-data chunks', async 
   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
 
-  assert.ok(worker.addedAssets.includes('./app.js'));
-  assert.ok(worker.addedAssets.includes('./catalog-loader.js'));
-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json'));
+  assert.ok(worker.addedAssets.includes('./styles.css?v=101'));
+  assert.ok(worker.addedAssets.includes('./app.js?v=101'));
+  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=101'));
+  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=101'));
   assert.equal(worker.addedAssets.includes('./watches.json'), false);
   assert.equal(
-    worker.addedAssets.some((asset) => /watches-\d+\.json$/.test(asset)),
+    worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
     false
   );
 });
@@ -83,4 +84,30 @@ test('a later request fetches and caches only the requested watch chunk', async 
 
   assert.deepEqual(worker.networkRequests, [request.url]);
   assert.deepEqual(worker.cachedRequests, [request.url]);
+});
+test('versioned assets are cache-first after the first fetch', async () => {
+  const worker = createServiceWorker();
+  const request = {
+    method: 'GET',
+    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=101',
+    mode: 'cors',
+  };
+  let first;
+  worker.handlers.fetch({
+    request,
+    respondWith: (promise) => { first = promise; },
+    waitUntil: () => {},
+  });
+  await first;
+  assert.deepEqual(worker.networkRequests, [request.url]);
+
+  let second;
+  worker.handlers.fetch({
+    request,
+    respondWith: (promise) => { second = promise; },
+    waitUntil: () => {},
+  });
+  await second;
+  // Drugie pobranie z cache, bez sieci.
+  assert.deepEqual(worker.networkRequests, [request.url]);
 });
