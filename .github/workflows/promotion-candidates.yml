@@ -1,0 +1,53 @@
+name: Promotion candidates (manual acceptance)
+
+# Automatyzacja promocji: cyklicznie sprawdza znane oferty nowych
+# zegarkow z polskich sklepow (pilot najnizszej ceny) i zapisuje
+# kandydatow promocji jako artefakt. NIE commituje, NIE pushuje
+# i NIE wdraza niczego do katalogu - kandydaci czekaja na decyzje
+# Sebastiana. Dzieki temu limit Muse jest zuzywany tylko przy
+# akceptacji, a nie na zbieranie cen.
+
+on:
+  schedule:
+    # Poniedzialek i czwartek 07:23 UTC (ok. 08:23/09:23 w Polsce).
+    # Rotacja paczek w skrypcie obejmuje wszystkie znane oferty
+    # w kilku kolejnych przebiegach.
+    - cron: "23 7 * * 1,4"
+  workflow_dispatch:
+
+# Tylko odczyt repo: artefakt nie wymaga zapisu, a brak contents: write
+# gwarantuje, ze workflow nie moze sam zmienic danych katalogu.
+permissions:
+  contents: read
+
+concurrency:
+  group: promotion-candidates
+  cancel-in-progress: false
+
+jobs:
+  promotion-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find promotion candidates (Polish shops)
+        run: |
+          mkdir -p promotion-candidates
+          python3 scripts/find_promotions.py --ci \
+            --max-requests 30 \
+            --timeout 30 \
+            --delay 2 \
+            --retries 1 \
+            --output promotion-candidates/kandydaci.json \
+            --report-md promotion-candidates/kandydaci.md
+          cat promotion-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload promotion candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: promotion-candidates
+          path: promotion-candidates/
+          retention-days: 90
+          if-no-files-found: error
