@@ -18143,88 +18143,6 @@
     "dataCompleteness": 77
   },
   {
-    "id": "timepiecepedia-damasko-ds30-green",
-    "brand": "Damasko",
-    "model": "DS30 Green",
-    "ref": "DS30.green",
-    "caliberType": "ETA caliber 2836-2 Hours, Minutes, Seconds | Date, Day",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 39,
-    "waterResistanceM": 100,
-    "productionYear": null,
-    "collectionFamily": "Three-hand Models",
-    "sourceUrl": "https://timepiecepedia.com/damasko/three-hand-models/ds30-green",
-    "color": "zielony",
-    "thicknessMm": 9.95,
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 5546,
-      "max": 5546,
-      "offerCount": 1,
-      "checkedAt": "2026-12-28",
-      "sources": [
-        {
-          "source": "Damasko (producent)",
-          "priceType": "retail",
-          "amount": 5546,
-          "originalAmount": 1250,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4368,
-          "rateDate": "2026-12-30",
-          "url": "https://www.damasko-watches.com/en/DS30/SW10177.1",
-          "checkedAt": "2026-12-28",
-          "condition": "nowy",
-          "note": "Cena linii DS30 u producenta (wariant Blue na stronie 1250 EUR); cennik producenta wymienia warianty Yellow/Blue/Green/Ocean/Obo/Grey w jednej cenie, katalog nie rozróżnia paska."
-        }
-      ]
-    },
-    "pricePln": 5546,
-    "price": 5546,
-    "priceRange": {
-      "min": 5546,
-      "max": 5546
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-28",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "brand/toolwatch",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "collectionFamily",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "toolwatch",
-    "strap": "pasek",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Three-hand Models. Koperta: stal nierdzewna, średnica 39 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 100
-  },
-  {
     "id": "timepiecepedia-eterna-2947-41-61-1293",
     "brand": "Eterna",
     "model": "Tangaroa Three-Hands Lady White Strap",
@@ -33847,5 +33765,101 @@
     ],
     "desc": "Model z kolekcji Carrera. Koperta: ceramika, stal nierdzewna, średnica 45 mm. Rok produkcji: 2015.",
     "dataCompleteness": 77
+  },
+  {
+    "id": "timepiecepedia-tissot-t156-410-33-051-00",
+    "brand": "Tissot",
+    "model": "Ballade 40 Stainless Yellow Gold / Black / Bracelet",
+    "ref": "T156.410.33.051.00",
+    "caliberType": "ETA caliber F06.115 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 40,
+    "waterResistanceM": 100,
+    "productionYear": "2024",
+    "collectionFamily": "Ballade",
+    "sourceUrl": "https://timepiecepedia.com/tissot/ballade/t156-410-33-051-00",
+    "color": "czarny",
+    "thicknessMm": 8.25,
+    "strap": "bransoleta",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 1974,
+      "max": 2154,
+      "offerCount": 2,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Ditur",
+          "priceType": "dealer",
+          "amount": 1974,
+          "originalAmount": 445,
+          "originalCurrency": "EUR",
+          "ratePln": 4.4368,
+          "rateDate": "2026-12-30",
+          "url": "https://www.ditur.com/tissot-ballade-40mm-t1564103305100",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena na stronie autoryzowanego dealera Ditur (przedsprzedaż); dokładna referencja."
+        },
+        {
+          "source": "Massoyan Jewelers",
+          "priceType": "dealer",
+          "amount": 2154,
+          "originalAmount": 515,
+          "originalCurrency": "USD",
+          "ratePln": 4.1821,
+          "rateDate": "2026-12-30",
+          "url": "https://www.massoyanjewelers.com/fr/products/tissot-t156-410-33-051-00-ballade-40mm-watch",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Autoryzowany sprzedawca Tissot; cena i dokładna referencja zweryfikowane na otwartej stronie produktu, w magazynie."
+        }
+      ]
+    },
+    "pricePln": 1974,
+    "price": 1974,
+    "priceRange": {
+      "min": 1974,
+      "max": 2154
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Ballade. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
+    "dataCompleteness": 100
   }
 ]

@@ -1,101 +1,5 @@
 [
   {
-    "id": "timepiecepedia-tissot-t156-410-33-051-00",
-    "brand": "Tissot",
-    "model": "Ballade 40 Stainless Yellow Gold / Black / Bracelet",
-    "ref": "T156.410.33.051.00",
-    "caliberType": "ETA caliber F06.115 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 40,
-    "waterResistanceM": 100,
-    "productionYear": "2024",
-    "collectionFamily": "Ballade",
-    "sourceUrl": "https://timepiecepedia.com/tissot/ballade/t156-410-33-051-00",
-    "color": "czarny",
-    "thicknessMm": 8.25,
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 1974,
-      "max": 2154,
-      "offerCount": 2,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Ditur",
-          "priceType": "dealer",
-          "amount": 1974,
-          "originalAmount": 445,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4368,
-          "rateDate": "2026-12-30",
-          "url": "https://www.ditur.com/tissot-ballade-40mm-t1564103305100",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena na stronie autoryzowanego dealera Ditur (przedsprzedaż); dokładna referencja."
-        },
-        {
-          "source": "Massoyan Jewelers",
-          "priceType": "dealer",
-          "amount": 2154,
-          "originalAmount": 515,
-          "originalCurrency": "USD",
-          "ratePln": 4.1821,
-          "rateDate": "2026-12-30",
-          "url": "https://www.massoyanjewelers.com/fr/products/tissot-t156-410-33-051-00-ballade-40mm-watch",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Autoryzowany sprzedawca Tissot; cena i dokładna referencja zweryfikowane na otwartej stronie produktu, w magazynie."
-        }
-      ]
-    },
-    "pricePln": 1974,
-    "price": 1974,
-    "priceRange": {
-      "min": 1974,
-      "max": 2154
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "kwarc",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Ballade. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 100
-  },
-  {
     "id": "timepiecepedia-tudor-91551-0005-aka-m91551-0005",
     "brand": "Tudor",
     "model": "1926 39 Stainless Steel / Rose Gold / Silver / Strap",
@@ -33118,6 +33022,57 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji DB25. Koperta: białe złoto, średnica 44 mm. Rok produkcji: 2011.",
+    "dataCompleteness": 85
+  },
+  {
+    "id": "timepiecepedia-eterna-7630-41-50-1186",
+    "brand": "Eterna",
+    "model": "Vaughan Big Date Black",
+    "ref": "7630.41.50.1186",
+    "caliberType": "Eterna caliber 3030 Hours, Minutes, Seconds | Big Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 42,
+    "waterResistanceM": 50,
+    "productionYear": null,
+    "collectionFamily": "Heritage",
+    "sourceUrl": "https://timepiecepedia.com/eterna/heritage/7630-41-50-1186",
+    "color": "czarny",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://watchbase.com/eterna/caliber/3030",
+        "evidence": "WatchBase: 3030 Movement: Automatic",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "strap": "pasek",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Heritage. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 50 m.",
     "dataCompleteness": 85
   }
 ]

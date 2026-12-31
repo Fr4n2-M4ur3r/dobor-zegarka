@@ -159,7 +159,7 @@ def parse_product_page(html: str, brand: str, url: str) -> dict:
 
 
 def _catalog_records(root: Path):
-    """Rekordy kuratorowane + zaakceptowane importy (cala baza 6593)."""
+    """Rekordy kuratorowane + zaakceptowane importy (cala baza 6592)."""
     watches_path = root / "watches.json"
     if watches_path.exists():
         data = json.loads(watches_path.read_text(encoding="utf-8"))
