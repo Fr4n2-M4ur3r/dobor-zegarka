@@ -1,5 +1,87 @@
 [
   {
+    "id": "timepiecepedia-frederique-constant-fc-303mc3p6",
+    "brand": "Frederique Constant",
+    "model": "Classics Automatic Stainless Steel / Silver",
+    "ref": "FC-303MC3P6",
+    "caliberType": "Frederique Constant caliber FC-303 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 38.0,
+    "waterResistanceM": 60.0,
+    "productionYear": null,
+    "collectionFamily": "Classics",
+    "sourceUrl": "https://timepiecepedia.com/frederique-constant/classics/fc-303mc3p6",
+    "color": "srebrny",
+    "thicknessMm": 10.0,
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 4399,
+      "max": 4399,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Kuck (kuck.pl)",
+          "priceType": "dealer",
+          "amount": 4399,
+          "originalAmount": 4399,
+          "originalCurrency": "PLN",
+          "ratePln": null,
+          "rateDate": null,
+          "url": "https://kuck.pl/marki/frederique-constant?page_size=100&start=200",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena na stronie polskiego dealera Kuck; dostępność wymaga potwierdzenia."
+        }
+      ]
+    },
+    "pricePln": 4399,
+    "price": 4399,
+    "priceRange": {
+      "min": 4399,
+      "max": 4399
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "strap": "pasek",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Classics. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 60 m.",
+    "dataCompleteness": 100
+  },
+  {
     "id": "timepiecepedia-girard-perregaux-81010-11-431-bb6a",
     "brand": "Girard-Perregaux",
     "model": "Laureato 42 Automatic Stainless Steel / Blue / Alligator",
@@ -32683,57 +32765,5 @@
     ],
     "desc": "Model z kolekcji L.U.C. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m. Rok produkcji: 2010.",
     "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-christopher-ward-c5sks",
-    "brand": "Christopher Ward",
-    "model": "Malvern C5 MK1 Stainless Steel / Black / Bracelet",
-    "ref": "C5SKS",
-    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 38,
-    "waterResistanceM": null,
-    "productionYear": "2005",
-    "collectionFamily": "Dress",
-    "sourceUrl": "https://timepiecepedia.com/christopher-ward/dress/c5sks",
-    "color": "srebrny",
-    "thicknessMm": 10.8,
-    "strap": "bransoleta",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "isMicrobrand": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "isMicrobrand": true,
-    "desc": "Model z kolekcji Dress. Koperta: stal nierdzewna, średnica 38 mm. Rok produkcji: 2005.",
-    "dataCompleteness": 85
   }
 ]

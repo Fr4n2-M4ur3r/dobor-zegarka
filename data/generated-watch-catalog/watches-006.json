@@ -1,5 +1,59 @@
 [
   {
+    "id": "timepiecepedia-junghans-027-4003-44",
+    "brand": "Junghans",
+    "model": "Max Bill Chronoscope Silver Bracelet",
+    "ref": "027/4003.44",
+    "caliberType": "Junghans caliber J880.2 Hours, Minutes, Small Seconds | Date, Day | Chronograph",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 40.0,
+    "waterResistanceM": 30.0,
+    "productionYear": null,
+    "collectionFamily": "Max Bill",
+    "sourceUrl": "https://timepiecepedia.com/junghans/max-bill/027-4003-44",
+    "color": "srebrny",
+    "thicknessMm": 14.4,
+    "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 30 m.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-leroy-ll107-1",
     "brand": "Leroy",
     "model": "Tourbillon Régulateur Squelette Or Blanc",
@@ -33446,89 +33500,5 @@
     ],
     "desc": "Model z kolekcji MOT1ON. Koperta: stal nierdzewna, średnica 40,5 mm, wodoszczelność 50 m. Rok produkcji: 2020.",
     "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-tag-heuer-caf2120-bb0816-aka-caf2120bb0816-caf2120",
-    "brand": "TAG Heuer",
-    "model": "Aquaracer 300M Calibre 16 41 Stainless Steel / Yellow Gold / Silver / Bracelet",
-    "ref": "CAF2120.BB0816 (aka: CAF2120BB0816, CAF2120)",
-    "caliberType": "TAG Heuer caliber Calibre 16 Hours, Minutes, Small Seconds | Date | Chronograph",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 41.0,
-    "waterResistanceM": 300.0,
-    "productionYear": "2005",
-    "collectionFamily": "Aquaracer",
-    "sourceUrl": "https://timepiecepedia.com/tag-heuer/aquaracer/caf2120-bb0816",
-    "color": "srebrny",
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 12128,
-      "max": 12128,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Prestige Time",
-          "priceType": "dealer",
-          "amount": 12128,
-          "originalAmount": 2900,
-          "originalCurrency": "USD",
-          "ratePln": 4.1821,
-          "rateDate": "2026-12-30",
-          "url": "https://www.prestigetime.com/Tag-Heuer-Aquaracer-Automatic-Chronograph-caf2120-bb0816.html",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena i dokładna referencja widoczne na otwartej stronie dealera; stan New/Unworn, oferta oznaczona jako OutOfStock."
-        }
-      ]
-    },
-    "pricePln": 12128,
-    "price": 12128,
-    "priceRange": {
-      "min": 12128,
-      "max": 12128
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "category",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "chronograf",
-    "complications": [
-      "chronograph"
-    ],
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Aquaracer. Koperta: stal nierdzewna, średnica 41 mm, wodoszczelność 300 m. Rok produkcji: 2005.",
-    "dataCompleteness": 92
   }
 ]

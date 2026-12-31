@@ -1,5 +1,62 @@
 [
   {
+    "id": "timepiecepedia-mb-f-05-rl-bg",
+    "brand": "MB&F",
+    "model": "Legacy Machine FlyingT Red Gold",
+    "ref": "05.RL.BG",
+    "caliberType": "MB&F caliber LM FlyingT Hours, Minutes | Tourbillon Escapement",
+    "caseMaterial": "Enamel",
+    "diameterMm": 38.5,
+    "waterResistanceM": 30.0,
+    "productionYear": "2020",
+    "collectionFamily": "Legacy Machines",
+    "sourceUrl": "https://timepiecepedia.com/mb-f/legacy-machines/05-rl-bg",
+    "color": "bialy",
+    "thicknessMm": 20.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "sportowy",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Legacy Machines. Tarcza: emalia, średnica 38,5 mm, wodoszczelność 30 m. Rok produkcji: 2020.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-mido-m026-430-17-051-00",
     "brand": "Mido",
     "model": "Ocean Star 200 Stainless Steel / Black / Rubber",
@@ -33300,56 +33357,5 @@
     ],
     "desc": "Model z kolekcji Manero. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
     "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-cartier-w2sa0027",
-    "brand": "Cartier",
-    "model": "Santos Dumont 31.4 China",
-    "ref": "W2SA0027",
-    "caliberType": "Cartier caliber 430 MC Hours, Minutes",
-    "caseMaterial": "Pink Gold, Stainless Steel",
-    "diameterMm": 31.4,
-    "waterResistanceM": 30.0,
-    "productionYear": "2023",
-    "collectionFamily": "Santos de Cartier",
-    "sourceUrl": "https://timepiecepedia.com/cartier/santos-de-cartier/w2sa0027",
-    "color": "rozowy",
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "manufacturer-or-watchbase",
-        "url": "https://int.cartier.com/en/collections/watches/cartier-watchmaking/innovation-and-know-how/movements.html",
-        "evidence": "Cartier producent: 430 MC extra-thin mechanical movement with manual winding; WatchBase Handwound",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Santos de Cartier. Koperta: różowe złoto, stal nierdzewna, średnica 31,4 mm, wodoszczelność 30 m. Rok produkcji: 2023.",
-    "dataCompleteness": 77
   }
 ]

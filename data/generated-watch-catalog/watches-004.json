@@ -1,5 +1,62 @@
 [
   {
+    "id": "timepiecepedia-meistersinger-edat14",
+    "brand": "MeisterSinger",
+    "model": "Neo Ostarrichi",
+    "ref": "EDAT14",
+    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 36.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2014",
+    "collectionFamily": "Single-Hand Watches",
+    "sourceUrl": "https://timepiecepedia.com/meistersinger/single-hand-watches/edat14",
+    "color": "srebrny",
+    "thicknessMm": 9.7,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Single-Hand Watches. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-mido-m005-417-37-051-20",
     "brand": "Mido",
     "model": "Multifort Quartz Chronograph PVD / Black",
@@ -32591,89 +32648,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Purist Type 2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-doxa-821-10-241-10",
-    "brand": "Doxa",
-    "model": "SUB 300 Aquamarine / Bracelet",
-    "ref": "821.10.241.10",
-    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 42.5,
-    "waterResistanceM": 300.0,
-    "productionYear": "2020",
-    "collectionFamily": "SUB 300",
-    "sourceUrl": "https://timepiecepedia.com/doxa/sub-300/821-10-241-10",
-    "color": "niebieski",
-    "thicknessMm": 13.4,
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 12086,
-      "max": 12086,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Exquisite Timepieces",
-          "priceType": "dealer",
-          "amount": 12086,
-          "originalAmount": 2890,
-          "originalCurrency": "USD",
-          "ratePln": 4.1821,
-          "rateDate": "2026-12-30",
-          "url": "https://www.exquisitetimepieces.com/products/doxa-sub-300-aquamarine-821-10-241-10",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena nowego modelu na stronie dealera/sklepu; referencja zgodna z katalogiem."
-        }
-      ]
-    },
-    "pricePln": 12086,
-    "price": 12086,
-    "priceRange": {
-      "min": 12086,
-      "max": 12086
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "diver",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji SUB 300. Koperta: stal nierdzewna, średnica 42,5 mm, wodoszczelność 300 m. Rok produkcji: 2020.",
     "dataCompleteness": 100
   }
 ]

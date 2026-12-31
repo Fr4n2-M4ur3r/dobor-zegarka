@@ -1,5 +1,57 @@
 [
   {
+    "id": "timepiecepedia-christopher-ward-c5sks",
+    "brand": "Christopher Ward",
+    "model": "Malvern C5 MK1 Stainless Steel / Black / Bracelet",
+    "ref": "C5SKS",
+    "caliberType": "ETA caliber 2824-2 Hours, Minutes, Seconds | Date",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 38,
+    "waterResistanceM": null,
+    "productionYear": "2005",
+    "collectionFamily": "Dress",
+    "sourceUrl": "https://timepiecepedia.com/christopher-ward/dress/c5sks",
+    "color": "srebrny",
+    "thicknessMm": 10.8,
+    "strap": "bransoleta",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "isMicrobrand": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "isMicrobrand": true,
+    "desc": "Model z kolekcji Dress. Koperta: stal nierdzewna, średnica 38 mm. Rok produkcji: 2005.",
+    "dataCompleteness": 85
+  },
+  {
     "id": "timepiecepedia-damasko-dk10",
     "brand": "Damasko",
     "model": "DK 10 Black",
@@ -33765,101 +33817,5 @@
     ],
     "desc": "Model z kolekcji Carrera. Koperta: ceramika, stal nierdzewna, średnica 45 mm. Rok produkcji: 2015.",
     "dataCompleteness": 77
-  },
-  {
-    "id": "timepiecepedia-tissot-t156-410-33-051-00",
-    "brand": "Tissot",
-    "model": "Ballade 40 Stainless Yellow Gold / Black / Bracelet",
-    "ref": "T156.410.33.051.00",
-    "caliberType": "ETA caliber F06.115 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 40,
-    "waterResistanceM": 100,
-    "productionYear": "2024",
-    "collectionFamily": "Ballade",
-    "sourceUrl": "https://timepiecepedia.com/tissot/ballade/t156-410-33-051-00",
-    "color": "czarny",
-    "thicknessMm": 8.25,
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 1974,
-      "max": 2154,
-      "offerCount": 2,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Ditur",
-          "priceType": "dealer",
-          "amount": 1974,
-          "originalAmount": 445,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4368,
-          "rateDate": "2026-12-30",
-          "url": "https://www.ditur.com/tissot-ballade-40mm-t1564103305100",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena na stronie autoryzowanego dealera Ditur (przedsprzedaż); dokładna referencja."
-        },
-        {
-          "source": "Massoyan Jewelers",
-          "priceType": "dealer",
-          "amount": 2154,
-          "originalAmount": 515,
-          "originalCurrency": "USD",
-          "ratePln": 4.1821,
-          "rateDate": "2026-12-30",
-          "url": "https://www.massoyanjewelers.com/fr/products/tissot-t156-410-33-051-00-ballade-40mm-watch",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Autoryzowany sprzedawca Tissot; cena i dokładna referencja zweryfikowane na otwartej stronie produktu, w magazynie."
-        }
-      ]
-    },
-    "pricePln": 1974,
-    "price": 1974,
-    "priceRange": {
-      "min": 1974,
-      "max": 2154
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "kwarc",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Ballade. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 100
   }
 ]

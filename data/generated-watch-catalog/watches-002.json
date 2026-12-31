@@ -1,5 +1,48 @@
 [
   {
+    "id": "rolex-datejust-36-126200",
+    "brand": "Rolex",
+    "model": "Datejust 36 Jubilee (126200-0005)",
+    "pricePln": 36500,
+    "category": "gada",
+    "movement": "automatyczny",
+    "diameterMm": 36,
+    "thicknessMm": 11.7,
+    "waterResistanceM": 100,
+    "color": "niebieski",
+    "strap": "bransoleta",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "isMicrobrand": false,
+    "isVintage": false,
+    "desc": "Ponadczasowy uniwersalny klasyk z gładkim bezelem i bransoletą Jubilee lub Oyster.",
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12",
+    "price": 36500,
+    "priceRange": {
+      "min": 33600,
+      "max": 39400
+    },
+    "lugToLugEstimatedMm": 43.0,
+    "lugToLugSource": "estimated",
+    "ref": "126200-0005",
+    "dataProvenance": {
+      "ref": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      },
+      "model": {
+        "source": "derived",
+        "basis": "manualDecision",
+        "confidence": "high"
+      }
+    },
+    "dataCompleteness": 100
+  },
+  {
     "id": "rolex-explorer-124270",
     "brand": "Rolex",
     "model": "Explorer 36 124270",
@@ -26402,55 +26445,5 @@
     ],
     "desc": "Model z kolekcji Boeing. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
     "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-breva-genie-02-air",
-    "brand": "Breva",
-    "model": "Génie 02 Air",
-    "ref": "genie-02-air",
-    "caliberType": "Breva caliber Genie02 Hours, Minutes, Small Seconds | Altitude Indicator, Power Reserve Indicator",
-    "caseMaterial": "Sapphire",
-    "diameterMm": 44.7,
-    "waterResistanceM": 30.0,
-    "productionYear": "2014",
-    "collectionFamily": "Génie 02",
-    "sourceUrl": "https://timepiecepedia.com/breva/genie-02/genie-02-air",
-    "thicknessMm": 16.1,
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "luksusowy",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Génie 02. Koperta: szafir, średnica 44,7 mm, wodoszczelność 30 m. Rok produkcji: 2014.",
-    "dataCompleteness": 77
   }
 ]
