@@ -174,7 +174,7 @@ test('page uses the generated index for search, filters and quiz; details load o
 
   assert.match(
     page.elements.get('dbStats').textContent,
-    new RegExp(`${expectedCount} modele`),
+    new RegExp(`${expectedCount} model(?:e|i)?\\b`),
     JSON.stringify({ listeners: Object.keys(page.documentListeners), requests: page.requests })
   );
   assert.equal(
@@ -374,7 +374,7 @@ test('snapshot price labels, date and budget range containment', () => {
     priceType: 'retail',
     priceEstimate: { offerCount: 2, checkedAt: '2026-12-27' },
   };
-  assert.equal(page.context.formatPriceMeta(watch), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
+  assert.equal(page.context.formatPriceMeta(watch, new Date(2026, 11, 31)), 'oferty sklepów w Polsce · 2 oferty · sprawdzono 27.12.2026');
   assert.equal(page.context.matchesBudgetFilter(watch, { id: '1000-3000', min: 1000, max: 3000 }), false);
 });
 
@@ -821,7 +821,7 @@ test('finish styles dropdown filter and MSRP source meta', () => {
     pricePln: 43000, priceType: 'msrp', condition: ['nowy', 'uzywany'],
     priceEstimate: { sources: [{ source: 'Producent', priceType: 'msrp', condition: 'nowy', originalAmount: 10000, originalCurrency: 'EUR', rateDate: '2026-12-29', checkedAt: '2026-12-30', url: 'https://example.test' }] },
   };
-  const meta = page.context.formatPriceMetaForCondition(msrp, 'nowy');
+  const meta = page.context.formatPriceMetaForCondition(msrp, 'nowy', new Date(2026, 11, 31));
   assert.match(meta, /cena katalogowa \(MSRP\)/);
   assert.match(meta, /źródło: Producent/);
   assert.match(meta, /migawka z 30\.12\.2026/);
@@ -840,12 +840,12 @@ test('used median labels', () => {
   }
   const w = { condition: ['nowy','uzywany'], usedMedian: { status:'median', medianPln: 5000, q1Pln:4500, q3Pln:5500, offerCount:12, checkedAt:'2026-12-30', sources:['Chrono24','eBay'] } };
   assert.match(page.context.formatPriceSummaryForCondition(w,'uzywany'), /5.000/);
-  assert.match(page.context.formatPriceMetaForCondition(w,'uzywany'), /Mediana cen ofertowych używanych z 30\.12\.2026 · 12 ofert · Chrono24\/eBay/);
+  assert.match(page.context.formatPriceMetaForCondition(w,'uzywany',new Date(2026,11,31)), /Mediana cen ofertowych używanych z 30\.12\.2026 · 12 ofert · Chrono24\/eBay/);
   const few = { condition:['uzywany'], usedMedian:{status:'too_few',offerCount:3,checkedAt:'2026-12-30'} };
   assert.equal(page.context.formatPriceSummaryForCondition(few,'uzywany'),'cena nie została podana');
-  assert.match(page.context.formatPriceMetaForCondition(few,'uzywany'),/Za mało ofert do mediany \(3 z 30\.12\.2026\)/);
+  assert.match(page.context.formatPriceMetaForCondition(few,'uzywany',new Date(2026,11,31)),/Za mało ofert do mediany \(3 z 30\.12\.2026\)/);
   const none = { condition:['uzywany'], usedMedian:{status:'none',offerCount:0,checkedAt:'2026-12-30'} };
-  assert.match(page.context.formatPriceMetaForCondition(none,'uzywany'),/Brak ofert używanych z 30\.12\.2026/);
+  assert.match(page.context.formatPriceMetaForCondition(none,'uzywany',new Date(2026,11,31)),/Brak ofert używanych z 30\.12\.2026/);
 });
 
 test('lowest new price button label', () => {
@@ -854,10 +854,10 @@ test('lowest new price button label', () => {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
   }
   const w = { condition:['nowy','uzywany'], lowestNew:{status:'found',checkedAt:'2026-12-30',offerCount:3,lowest:{shop:'Time Trend',pricePln:1234,url:'https://timetrend.pl/x'}} };
-  assert.match(page.context.buildLowestNewHtml(w,'nowy'), /Najniższa znaleziona cena z 30\.12\.2026 · Time Trend · 1.234/);
+  assert.match(page.context.buildLowestNewHtml(w,'nowy',new Date(2026,11,31)), /Najniższa znaleziona cena z 30\.12\.2026 · Time Trend · 1.234/);
   assert.equal(page.context.buildLowestNewHtml(w,'uzywany'), '');
   const none = { condition:['nowy'], lowestNew:{status:'none',checkedAt:'2026-12-30',offerCount:0,lowest:null} };
-  assert.match(page.context.buildLowestNewHtml(none,'nowy'), /Brak ofert nowych/);
+  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Brak ofert nowych/);
 });
 
 test('QA3: median presentation, unchecked note, Polish plurals, touch targets, ref search', () => {
@@ -896,4 +896,112 @@ test('QA3: median presentation, unchecked note, Polish plurals, touch targets, r
   assert.match(html, /#closeDetailModal, #closeModal, #resetBtn, #detailSimilarBtn \{ min-height: 44px; min-width: 44px; \}/);
   assert.match(html, /label:has\(> input\[type="checkbox"\]\) \{ min-height: 44px; \}/);
   assert.match(html, /input\[type="checkbox"\] \{ width: 24px; height: 24px;/);
+});
+
+test('price freshness tiers, stale labels and promo detection', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const ctx = page.context;
+  const now = new Date(2026, 11, 31);
+  // Parsowanie i wiek: YYYY-MM bez wieku dziennego, brak daty nigdy świeży.
+  assert.equal(ctx.parsePriceDate('2026-12-30').precision, 'day');
+  assert.equal(ctx.parsePriceDate('2026-12').precision, 'month');
+  assert.equal(ctx.parsePriceDate('2026-02-30'), null);
+  assert.equal(ctx.parsePriceDate(''), null);
+  assert.equal(ctx.priceAgeDays('2026-12-01', now), 30);
+  assert.equal(ctx.priceAgeDays('2026-12', now), null);
+  assert.equal(ctx.priceAgeDays(null, now), null);
+  assert.equal(ctx.freshnessTier('2026-12-01', now), 'fresh');
+  assert.equal(ctx.freshnessTier('2026-11-30', now), 'stale');
+  assert.equal(ctx.freshnessTier('2026-10-02', now), 'stale');
+  assert.equal(ctx.freshnessTier('2026-10-01', now), 'very-stale');
+  assert.equal(ctx.freshnessTier('2026-12', now), 'unknown');
+  assert.equal(ctx.freshnessTier(null, now), 'unknown');
+
+  const retail = (checkedAt) => ({
+    pricePln: 1000, priceType: 'retail', condition: ['nowy', 'uzywany'],
+    priceEstimate: { offerCount: 1, checkedAt, sources: [{ source: 'Sklep', priceType: 'retail', condition: 'nowy', amount: 1000, checkedAt, url: 'https://example.test/x' }] },
+  });
+  // Świeża migawka jak dotąd, starsza jako ostatnia znana cena ofertowa.
+  assert.match(ctx.formatPriceMetaForCondition(retail('2026-12-30'), 'nowy', now), /migawka z 30\.12\.2026/);
+  const staleMeta = ctx.formatPriceMetaForCondition(retail('2026-11-15'), 'nowy', now);
+  assert.match(staleMeta, /^ostatnia znana cena ofertowa z 15\.11\.2026/);
+  assert.doesNotMatch(staleMeta, /migawka z/);
+  assert.match(ctx.formatPriceMeta(retail('2026-11-15'), now), /^ostatnia znana cena ofertowa z 15\.11\.2026/);
+  // MSRP po 30 dniach to cena katalogowa z datą, nigdy ofertowa.
+  const msrp = {
+    pricePln: 1000, priceType: 'msrp', condition: ['nowy'],
+    priceEstimate: { sources: [{ source: 'Producent', priceType: 'msrp', condition: 'nowy', amount: 1000, checkedAt: '2026-11-15', url: 'https://example.test' }] },
+  };
+  const msrpMeta = ctx.formatPriceMetaForCondition(msrp, 'nowy', now);
+  assert.match(msrpMeta, /^cena katalogowa \(MSRP\) z 15\.11\.2026/);
+  assert.doesNotMatch(msrpMeta, /ofertowa/);
+  // Brak daty i data miesięczna.
+  assert.match(ctx.formatPriceMeta({ pricePln: 1000, priceType: 'retail' }, now), /brak daty migawki/);
+  assert.equal(
+    ctx.formatPriceMeta({ pricePln: 1000, priceType: 'msrp', priceUpdatedAt: '2026-12' }, now),
+    'cena katalogowa (MSRP) · sprawdzono 12.2026'
+  );
+
+  // Mediana i najniższa cena po 30 dniach jako ostatnie znane.
+  const median = { condition: ['uzywany'], usedMedian: { status: 'median', medianPln: 5000, offerCount: 9, checkedAt: '2026-11-15', sources: ['eBay'] } };
+  assert.match(ctx.formatPriceMetaForCondition(median, 'uzywany', now), /^Ostatnia znana mediana cen ofertowych używanych z 15\.11\.2026/);
+  const few = { condition: ['uzywany'], usedMedian: { status: 'too_few', offerCount: 3, checkedAt: '2026-11-15' } };
+  assert.match(ctx.formatPriceMetaForCondition(few, 'uzywany', now), /Za mało ofert do mediany \(3 z 15\.11\.2026\) · sprawdzono 46 dni temu/);
+  const lowest = { condition: ['nowy'], lowestNew: { status: 'found', checkedAt: '2026-11-15', offerCount: 2, lowest: { shop: 'Sklep', pricePln: 900, url: 'https://example.test' } } };
+  assert.match(ctx.buildLowestNewHtml(lowest, 'nowy', now), /Ostatnia znana najniższa cena z 15\.11\.2026 · Sklep/);
+
+  // Promocja względem MSRP: świeża oferta retail/dealer/lowestNew.
+  const promoWatch = {
+    condition: ['nowy', 'uzywany'],
+    priceEstimate: { sources: [
+      { source: 'Producent', priceType: 'msrp', condition: 'nowy', amount: 10000, checkedAt: '2026-12-20', url: 'https://example.test/msrp' },
+      { source: 'Sklep A', priceType: 'retail', condition: 'nowy', amount: 8000, checkedAt: '2026-12-30', url: 'https://example.test/a' },
+    ] },
+  };
+  const promo = ctx.promoInfo(promoWatch, 'nowy', now);
+  assert.equal(promo.basis, 'msrp');
+  assert.equal(promo.discountPct, 20);
+  assert.match(promo.label, /promocja · −20% względem MSRP · Sklep A, 30\.12\.2026/);
+  // Za mały rabat procentowy albo kwotowy to nie promocja.
+  const smallPct = JSON.parse(JSON.stringify(promoWatch));
+  smallPct.priceEstimate.sources[1].amount = 9000;
+  assert.equal(ctx.promoInfo(smallPct, 'nowy', now), null);
+  const smallPln = {
+    condition: ['nowy'],
+    priceEstimate: { sources: [
+      { source: 'Producent', priceType: 'msrp', condition: 'nowy', amount: 500, checkedAt: '2026-12-20', url: 'https://example.test/msrp' },
+      { source: 'Sklep A', priceType: 'retail', condition: 'nowy', amount: 420, checkedAt: '2026-12-30', url: 'https://example.test/a' },
+    ] },
+  };
+  assert.equal(ctx.promoInfo(smallPln, 'nowy', now), null);
+  // Nigdy używany, vintage, stara migawka ani brak źródła/URL.
+  assert.equal(ctx.promoInfo(promoWatch, 'uzywany', now), null);
+  assert.equal(ctx.promoInfo({ ...promoWatch, isVintage: true }, 'nowy', now), null);
+  const stalePromo = JSON.parse(JSON.stringify(promoWatch));
+  stalePromo.priceEstimate.sources[1].checkedAt = '2026-11-15';
+  assert.equal(ctx.promoInfo(stalePromo, 'nowy', now), null);
+  const noUrl = JSON.parse(JSON.stringify(promoWatch));
+  delete noUrl.priceEstimate.sources[1].url;
+  assert.equal(ctx.promoInfo(noUrl, 'nowy', now), null);
+  // Promocja względem mediany pozostałych co najmniej 3 świeżych ofert.
+  const medianPromo = {
+    condition: ['nowy'],
+    priceEstimate: { sources: [10000, 10200, 9800, 7500].map((amount, i) => ({
+      source: `Sklep ${i}`, priceType: 'dealer', condition: 'nowy', amount,
+      checkedAt: '2026-12-30', url: `https://example.test/${i}`,
+    })) },
+  };
+  const medianInfo = ctx.promoInfo(medianPromo, 'nowy', now);
+  assert.equal(medianInfo.basis, 'median');
+  assert.equal(medianInfo.discountPct, 25);
+  // Badge w modalu i przygaszenie ceny starszej niż 90 dni.
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="detailPromoBadge"/);
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
+  assert.match(app, /very-stale[\s\S]*opacity-60/);
+  assert.match(app, /watch-finder-v94|sw\.js\?v=94/);
 });

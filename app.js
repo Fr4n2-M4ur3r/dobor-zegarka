@@ -1069,6 +1069,179 @@ function formatUpdatedAt(value) {
   return null;
 }
 
+// --- Świeżość cen i promocje ---
+// Migawka do 30 dni jest świeża i opisywana jak dotąd. Starsza cena to
+// „ostatnia znana cena ofertowa” (MSRP nigdy nie jest ofertowa), a po
+// 90 dniach cena w modalu jest dodatkowo przygaszona. Brak daty albo
+// sama data miesięczna (YYYY-MM) nigdy nie udaje świeżej migawki
+// dziennej: dla YYYY-MM nie liczymy wieku w dniach.
+const PRICE_FRESH_DAYS = 30;
+const PRICE_STALE_DAYS = 90;
+const PROMO_MIN_DISCOUNT_PCT = 15;
+const PROMO_MIN_DISCOUNT_PLN = 100;
+const PROMO_MAX_AGE_DAYS = 30;
+const PROMO_MEDIAN_MIN_DISCOUNT_PCT = 20;
+const PROMO_MEDIAN_MIN_OTHER_OFFERS = 3;
+
+function parsePriceDate(value) {
+  if (!value) return null;
+  const text = String(value).trim();
+  const full = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/);
+  if (full) {
+    const year = Number(full[1]);
+    const month = Number(full[2]);
+    const day = Number(full[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (
+      date.getUTCFullYear() !== year
+      || date.getUTCMonth() !== month - 1
+      || date.getUTCDate() !== day
+    ) return null;
+    return { date, precision: 'day', year, month, day };
+  }
+  const monthOnly = text.match(/^(\d{4})-(\d{2})$/);
+  if (monthOnly) {
+    const year = Number(monthOnly[1]);
+    const month = Number(monthOnly[2]);
+    if (month < 1 || month > 12) return null;
+    return {
+      date: new Date(Date.UTC(year, month - 1, 1)),
+      precision: 'month',
+      year,
+      month,
+      day: null,
+    };
+  }
+  return null;
+}
+
+function priceAgeDays(value, now = new Date()) {
+  const parsed = parsePriceDate(value);
+  if (!parsed || parsed.precision !== 'day') return null;
+  const nowDate = now instanceof Date ? now : new Date(now);
+  if (Number.isNaN(nowDate.getTime())) return null;
+  const todayUtc = Date.UTC(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+  return Math.round((todayUtc - parsed.date.getTime()) / 86400000);
+}
+
+function freshnessTier(value, now = new Date()) {
+  const age = priceAgeDays(value, now);
+  if (age === null) return 'unknown';
+  if (age <= PRICE_FRESH_DAYS) return 'fresh';
+  if (age <= PRICE_STALE_DAYS) return 'stale';
+  return 'very-stale';
+}
+
+function isStalePriceDate(value, now = new Date()) {
+  const age = priceAgeDays(value, now);
+  return age !== null && age > PRICE_FRESH_DAYS;
+}
+
+function priceAgeNote(value, now = new Date()) {
+  const age = priceAgeDays(value, now);
+  return age !== null && age > PRICE_FRESH_DAYS
+    ? `sprawdzono ${age} dni temu`
+    : '';
+}
+
+function medianOfAmounts(amounts) {
+  const sorted = [...amounts].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2
+    ? sorted[mid]
+    : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+// Promocja dotyczy wyłącznie nowego egzemplarza: świeża migawka
+// (do 30 dni) ze znanym źródłem i URL, co najmniej 15% i 100 zł poniżej
+// MSRP tej samej referencji albo co najmniej 20% poniżej mediany
+// pozostałych co najmniej 3 świeżych ofert. Nigdy używany, vintage,
+// mediana używanych ani cena legacy bez daty.
+function promoInfo(w, condition = 'nowy', now = new Date()) {
+  if (!w || condition !== 'nowy' || isVintageWatch(w)) return null;
+  const sources = w.priceEstimate?.sources || [];
+  const msrpAmounts = sources
+    .filter((src) => src.priceType === 'msrp' && src.condition !== 'uzywany'
+      && isFiniteNumber(src.amount) && src.amount > 0)
+    .map((src) => src.amount);
+  const msrpPln = msrpAmounts.length ? Math.min(...msrpAmounts) : null;
+
+  const candidates = [];
+  const addCandidate = (candidate) => {
+    const age = priceAgeDays(candidate.checkedAt, now);
+    if (
+      isFiniteNumber(candidate.amount) && candidate.amount > 0
+      && candidate.source && candidate.url
+      && age !== null && age >= 0 && age <= PROMO_MAX_AGE_DAYS
+    ) candidates.push(candidate);
+  };
+  for (const src of sources) {
+    if (src.condition === 'nowy' && ['retail', 'dealer'].includes(src.priceType)) {
+      addCandidate({
+        amount: src.amount,
+        source: src.source,
+        url: src.url,
+        checkedAt: src.checkedAt,
+        priceType: src.priceType,
+      });
+    }
+  }
+  const lowest = w.lowestNew;
+  if (lowest?.status === 'found' && lowest.lowest) {
+    addCandidate({
+      amount: lowest.lowest.pricePln,
+      source: lowest.lowest.shop,
+      url: lowest.lowest.url,
+      checkedAt: lowest.checkedAt,
+      priceType: 'lowestNew',
+    });
+  }
+
+  let best = null;
+  const consider = (candidate, basis, referencePln) => {
+    const discountPln = referencePln - candidate.amount;
+    const discountPct = (discountPln / referencePln) * 100;
+    const qualifies = basis === 'msrp'
+      ? discountPct >= PROMO_MIN_DISCOUNT_PCT && discountPln >= PROMO_MIN_DISCOUNT_PLN
+      : discountPct >= PROMO_MEDIAN_MIN_DISCOUNT_PCT;
+    if (!qualifies) return;
+    if (
+      !best
+      || discountPct > best.discountPctExact
+      || (discountPct === best.discountPctExact && basis === 'msrp' && best.basis !== 'msrp')
+    ) {
+      const rounded = Math.round(discountPct);
+      const date = formatUpdatedAt(candidate.checkedAt);
+      best = {
+        basis,
+        discountPct: rounded,
+        discountPctExact: discountPct,
+        discountPln,
+        referencePln,
+        amountPln: candidate.amount,
+        source: candidate.source,
+        url: candidate.url,
+        checkedAt: candidate.checkedAt,
+        priceType: candidate.priceType,
+        label: basis === 'msrp'
+          ? `promocja · −${rounded}% względem MSRP · ${candidate.source}, ${date}`
+          : `promocja · −${rounded}% względem mediany ofert · ${candidate.source}, ${date}`,
+      };
+    }
+  };
+
+  candidates.forEach((candidate, index) => {
+    if (msrpPln) consider(candidate, 'msrp', msrpPln);
+    const others = candidates
+      .filter((_, otherIndex) => otherIndex !== index)
+      .map((other) => other.amount);
+    if (others.length >= PROMO_MEDIAN_MIN_OTHER_OFFERS) {
+      consider(candidate, 'median', medianOfAmounts(others));
+    }
+  });
+  return best;
+}
+
 function formatPriceSummary(w) {
   const price = getWatchPrice(w);
   const min = w.priceRange?.min;
@@ -1080,13 +1253,25 @@ function formatPriceSummary(w) {
   return price > 0 ? formatPrice(price) : 'cena nie została podana';
 }
 
-function formatPriceMeta(w) {
+function formatPriceMeta(w, now = new Date()) {
   if (getWatchPrice(w) <= 0) return '';
-  const parts = [PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
+  const dateValue = w.priceEstimate?.checkedAt || w.priceUpdatedAt;
+  const updated = formatUpdatedAt(dateValue);
+  const stale = isStalePriceDate(dateValue, now);
+  const parts = [];
+  if (updated && stale) {
+    // Starsza niż 30 dni migawka nie jest już bieżącą ofertą; MSRP
+    // nazywamy ceną katalogową, nigdy ofertową.
+    parts.push(w.priceType === 'msrp'
+      ? `cena katalogowa (MSRP) z ${updated}`
+      : `ostatnia znana cena ofertowa z ${updated}`);
+  } else {
+    parts.push(PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone');
+  }
   const offerCount = w.priceEstimate?.offerCount;
   if (offerCount > 1) parts.push(pluralCount(offerCount, 'oferta', 'oferty', 'ofert'));
-  const updated = formatUpdatedAt(w.priceEstimate?.checkedAt || w.priceUpdatedAt);
-  if (updated) parts.push(`sprawdzono ${updated}`);
+  if (updated && !stale) parts.push(`sprawdzono ${updated}`);
+  else if (!updated) parts.push('brak daty migawki');
   const converted = (w.priceEstimate?.sources || []).find((src) => src.originalCurrency && src.originalCurrency !== 'PLN');
   if (converted) {
     const original = new Intl.NumberFormat('pl-PL').format(converted.originalAmount);
@@ -1186,17 +1371,33 @@ function formatPriceSummaryForCondition(w, condition) {
   return formatPriceSummary(w);
 }
 
-function formatPriceMetaForCondition(w, condition) {
+function formatPriceMetaForCondition(w, condition, now = new Date()) {
   if (condition === 'uzywany' && w.usedMedian) {
     const m = w.usedMedian;
     const date = formatUpdatedAt(m.checkedAt);
+    const stale = isStalePriceDate(m.checkedAt, now);
+    const ageNote = priceAgeNote(m.checkedAt, now);
     if (m.status === 'median') {
       const range = isFiniteNumber(m.q1Pln) && isFiniteNumber(m.q3Pln)
         ? ` · typowy zakres ${formatPrice(m.q1Pln)}–${formatPrice(m.q3Pln)}` : '';
-      return `Mediana cen ofertowych używanych z ${date} · ${pluralCount(m.offerCount, 'oferta', 'oferty', 'ofert')} · ${(m.sources || []).join('/')}${range}`;
+      const heading = stale
+        ? 'Ostatnia znana mediana cen ofertowych używanych'
+        : 'Mediana cen ofertowych używanych';
+      const datePart = date ? ` z ${date}` : ' · brak daty migawki';
+      return `${heading}${datePart} · ${pluralCount(m.offerCount, 'oferta', 'oferty', 'ofert')} · ${(m.sources || []).join('/')}${range}`;
     }
-    if (m.status === 'too_few') return `Za mało ofert do mediany (${m.offerCount} z ${date})`;
-    if (m.status === 'none') return `Brak ofert używanych z ${date}`;
+    if (m.status === 'too_few') {
+      const base = date
+        ? `Za mało ofert do mediany (${m.offerCount} z ${date})`
+        : `Za mało ofert do mediany (${m.offerCount} · brak daty migawki)`;
+      return ageNote ? `${base} · ${ageNote}` : base;
+    }
+    if (m.status === 'none') {
+      const base = date
+        ? `Brak ofert używanych z ${date}`
+        : 'Brak ofert używanych · brak daty migawki';
+      return ageNote ? `${base} · ${ageNote}` : base;
+    }
   }
   if (!hasPriceForCondition(w, condition)) {
     // Model spoza pilota mediany: uczciwie mówimy, że mediany jeszcze
@@ -1207,17 +1408,30 @@ function formatPriceMetaForCondition(w, condition) {
   if (!sources.length) {
     // Cena bez migawki zrodlowej: jawnie mowimy, czego brakuje, zamiast
     // udawac zweryfikowane zrodlo i date (zwlaszcza przy MSRP).
-    const base = formatPriceMeta(w);
-    return base ? `${base} · brak źródła i daty migawki` : base;
+    const base = formatPriceMeta(w, now);
+    if (!base) return base;
+    return base.includes('brak daty migawki')
+      ? base.replace('brak daty migawki', 'brak źródła i daty migawki')
+      : `${base} · brak źródła migawki`;
   }
-  const parts = [PRICE_TYPE_LABELS[sources[0].priceType] || PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone'];
+  const dateValue = sources[0].checkedAt || w.priceEstimate?.checkedAt || w.priceUpdatedAt;
+  const updated = formatUpdatedAt(dateValue);
+  const stale = isStalePriceDate(dateValue, now);
+  const parts = [];
+  if (updated && stale) {
+    const isMsrp = sources.every((src) => src.priceType === 'msrp');
+    parts.push(isMsrp
+      ? `cena katalogowa (MSRP) z ${updated}`
+      : `ostatnia znana cena ofertowa z ${updated}`);
+  } else {
+    parts.push(PRICE_TYPE_LABELS[sources[0].priceType] || PRICE_TYPE_LABELS[w.priceType] || 'cena orientacyjna, źródło nieoznaczone');
+  }
   if (sources.length > 1) parts.push(pluralCount(sources.length, 'oferta', 'oferty', 'ofert'));
   const sourceNames = [...new Set(sources.map((src) => src.source).filter(Boolean))];
   if (sourceNames.length) parts.push(`źródło: ${sourceNames.join(', ')}`);
   else parts.push('brak nazwy źródła migawki');
-  const updated = formatUpdatedAt(sources[0].checkedAt || w.priceEstimate?.checkedAt || w.priceUpdatedAt);
-  if (updated) parts.push(`migawka z ${updated}`);
-  else parts.push('brak daty migawki');
+  if (updated && !stale) parts.push(`migawka z ${updated}`);
+  else if (!updated) parts.push('brak daty migawki');
   const originals = sources.filter(
     (src) => src.originalCurrency && isFiniteNumber(src.originalAmount)
   );
@@ -1238,16 +1452,26 @@ function formatPriceMetaForCondition(w, condition) {
   return parts.join(' · ');
 }
 
-function buildLowestNewHtml(w, condition) {
+function buildLowestNewHtml(w, condition, now = new Date()) {
   if (condition !== 'nowy' || !w.lowestNew) return '';
   const n = w.lowestNew;
   const date = formatUpdatedAt(n.checkedAt);
+  const stale = isStalePriceDate(n.checkedAt, now);
+  const ageNote = priceAgeNote(n.checkedAt, now);
   if (n.status === 'found' && n.lowest?.url && isFiniteNumber(n.lowest.pricePln)) {
-    const label = `Najniższa znaleziona cena z ${date} · ${n.lowest.shop} · ${formatPrice(n.lowest.pricePln)} ↗`;
+    const heading = stale
+      ? `Ostatnia znana najniższa cena z ${date}`
+      : date
+        ? `Najniższa znaleziona cena z ${date}`
+        : 'Najniższa znaleziona cena · brak daty migawki';
+    const label = `${heading} · ${n.lowest.shop} · ${formatPrice(n.lowest.pricePln)} ↗`;
     return `<a href="${escapeHtml(n.lowest.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-h-[44px] w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">${escapeHtml(label)}</a>`;
   }
   if (n.status === 'none') {
-    return `<p class="text-xs text-slate-400">Brak ofert nowych w sprawdzonych polskich sklepach z ${escapeHtml(date)}</p>`;
+    const base = date
+      ? `Brak ofert nowych w sprawdzonych polskich sklepach z ${date}`
+      : 'Brak ofert nowych w sprawdzonych polskich sklepach · brak daty migawki';
+    return `<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}` : base)}</p>`;
   }
   return '';
 }
@@ -1283,6 +1507,7 @@ function renderDetailCondition(condition) {
   }
 
   const detailPriceEl = el('detailPrice');
+  const now = new Date();
   const isMedianPrice = detailCondition === 'uzywany' && w.usedMedian?.status === 'median'
     && isFiniteNumber(w.usedMedian.medianPln);
   const priceHeadingEl = el('detailPriceHeading');
@@ -1290,22 +1515,45 @@ function renderDetailCondition(condition) {
     // Mediana to wartość orientacyjna z ofert, nie cena zakupu:
     // osobny nagłówek nad kwotą, żeby nie wyglądała jak zwykła cena.
     priceHeadingEl.textContent = isMedianPrice
-      ? 'Mediana cen ofertowych używanych (orientacyjna)'
+      ? (isStalePriceDate(w.usedMedian.checkedAt, now)
+        ? 'Ostatnia znana mediana cen ofertowych używanych (orientacyjna)'
+        : 'Mediana cen ofertowych używanych (orientacyjna)')
       : '';
     priceHeadingEl.classList.toggle('hidden', !isMedianPrice);
   }
   detailPriceEl.textContent = formatPriceSummaryForCondition(w, detailCondition);
-  detailPriceEl.className = isMedianPrice
+  // Migawka starsza niż 90 dni: cena przygaszona, bo to już tylko
+  // ostatnia znana wartość, nie bieżąca oferta.
+  const conditionDates = (w.priceEstimate?.sources || [])
+    .filter((src) => src.condition === detailCondition && src.checkedAt)
+    .map((src) => src.checkedAt)
+    .sort();
+  const priceDateValue = isMedianPrice
+    ? w.usedMedian.checkedAt
+    : conditionDates[conditionDates.length - 1]
+      || w.priceEstimate?.checkedAt || w.priceUpdatedAt;
+  const veryStale = freshnessTier(priceDateValue, now) === 'very-stale';
+  detailPriceEl.className = (isMedianPrice
     ? 'text-base font-semibold text-slate-100 mt-1'
     : hasPriceForCondition(w, detailCondition)
       ? 'text-base font-semibold text-emerald-400 mt-2'
-      : 'text-sm font-normal text-slate-400 mt-2';
+      : 'text-sm font-normal text-slate-400 mt-2')
+    + (veryStale ? ' opacity-60' : '');
   const metaEl = ensureDetailPriceMetaElement();
   if (metaEl) {
     const source = (w.priceEstimate?.sources || []).find((src) => src.condition === detailCondition && src.url);
-    metaEl.innerHTML = escapeHtml(formatPriceMetaForCondition(w, detailCondition)) + (source
+    metaEl.innerHTML = escapeHtml(formatPriceMetaForCondition(w, detailCondition, now)) + (source
       ? ` · <a class="text-indigo-400 hover:text-indigo-300 underline" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">źródło ceny</a>`
       : '');
+  }
+  const promoEl = el('detailPromoBadge');
+  if (promoEl) {
+    const promo = promoInfo(w, detailCondition, now);
+    promoEl.innerHTML = promo
+      ? `<span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-semibold">promocja −${promo.discountPct}%</span> `
+        + `<span class="text-xs text-emerald-300">${escapeHtml(promo.label)}</span>`
+      : '';
+    promoEl.classList.toggle('hidden', !promo);
   }
 
   const officialBtn = el('detailOfficialLink');
@@ -2080,7 +2328,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=90').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=94').catch(() => {});
   }
 }
 

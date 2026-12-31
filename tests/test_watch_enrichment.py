@@ -529,3 +529,128 @@ class WatchCategoryStrapColorRuleTests(unittest.TestCase):
         )
         self.assertEqual(schwarz["color"], "srebrny")
         self.assertIn("skeleton", schwarz["finishStyles"])
+
+    def test_strap_ref_codes_swiezosc(self) -> None:
+        cases = [
+            # Hamilton: szosta cyfra po H, 1 = bransoleta, inne = pasek.
+            ({"brand": "Hamilton", "model": "Jazzmaster Auto Chrono", "ref": "H32586111"}, "bransoleta"),
+            ({"brand": "Hamilton", "model": "Jazzmaster Open Heart", "ref": "H32215730"}, "pasek"),
+            # Zenith: sufiks .M bransoleta, .R guma, .C pasek.
+            ({"brand": "Zenith", "model": "El Primero Stratos", "ref": "03.2061.405/21.M2060"}, "bransoleta"),
+            ({"brand": "Zenith", "model": "El Primero Stratos", "ref": "03.2066.405/69.R515"}, "guma"),
+            ({"brand": "Zenith", "model": "Pilot Type 20", "ref": "03.1930.681/21.C723"}, "pasek"),
+            # Vacheron Constantin Overseas: /1xxX- i /B01A- bransoleta,
+            # /0xxX- i /2xxX- pasek.
+            ({"brand": "Vacheron Constantin", "collectionFamily": "Overseas",
+              "model": "Overseas Date", "ref": "4500V/110A-B483"}, "bransoleta"),
+            ({"brand": "Vacheron Constantin", "collectionFamily": "Overseas",
+              "model": "Overseas Automatic", "ref": "47040/B01A-9093"}, "bransoleta"),
+            ({"brand": "Vacheron Constantin", "collectionFamily": "Overseas",
+              "model": "Overseas Quartz", "ref": "1205V/000R-B592"}, "pasek"),
+            ({"brand": "Vacheron Constantin", "collectionFamily": "Overseas",
+              "model": "Overseas Chronograph", "ref": "5520V/210A-B481"}, "pasek"),
+            # Marka z kropka: "H. Moser & Cie." (bez kropki klucze byly martwe).
+            ({"brand": "H. Moser & Cie.", "collectionFamily": "Endeavour",
+              "model": "Endeavour Centre Seconds"}, "skora"),
+            ({"brand": "H. Moser & Cie.", "collectionFamily": "Pioneer",
+              "model": "Pioneer Centre Seconds"}, "pasek"),
+            ({"brand": "H. Moser & Cie.", "collectionFamily": "Streamliner",
+              "model": "Streamliner Centre Seconds"}, "bransoleta"),
+            ({"brand": "H. Moser & Cie.", "collectionFamily": "Streamliner",
+              "model": "Streamliner Undefeated"}, "pasek"),
+            # Marki nigdy na bransolecie i poprawiona nazwa Van der Gang.
+            ({"brand": "Bremont", "collectionFamily": "Solo", "model": "Solo 43"}, "pasek"),
+            ({"brand": "Van der Gang Watches", "collectionFamily": "Gents",
+              "model": "Gents"}, "skora"),
+            # Kolekcje z analizy brakow.
+            ({"brand": "Montblanc", "collectionFamily": "Heritage",
+              "model": "Heritage Spirit"}, "pasek"),
+            ({"brand": "Piaget", "collectionFamily": "Polo", "model": "Polo 40"}, "skora"),
+            ({"brand": "Steinhart", "collectionFamily": "Diver",
+              "model": "Ocean One"}, "bransoleta"),
+        ]
+        for kwargs, expected in cases:
+            with self.subTest(**kwargs):
+                self.assertEqual(self.enrich(**kwargs)["strap"], expected)
+
+    def test_color_ref_codes_and_tokens_swiezosc(self) -> None:
+        cases = [
+            # Orient: ostatnia litera ref koduje kolor tarczy.
+            ({"brand": "Orient", "collectionFamily": "Mako", "model": "Mako II",
+              "ref": "FAA02001B"}, "czarny"),
+            ({"brand": "Orient", "collectionFamily": "Bambino", "model": "Version 4",
+              "ref": "FAC08004D0"}, "niebieski"),
+            ({"brand": "Orient", "collectionFamily": "Bambino", "model": "Small Seconds",
+              "ref": "RA-AP0002S"}, "bialy"),
+            # Maurice Lacroix: kod tarczy 430 czarny, 110 srebrny.
+            ({"brand": "Maurice Lacroix", "collectionFamily": "Aikon",
+              "model": "Aikon Automatic 39", "ref": "AI6008-SS002-430-1"}, "czarny"),
+            ({"brand": "Maurice Lacroix", "collectionFamily": "Eliros",
+              "model": "Eliros Date", "ref": "EL1118-SS001-110-1"}, "srebrny"),
+            ({"brand": "San Martin", "collectionFamily": "Dive Watches",
+              "model": "Vintage Submariner Homage", "ref": "SN004-G"}, "czarny"),
+            ({"brand": "Steeldive", "collectionFamily": "Dress Collection",
+              "model": "Bauhaus", "ref": "SD1986"}, "bialy"),
+            ({"brand": "Romain Jerome", "collectionFamily": "Moon-DNA",
+              "model": "Moon Orbiter GMT", "ref": "RJ.M.AU.030.01"}, "czarny"),
+            ({"brand": "Piaget", "collectionFamily": "Polo",
+              "model": "Polo 40 White Gold Full Diamond", "ref": "G0A36226"}, "srebrny"),
+            ({"brand": "Breguet", "collectionFamily": "Classique Complications",
+              "model": "Tourbillon Messidor Rose Gold", "ref": "5335BR/42/9W6"}, "srebrny"),
+            ({"brand": "Credor", "collectionFamily": "Eichi", "model": "Eichi II",
+              "ref": "GBLT997"}, "bialy"),
+        ]
+        for kwargs, expected in cases:
+            with self.subTest(**kwargs):
+                self.assertEqual(self.enrich(**kwargs)["color"], expected)
+        # Kod 330 Maurice Lacroix jest niejednoznaczny i zostaje pusty.
+        self.assertNotIn(
+            "color",
+            self.enrich(
+                brand="Maurice Lacroix", collectionFamily="Aikon",
+                model="Aikon Chronograph", ref="AI1018-SS001-330-1",
+            ),
+        )
+
+    def test_skeleton_colour_from_code_is_not_dial_colour(self) -> None:
+        # Kod tarczy Bregueta daje srebrny, ale skeleton nie ma koloru
+        # tarczy z akcentu/kodu; manualny zloty Hublot zostaje.
+        enriched = self.enrich(
+            brand="Breguet",
+            collectionFamily="Classique Complications",
+            model="Tourbillon Perpetual Calendar Skeleton 3795 Rose Gold / Silver",
+            ref="3795BR/1E/9WU",
+        )
+        self.assertIn("skeleton", enriched["finishStyles"])
+        self.assertNotIn("color", enriched)
+        hublot = self.enrich(
+            id="timepiecepedia-hublot-411-ox-1180-rx",
+            brand="Hublot",
+            collectionFamily="Big Bang",
+            model="Big Bang Unico King Gold Skeleton Black",
+            ref="411.OX.1180.RX",
+        )
+        self.assertEqual(hublot["color"], "zloty")
+
+    def test_collection_categories_swiezosc(self) -> None:
+        cases = [
+            ({"brand": "Dietrich", "collectionFamily": "OT", "model": "OT-6"}, "sportowy"),
+            ({"brand": "Ressence", "collectionFamily": "Type 5", "model": "Type 5 Black"}, "diver"),
+            ({"brand": "Seiko", "collectionFamily": "Mechanical",
+              "model": "Mechanical Stainless Steel / Blue / Bracelet"}, "gada"),
+            ({"brand": "Hublot", "collectionFamily": "Big Bang",
+              "model": "Big Bang Meca-10 Nicky Jam Ceramic"}, "sportowy"),
+            ({"brand": "Roger W. Smith", "collectionFamily": "Series",
+              "model": "First Production Series"}, "garniturowy"),
+            ({"brand": "Panerai", "collectionFamily": "Luminor",
+              "model": "Luminor Diamond set"}, "diver"),
+            # Tokeny: cocktail wygrywa z kolekcja Mechanical (gada).
+            ({"brand": "Seiko", "collectionFamily": "Mechanical",
+              "model": "Cocktail Time Ishigaki Shinobu"}, "garniturowy"),
+            ({"brand": "Bremont", "collectionFamily": "Special & Limited",
+              "model": "Wright Flyer Rose Gold"}, "chronograf"),
+            ({"brand": "Rolex", "collectionFamily": "Milgauss", "model": "Milgauss Black"}, "gada"),
+        ]
+        for kwargs, expected in cases:
+            with self.subTest(**kwargs):
+                self.assertEqual(self.enrich(**kwargs)["category"], expected)
