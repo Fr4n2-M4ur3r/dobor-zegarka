@@ -791,6 +791,25 @@ test('sorting puts models without price last in both price directions', () => {
   assert.equal(ids('diameter-desc'), ['pricey', 'no-price-b', 'negative', 'tie-b', 'cheap', 'no-price-a',].join(','));
   // Domyślne zachowuje kolejność wejściową (katalog / wyniki quizu).
   assert.equal(ids('default'), watches.map((w) => w.id).join(','));
+
+  // Cena zakresowa sortuje się po dolnej granicy zakresu, nie po
+  // środku zakresu z pricePln (QA Kitki v97, decyzja Sebastiana).
+  const ranged = [
+    { id: 'flat-753', brand: 'Alfa', model: 'Płaska 753', pricePln: 753 },
+    // Swatch Sistem51 Blue: zakres 680–820, pricePln to środek 750.
+    { id: 'swatch', brand: 'Swatch', model: 'Sistem51 Blue', pricePln: 750, priceRange: { min: 680, max: 820 } },
+    { id: 'flat-669', brand: 'Beta', model: 'Płaska 669', pricePln: 669 },
+    // Vostok Amphibia 420059: zakres 669–832, pricePln to dolna granica.
+    { id: 'vostok', brand: 'Vostok', model: 'Amphibia 420059', pricePln: 669, priceRange: { min: 669, max: 832 } },
+    { id: 'flat-749', brand: 'Gamma', model: 'Płaska 749', pricePln: 749 },
+    { id: 'no-price', brand: 'Delta', model: 'Bez ceny' },
+  ];
+  const rangedIds = (mode) => page.context.sortWatches(ranged, mode).map((w) => w.id).join(',');
+  // Rosnąco po dolnej granicy: 669 (płaska przed zakresem 669–832),
+  // potem Swatch od 680, dopiero potem płaskie 749 i 753.
+  assert.equal(rangedIds('price-asc'), ['flat-669', 'vostok', 'swatch', 'flat-749', 'flat-753', 'no-price'].join(','));
+  // Malejąco też po dolnej granicy, bez ceny nadal na końcu.
+  assert.equal(rangedIds('price-desc'), ['flat-753', 'flat-749', 'swatch', 'vostok', 'flat-669', 'no-price'].join(','));
   // Oryginalna lista bez zmian.
   assert.equal(watches[0].id, 'no-price-b');
 
@@ -1003,7 +1022,7 @@ test('price freshness tiers, stale labels and promo detection', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
   assert.match(app, /very-stale[\s\S]*opacity-60/);
-  assert.match(app, /watch-finder-v97|sw\.js\?v=97/);
+  assert.match(app, /watch-finder-v98|sw\.js\?v=98/);
   // Notatka VAT przy cenie tylko dla ustalonego statusu migawki.
   const vatWatch = (vatStatus) => ({
     pricePln: 1000, priceType: 'msrp', condition: ['nowy'],

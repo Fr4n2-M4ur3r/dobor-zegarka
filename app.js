@@ -728,6 +728,21 @@ function getWatchPrice(w) {
   return isFiniteNumber(val) ? val : 0;
 }
 
+// Klucz sortowania cenowego: cena zakresowa sortuje się po dolnej
+// granicy zakresu (decyzja Sebastiana po QA v97), nie po środku
+// zakresu zapisanym w pricePln. Bez zakresu: zwykła cena.
+function getWatchSortPrice(w) {
+  const min = w.priceRange?.min;
+  if (isFiniteNumber(min) && min > 0) return min;
+  return getWatchPrice(w);
+}
+
+function getWatchSortPriceMax(w) {
+  const max = w.priceRange?.max;
+  if (isFiniteNumber(max) && max > 0) return max;
+  return getWatchSortPrice(w);
+}
+
 function matchesBudgetFilter(w, budget) {
   if (!budget || budget.id === 'any') return true;
   const price = getWatchPrice(w);
@@ -1697,14 +1712,21 @@ function sortWatches(list, mode = el('sortBy')?.value || 'default') {
     case 'price-desc': {
       // Modele bez ceny zawsze na końcu, w obu kierunkach; remisy
       // i grupa bez ceny porządkowane stabilnie po marce i modelu.
+      // Cena zakresowa: klucz to dolna granica zakresu, przy remisie
+      // dolnych granic decyduje górna granica.
       const direction = mode === 'price-asc' ? 1 : -1;
       return copy.sort((a, b) => {
-        const priceA = getWatchPrice(a);
-        const priceB = getWatchPrice(b);
+        const priceA = getWatchSortPrice(a);
+        const priceB = getWatchSortPrice(b);
         const hasA = priceA > 0;
         const hasB = priceB > 0;
         if (hasA !== hasB) return hasA ? -1 : 1;
         if (hasA && priceA !== priceB) return direction * (priceA - priceB);
+        if (hasA) {
+          const maxA = getWatchSortPriceMax(a);
+          const maxB = getWatchSortPriceMax(b);
+          if (maxA !== maxB) return direction * (maxA - maxB);
+        }
         return compareWatchName(a, b);
       });
     }
@@ -2343,7 +2365,7 @@ async function init() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=97').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=98').catch(() => {});
   }
 }
 

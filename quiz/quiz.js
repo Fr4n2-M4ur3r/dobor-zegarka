@@ -85,6 +85,13 @@
     return toNum(w.pricePln ?? w.price_pln ?? w.price ?? w.cena);
   }
 
+  // Sortowanie po cenie: zakres sortuje się po dolnej granicy,
+  // tak jak w głównym sortowaniu katalogu.
+  function getSortPrice(w) {
+    const min = toNum(w.priceRange?.min);
+    return min > 0 ? min : getPrice(w);
+  }
+
   // Jak w filtrze budżetu: cały zakres ceny musi mieścić się w przedziale.
   function priceRangeWithin(w, min, max) {
     const price = getPrice(w);
@@ -180,7 +187,7 @@
     // Zwracamy wyłącznie modele z najwyższym wynikiem kryteriów miękkich (bez dopychania do 30).
     const fallbackItems = scored
       .filter((entry) => entry.softScore === bestSoftScore)
-      .sort((a, b) => getPrice(a.watch) - getPrice(b.watch))
+      .sort((a, b) => getSortPrice(a.watch) - getSortPrice(b.watch))
       .map((entry) => entry.watch);
 
     const matchedCriteria = hardSteps.length + bestSoftScore;
