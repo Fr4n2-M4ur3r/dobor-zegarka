@@ -1,0 +1,50 @@
+name: Premiere candidates (manual acceptance)
+
+# Automatyzacja premier: cyklicznie zbiera kandydatow ze stron
+# producentow 5 marek pilota i zapisuje raport jako artefakt.
+# NIE commituje, NIE pushuje i NIE wdraza niczego do katalogu -
+# kandydaci czekaja na decyzje Sebastiana. Dzieki temu limit Muse
+# jest zuzywany tylko przy niejednoznacznosciach, a nie na zbieranie.
+
+on:
+  schedule:
+    # Poniedzialek 07:17 UTC (ok. 08:17/09:17 w Polsce).
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+# Tylko odczyt repo: artefakt nie wymaga zapisu, a brak contents: write
+# gwarantuje, ze workflow nie moze sam zmienic danych katalogu.
+permissions:
+  contents: read
+
+concurrency:
+  group: premiere-candidates
+  cancel-in-progress: false
+
+jobs:
+  premiere-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scrape premiere candidates (5 pilot brands)
+        run: |
+          mkdir -p premiere-candidates
+          python3 scripts/scrape_premieres.py --ci \
+            --max-requests 5 \
+            --timeout 30 \
+            --delay 2 \
+            --retries 1 \
+            --output premiere-candidates/kandydaci.json \
+            --report-md premiere-candidates/kandydaci.md
+          cat premiere-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: premiere-candidates
+          path: premiere-candidates/
+          retention-days: 90
+          if-no-files-found: error

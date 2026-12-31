@@ -9,6 +9,13 @@ wynik jest lista do recznej akceptacji przed dodaniem do bazy.
 Uzycie:
     python3 scripts/scrape_premieres.py --output kandydaci.json
     python3 scripts/scrape_premieres.py --url https://... --brand Farer
+    python3 scripts/scrape_premieres.py --ci --output kandydaci.json --report-md kandydaci.md
+
+Tryb --ci (GitHub Actions): limity zapytan, przerwy miedzy zapytaniami,
+ponowienia tylko dla bledow przejsciowych, raport JSON + Markdown do
+artefaktu. Blad jednej marki nie wywraca calego przebiegu; --strict
+przywraca kod wyjscia 1 przy bledach. Skrypt nigdy nie commituje ani
+nie wdraza kandydatow do katalogu.
 """
 from __future__ import annotations
 
@@ -16,9 +23,12 @@ import argparse
 import json
 import re
 import sys
+import time
 import unicodedata
+from datetime import date
 from html import unescape
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -148,16 +158,29 @@ def parse_product_page(html: str, brand: str, url: str) -> dict:
     return candidate
 
 
-def load_catalog_keys(root: Path = ROOT_DIR) -> set:
-    keys = set()
+def _catalog_records(root: Path):
+    """Rekordy kuratorowane + zaakceptowane importy (cala baza 6593)."""
     watches_path = root / "watches.json"
     if watches_path.exists():
-        for watch in json.loads(watches_path.read_text(encoding="utf-8")):
-            if not isinstance(watch, dict):
-                continue
-            keys.add((normalize(watch.get("brand")), normalize(watch.get("model"))))
-            if watch.get("ref"):
-                keys.add((normalize(watch.get("brand")), normalize(watch.get("ref"))))
+        data = json.loads(watches_path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            yield from (w for w in data if isinstance(w, dict))
+    accepted_path = root / "data" / "generated-watch-catalog" / "accepted-imports.json"
+    if accepted_path.exists():
+        data = json.loads(accepted_path.read_text(encoding="utf-8"))
+        records = data.get("records") if isinstance(data, dict) else data
+        if isinstance(records, list):
+            yield from (w for w in records if isinstance(w, dict))
+
+
+def load_catalog_keys(root: Path = ROOT_DIR) -> set:
+    keys = set()
+    for watch in _catalog_records(root):
+        brand = normalize(watch.get("brand"))
+        if watch.get("model"):
+            keys.add((brand, normalize(watch.get("model"))))
+        if watch.get("ref"):
+            keys.add((brand, normalize(watch.get("ref"))))
     return keys
 
 
@@ -172,11 +195,89 @@ def mark_duplicates(candidates: list, catalog_keys: set) -> list:
     return candidates
 
 
-def fetch(url: str, timeout: int = 30) -> str:
-    request = Request(url, headers={"User-Agent": "DoborZegarka-premiere-scraper/0.1"})
+def fetch(url: str, timeout: int = 30, max_bytes: int = 2_000_000) -> str:
+    request = Request(url, headers={"User-Agent": "DoborZegarka-premiere-scraper/0.2 (+manual-acceptance)"})
     with urlopen(request, timeout=timeout) as response:
         charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, errors="replace")
+        # Twardy limit rozmiaru: strona producenta nie moze zapchac CI.
+        return response.read(max_bytes + 1)[:max_bytes].decode(charset, errors="replace")
+
+
+def fetch_with_retries(url, timeout=30, max_bytes=2_000_000, retries=1, delay=2.0, sleep=time.sleep):
+    """Ponawia tylko bledy przejsciowe (siec, 429, 5xx); 4xx od razu raportuje."""
+    last_exc = None
+    for attempt in range(retries + 1):
+        try:
+            return fetch(url, timeout=timeout, max_bytes=max_bytes)
+        except HTTPError as exc:
+            last_exc = exc
+            if exc.code != 429 and exc.code < 500:
+                raise
+        except (URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+        if attempt < retries:
+            sleep(delay * (attempt + 1))
+    raise last_exc
+
+
+def build_report(targets, candidates, errors, checked_at=None) -> dict:
+    new = [c for c in candidates if not c.get("inCatalog")]
+    return {
+        "checkedAt": checked_at or date.today().isoformat(),
+        "pilotBrands": [t["brand"] for t in targets],
+        "summary": {
+            "targets": len(targets),
+            "candidates": len(candidates),
+            "newCandidates": len(new),
+            "alreadyInCatalog": len(candidates) - len(new),
+            "errors": len(errors),
+        },
+        "candidates": candidates,
+        "errors": errors,
+        "note": "Kandydaci do recznej akceptacji Sebastiana; skrypt niczego nie wdraza ani nie commituje.",
+    }
+
+
+def render_markdown(report: dict) -> str:
+    summary = report["summary"]
+    lines = [
+        "# Kandydaci premier do akceptacji",
+        "",
+        f"Data sprawdzenia: {report['checkedAt']}",
+        f"Marki pilota: {', '.join(report['pilotBrands'])}",
+        "",
+        f"- Celow: {summary['targets']}",
+        f"- Kandydatow: {summary['candidates']} (nowych: {summary['newCandidates']}, "
+        f"juz w katalogu: {summary['alreadyInCatalog']})",
+        f"- Bledow pobrania: {summary['errors']}",
+        "",
+        "Nic nie zostalo wdrozene do katalogu. Decyzja nalezy do Sebastiana.",
+        "",
+        "## Kandydaci",
+        "",
+    ]
+    if not report["candidates"]:
+        lines.append("Brak kandydatow w tym przebiegu.")
+    for c in report["candidates"]:
+        status = "juz w katalogu" if c.get("inCatalog") else "NOWY kandydat"
+        price = ""
+        if c.get("price") is not None:
+            price = f" — {c['price']:g} {c.get('currency') or ''}".rstrip()
+            if c.get("vatStatus") == "included":
+                price += " (z VAT)"
+            elif c.get("vatStatus") == "excluded":
+                price += " (bez VAT)"
+        lines.append(f"- **{c.get('brand') or '?'} {c.get('model') or '(bez nazwy)'}**{price} [{status}]")
+        lines.append(f"  - Zrodlo: {c.get('sourceUrl')}")
+        if c.get("ref"):
+            lines.append(f"  - Ref: {c['ref']}")
+        if c.get("fieldsFound"):
+            lines.append(f"  - Pola znalezione: {', '.join(c['fieldsFound'])}")
+    if report["errors"]:
+        lines += ["", "## Bledy pobrania", ""]
+        for e in report["errors"]:
+            lines.append(f"- {e['brand']}: {e['url']} — {e['error']}")
+    return "\n".join(lines) + "\n"
 
 
 def main(argv=None) -> int:
@@ -184,32 +285,60 @@ def main(argv=None) -> int:
     parser.add_argument("--url", help="Pojedynczy URL producenta zamiast pilota 5 marek")
     parser.add_argument("--brand", help="Marka dla --url")
     parser.add_argument("--output", type=Path, help="Plik JSON z kandydatami (domyslnie stdout)")
+    parser.add_argument("--report-md", type=Path, help="Plik Markdown z raportem kandydatow")
+    parser.add_argument("--ci", action="store_true",
+                        help="Tryb CI: limity, przerwy, raport; blad marki nie wywraca przebiegu")
+    parser.add_argument("--strict", action="store_true",
+                        help="Kod wyjscia 1 takze przy bledach pobrania")
+    parser.add_argument("--max-requests", type=int, default=5,
+                        help="Maks. liczba zapytan w przebiegu (domyslnie 5 = pilot)")
+    parser.add_argument("--timeout", type=int, default=30, help="Timeout zapytania w sekundach")
+    parser.add_argument("--delay", type=float, default=2.0,
+                        help="Przerwa miedzy zapytaniami w sekundach")
+    parser.add_argument("--retries", type=int, default=1,
+                        help="Ponowienia dla bledow przejsciowych (429/5xx/siec)")
+    parser.add_argument("--max-bytes", type=int, default=2_000_000,
+                        help="Maks. rozmiar pobieranej strony w bajtach")
     args = parser.parse_args(argv)
 
     targets = (
         [{"brand": args.brand or "", "url": args.url}] if args.url else PILOT_TARGETS
     )
+    # Limit zapytan jest twardy takze w CI: automatyzacja ma byc lekka
+    # dla producentow i przewidywalna kosztowo.
+    targets = targets[: max(0, args.max_requests)]
     candidates, errors = [], []
-    for target in targets:
+    for index, target in enumerate(targets):
+        if index and args.delay > 0:
+            time.sleep(args.delay)
         try:
-            html = fetch(target["url"])
+            html = fetch_with_retries(
+                target["url"], timeout=args.timeout, max_bytes=args.max_bytes,
+                retries=max(0, args.retries), delay=max(0.0, args.delay),
+            )
         except Exception as exc:  # siec/blokada producenta: raport, nie zgadywanie
             errors.append({"brand": target["brand"], "url": target["url"], "error": str(exc)})
             continue
         candidates.append(parse_product_page(html, target["brand"], target["url"]))
     mark_duplicates(candidates, load_catalog_keys())
-    report = {
-        "pilotBrands": [t["brand"] for t in targets],
-        "candidates": candidates,
-        "errors": errors,
-        "note": "Kandydaci do recznej akceptacji; skrypt niczego nie wdraza.",
-    }
+    report = build_report(targets, candidates, errors)
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(payload + "\n", encoding="utf-8")
         print(f"Zapisano {len(candidates)} kandydatow, bledow: {len(errors)} -> {args.output}")
     else:
         print(payload)
+    if args.report_md:
+        args.report_md.parent.mkdir(parents=True, exist_ok=True)
+        args.report_md.write_text(render_markdown(report), encoding="utf-8")
+        print(f"Raport Markdown -> {args.report_md}")
+    if args.strict and errors:
+        return 1
+    if args.ci:
+        # Raport powstal; bledy pojedynczych marek sa w raporcie,
+        # a nie powodem czerwonego workflow co tydzien.
+        return 0
     return 0 if candidates else 1
 
 

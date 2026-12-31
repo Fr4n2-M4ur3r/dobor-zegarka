@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from scrape_premieres import mark_duplicates, parse_product_page
+from scrape_premieres import build_report, fetch_with_retries, load_catalog_keys, mark_duplicates, parse_product_page, render_markdown
 
 SHOPIFY_HTML = """
 <html><head>
@@ -57,6 +57,60 @@ class ScrapePremieresTest(unittest.TestCase):
         mark_duplicates(candidates, keys)
         self.assertTrue(candidates[0]["inCatalog"])
         self.assertFalse(candidates[1]["inCatalog"])
+
+    def test_report_summary_and_markdown(self):
+        candidates = [
+            {"brand": "Farer", "model": "Nowy", "price": 1550.0, "currency": "EUR",
+             "vatStatus": "included", "sourceUrl": "https://example.com/a",
+             "inCatalog": False, "fieldsFound": ["model", "price"]},
+            {"brand": "Brew", "model": "Stary", "sourceUrl": "https://example.com/b",
+             "inCatalog": True, "fieldsFound": ["model"]},
+        ]
+        errors = [{"brand": "Baltic", "url": "https://example.com/c", "error": "timeout"}]
+        report = build_report([{"brand": "Farer"}, {"brand": "Brew"}, {"brand": "Baltic"}],
+                              candidates, errors, checked_at="2026-12-31")
+        self.assertEqual(report["summary"]["newCandidates"], 1)
+        self.assertEqual(report["summary"]["alreadyInCatalog"], 1)
+        self.assertEqual(report["summary"]["errors"], 1)
+        md = render_markdown(report)
+        self.assertIn("NOWY kandydat", md)
+        self.assertIn("z VAT", md)
+        self.assertIn("Bledy pobrania", md)
+        self.assertIn("Nic nie zostalo wdrozene", md)
+
+    def test_catalog_keys_include_accepted_imports(self):
+        import json as _json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "watches.json").write_text(
+                _json.dumps([{"brand": "Farer", "model": "A", "ref": "F1"}]), encoding="utf-8")
+            accepted = root / "data" / "generated-watch-catalog"
+            accepted.mkdir(parents=True)
+            (accepted / "accepted-imports.json").write_text(
+                _json.dumps({"schemaVersion": 1, "records": [
+                    {"brand": "Baltic", "model": "B", "ref": "B2"}]}), encoding="utf-8")
+            keys = load_catalog_keys(root)
+        self.assertIn(("farer", "f1"), keys)
+        self.assertIn(("baltic", "b2"), keys)
+
+    def test_fetch_retries_only_transient(self):
+        import scrape_premieres as sp
+        from urllib.error import HTTPError
+        calls = {"n": 0}
+        original = sp.fetch
+        def flaky(url, timeout=30, max_bytes=2_000_000):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise HTTPError(url, 503, "busy", None, None)
+            return "<html>ok</html>"
+        sp.fetch = flaky
+        try:
+            html = fetch_with_retries("https://example.com", retries=1, delay=0, sleep=lambda _: None)
+        finally:
+            sp.fetch = original
+        self.assertEqual(html, "<html>ok</html>")
+        self.assertEqual(calls["n"], 2)
 
 
 if __name__ == "__main__":

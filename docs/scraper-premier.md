@@ -37,3 +37,40 @@ python3 scripts/scrape_premieres.py --url https://eur.farer.com/products/endeavo
   a nie gotowe rekordy katalogu.
 - Rozszerzanie: dopisac marke do `PILOT_TARGETS` i, jesli jej strona nie
   ma JSON-LD ani og:price, osobny parser; kazdy nowy parser z testem.
+
+## Automatyzacja GitHub Actions (2026-12-31)
+
+Workflow: `.github/workflows/premiere-candidates.yml`.
+
+- Harmonogram: poniedzialek 07:17 UTC oraz reczne uruchomienie
+  (`workflow_dispatch`, zakladka Actions w repo).
+- Zakres: 5 marek pilota (Farer, Traska, Baltic, Brew, Tsao Baltimore),
+  maks. 5 zapytan na przebieg, timeout 30 s, przerwa 2 s miedzy
+  zapytaniami, 1 ponowienie tylko dla bledow przejsciowych
+  (siec, HTTP 429, 5xx), limit strony 2 MB.
+- Deduplikacja wzgledem calej bazy: `watches.json` oraz
+  `data/generated-watch-catalog/accepted-imports.json`.
+- Wynik: artefakt `premiere-candidates` z `kandydaci.json`
+  i `kandydaci.md` (retencja 90 dni) oraz podsumowanie przebiegu
+  w zakladce Actions. Raport pokazuje liczbe nowych kandydatow,
+  kandydatow juz w katalogu i bledow pobrania.
+- **Bez automatycznego wdrozenia:** workflow ma tylko
+  `permissions: contents: read`, niczego nie commituje ani nie pushuje
+  i nie zmienia danych katalogu. Kandydaci czekaja na akceptacje
+  Sebastiana; dopiero zaakceptowane modele trafiaja do bazy patchem,
+  jak w `docs/premiery-logika.md`.
+- Blad jednej marki (blokada, timeout) trafia do raportu i nie wywraca
+  calego przebiegu (`--ci`); `--strict` przywraca kod wyjscia 1 przy
+  bledach, np. do recznej diagnostyki.
+
+Reczne uruchomienie lokalnie, tak jak w CI:
+
+```bash
+python3 scripts/scrape_premieres.py --ci --max-requests 5 \
+  --output premiere-candidates/kandydaci.json \
+  --report-md premiere-candidates/kandydaci.md
+```
+
+Rozszerzanie automatyzacji: dopisac marke do `PILOT_TARGETS`,
+podniesc `--max-requests` w workflow o te sama liczbe i dodac test
+parsera, jesli strona marki nie ma JSON-LD ani og:price.
