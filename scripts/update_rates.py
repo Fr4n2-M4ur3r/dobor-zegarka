@@ -5,7 +5,7 @@ import urllib.request
 from pathlib import Path
 
 URL = "https://api.nbp.pl/api/exchangerates/tables/A/?format=json"
-CODES = ["EUR", "CHF", "USD", "GBP", "JPY", "CZK", "AUD", "CAD"]
+CODES = ["EUR", "CHF", "USD", "GBP", "JPY", "CZK", "AUD", "CAD", "NZD"]
 
 def main():
     with urllib.request.urlopen(URL, timeout=30) as response:

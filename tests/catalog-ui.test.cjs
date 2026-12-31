@@ -1003,5 +1003,5 @@ test('price freshness tiers, stale labels and promo detection', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   assert.match(app, /promocja −\$\{promo\.discountPct\}%/);
   assert.match(app, /very-stale[\s\S]*opacity-60/);
-  assert.match(app, /watch-finder-v94|sw\.js\?v=94/);
+  assert.match(app, /watch-finder-v95|sw\.js\?v=95/);
 });
