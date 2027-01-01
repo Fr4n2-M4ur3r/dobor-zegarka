@@ -1,0 +1,60 @@
+Stan na 2027-01-01 rano: cache v101, katalog 6593 modeli i 297 marek. Automatyzacje premier i promocji w GitHub Actions są już na mainie — nie zmieniaj ich w tym zadaniu, kandydaci z nich czekają na akceptację Sebastiana.
+
+Zadanie: uzupełnienie bazy cen używanych w aplikacji „Dobór Zegarka” (repo dobor-zegarka) o mediany cen ofertowych dla kolejnych 1000 modeli.
+
+Kontekst projektu:
+- PWA, katalog w data/generated-watch-catalog/ (budowany skryptem scripts/build_watch_catalog.py), modele kuratorowane w watches.json, importy w accepted-imports.json, migawki cen w data/prices.json, kursy NBP w data/rates.json.
+- Pilot mediany (100 modeli) jest już wdrożony: dane w data/used-medians.json, build dokleja usedMedian do katalogu, modal dla stanu używanego pokazuje medianę z etykietą. Wzoruj się na formacie pilota, nie zmieniaj schematu bez potrzeby.
+- Wynik pilota: 21 modeli z medianą, 51 za mało ofert, 28 brak ofert.
+
+Zakres:
+- Wybierz kolejne 1000 modeli kuratorowanych z referencją i stanem używanym, których nie ma jeszcze w data/used-medians.json. Priorytet: popularne marki i modele.
+- Pracuj partiami po 100 modeli. Po każdej partii zapisz wyniki do data/used-medians.json i zaraportuj: ile modeli z medianą, ile za mało ofert, ile brak ofert.
+
+Zasady zbierania ofert (obowiązkowe):
+- Źródła: Chrono24 i eBay, tylko Kup Teraz (nie licytacje w trakcie).
+- Tylko dokładna referencja modelu. Bez części, uszkodzonych egzemplarzy, samych pasków/tarcz/kopert.
+- Każda oferta: cena, waluta, URL ogłoszenia jako dowód, data migawki.
+- Deduplikacja ofert po URL.
+- Waluty bez kursu NBP w data/rates.json odrzucaj (AUD/CAD do czasu dodania kursów).
+- Przeliczaj na PLN kursem NBP z dnia migawki.
+- Nie zgaduj cen. Brak ofert to poprawny wynik, zapisz go jako brak.
+
+Obliczenia i etykiety:
+- 5+ ofert: mediana + typowy zakres środkowych 50% ofert; etykieta „Mediana cen ofertowych używanych z [data] · [n] ofert · Chrono24/eBay”.
+- 1–4 oferty: „Za mało ofert do mediany (n z [data])”, bez pokazywania pojedynczej ceny.
+- 0 ofert po sprawdzeniu: „Brak ofert używanych z [data]”.
+- Model nigdy nie sprawdzony zostaje przy „cena nie została podana”.
+
+Weryfikacja po każdej partii i na końcu:
+- python3 scripts/build_watch_catalog.py — ma być 0 błędów i 0 ostrzeżeń.
+- Pełne testy JS i Python — wszystkie zielone.
+- Podbij wersję cache w sw.js o 1 na końcu całego zadania.
+- Nie zmieniaj logiki UI, filtrów, quizu ani suwaka nowy/używany; tylko dane median i ewentualne minimalne poprawki builda.
+- Nie usuwaj istniejących migawek cen ani danych pilota.
+
+Raport końcowy:
+- Ile z 1000 modeli ma medianę, ile za mało ofert, ile brak ofert.
+- 10 przykładowych median z liczbą ofert.
+- Lista modeli, których nie udało się sprawdzić (z powodem), do późniejszego powrotu.
+
+Zadania dodatkowe po medianach, jeśli starczy pakietu:
+- 324 niezweryfikowane ceny v2: modele kuratorowane bez migawki ceny; sprawdź cenę nowego u producenta/dealerów z dowodem i datą, zapisz migawkę w data/prices.json; brak ceny zostaje brakiem, cena „na priv” = nieustalona.
+- 285 legacy MSRP bez migawki: uzupełnij źródło, walutę i datę migawki MSRP; bez dowodu nie dopisuj.
+Kursy AUD/CAD/NZD już działają. Braki po regułach na 2026-12-31: kategoria 0, pasek 496, kolor 551, mechanizm 0 — tych nie ruszaj w tym zadaniu.
+
+Kolejne zadanie po medianach: najniższa cena nowego z polskich sklepów.
+- Pilot wdrożony: data/lowest-new.json, 100 modeli, 58 z ofertą, 104 oferty, migawka 30.12.2026; przycisk w modalu nowego „Najniższa znaleziona cena z [data] · [sklep] · [cena]”.
+- Rozszerz o kolejne 1000 modeli kuratorowanych z referencją i stanem nowym, partiami po 100.
+- Sklepy priorytetowo: Zegarek.net, Westwatches.pl, Zegarmistrz.com, Zegarownia.pl, CrazyTime.pl, Zegarki.pl, Time Trend, zegarki.zgora.pl, Zatoka Zegarków i inne polskie sklepy zegarkowe.
+- Tylko dokładna referencja, cena PLN, URL, data migawki, dostępność; oferty niedostępne odrzucaj, BackOrder/na zamówienie zachowaj jako zamawialne. Brak oferty = jawny brak, nie zgaduj.
+- Raport po partiach: ile modeli z ofertą, rozkład sklepów, przykłady najniższych.
+
+Kolejne zadanie: rozszerzenie scrapera premier o kolejne marki.
+- Pilot wdrożony: scripts/scrape_premieres.py, 5 marek (Farer, Traska, Baltic, Brew, Tsao Baltimore), workflow GitHub Actions .github/workflows/premiere-candidates.yml jest już na mainie i co poniedziałek wypisuje kandydatów do akceptacji, bez automatycznego wdrażania do katalogu.
+- Rozszerzaj o kolejne marki partiami po 5 marek, priorytet mikromarki i marki z katalogu o prostych sklepach (Shopify/WooCommerce, JSON-LD Product, og:price).
+- Dla każdej marki: adres strony producenta/kolekcji, parser ceny/referencji/specyfikacji, status VAT tylko wprost ze strony producenta, deduplikacja względem watches.json i data/generated-watch-catalog/accepted-imports.json (inCatalog).
+- Limity jak w pilocie: maks. zapytań na przebieg, timeout, przerwa między zapytaniami, ponowienie tylko dla błędów przejściowych (sieć, HTTP 429, 5xx), limit rozmiaru strony. Błąd jednej marki nie wywraca przebiegu.
+- Po każdej partii: testy jednostkowe parsera na fixture'ach w tests/test_scrape_premieres.py, raport kandydatów (nowi / już w katalogu / błędy) i aktualizacja docs/scraper-premier.md.
+- Bez automatycznego wdrażania: kandydaci czekają na decyzję Sebastiana, workflow tylko permissions: contents: read, niczego nie commituje ani nie pushuje, dane katalogu bez zmian.
+- Weryfikacja: pełne testy JS i Python zielone, build katalogu 0 błędów i 0 ostrzeżeń.
