@@ -1,0 +1,731 @@
+diff --git a/app.js b/app.js
+index a39ff2b..c65d5e3 100644
+--- a/app.js
++++ b/app.js
+@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
+ const PAGE_SIZE = 48;
+ // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
+ // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
+-const ASSET_VERSION = '103';
++const ASSET_VERSION = '104';
+ const SEARCH_DEBOUNCE_MS = 200;
+ 
+ let WATCHES = [];
+@@ -626,6 +626,12 @@ let searchDebounceTimer = null;
+ 
+ const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
+ const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
++const FAVORITES_STORAGE_KEY = 'dobor_zegarka_favorites_v1';
++const COMPARE_STORAGE_KEY = 'dobor_zegarka_compare_v1';
++const SAVED_SEARCHES_STORAGE_KEY = 'dobor_zegarka_saved_searches_v1';
++const FAVORITE_PRICES_STORAGE_KEY = 'dobor_zegarka_favorite_prices_v1';
++const COMPARE_MAX = 3;
++let favoritesOnly = false;
+ 
+ const el = (id) => document.getElementById(id);
+ 
+@@ -728,6 +734,268 @@ function updateSavedQuizUI() {
+   clearBtn?.classList.remove('hidden');
+ }
+ 
++// --- Ulubione, porównanie modeli i zapisane wyszukiwania ---
++// Wszystko lokalnie (localStorage), bez konta i bez wysyłania danych.
++function loadStoredIds(key) {
++  try {
++    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
++    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
++  } catch { return []; }
++}
++function saveStoredIds(key, ids) {
++  try { localStorage.setItem(key, JSON.stringify(ids)); } catch {}
++}
++let favoriteIds = new Set(loadStoredIds(FAVORITES_STORAGE_KEY));
++function loadFavoritePrices() {
++  try { const p = JSON.parse(localStorage.getItem(FAVORITE_PRICES_STORAGE_KEY) || '{}'); return p && typeof p === 'object' ? p : {}; }
++  catch { return {}; }
++}
++let favoritePrices = loadFavoritePrices();
++// Spadek ceny / pojawienie się oferty względem ceny z chwili dodania
++// do ulubionych. Sprawdzane lokalnie przy wczytaniu katalogu, bez konta.
++function favoritePriceAlert(w) {
++  if (!w || !favoriteIds.has(w.id) || !(w.id in favoritePrices)) return null;
++  const before = favoritePrices[w.id];
++  const now = getWatchPrice(w);
++  if (before > 0 && now > 0 && now < before) return `Cena spadła: ${formatPrice(before)} → ${formatPrice(now)}`;
++  if (!before && now > 0) return `Pojawiła się cena: ${formatPrice(now)}`;
++  return null;
++}
++function favoritePriceAlerts() {
++  return WATCHES.map((w) => ({ watch: w, alert: favoritePriceAlert(w) })).filter((x) => x.alert);
++}
++let compareIds = loadStoredIds(COMPARE_STORAGE_KEY).slice(0, COMPARE_MAX);
++
++function isFavorite(id) { return favoriteIds.has(id); }
++function isInCompare(id) { return compareIds.includes(id); }
++
++function updateFavoritesUI() {
++  const btn = el('favoritesBtn');
++  if (btn) {
++    const alerts = WATCHES.length ? favoritePriceAlerts().length : 0;
++    btn.textContent = `♥ Ulubione (${favoriteIds.size})${alerts ? ` · ${alerts} ${alerts === 1 ? 'zmiana ceny' : 'zmiany cen'}` : ''}`;
++    btn.setAttribute?.('aria-pressed', String(favoritesOnly));
++    btn.classList?.toggle?.('action-btn-active', favoritesOnly);
++  }
++}
++function updateCompareUI() {
++  const btn = el('compareBtn');
++  if (btn) {
++    btn.textContent = `Porównaj (${compareIds.length}/${COMPARE_MAX})`;
++    btn.disabled = compareIds.length < 2;
++    btn.title = compareIds.length < 2
++      ? 'Wybierz 2–3 modele przyciskiem „Porównaj” na karcie'
++      : 'Pokaż porównanie wybranych modeli';
++  }
++}
++// Po zmianie ulubionych/porównania odświeżamy tylko przyciski na kartach
++// przez ponowny render bieżącej listy (bez gubienia wyników quizu).
++function refreshCurrentList() {
++  if (Array.isArray(lastQuizResults)) renderQuizResults(lastQuizResults, lastQuizMeta);
++  else if (WATCHES.length) renderResults();
++}
++function toggleFavorite(id) {
++  if (favoriteIds.has(id)) {
++    favoriteIds.delete(id);
++    delete favoritePrices[id];
++  } else {
++    favoriteIds.add(id);
++    const w = WATCHES.find((x) => x.id === id);
++    favoritePrices[id] = w ? getWatchPrice(w) : 0;
++  }
++  saveStoredIds(FAVORITES_STORAGE_KEY, [...favoriteIds]);
++  try { localStorage.setItem(FAVORITE_PRICES_STORAGE_KEY, JSON.stringify(favoritePrices)); } catch {}
++  updateFavoritesUI();
++  refreshCurrentList();
++}
++function toggleCompare(id) {
++  if (compareIds.includes(id)) {
++    compareIds = compareIds.filter((x) => x !== id);
++  } else if (compareIds.length >= COMPARE_MAX) {
++    if (typeof window.alert === 'function') {
++      window.alert(`Możesz porównać najwyżej ${COMPARE_MAX} modele. Usuń jeden z porównania, żeby dodać kolejny.`);
++    }
++    return false;
++  } else {
++    compareIds = [...compareIds, id];
++  }
++  saveStoredIds(COMPARE_STORAGE_KEY, compareIds);
++  updateCompareUI();
++  refreshCurrentList();
++  return true;
++}
++function clearCompare() {
++  compareIds = [];
++  saveStoredIds(COMPARE_STORAGE_KEY, compareIds);
++  updateCompareUI();
++  el('compareModal')?.classList?.add('hidden');
++  refreshCurrentList();
++}
++function compareRows(watches) {
++  const val = (fn) => watches.map(fn);
++  return [
++    ['Cena', val((w) => formatPriceSummary(w))],
++    ['Referencja', val((w) => w.ref || 'brak')],
++    ['Kategoria', val((w) => CATEGORY_LABELS[w.category] || w.category || 'brak')],
++    ['Mechanizm', val((w) => MOVEMENT_LABELS[w.movement] || 'brak informacji o mechanizmie')],
++    ['Średnica koperty', val((w) => formatSizeLabel(w))],
++    ['Lug-to-lug', val((w) => { const i = resolveLugToLug(w); return i?.value ? `${i.value} mm${i.estimated ? ' (szac.)' : ''}` : 'brak'; })],
++    ['Wodoszczelność', val((w) => w.waterResistanceM ? `${w.waterResistanceM} m` : 'brak')],
++    ['Kolor tarczy', val((w) => w.color ? formatColorLabel(w.color) : 'brak')],
++    ['Pasek / bransoleta', val((w) => formatStrapLabel(w) || 'brak')],
++    ['Komplikacje', val((w) => (w.complications || []).map((t) => COMPLICATION_LABELS[t]).filter(Boolean).join(', ') || 'brak')],
++    ['Stan', val((w) => isVintageWatch(w) ? 'vintage (używany)' : (w.condition || []).map((c) => c === 'nowy' ? 'nowy' : 'używany').join(' / ') || 'brak')],
++  ];
++}
++function renderCompare() {
++  const watches = compareIds.map((id) => WATCHES.find((w) => w.id === id)).filter(Boolean);
++  const wrap = el('compareTableWrap');
++  if (!wrap) return watches;
++  if (watches.length < 2) {
++    wrap.innerHTML = '<p class="text-sm text-slate-400">Wybierz 2–3 modele przyciskiem „Porównaj” na karcie.</p>';
++    return watches;
++  }
++  const head = watches.map((w) =>
++    `<th scope="col"><span class="block text-xs uppercase tracking-wider text-indigo-400">${escapeHtml(w.brand)}</span>${escapeHtml(w.model)}<button type="button" class="compare-remove" onclick="toggleCompare('${w.id}'); renderCompare();">Usuń</button></th>`).join('');
++  const rows = compareRows(watches).map(([label, values]) =>
++    `<tr><th scope="row">${escapeHtml(label)}</th>${values.map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('');
++  wrap.innerHTML = `<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Cecha</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
++  return watches;
++}
++function openCompare() {
++  renderCompare();
++  el('compareModal')?.classList?.remove('hidden');
++}
++
++// Zapisane wyszukiwania: cały stan filtrów + zapytanie, lokalnie.
++const SAVED_SEARCH_FIELDS = ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr', 'sortBy'];
++function loadSavedSearches() {
++  try {
++    const parsed = JSON.parse(localStorage.getItem(SAVED_SEARCHES_STORAGE_KEY) || '[]');
++    return Array.isArray(parsed) ? parsed.filter((s) => s && s.name && s.state) : [];
++  } catch { return []; }
++}
++function storeSavedSearches(list) {
++  try { localStorage.setItem(SAVED_SEARCHES_STORAGE_KEY, JSON.stringify(list)); } catch {}
++}
++function captureSearchState() {
++  const state = { query: el('watchSearch')?.value || '' };
++  for (const id of SAVED_SEARCH_FIELDS) state[id] = el(id)?.value || 'any';
++  state.microOnly = Boolean(el('microOnly')?.checked);
++  state.l2lMeasuredOnly = Boolean(el('l2lMeasuredOnly')?.checked);
++  state.complications = getSelectedComplications();
++  state.finishStyles = getSelectedFinishStyles();
++  state.favoritesOnly = favoritesOnly;
++  return state;
++}
++function savedSearchName(state, count) {
++  if (state.query?.trim()) return state.query.trim();
++  const parts = [state.brand, state.purpose, state.movement].filter((v) => v && v !== 'any');
++  return parts.length ? parts.join(' · ') : `Zapisane wyszukiwanie ${count + 1}`;
++}
++function saveCurrentSearch() {
++  const state = captureSearchState();
++  const list = loadSavedSearches();
++  let name = savedSearchName(state, list.length);
++  if (typeof window.prompt === 'function') {
++    const answer = window.prompt('Nazwa zapisanego wyszukiwania:', name);
++    if (answer === null) return null;
++    if (answer.trim()) name = answer.trim();
++  }
++  const entry = { id: `s${Date.now()}`, name, state, savedAt: new Date().toISOString() };
++  storeSavedSearches([...list, entry]);
++  renderSavedSearches();
++  return entry;
++}
++function applySavedSearch(id) {
++  const entry = loadSavedSearches().find((s) => s.id === id);
++  if (!entry) return false;
++  const state = entry.state;
++  if (el('watchSearch')) el('watchSearch').value = state.query || '';
++  for (const field of SAVED_SEARCH_FIELDS) {
++    if (field !== 'brand' && el(field)) el(field).value = state[field] || 'any';
++  }
++  if (el('microOnly')) el('microOnly').checked = Boolean(state.microOnly);
++  if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = Boolean(state.l2lMeasuredOnly);
++  const setChecks = (selector, values) => {
++    if (typeof document.querySelectorAll !== 'function') return;
++    document.querySelectorAll(selector).forEach((input) => { input.checked = (values || []).includes(input.value); });
++  };
++  setChecks('#complications input[type="checkbox"]', state.complications);
++  setChecks('#finishStyles input[type="checkbox"]', state.finishStyles);
++  updateComplicationsToggleLabel();
++  updateFinishStylesToggleLabel();
++  favoritesOnly = Boolean(state.favoritesOnly);
++  updateFavoritesUI();
++  updateBrandDropdown();
++  if (el('brand')) {
++    const wanted = state.brand || 'any';
++    el('brand').value = [...(el('brand').options || [])].some((o) => o.value === wanted) ? wanted : 'any';
++    if (!el('brand').options) el('brand').value = wanted;
++  }
++  renderResults();
++  return true;
++}
++function deleteSavedSearch(id) {
++  storeSavedSearches(loadSavedSearches().filter((s) => s.id !== id));
++  renderSavedSearches();
++}
++function renderSavedSearches() {
++  const panel = el('savedSearchesPanel');
++  const listEl = el('savedSearchesList');
++  if (!panel || !listEl) return;
++  const list = loadSavedSearches();
++  panel.classList?.toggle?.('hidden', list.length === 0);
++  listEl.innerHTML = list.map((s) =>
++    `<span class="saved-search-chip"><button type="button" onclick="applySavedSearch('${s.id}')" title="Zastosuj zapisane wyszukiwanie">${escapeHtml(s.name)}</button><button type="button" aria-label="Usuń zapisane wyszukiwanie ${escapeHtml(s.name)}" onclick="deleteSavedSearch('${s.id}')">✕</button></span>`).join('');
++}
++
++// „Dlaczego ten?” — które odpowiedzi quizu ten model spełnia.
++// Jawne reguły, bez procentów dopasowania.
++function quizWhyReasons(w, answers) {
++  if (!w || !answers) return [];
++  const reasons = [];
++  const budgets = {
++    '0_1000': [0, 1000, 'budżet do 1 000 zł'], '1000_3000': [1000, 3000, 'budżet 1 000–3 000 zł'],
++    '3000_5000': [3000, 5000, 'budżet 3 000–5 000 zł'], '5000_7500': [5000, 7500, 'budżet 5 000–7 500 zł'],
++    '7500_10000': [7500, 10000, 'budżet 7 500–10 000 zł'], '10000_20000': [10000, 20000, 'budżet 10 000–20 000 zł'],
++    '20000_50000': [20000, 50000, 'budżet 20 000–50 000 zł'], '50000_100000': [50000, 100000, 'budżet 50 000–100 000 zł'],
++    over_100000: [100000, Infinity, 'budżet powyżej 100 000 zł'],
++  };
++  const budget = budgets[answers.budget];
++  if (budget) {
++    const price = getWatchPrice(w);
++    const min = isFiniteNumber(w.priceRange?.min) ? w.priceRange.min : price;
++    const max = isFiniteNumber(w.priceRange?.max) ? w.priceRange.max : price;
++    if (price > 0 && min > budget[0] && max <= budget[1]) reasons.push(budget[2]);
++  }
++  const categories = {
++    gada: [['gada', 'uniwersal', 'everyday', 'field'], 'uniwersalny charakter'],
++    sportowy: [['sport', 'diver', 'nurek', 'chrono', 'pilot', 'toolwatch'], 'sportowy charakter'],
++    garniturowy: [['garnitur', 'dress', 'elegan', 'classic'], 'elegancki charakter'],
++  };
++  const cat = categories[answers.category];
++  if (cat && cat[0].some((n) => String(w.category || '').toLowerCase().includes(n))) reasons.push(cat[1]);
++  const movements = {
++    automatyczny: [['automat', 'automatic'], 'mechanizm automatyczny'],
++    mechaniczny: [['mechan', 'manual', 'hand-wound'], 'mechanizm mechaniczny'],
++    kwarc: [['kwarc', 'quartz', 'solar', 'eco-drive', 'radio'], 'mechanizm kwarcowy'],
++  };
++  const mov = movements[answers.movement];
++  if (mov && mov[0].some((n) => String(w.movement || '').toLowerCase().includes(n))) reasons.push(mov[1]);
++  const diameter = getWatchDiameter(w);
++  if (diameter !== null) {
++    if (answers.diameter === 'small' && diameter <= 38) reasons.push(`koperta ${diameter} mm (do 38 mm)`);
++    if (answers.diameter === 'medium' && diameter >= 38 && diameter <= 41) reasons.push(`koperta ${diameter} mm (38–41 mm)`);
++    if (answers.diameter === 'large' && diameter > 41) reasons.push(`koperta ${diameter} mm (powyżej 41 mm)`);
++  }
++  const wr = w.waterResistanceM || 0;
++  if (answers.waterResistance === 'swim' && wr >= 100) reasons.push(`wodoszczelność ${wr} m (min. 100 m)`);
++  if (answers.waterResistance === 'diver' && wr >= 200) reasons.push(`wodoszczelność ${wr} m (min. 200 m)`);
++  if (answers.waterResistance === 'casual' && wr >= 30) reasons.push(`wodoszczelność ${wr} m (min. 30 m)`);
++  return reasons;
++}
++
+ function getWatchPrice(w) {
+   const val = w.pricePln ?? w.price;
+   return isFiniteNumber(val) ? val : 0;
+@@ -2000,6 +2268,12 @@ function renderWatchCards(list, options = {}) {
+               ${isVintageWatch(w) ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
+             </div>
+             <p class="watch-card-desc text-xs text-slate-400 mt-3 line-clamp-3">${escapeHtml(translateDescriptionMaterials(w.desc))}</p>
++            ${favoritePriceAlert(w) ? `<p class="quiz-why">♥ ${escapeHtml(favoritePriceAlert(w))}</p>` : ''}
++            ${options.fromQuiz && options.answers ? (() => { const reasons = quizWhyReasons(w, options.answers); return `<p class="quiz-why"><strong>Dlaczego ten?</strong> ${reasons.length ? escapeHtml(reasons.join(' · ')) : 'Najbliższe dopasowanie przy twardych kryteriach budżetu i mechanizmu.'}</p>`; })() : ''}
++          </div>
++          <div class="card-actions">
++            <button type="button" class="action-btn" aria-pressed="${isFavorite(w.id)}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥ W ulubionych' : '♡ Ulubione'}</button>
++            <button type="button" class="action-btn" aria-pressed="${isInCompare(w.id)}" onclick="event.stopPropagation(); toggleCompare('${w.id}')">${isInCompare(w.id) ? '✓ W porównaniu' : '⇄ Porównaj'}</button>
+           </div>
+           <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+             <span class="inline-flex items-center min-h-[44px] px-2 -ml-2 text-xs text-slate-400">Szczegóły i oferty →</span>
+@@ -2121,6 +2395,7 @@ function renderResults() {
+   const state = getFilterState();
+   const filtered = WATCHES.filter(
+     (w) => watchFilterFailures(w, state).length === 0
++      && (!favoritesOnly || favoriteIds.has(w.id))
+   );
+ 
+   updateBrandDropdown();
+@@ -2150,7 +2425,7 @@ function scheduleSearchRender() {
+ 
+ function renderQuizResults(filtered, meta) {
+   const sorted = sortWatches(filtered);
+-  renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true });
++  renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true, answers: meta?.answers || lastQuizAnswers });
+ }
+ 
+ let detailRequestId = 0;
+@@ -2362,6 +2637,22 @@ async function init() {
+   }
+ 
+   updateSavedQuizUI();
++  updateFavoritesUI();
++  updateCompareUI();
++  renderSavedSearches();
++
++  el('favoritesBtn')?.addEventListener('click', () => {
++    favoritesOnly = !favoritesOnly;
++    updateFavoritesUI();
++    renderResults();
++  });
++  el('compareBtn')?.addEventListener('click', openCompare);
++  el('saveSearchBtn')?.addEventListener('click', saveCurrentSearch);
++  el('closeCompareModal')?.addEventListener('click', () => el('compareModal')?.classList.add('hidden'));
++  el('clearCompareBtn')?.addEventListener('click', clearCompare);
++  el('compareModal')?.addEventListener('click', (e) => {
++    if (e.target === el('compareModal')) el('compareModal').classList.add('hidden');
++  });
+ 
+   el('openQuizBtn')?.addEventListener('click', () => {
+     if (typeof window.openWatchQuiz === 'function') {
+@@ -2487,6 +2778,8 @@ async function init() {
+     closeFinishStylesDropdown();
+     if (el('sortBy')) el('sortBy').value = 'default';
+     el('microOnly').checked = false;
++    favoritesOnly = false;
++    updateFavoritesUI();
+     updateBrandDropdown();
+     renderResults();
+   });
+@@ -2507,6 +2800,7 @@ async function init() {
+       closeFinishStylesDropdown();
+       el('similarModal').classList.add('hidden');
+       el('detailModal')?.classList.add('hidden');
++      el('compareModal')?.classList.add('hidden');
+     }
+   });
+ 
+@@ -2515,4 +2809,10 @@ async function init() {
+   }
+ }
+ 
++window.toggleFavorite = toggleFavorite;
++window.toggleCompare = toggleCompare;
++window.renderCompare = renderCompare;
++window.applySavedSearch = applySavedSearch;
++window.deleteSavedSearch = deleteSavedSearch;
++
+ document.addEventListener('DOMContentLoaded', init);
+\ No newline at end of file
+diff --git a/catalog-loader.js b/catalog-loader.js
+index 2a8492f..297e9db 100644
+--- a/catalog-loader.js
++++ b/catalog-loader.js
+@@ -2,7 +2,7 @@
+   // Wersja katalogu w URL-u: normalny cache HTTP/service workera
+   // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
+   // ASSET_VERSION w app.js i parametrami ?v= w index.html.
+-  const CATALOG_VERSION = '103';
++  const CATALOG_VERSION = '104';
+   const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
+   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
+   const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;
+diff --git a/index.html b/index.html
+index 893b9e5..41dd618 100644
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,8 @@
+   <title>Dobór Zegarka – PWA</title>
+   <meta name="theme-color" content="#0f172a" />
+   <link rel="manifest" href="./manifest.json" />
+-  <link rel="stylesheet" href="./styles.css?v=103">
+-  <link rel="stylesheet" href="quiz/quiz.css?v=103">
++  <link rel="stylesheet" href="./styles.css?v=104">
++  <link rel="stylesheet" href="quiz/quiz.css?v=104">
+   <style>
+     .watch-card-media {
+       width: 100%;
+@@ -204,6 +204,24 @@
+     #closeDetailModal, #closeModal, #resetBtn, #detailSimilarBtn { min-height: 44px; min-width: 44px; }
+     label:has(> input[type="checkbox"]) { min-height: 44px; }
+     input[type="checkbox"] { width: 24px; height: 24px; flex: none; }
++    .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
++    .action-btn { min-height: 44px; padding: 0.4rem 0.8rem; border-radius: 0.6rem; border: 1px solid rgb(51 65 85); background: rgb(2 6 23); color: rgb(203 213 225); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
++    .action-btn[aria-pressed="true"] { border-color: rgb(99 102 241); color: #a5b4fc; background: rgb(30 27 75); }
++    .action-btn-active { border-color: rgb(99 102 241) !important; color: #a5b4fc !important; }
++    html.light .action-btn { background: #fff; color: #0f172a; border-color: #cbd5e1; }
++    .quiz-why { margin-top: 0.6rem; font-size: 0.75rem; line-height: 1.45; color: rgb(167 243 208); background: rgb(6 40 30 / 0.55); border: 1px solid rgb(6 95 70 / 0.6); border-radius: 0.6rem; padding: 0.5rem 0.65rem; overflow-wrap: break-word; }
++    html.light .quiz-why { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
++    .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid rgb(51 65 85); border-radius: 999px; overflow: hidden; }
++    .saved-search-chip button { min-height: 44px; padding: 0 0.8rem; background: rgb(15 23 42); color: rgb(226 232 240); font-size: 0.75rem; cursor: pointer; }
++    html.light .saved-search-chip button { background: #fff; color: #0f172a; }
++    .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
++    .compare-table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.8125rem; }
++    .compare-table th, .compare-table td { border: 1px solid rgb(51 65 85); padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
++    .compare-table thead th { background: rgb(2 6 23); }
++    .compare-table tbody th { color: rgb(148 163 184); font-weight: 600; white-space: nowrap; }
++    html.light .compare-table th, html.light .compare-table td { border-color: #cbd5e1; }
++    html.light .compare-table thead th { background: #f1f5f9; }
++    .compare-remove { display: block; margin-top: 0.35rem; min-height: 44px; font-size: 0.7rem; color: #fca5a5; cursor: pointer; }
+     @media (max-width: 640px) {
+       select, input[type="search"], button, #detailOfferLinks a, #detailOfficialLink { min-height: 44px; }
+     }
+@@ -453,6 +471,18 @@
+             class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition">
+             Edytuj odpowiedzi quizu
+           </button>
++          <button id="favoritesBtn" type="button" aria-pressed="false"
++            class="min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition">
++            ♥ Ulubione (0)
++          </button>
++          <button id="compareBtn" type="button" disabled
++            class="min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition disabled:opacity-50">
++            Porównaj (0/3)
++          </button>
++          <button id="saveSearchBtn" type="button"
++            class="min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium transition">
++            Zapisz wyszukiwanie
++          </button>
+           <button id="clearSavedQuizBtn" type="button"
+             class="hidden min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs transition"
+             title="Usuń zapisane wyniki quizu">
+@@ -466,11 +496,31 @@
+       </div>
+     </section>
+ 
++    <section id="savedSearchesPanel" class="hidden mb-4">
++      <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Zapisane wyszukiwania</h2>
++      <div id="savedSearchesList" class="flex flex-wrap gap-2"></div>
++    </section>
++
+     <!-- Wyniki -->
+     <div id="resultsCount" class="text-sm text-slate-400 mb-4"></div>
+     <main id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
+   </div>
+ 
++  <!-- Modal porównania modeli -->
++  <div id="compareModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
++    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5">
++      <div class="flex items-start justify-between gap-3 mb-4">
++        <div>
++          <h2 class="text-lg font-bold">Porównanie modeli</h2>
++          <p class="text-xs text-slate-400 mt-1">2–3 modele obok siebie. Na telefonie tabelę przewijasz w bok.</p>
++        </div>
++        <button id="closeCompareModal" type="button" aria-label="Zamknij porównanie" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
++      </div>
++      <div id="compareTableWrap"></div>
++      <button id="clearCompareBtn" type="button" class="mt-4 min-h-[44px] px-3 text-xs text-slate-400 hover:text-white">Wyczyść porównanie</button>
++    </div>
++  </div>
++
+   <!-- Modal podobnych modeli -->
+   <div id="similarModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6">
+@@ -579,9 +629,9 @@
+     </div>
+   </div>
+ 
+-  <script src="./quiz/quiz.js?v=103"></script>
+-  <script src="./catalog-loader.js?v=103"></script>
+-  <script src="./app.js?v=103"></script>
++  <script src="./quiz/quiz.js?v=104"></script>
++  <script src="./catalog-loader.js?v=104"></script>
++  <script src="./app.js?v=104"></script>
+   <script>
+     (() => {
+       const brandEl = document.getElementById("detailBrand");
+diff --git a/sw.js b/sw.js
+index 208fd67..4f9a9eb 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,20 +1,20 @@
+-const CACHE_NAME = 'watch-finder-v103';
++const CACHE_NAME = 'watch-finder-v104';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+-// Zasoby wersjonowane (?v=103): cache-first, nowa wersja = nowy URL.
++// Zasoby wersjonowane (?v=104): cache-first, nowa wersja = nowy URL.
+ // Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
+ // w catalog-loader.js i parametrami ?v= w index.html.
+ const ASSETS = [
+   './',
+   './index.html',
+-  './styles.css?v=103',
+-  './app.js?v=103',
+-  './catalog-loader.js?v=103',
+-  './data/generated-watch-catalog/search-index.json?v=103',
++  './styles.css?v=104',
++  './app.js?v=104',
++  './catalog-loader.js?v=104',
++  './data/generated-watch-catalog/search-index.json?v=104',
+   './manifest.json',
+-  './quiz/quiz.css?v=103',
+-  './quiz/quiz.js?v=103'
++  './quiz/quiz.css?v=104',
++  './quiz/quiz.js?v=104'
+ ];
+ 
+ async function trimCache(cacheName, maxEntries) {
+diff --git a/tests/catalog-loader.test.cjs b/tests/catalog-loader.test.cjs
+index ef4cace..54bbfd9 100644
+--- a/tests/catalog-loader.test.cjs
++++ b/tests/catalog-loader.test.cjs
+@@ -38,31 +38,31 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
+   };
+   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=103': index,
+-    './data/generated-watch-catalog/watches-001.json?v=103': [fullWatch],
++    './data/generated-watch-catalog/search-index.json?v=104': index,
++    './data/generated-watch-catalog/watches-001.json?v=104': [fullWatch],
+   });
+ 
+   const result = await catalog.loadCatalog();
+   assert.equal(result.source, 'index');
+   assert.equal(result.watches.length, 1);
+-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=103']);
++  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=104']);
+ 
+   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
+   await catalog.loadWatch(result.watches[0]);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=103',
+-    './data/generated-watch-catalog/watches-001.json?v=103',
++    './data/generated-watch-catalog/search-index.json?v=104',
++    './data/generated-watch-catalog/watches-001.json?v=104',
+   ]);
+   // Wersjonowane URL-e i normalny cache zamiast no-store.
+   assert.ok(requestOptions.every((options) => options?.cache === 'default'));
+-  assert.equal(catalog.CATALOG_VERSION, '103');
++  assert.equal(catalog.CATALOG_VERSION, '104');
+ });
+ 
+ test('falls back to watches.json if the generated index is unavailable', async () => {
+   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=103': new Error('offline'),
+-    './watches.json?v=103': fallback,
++    './data/generated-watch-catalog/search-index.json?v=104': new Error('offline'),
++    './watches.json?v=104': fallback,
+   });
+ 
+   const result = await catalog.loadCatalog();
+@@ -70,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
+   assert.equal(result.source, 'fallback');
+   assert.deepEqual(result.watches, fallback);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=103',
+-    './watches.json?v=103',
++    './data/generated-watch-catalog/search-index.json?v=104',
++    './watches.json?v=104',
+   ]);
+ });
+ 
+ test('falls back to watches.json for a failed detail chunk', async () => {
+   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/watches-001.json?v=103': new Error('chunk offline'),
+-    './watches.json?v=103': [fallbackWatch],
++    './data/generated-watch-catalog/watches-001.json?v=104': new Error('chunk offline'),
++    './watches.json?v=104': [fallbackWatch],
+   });
+ 
+   const result = await catalog.loadWatch({
+@@ -90,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
+ 
+   assert.deepEqual(result, fallbackWatch);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/watches-001.json?v=103',
+-    './watches.json?v=103',
++    './data/generated-watch-catalog/watches-001.json?v=104',
++    './watches.json?v=104',
+   ]);
+ });
+\ No newline at end of file
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index cf16139..3bdb1d4 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   const requestsBeforeDetails = page.requests.length;
+   await page.window.openDetails('casio-f91w');
+   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
+-    './data/generated-watch-catalog/watches-001.json?v=103',
++    './data/generated-watch-catalog/watches-001.json?v=104',
+   ]);
+   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+@@ -1058,7 +1058,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+   // Lokalny CSS zamiast Tailwind CDN runtime.
+   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
+-  assert.match(html, /styles\.css\?v=103/);
++  assert.match(html, /styles\.css\?v=104/);
+   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
+   assert.match(styles, /\.bg-slate-950/);
+@@ -1071,10 +1071,73 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   assert.match(app, /searchScoreCacheQuery/);
+   // Liczniki w jednym przejściu katalogu.
+   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
+-  // Wersjonowane URL-e, normalny cache, zgodna wersja v103 wszędzie.
++  // Wersjonowane URL-e, normalny cache, zgodna wersja v104 wszędzie.
+   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
+-  assert.match(app, /ASSET_VERSION = '103'/);
+-  assert.match(loader, /CATALOG_VERSION = '103'/);
+-  assert.match(sw, /watch-finder-v103/);
++  assert.match(app, /ASSET_VERSION = '104'/);
++  assert.match(loader, /CATALOG_VERSION = '104'/);
++  assert.match(sw, /watch-finder-v104/);
+   assert.match(sw, /searchParams\.has\('v'\)/);
+ });
++
++
++test('favorites, compare, saved searches and quiz why reasons', () => {
++  const page = createPageContext();
++  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
++    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
++  }
++  const ctx = page.context;
++  const watch = {
++    id: 'fav-1', brand: 'Seiko', model: '5 Sports', ref: 'SRPE53K1',
++    category: 'gada', movement: 'automatyczny', diameterMm: 40,
++    waterResistanceM: 100, pricePln: 1200, color: 'black', strap: 'bransoleta',
++  };
++  // Ulubione i porównanie przełączają się i trafiają na kartę.
++  assert.equal(ctx.isFavorite('fav-1'), false);
++  ctx.toggleFavorite('fav-1');
++  assert.equal(ctx.isFavorite('fav-1'), true);
++  assert.match(ctx.renderWatchCards([watch]), /♥ W ulubionych/);
++  ctx.toggleCompare('fav-1');
++  ctx.toggleCompare('fav-2');
++  assert.equal(ctx.isInCompare('fav-2'), true);
++  assert.match(ctx.renderWatchCards([watch]), /✓ W porównaniu/);
++  // Limit porównania: czwarty model nie wchodzi.
++  ctx.toggleCompare('fav-3');
++  assert.equal(ctx.toggleCompare('fav-4'), false);
++  assert.equal(ctx.isInCompare('fav-4'), false);
++  // Tabela porównania z kluczowymi wierszami.
++  vm.runInNewContext(`WATCHES = [${JSON.stringify(watch)}, { ...${JSON.stringify(watch)}, id: 'fav-2', model: 'Inny', pricePln: 900 }]`, ctx);
++  ctx.renderCompare();
++  const table = page.elements.get('compareTableWrap').innerHTML;
++  assert.match(table, /compare-table/);
++  assert.match(table, /Mechanizm/);
++  assert.match(table, /Wodoszczelność/);
++  // „Dlaczego ten?” tylko spełnione odpowiedzi, bez procentów.
++  const reasons = ctx.quizWhyReasons(watch, {
++    budget: '1000_3000', category: 'gada', movement: 'automatyczny',
++    diameter: 'medium', waterResistance: 'swim',
++  });
++  assert.equal(reasons.length, 5);
++  assert.match(reasons.join(' '), /budżet 1 000–3 000 zł/);
++  assert.doesNotMatch(reasons.join(' '), /%/);
++  const card = ctx.renderWatchCards([watch], { fromQuiz: true, answers: { budget: '1000_3000', movement: 'automatyczny' } });
++  assert.match(card, /Dlaczego ten\?/);
++  // Zapisane wyszukiwanie: zapis, lista i zastosowanie stanu.
++  page.elements.get('watchSearch').value = 'seiko';
++  const entry = ctx.saveCurrentSearch();
++  assert.equal(entry.name, 'seiko');
++  assert.match(page.elements.get('savedSearchesList').innerHTML, /seiko/);
++  page.elements.get('watchSearch').value = '';
++  assert.equal(ctx.applySavedSearch(entry.id), true);
++  assert.equal(page.elements.get('watchSearch').value, 'seiko');
++  ctx.deleteSavedSearch(entry.id);
++  assert.equal(ctx.loadSavedSearches().length, 0);
++  // Alert cenowy ulubionych: spadek względem ceny przy dodaniu.
++  vm.runInNewContext(`WATCHES = [${JSON.stringify(watch)}]; favoritePrices = { 'fav-1': 1500 }`, ctx);
++  assert.match(ctx.favoritePriceAlert(watch), /Cena spadła/);
++  assert.equal(ctx.favoritePriceAlerts().length, 1);
++  // UI w HTML: przyciski, panel i modal porównania.
++  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
++  for (const id of ['favoritesBtn', 'compareBtn', 'saveSearchBtn', 'savedSearchesPanel', 'compareModal', 'compareTableWrap']) {
++    assert.match(html, new RegExp(`id="${id}"`));
++  }
++});
+diff --git a/tests/service-worker.test.cjs b/tests/service-worker.test.cjs
+index 0367da2..757aa02 100644
+--- a/tests/service-worker.test.cjs
++++ b/tests/service-worker.test.cjs
+@@ -55,10 +55,10 @@ test('install precaches app and index, not fallback or full-data chunks', async
+   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
+   await installPromise;
+ 
+-  assert.ok(worker.addedAssets.includes('./styles.css?v=103'));
+-  assert.ok(worker.addedAssets.includes('./app.js?v=103'));
+-  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=103'));
+-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=103'));
++  assert.ok(worker.addedAssets.includes('./styles.css?v=104'));
++  assert.ok(worker.addedAssets.includes('./app.js?v=104'));
++  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=104'));
++  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=104'));
+   assert.equal(worker.addedAssets.includes('./watches.json'), false);
+   assert.equal(
+     worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
+@@ -89,7 +89,7 @@ test('versioned assets are cache-first after the first fetch', async () => {
+   const worker = createServiceWorker();
+   const request = {
+     method: 'GET',
+-    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=103',
++    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=104',
+     mode: 'cors',
+   };
+   let first;
