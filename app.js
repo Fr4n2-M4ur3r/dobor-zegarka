@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '106';
+const ASSET_VERSION = '107';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -2271,6 +2271,49 @@ function renderWatchPlaceholder(watch) {
     </div>`;
 }
 
+
+// Szkice rodzajów zegarków: własne rysunki SVG (bez zdjęć modeli,
+// decyzja Sebastiana). Rodzaj z kategorii, GMT/chronograf także
+// z komplikacji, gdy kategoria jest inna.
+const SKETCH_LABELS = {
+  diver: 'Diver', field: 'Field', garniturowy: 'Garniturowy',
+  luksusowy: 'Luksusowy', chronograf: 'Chronograf', gmt: 'GMT',
+  pilot: 'Pilot', toolwatch: 'Toolwatch', gada: 'GADA',
+  sportowy: 'Sportowy', sport: 'Sportowy', smartwatch: 'Smartwatch',
+  neutral: 'Zegarek'
+};
+function getWatchSketchKind(watch) {
+  const complications = watch?.complications || [];
+  if (watch?.category === 'gmt' || complications.includes('gmt')) return 'gmt';
+  if (watch?.category === 'chronograf' || complications.includes('chronograph')) return 'chronograf';
+  const category = String(watch?.category || '').toLowerCase();
+  return SKETCH_LABELS[category] ? category : 'neutral';
+}
+function renderWatchSketch(watch) {
+  const kind = getWatchSketchKind(watch);
+  const label = SKETCH_LABELS[kind];
+  const ticks = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6;
+    const r1 = kind === 'diver' || kind === 'gmt' ? 19 : 21;
+    return `<line x1="${(40 + r1 * Math.sin(a)).toFixed(1)}" y1="${(48 - r1 * Math.cos(a)).toFixed(1)}" x2="${(40 + 24 * Math.sin(a)).toFixed(1)}" y2="${(48 - 24 * Math.cos(a)).toFixed(1)}"/>`;
+  }).join('');
+  const extras = {
+    diver: '<path class="sketch-accent-fill" d="M40 14 L46 24 L34 24 Z"/><circle cx="40" cy="48" r="30" class="sketch-bezel"/>',
+    gmt: '<path class="sketch-gmt-top" d="M14 48 A26 26 0 0 1 66 48"/><path class="sketch-gmt-bottom" d="M14 48 A26 26 0 0 0 66 48"/><line class="sketch-accent" x1="40" y1="48" x2="58" y2="34"/><path class="sketch-accent-fill" d="M58 30 L62 38 L53 37 Z"/>',
+    chronograf: '<circle cx="28" cy="42" r="7"/><circle cx="52" cy="42" r="7"/><circle cx="40" cy="60" r="7"/><line x1="66" y1="30" x2="72" y2="26"/><line x1="66" y1="66" x2="72" y2="70"/>',
+    field: '<path d="M40 20 L45 29 L35 29 Z"/><line x1="40" y1="24" x2="40" y2="72"/><line x1="16" y1="48" x2="64" y2="48"/>',
+    pilot: '<path d="M40 18 L46 29 L34 29 Z"/><circle cx="40" cy="33" r="1.8" class="sketch-accent-fill"/><circle cx="34" cy="30" r="1.8" class="sketch-accent-fill"/><circle cx="46" cy="30" r="1.8" class="sketch-accent-fill"/>',
+    toolwatch: '<rect x="13" y="21" width="54" height="54" rx="10"/><circle cx="19" cy="27" r="1.8"/><circle cx="61" cy="27" r="1.8"/><circle cx="19" cy="69" r="1.8"/><circle cx="61" cy="69" r="1.8"/>',
+    smartwatch: '<rect x="18" y="20" width="44" height="56" rx="13"/><line x1="66" y1="38" x2="70" y2="38"/>',
+    garniturowy: '<circle cx="40" cy="48" r="28" class="sketch-thin"/>',
+    luksusowy: '<circle cx="40" cy="48" r="28" class="sketch-thin"/><circle cx="40" cy="48" r="24" class="sketch-thin"/>'
+  }[kind] || '';
+  const caseShape = ['toolwatch', 'smartwatch'].includes(kind)
+    ? ''
+    : `<circle cx="40" cy="48" r="${kind === 'diver' || kind === 'gmt' ? 31 : 28}"/>`;
+  return `<div class="watch-sketch sketch-${kind}" role="img" aria-label="Szkic rodzaju zegarka: ${label}" title="${label}"><svg viewBox="0 0 80 96" aria-hidden="true" focusable="false"><path d="M31 2 L35 20 M49 2 L45 20 M31 94 L35 76 M49 94 L45 76"/><rect x="68" y="43" width="5" height="10" rx="2"/>${caseShape}${extras}<g class="sketch-ticks">${ticks}</g><line x1="40" y1="48" x2="29" y2="39"/><line x1="40" y1="48" x2="49" y2="31"/><circle cx="40" cy="48" r="2.4" class="sketch-accent-fill"/></svg><span class="watch-sketch-label">${label}</span></div>`;
+}
+
 // Opis na karcie jest świadomie skracany CSS-em do 3 linii z wielokropkiem
 // (.watch-card-desc / line-clamp-3); pełny opis bez ucinania pokazuje modal.
 function renderWatchCards(list, options = {}) {
@@ -2281,11 +2324,14 @@ function renderWatchCards(list, options = {}) {
 
       return `
         <article onclick="openDetails('${w.id}')" class="watch-card cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-          <div>
+          <div class="watch-card-main">
+            ${renderWatchSketch(w)}
+            <div class="watch-card-content">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <p class="watch-card-brand text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
-                <h3 class="text-base font-bold leading-snug break-words">${w.model}</h3>
+                <p class="watch-card-brand text-xs uppercase tracking-wider text-indigo-400 font-semibold">${escapeHtml(w.brand)}</p>
+                <h3 class="text-base font-bold leading-snug break-words">${escapeHtml(w.model)}</h3>
+                ${w.ref ? `<p class="watch-card-ref">Ref. ${escapeHtml(w.ref)}</p>` : ''}
               </div>
               <div class="text-right shrink-0 max-w-[45%]">
                 ${options.fromQuiz ? '<span class="block text-xs font-bold text-emerald-400">Podobny model</span>' : ''}
@@ -2305,6 +2351,7 @@ function renderWatchCards(list, options = {}) {
             <p class="watch-card-desc text-xs text-slate-400 mt-3 line-clamp-3">${escapeHtml(translateDescriptionMaterials(w.desc))}</p>
             ${favoritePriceAlert(w) ? `<p class="quiz-why">♥ ${escapeHtml(favoritePriceAlert(w))}</p>` : ''}
             ${options.fromQuiz && options.answers ? (() => { const reasons = quizWhyReasons(w, options.answers); return `<p class="quiz-why"><strong>Dlaczego ten?</strong> ${reasons.length ? escapeHtml(reasons.join(' · ')) : 'Najbliższe dopasowanie przy twardych kryteriach budżetu i mechanizmu.'}</p>`; })() : ''}
+            </div>
           </div>
           <div class="card-actions">
             <button type="button" class="action-btn favorite-heart-btn" aria-pressed="${isFavorite(w.id)}" aria-label="${isFavorite(w.id) ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}" title="${isFavorite(w.id) ? 'W ulubionych' : 'Ulubione'}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥' : '♡'}</button>

@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=106">
-  <link rel="stylesheet" href="quiz/quiz.css?v=106">
+  <link rel="stylesheet" href="./styles.css?v=107">
+  <link rel="stylesheet" href="quiz/quiz.css?v=107">
   <style>
     .watch-card-media {
       width: 100%;
@@ -295,6 +295,27 @@
     /* Placeholder tylko w modalu: pełna szerokość, bez pustego okna. */
     #detailImageWrap { margin-bottom: 1rem; }
     #detailImageWrap .watch-card-media { border-color: var(--border-soft); }
+
+    /* Szkic rodzaju zegarka po lewej stronie karty (własne SVG,
+       bez zdjęć modeli); po prawej producent, nazwa, ref i info. */
+    .watch-card-main { display: flex; gap: 0.85rem; align-items: flex-start; min-width: 0; }
+    .watch-card-content { flex: 1 1 auto; min-width: 0; }
+    .watch-card-ref { font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 0.15rem; }
+    .watch-sketch { flex: 0 0 5.25rem; width: 5.25rem; padding: 0.45rem 0.35rem 0.35rem; border: 1px solid var(--border-soft); border-radius: 0.85rem; background: var(--surface-2); color: var(--accent-text); text-align: center; }
+    .watch-sketch svg { width: 100%; height: auto; }
+    .watch-sketch svg circle, .watch-sketch svg rect, .watch-sketch svg path, .watch-sketch svg line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .watch-sketch .sketch-ticks line { stroke-width: 2.4; }
+    .watch-sketch .sketch-thin { stroke-width: 1.2; }
+    .watch-sketch .sketch-bezel { stroke-width: 4; stroke-dasharray: 3 4; }
+    .watch-sketch .sketch-accent { stroke: var(--accent); stroke-width: 2.6; }
+    .watch-sketch .sketch-accent-fill { fill: var(--accent); stroke: var(--accent); }
+    .watch-sketch .sketch-gmt-top { stroke: var(--accent); stroke-width: 6; }
+    .watch-sketch .sketch-gmt-bottom { stroke: var(--border); stroke-width: 6; }
+    .watch-sketch-label { display: block; margin-top: 0.2rem; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      .watch-card-main { gap: 0.65rem; }
+      .watch-sketch { flex-basis: 4.25rem; width: 4.25rem; padding: 0.35rem 0.25rem 0.3rem; }
+    }
     .quiz-why { margin-top: 0.6rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.65rem; overflow-wrap: break-word; }
     .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .saved-search-chip button { min-height: 44px; min-width: 44px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font-size: 0.8125rem; cursor: pointer; }
@@ -707,9 +728,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=106"></script>
-  <script src="./catalog-loader.js?v=106"></script>
-  <script src="./app.js?v=106"></script>
+  <script src="./quiz/quiz.js?v=107"></script>
+  <script src="./catalog-loader.js?v=107"></script>
+  <script src="./app.js?v=107"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");
