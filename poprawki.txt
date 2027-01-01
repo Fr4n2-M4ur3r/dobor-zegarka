@@ -1,0 +1,466 @@
+diff --git a/app.js b/app.js
+index 32072e0..1daf931 100644
+--- a/app.js
++++ b/app.js
+@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
+ const PAGE_SIZE = 48;
+ // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
+ // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
+-const ASSET_VERSION = '105';
++const ASSET_VERSION = '106';
+ const SEARCH_DEBOUNCE_MS = 200;
+ 
+ let WATCHES = [];
+@@ -1511,9 +1511,9 @@ function formatLugToLugBadge(w) {
+   const info = resolveLugToLug(w);
+   if (info.source === 'none' || !isFiniteNumber(info.value)) return '';
+   if (info.source === 'measured') {
+-    return `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">L2L ${info.value} mm</span>`;
++    return `<span class="l2l-chip">L2L ${info.value} mm</span>`;
+   }
+-  return `<span class="px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/40" title="Szacunek ze średnicy i kategorii">L2L ~${info.value} mm (szac.)</span>`;
++  return `<span class="l2l-chip l2l-chip-estimated" title="Szacunek ze średnicy i kategorii">L2L ~${info.value} mm (szac.)</span>`;
+ }
+ 
+ function formatPrice(val) {
+@@ -1783,11 +1783,14 @@ function ensureDetailPriceMetaElement() {
+   return metaEl;
+ }
+ 
+-function renderDetailPlaceholder() {
+-  // Zostawiamy ten kontener w DOM jako przyszłe miejsce na zdjęcia
+-  // użytkowników, ale na razie nie pokazujemy pustego okna w modalu.
++function renderDetailPlaceholder(watch) {
++  // Placeholder typograficzny tylko w modalu szczegółów; karty na stronie
++  // głównej są bez niego, żeby lista była gęstsza (decyzja Sebastiana).
+   const wrap = el('detailImageWrap');
+-  if (wrap) wrap.classList.add('hidden');
++  if (!wrap) return;
++  if (!watch) { wrap.classList.add('hidden'); wrap.innerHTML = ''; return; }
++  wrap.innerHTML = renderWatchPlaceholder(watch);
++  wrap.classList.remove('hidden');
+ }
+ 
+ function getSelectedBudget() {
+@@ -2278,7 +2281,6 @@ function renderWatchCards(list, options = {}) {
+ 
+       return `
+         <article onclick="openDetails('${w.id}')" class="watch-card cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+-          ${renderWatchPlaceholder(w)}
+           <div>
+             <div class="flex items-start justify-between gap-2">
+               <div class="min-w-0">
+@@ -2305,7 +2307,7 @@ function renderWatchCards(list, options = {}) {
+             ${options.fromQuiz && options.answers ? (() => { const reasons = quizWhyReasons(w, options.answers); return `<p class="quiz-why"><strong>Dlaczego ten?</strong> ${reasons.length ? escapeHtml(reasons.join(' · ')) : 'Najbliższe dopasowanie przy twardych kryteriach budżetu i mechanizmu.'}</p>`; })() : ''}
+           </div>
+           <div class="card-actions">
+-            <button type="button" class="action-btn" aria-pressed="${isFavorite(w.id)}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥ W ulubionych' : '♡ Ulubione'}</button>
++            <button type="button" class="action-btn favorite-heart-btn" aria-pressed="${isFavorite(w.id)}" aria-label="${isFavorite(w.id) ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}" title="${isFavorite(w.id) ? 'W ulubionych' : 'Ulubione'}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥' : '♡'}</button>
+             <button type="button" class="action-btn" aria-pressed="${isInCompare(w.id)}" onclick="event.stopPropagation(); toggleCompare('${w.id}')">${isInCompare(w.id) ? '✓ W porównaniu' : '⇄ Porównaj'}</button>
+           </div>
+           <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+@@ -2471,6 +2473,7 @@ window.openDetails = async function (id) {
+   el('detailBrand').textContent = indexEntry.brand;
+   el('detailModel').textContent = indexEntry.model;
+   detailWatch = indexEntry;
++  renderDetailPlaceholder(indexEntry);
+   initDetailConditionSlider();
+   renderDetailCondition(getDefaultDetailCondition(indexEntry, el('condition')?.value));
+   el('detailDesc').textContent = 'Wczytywanie pełnych danych modelu…';
+@@ -2496,7 +2499,7 @@ window.openDetails = async function (id) {
+ 
+   // Pełny opis w modalu: bez line-clamp i bez ucinania w JS.
+   el('detailDesc').textContent = translateDescriptionMaterials(w.desc) || 'Brak dodatkowego opisu.';
+-  renderDetailPlaceholder();
++  renderDetailPlaceholder(w);
+ 
+   el('detailBadges').innerHTML = `
+     ${CATEGORY_LABELS[w.category] && w.category !== w.movement ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category]}</span>` : ''}
+diff --git a/catalog-loader.js b/catalog-loader.js
+index 995bcd1..f6a3276 100644
+--- a/catalog-loader.js
++++ b/catalog-loader.js
+@@ -2,7 +2,7 @@
+   // Wersja katalogu w URL-u: normalny cache HTTP/service workera
+   // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
+   // ASSET_VERSION w app.js i parametrami ?v= w index.html.
+-  const CATALOG_VERSION = '105';
++  const CATALOG_VERSION = '106';
+   const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
+   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
+   const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;
+diff --git a/index.html b/index.html
+index dc798a7..bc8b550 100644
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,8 @@
+   <title>Dobór Zegarka – PWA</title>
+   <meta name="theme-color" content="#000000" />
+   <link rel="manifest" href="./manifest.json" />
+-  <link rel="stylesheet" href="./styles.css?v=105">
+-  <link rel="stylesheet" href="quiz/quiz.css?v=105">
++  <link rel="stylesheet" href="./styles.css?v=106">
++  <link rel="stylesheet" href="quiz/quiz.css?v=106">
+   <style>
+     .watch-card-media {
+       width: 100%;
+@@ -17,9 +17,9 @@
+       background: rgb(2 6 23);
+     }
+     .watch-card-placeholder {
+-      --placeholder-bg: #1e1b4b;
+-      --placeholder-bg-2: #0f172a;
+-      --placeholder-accent: #a5b4fc;
++      --placeholder-bg: #6d1226;
++      --placeholder-bg-2: #2a0e16;
++      --placeholder-accent: #f5e6c8;
+       --placeholder-ring-width: 2px;
+       position: relative;
+       isolation: isolate;
+@@ -63,7 +63,7 @@
+     .placeholder-theme-gada {
+       --placeholder-bg: #581c2c;
+       --placeholder-bg-2: #2b0f1d;
+-      --placeholder-accent: #e7c46a;
++      --placeholder-accent: #f5e6c8;
+     }
+     .placeholder-theme-diver,
+     .placeholder-theme-sportowy,
+@@ -77,14 +77,14 @@
+     .placeholder-theme-luksusowy {
+       --placeholder-bg: #292524;
+       --placeholder-bg-2: #0c0a09;
+-      --placeholder-accent: #d6b25e;
++      --placeholder-accent: #f5e6c8;
+     }
+     .placeholder-theme-toolwatch,
+     .placeholder-theme-field,
+     .placeholder-theme-pilot {
+-      --placeholder-bg: #3f4a2a;
+-      --placeholder-bg-2: #1c2415;
+-      --placeholder-accent: #d9c27a;
++      --placeholder-bg: #14532d;
++      --placeholder-bg-2: #0f3d24;
++      --placeholder-accent: #f5e6c8;
+     }
+     .placeholder-theme-chronograf,
+     .placeholder-theme-gmt {
+@@ -285,6 +285,16 @@
+     .action-btn { min-height: 44px; min-width: 44px; padding: 0.4rem 0.8rem; border-radius: 0.6rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+     .action-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
+     .action-btn-active { border-color: var(--accent) !important; color: var(--accent-text) !important; }
++    /* Chip L2L: kremowe tło, ciemny tekst i burgundowa obwódka w obu
++       motywach (uwaga Anny i Kitki: ciemna zieleń na brązie była nieczytelna). */
++    .l2l-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 0.25rem; background: #fff7e6 !important; color: #4a0e1c !important; border: 1px solid #8a1530; font-weight: 600; }
++    .l2l-chip-estimated { border-style: dashed; }
++    /* Ulubione jako samo serduszko, cel dotyku min. 44x44 px. */
++    .favorite-heart-btn { min-width: 44px; min-height: 44px; padding: 0.4rem 0.7rem; font-size: 1.35rem; line-height: 1; color: var(--accent-text); }
++    .favorite-heart-btn[aria-pressed="true"] { color: var(--on-accent); }
++    /* Placeholder tylko w modalu: pełna szerokość, bez pustego okna. */
++    #detailImageWrap { margin-bottom: 1rem; }
++    #detailImageWrap .watch-card-media { border-color: var(--border-soft); }
+     .quiz-why { margin-top: 0.6rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.65rem; overflow-wrap: break-word; }
+     .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+     .saved-search-chip button { min-height: 44px; min-width: 44px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font-size: 0.8125rem; cursor: pointer; }
+@@ -620,14 +630,8 @@
+         <button id="closeDetailModal" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+       </div>
+ 
+-      <!-- Ukryte na razie miejsce na przyszłe zdjęcia użytkowników -->
+-      <div id="detailImageWrap" class="hidden mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
+-        <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-2 px-3 gap-1">
+-          <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
+-          <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
+-          <span class="text-xs text-slate-500 mt-1">Zdjęcia modelu w Google Grafika</span>
+-        </div>
+-      </div>
++      <!-- Placeholder typograficzny modelu: tylko w modalu, nie na kartach. -->
++      <div id="detailImageWrap" class="hidden"></div>
+ 
+       <div class="flex flex-wrap gap-2 mb-4">
+         <a
+@@ -703,9 +707,9 @@
+     </div>
+   </div>
+ 
+-  <script src="./quiz/quiz.js?v=105"></script>
+-  <script src="./catalog-loader.js?v=105"></script>
+-  <script src="./app.js?v=105"></script>
++  <script src="./quiz/quiz.js?v=106"></script>
++  <script src="./catalog-loader.js?v=106"></script>
++  <script src="./app.js?v=106"></script>
+   <script>
+     (() => {
+       const brandEl = document.getElementById("detailBrand");
+diff --git a/sw.js b/sw.js
+index e02da09..2a4eec9 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,20 +1,20 @@
+-const CACHE_NAME = 'watch-finder-v105';
++const CACHE_NAME = 'watch-finder-v106';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+-// Zasoby wersjonowane (?v=105): cache-first, nowa wersja = nowy URL.
++// Zasoby wersjonowane (?v=106): cache-first, nowa wersja = nowy URL.
+ // Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
+ // w catalog-loader.js i parametrami ?v= w index.html.
+ const ASSETS = [
+   './',
+   './index.html',
+-  './styles.css?v=105',
+-  './app.js?v=105',
+-  './catalog-loader.js?v=105',
+-  './data/generated-watch-catalog/search-index.json?v=105',
++  './styles.css?v=106',
++  './app.js?v=106',
++  './catalog-loader.js?v=106',
++  './data/generated-watch-catalog/search-index.json?v=106',
+   './manifest.json',
+-  './quiz/quiz.css?v=105',
+-  './quiz/quiz.js?v=105'
++  './quiz/quiz.css?v=106',
++  './quiz/quiz.js?v=106'
+ ];
+ 
+ async function trimCache(cacheName, maxEntries) {
+diff --git a/tests/catalog-loader.test.cjs b/tests/catalog-loader.test.cjs
+index d3829b8..76f38c8 100644
+--- a/tests/catalog-loader.test.cjs
++++ b/tests/catalog-loader.test.cjs
+@@ -38,31 +38,31 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
+   };
+   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=105': index,
+-    './data/generated-watch-catalog/watches-001.json?v=105': [fullWatch],
++    './data/generated-watch-catalog/search-index.json?v=106': index,
++    './data/generated-watch-catalog/watches-001.json?v=106': [fullWatch],
+   });
+ 
+   const result = await catalog.loadCatalog();
+   assert.equal(result.source, 'index');
+   assert.equal(result.watches.length, 1);
+-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=105']);
++  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=106']);
+ 
+   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
+   await catalog.loadWatch(result.watches[0]);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=105',
+-    './data/generated-watch-catalog/watches-001.json?v=105',
++    './data/generated-watch-catalog/search-index.json?v=106',
++    './data/generated-watch-catalog/watches-001.json?v=106',
+   ]);
+   // Wersjonowane URL-e i normalny cache zamiast no-store.
+   assert.ok(requestOptions.every((options) => options?.cache === 'default'));
+-  assert.equal(catalog.CATALOG_VERSION, '105');
++  assert.equal(catalog.CATALOG_VERSION, '106');
+ });
+ 
+ test('falls back to watches.json if the generated index is unavailable', async () => {
+   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=105': new Error('offline'),
+-    './watches.json?v=105': fallback,
++    './data/generated-watch-catalog/search-index.json?v=106': new Error('offline'),
++    './watches.json?v=106': fallback,
+   });
+ 
+   const result = await catalog.loadCatalog();
+@@ -70,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
+   assert.equal(result.source, 'fallback');
+   assert.deepEqual(result.watches, fallback);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=105',
+-    './watches.json?v=105',
++    './data/generated-watch-catalog/search-index.json?v=106',
++    './watches.json?v=106',
+   ]);
+ });
+ 
+ test('falls back to watches.json for a failed detail chunk', async () => {
+   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/watches-001.json?v=105': new Error('chunk offline'),
+-    './watches.json?v=105': [fallbackWatch],
++    './data/generated-watch-catalog/watches-001.json?v=106': new Error('chunk offline'),
++    './watches.json?v=106': [fallbackWatch],
+   });
+ 
+   const result = await catalog.loadWatch({
+@@ -90,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
+ 
+   assert.deepEqual(result, fallbackWatch);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/watches-001.json?v=105',
+-    './watches.json?v=105',
++    './data/generated-watch-catalog/watches-001.json?v=106',
++    './watches.json?v=106',
+   ]);
+ });
+\ No newline at end of file
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 22eb17a..77d097c 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -226,11 +226,12 @@ test('page uses the generated index for search, filters and quiz; details load o
+   const requestsBeforeDetails = page.requests.length;
+   await page.window.openDetails('casio-f91w');
+   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
+-    './data/generated-watch-catalog/watches-001.json?v=105',
++    './data/generated-watch-catalog/watches-001.json?v=106',
+   ]);
+   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+-  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), true);
++  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), false);
++  assert.match(page.elements.get('detailImageWrap').innerHTML, /watch-card-placeholder/);
+ 
+   const importedEntry = index.items.find((watch) => watch.id.startsWith('timepiecepedia-'));
+   assert.ok(importedEntry);
+@@ -244,11 +245,11 @@ test('page uses the generated index for search, filters and quiz; details load o
+     new RegExp(`openDetails\\('${importedEntry.id}'\\)`)
+   );
+   const importedCard = page.context.renderWatchCards([importedEntry]);
+-  assert.match(importedCard, /watch-card-placeholder/);
++  assert.doesNotMatch(importedCard, /watch-card-placeholder/);
+   assert.doesNotMatch(importedCard, /<img/);
+ });
+ 
+-test('watch cards always use typographic placeholders instead of model photos', () => {
++test('typographic placeholders only in detail modal, not on watch cards', () => {
+   const page = createPageContext();
+   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
+@@ -273,27 +274,32 @@ test('watch cards always use typographic placeholders instead of model photos',
+     priceType: 'market',
+   };
+   const placeholderCard = page.context.renderWatchCards([baseWatch]);
+-
+-  assert.match(placeholderCard, /style="aspect-ratio: 16 \/ 10"/);
+-  assert.match(placeholderCard, /placeholder-theme-sportowy/);
+-  assert.match(placeholderCard, /Sportowy · Automatyczny/);
+-  assert.match(placeholderCard, /Example &amp; Co/);
+-  assert.match(placeholderCard, /Ref\. EX-123/);
++  // Karta na stronie głównej: bez placeholdera (zajmował za dużo miejsca).
++  assert.doesNotMatch(placeholderCard, /watch-card-placeholder/);
+   assert.doesNotMatch(placeholderCard, /<img/);
+   assert.doesNotMatch(placeholderCard, /similar-watch\.jpg/);
++  // Placeholder typograficzny żyje w modalu szczegółów.
++  const placeholder = page.context.renderWatchPlaceholder(baseWatch);
++  assert.match(placeholder, /style="aspect-ratio: 16 \/ 10"/);
++  assert.match(placeholder, /placeholder-theme-sportowy/);
++  assert.match(placeholder, /Sportowy · Automatyczny/);
++  assert.match(placeholder, /Example &amp; Co/);
++  assert.match(placeholder, /Ref\. EX-123/);
++  assert.doesNotMatch(placeholder, /<img/);
+ 
+   const approvedCard = page.context.renderWatchCards([
+     { ...baseWatch, id: 'watch-approved' },
+   ]);
+-  assert.match(approvedCard, /watch-card-placeholder/);
++  assert.doesNotMatch(approvedCard, /watch-card-placeholder/);
+   assert.doesNotMatch(approvedCard, /<img/);
+   assert.doesNotMatch(approvedCard, /exact-model\.jpg/);
+ 
+   const importedCard = page.context.renderWatchCards([
+     { ...baseWatch, id: 'watch-imported', category: null, movement: null },
+   ]);
+-  assert.match(importedCard, /placeholder-theme-neutral/);
+-  assert.match(importedCard, /Zdjęcia modelu w Google Grafika/);
++  assert.doesNotMatch(importedCard, /placeholder-theme-neutral/);
++  assert.match(page.context.renderWatchPlaceholder({ ...baseWatch, id: 'watch-imported', category: null, movement: null }), /placeholder-theme-neutral/);
++  assert.match(page.context.renderWatchPlaceholder({ ...baseWatch, id: 'watch-imported', category: null, movement: null }), /Zdjęcia modelu w Google Grafika/);
+   assert.doesNotMatch(importedCard, /undefined/);
+ });
+ 
+@@ -1058,7 +1064,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+   // Lokalny CSS zamiast Tailwind CDN runtime.
+   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
+-  assert.match(html, /styles\.css\?v=105/);
++  assert.match(html, /styles\.css\?v=106/);
+   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
+   assert.match(styles, /\.bg-slate-950/);
+@@ -1071,11 +1077,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   assert.match(app, /searchScoreCacheQuery/);
+   // Liczniki w jednym przejściu katalogu.
+   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
+-  // Wersjonowane URL-e, normalny cache, zgodna wersja v105 wszędzie.
++  // Wersjonowane URL-e, normalny cache, zgodna wersja v106 wszędzie.
+   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
+-  assert.match(app, /ASSET_VERSION = '105'/);
+-  assert.match(loader, /CATALOG_VERSION = '105'/);
+-  assert.match(sw, /watch-finder-v105/);
++  assert.match(app, /ASSET_VERSION = '106'/);
++  assert.match(loader, /CATALOG_VERSION = '106'/);
++  assert.match(sw, /watch-finder-v106/);
+   assert.match(sw, /searchParams\.has\('v'\)/);
+ });
+ 
+@@ -1095,7 +1101,8 @@ test('favorites, compare, saved searches and quiz why reasons', () => {
+   assert.equal(ctx.isFavorite('fav-1'), false);
+   ctx.toggleFavorite('fav-1');
+   assert.equal(ctx.isFavorite('fav-1'), true);
+-  assert.match(ctx.renderWatchCards([watch]), /♥ W ulubionych/);
++  assert.match(ctx.renderWatchCards([watch]), /favorite-heart-btn[^>]*aria-label="Usuń z ulubionych"[^>]*>♥<\/button>/);
++  assert.doesNotMatch(ctx.renderWatchCards([watch]), /♡ Ulubione|♥ W ulubionych/);
+   ctx.toggleCompare('fav-1');
+   ctx.toggleCompare('fav-2');
+   assert.equal(ctx.isInCompare('fav-2'), true);
+@@ -1165,3 +1172,24 @@ test('kolory: ciemny burgund, jasny lazur z butelkową zielenią, mniej filtrów
+   assert.match(app, /function advancedFiltersActive\(\)/);
+   assert.match(app, /initAdvancedFilters\(\);/);
+ });
++
++test('poprawki: chip L2L, placeholder w modalu, serduszko ulubionych', () => {
++  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
++  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
++  // Chip L2L: kremowe tło, ciemny tekst, burgundowa obwódka.
++  assert.match(html, /\.l2l-chip \{[^}]*background: #fff7e6 !important;[^}]*color: #4a0e1c !important;[^}]*border: 1px solid #8a1530;/s);
++  assert.match(app, /class="l2l-chip l2l-chip-estimated"/);
++  assert.doesNotMatch(app, /bg-amber-950\/60 text-amber-300[^"]*">L2L/);
++  // Placeholder toolwatcha: butelkowa zieleń z kremowym akcentem, bez oliwki.
++  assert.match(html, /placeholder-theme-toolwatch,[\s\S]*?--placeholder-bg: #14532d;[\s\S]*?--placeholder-accent: #f5e6c8;/);
++  assert.doesNotMatch(html, /--placeholder-bg: #3f4a2a;/);
++  // Placeholder tylko w modalu; karta bez niego.
++  assert.match(html, /id="detailImageWrap"/);
++  assert.match(app, /renderDetailPlaceholder\(indexEntry\)/);
++  assert.match(app, /renderDetailPlaceholder\(w\)/);
++  assert.doesNotMatch(app, /watch-card[\s\S]{0,200}\$\{renderWatchPlaceholder\(w\)\}/);
++  // Ulubione jako serduszko z etykietą dla czytników ekranu.
++  assert.match(html, /\.favorite-heart-btn \{ min-width: 44px; min-height: 44px;/);
++  assert.match(app, /favorite-heart-btn/);
++  assert.match(app, /aria-label="\$\{isFavorite\(w\.id\) \? 'Usuń z ulubionych' : 'Dodaj do ulubionych'\}"/);
++});
+diff --git a/tests/service-worker.test.cjs b/tests/service-worker.test.cjs
+index 2704bf0..5230777 100644
+--- a/tests/service-worker.test.cjs
++++ b/tests/service-worker.test.cjs
+@@ -55,10 +55,10 @@ test('install precaches app and index, not fallback or full-data chunks', async
+   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
+   await installPromise;
+ 
+-  assert.ok(worker.addedAssets.includes('./styles.css?v=105'));
+-  assert.ok(worker.addedAssets.includes('./app.js?v=105'));
+-  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=105'));
+-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=105'));
++  assert.ok(worker.addedAssets.includes('./styles.css?v=106'));
++  assert.ok(worker.addedAssets.includes('./app.js?v=106'));
++  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=106'));
++  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=106'));
+   assert.equal(worker.addedAssets.includes('./watches.json'), false);
+   assert.equal(
+     worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
+@@ -89,7 +89,7 @@ test('versioned assets are cache-first after the first fetch', async () => {
+   const worker = createServiceWorker();
+   const request = {
+     method: 'GET',
+-    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=105',
++    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=106',
+     mode: 'cors',
+   };
+   let first;
