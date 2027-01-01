@@ -156,7 +156,7 @@ function createPageContext() {
     'restoreQuizBtn', 'clearSavedQuizBtn', 'resetBtn', 'closeModal', 'similarModal',
     'closeDetailModal', 'detailModal', 'detailBrand', 'detailModel', 'detailPrice',
     'detailDesc', 'detailBadges', 'detailOfficialLink', 'detailOfferLinks',
-    'detailSimilarBtn', 'detailImageWrap', 'detailPriceMeta', 'similarList',
+    'detailSimilarBtn', 'detailPriceMeta', 'similarList',
     'detailConditionSlider', 'detailCondNowy', 'detailCondUzywany', 'detailConditionNote',
     'baseWatchTitle', 'baseWatchMeta',
   ]) {
@@ -226,12 +226,12 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=109',
+    './data/generated-watch-catalog/watches-001.json?v=110',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
-  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), false);
-  assert.match(page.elements.get('detailImageWrap').innerHTML, /watch-card-placeholder/);
+  // Placeholder w modalu ukryty (decyzja Sebastiana): nie ma go w DOM.
+  assert.equal(page.elements.get('detailImageWrap'), undefined);
 
   const importedEntry = index.items.find((watch) => watch.id.startsWith('timepiecepedia-'));
   assert.ok(importedEntry);
@@ -249,7 +249,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   assert.doesNotMatch(importedCard, /<img/);
 });
 
-test('typographic placeholders only in detail modal, not on watch cards', () => {
+test('no typographic placeholders on watch cards or in detail modal', () => {
   const page = createPageContext();
   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
@@ -278,7 +278,7 @@ test('typographic placeholders only in detail modal, not on watch cards', () => 
   assert.doesNotMatch(placeholderCard, /watch-card-placeholder/);
   assert.doesNotMatch(placeholderCard, /<img/);
   assert.doesNotMatch(placeholderCard, /similar-watch\.jpg/);
-  // Placeholder typograficzny żyje w modalu szczegółów.
+  // Funkcja placeholdera nie jest już używana w modalu ani na kartach.
   const placeholder = page.context.renderWatchPlaceholder(baseWatch);
   assert.match(placeholder, /style="aspect-ratio: 16 \/ 10"/);
   assert.match(placeholder, /placeholder-theme-sportowy/);
@@ -899,7 +899,7 @@ test('lowest new price button label', () => {
   assert.match(page.context.buildLowestNewHtml(w,'nowy',new Date(2026,11,31)), /Najniższa znaleziona cena z 30\.12\.2026 · Time Trend · 1.234/);
   assert.equal(page.context.buildLowestNewHtml(w,'uzywany'), '');
   const none = { condition:['nowy'], lowestNew:{status:'none',checkedAt:'2026-12-30',offerCount:0,lowest:null} };
-  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Brak ofert nowych/);
+  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Brak potwierdzonych ofert nowych[\s\S]*tylko do wyszukiwania w sklepach/);
 });
 
 test('QA3: median presentation, unchecked note, Polish plurals, touch targets, ref search', () => {
@@ -1064,7 +1064,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=109/);
+  assert.match(html, /styles\.css\?v=110/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1077,11 +1077,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v109 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v110 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '109'/);
-  assert.match(loader, /CATALOG_VERSION = '109'/);
-  assert.match(sw, /watch-finder-v109/);
+  assert.match(app, /ASSET_VERSION = '110'/);
+  assert.match(loader, /CATALOG_VERSION = '110'/);
+  assert.match(sw, /watch-finder-v110/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 
@@ -1173,7 +1173,7 @@ test('kolory: ciemny burgund, jasny lazur z butelkową zielenią, mniej filtrów
   assert.match(app, /initAdvancedFilters\(\);/);
 });
 
-test('poprawki: chip L2L, placeholder w modalu, serduszko ulubionych', () => {
+test('poprawki: chip L2L, brak placeholdera w modalu, serduszko ulubionych', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   // Chip L2L: kremowe tło, ciemny tekst, burgundowa obwódka.
@@ -1183,10 +1183,9 @@ test('poprawki: chip L2L, placeholder w modalu, serduszko ulubionych', () => {
   // Placeholder toolwatcha: butelkowa zieleń z kremowym akcentem, bez oliwki.
   assert.match(html, /placeholder-theme-toolwatch,[\s\S]*?--placeholder-bg: #14532d;[\s\S]*?--placeholder-accent: #f5e6c8;/);
   assert.doesNotMatch(html, /--placeholder-bg: #3f4a2a;/);
-  // Placeholder tylko w modalu; karta bez niego.
-  assert.match(html, /id="detailImageWrap"/);
-  assert.match(app, /renderDetailPlaceholder\(indexEntry\)/);
-  assert.match(app, /renderDetailPlaceholder\(w\)/);
+  // Placeholder ukryty także w modalu; karta i modal bez niego.
+  assert.doesNotMatch(html, /id="detailImageWrap"/);
+  assert.doesNotMatch(app, /renderDetailPlaceholder/);
   assert.doesNotMatch(app, /watch-card[\s\S]{0,200}\$\{renderWatchPlaceholder\(w\)\}/);
   // Ulubione jako serduszko z etykietą dla czytników ekranu.
   assert.match(html, /\.favorite-heart-btn \{ min-width: 44px; min-height: 44px;/);
@@ -1264,4 +1263,25 @@ test('quiz sticky footer, Pomiń quiz i sklepy w modalu', () => {
   vm.runInNewContext('favoritesOnly = true', ctx);
   ctx.toggleFavorite('fav-x');
   assert.equal(vm.runInNewContext('favoritesOnly', ctx), false);
+});
+
+test('porownanie: widoczny komunikat, latwe zamkniecie, etykieta ofert', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  // Komunikat o przesuwaniu: wyraźny pasek z ikoną, nie drobny dopisek.
+  assert.match(app, /compare-scroll-hint[^>]*>Przesuń tabelę w bok/);
+  assert.match(html, /\.compare-scroll-hint \{[^}]*font-weight: 700;[^}]*border: 1px solid var\(--accent\);/s);
+  // Łatwe zamknięcie: duży przycisk w nagłówku i stopce, oba sticky.
+  assert.match(html, /id="closeCompareModal"[^>]*class="compare-close-btn">Zamknij/);
+  assert.match(html, /id="closeCompareModalFoot"[^>]*>Zamknij porównanie</);
+  assert.match(html, /\.compare-modal-head \{ position: sticky; top: 0;/);
+  assert.match(html, /\.compare-modal-foot \{ position: sticky; bottom: 0;/);
+  assert.match(html, /\.compare-close-btn \{ min-height: 48px; min-width: 48px;/);
+  assert.match(app, /closeCompareModalFoot/);
+  // Etykieta ofert: linki sklepów to wyszukiwanie, nie potwierdzone oferty.
+  assert.match(app, /Sklepy polskie — wyszukiwanie/);
+  assert.match(app, /Brak potwierdzonych ofert nowych/);
+  // Placeholderów nie ma w modalu szczegółów.
+  assert.doesNotMatch(html, /id="detailImageWrap"/);
+  assert.doesNotMatch(app, /renderDetailPlaceholder/);
 });

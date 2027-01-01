@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '109';
+const ASSET_VERSION = '110';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -893,7 +893,7 @@ function renderCompare() {
     `<th scope="col"><span class="block text-xs uppercase tracking-wider text-indigo-400">${escapeHtml(w.brand)}</span>${escapeHtml(w.model)}<button type="button" class="compare-remove" onclick="toggleCompare('${w.id}'); renderCompare();">Usuń</button></th>`).join('');
   const rows = compareRows(watches).map(([label, values]) =>
     `<tr><th scope="row">${escapeHtml(label)}</th>${values.map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('');
-  wrap.innerHTML = `<p class="compare-scroll-hint">Tabela przewija się w bok, jeśli nie mieści się na ekranie.</p><div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Cecha</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  wrap.innerHTML = `<p class="compare-scroll-hint" role="note">Przesuń tabelę w bok, żeby zobaczyć pozostałe modele.</p><div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Cecha</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   return watches;
 }
 function openCompare() {
@@ -1785,16 +1785,6 @@ function ensureDetailPriceMetaElement() {
   return metaEl;
 }
 
-function renderDetailPlaceholder(watch) {
-  // Placeholder typograficzny tylko w modalu szczegółów; karty na stronie
-  // głównej są bez niego, żeby lista była gęstsza (decyzja Sebastiana).
-  const wrap = el('detailImageWrap');
-  if (!wrap) return;
-  if (!watch) { wrap.classList.add('hidden'); wrap.innerHTML = ''; return; }
-  wrap.innerHTML = renderWatchPlaceholder(watch);
-  wrap.classList.remove('hidden');
-}
-
 function getSelectedBudget() {
   return BUDGET_RANGES.find((b) => b.id === el('budget').value) || BUDGET_RANGES[0];
 }
@@ -1979,9 +1969,10 @@ function buildLowestNewHtml(w, condition, now = new Date()) {
   }
   if (n.status === 'none') {
     const base = date
-      ? `Brak ofert nowych w sprawdzonych polskich sklepach z ${date}`
-      : 'Brak ofert nowych w sprawdzonych polskich sklepach · brak daty migawki';
-    return `<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}` : base)}</p>`;
+      ? `Brak potwierdzonych ofert nowych w sprawdzonych polskich sklepach z ${date}`
+      : 'Brak potwierdzonych ofert nowych w sprawdzonych polskich sklepach · brak daty migawki';
+    const note = 'Poniższe linki prowadzą tylko do wyszukiwania w sklepach, nie do potwierdzonych ofert.';
+    return `<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}. ${note}` : `${base}. ${note}`)}</p>`;
   }
   return '';
 }
@@ -2089,7 +2080,7 @@ function renderDetailCondition(condition) {
     else offerGroups.push({ name: link.group || 'Oferty', links: [link] });
   }
   el('detailOfferLinks').innerHTML = offerGroups.map((group) => `
-    <p class="text-xs text-slate-400 font-semibold mt-3 mb-2">${escapeHtml(group.name)}</p>
+    <p class="text-xs text-slate-400 font-semibold mt-3 mb-2">${escapeHtml(group.name === 'Sklepy polskie' ? 'Sklepy polskie — wyszukiwanie' : group.name)}</p>
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
       ${group.links.map((l) =>
         `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"
@@ -2588,7 +2579,6 @@ window.openDetails = async function (id) {
   el('detailBrand').textContent = indexEntry.brand;
   el('detailModel').textContent = indexEntry.model;
   detailWatch = indexEntry;
-  renderDetailPlaceholder(indexEntry);
   initDetailConditionSlider();
   renderDetailCondition(getDefaultDetailCondition(indexEntry, el('condition')?.value));
   el('detailDesc').textContent = 'Wczytywanie pełnych danych modelu…';
@@ -2614,7 +2604,6 @@ window.openDetails = async function (id) {
 
   // Pełny opis w modalu: bez line-clamp i bez ucinania w JS.
   el('detailDesc').textContent = translateDescriptionMaterials(w.desc) || 'Brak dodatkowego opisu.';
-  renderDetailPlaceholder(w);
 
   el('detailBadges').innerHTML = `
     ${CATEGORY_LABELS[w.category] && w.category !== w.movement ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category]}</span>` : ''}
@@ -2801,6 +2790,7 @@ async function init() {
   el('compareBtn')?.addEventListener('click', openCompare);
   el('saveSearchBtn')?.addEventListener('click', saveCurrentSearch);
   el('closeCompareModal')?.addEventListener('click', () => el('compareModal')?.classList.add('hidden'));
+  el('closeCompareModalFoot')?.addEventListener('click', () => el('compareModal')?.classList.add('hidden'));
   el('clearCompareBtn')?.addEventListener('click', clearCompare);
   el('compareModal')?.addEventListener('click', (e) => {
     if (e.target === el('compareModal')) el('compareModal').classList.add('hidden');
