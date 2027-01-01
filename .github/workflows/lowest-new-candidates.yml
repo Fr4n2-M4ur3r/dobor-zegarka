@@ -1,0 +1,53 @@
+name: Lowest new price candidates (manual acceptance)
+
+# Automatyzacja najnizszej ceny nowego: cyklicznie sprawdza kolejna
+# paczke modeli jeszcze niesprawdzonych w data/lowest-new.json,
+# szuka ofert w polskich sklepach z pilota i zapisuje kandydatow
+# jako artefakt. NIE commituje, NIE pushuje i NIE wdraza niczego
+# do katalogu - kandydaci czekaja na decyzje Sebastiana. Dzieki temu
+# limit Muse jest zuzywany tylko przy akceptacji, a nie na zbieranie cen.
+
+on:
+  schedule:
+    # Wtorek i piatek 07:29 UTC (ok. 08:29/09:29 w Polsce), zeby nie
+    # kolidowac z promocjami (pon./czw.) i premierami (pon.).
+    # Rotacja paczek w skrypcie idzie po kolejnych modelach.
+    - cron: "29 7 * * 2,5"
+  workflow_dispatch:
+
+# Tylko odczyt repo: artefakt nie wymaga zapisu, a brak contents: write
+# gwarantuje, ze workflow nie moze sam zmienic danych katalogu.
+permissions:
+  contents: read
+
+concurrency:
+  group: lowest-new-candidates
+  cancel-in-progress: false
+
+jobs:
+  lowest-new-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find lowest new price candidates (Polish shops)
+        run: |
+          mkdir -p lowest-new-candidates
+          python3 scripts/find_lowest_new.py --ci \
+            --max-requests 30 \
+            --timeout 30 \
+            --delay 2 \
+            --retries 1 \
+            --output lowest-new-candidates/kandydaci.json \
+            --report-md lowest-new-candidates/kandydaci.md
+          cat lowest-new-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload lowest new price candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lowest-new-candidates
+          path: lowest-new-candidates/
+          retention-days: 90
+          if-no-files-found: error
