@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dobór Zegarka – PWA</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=104">
-  <link rel="stylesheet" href="quiz/quiz.css?v=104">
+  <link rel="stylesheet" href="./styles.css?v=105">
+  <link rel="stylesheet" href="quiz/quiz.css?v=105">
   <style>
     .watch-card-media {
       width: 100%;
@@ -163,35 +163,112 @@
       font-size: 0.6875rem;
       line-height: 1.25;
     }
+    /* Motywy kolorystyczne (decyzja Sebastiana, uwagi Kitki):
+       ciemny: czarne tło + burgund; jasny: lazurowe tło + butelkowa zieleń.
+       Zmienne sterują też quizem (quiz/quiz.css używa var(--...)). */
+    :root {
+      --bg: #000000;
+      --surface: #12060a;
+      --surface-2: #1d0a10;
+      --surface-3: #2a0e16;
+      --border: #6d1226;
+      --border-soft: #45101e;
+      --text: #f8ecec;
+      --muted: #d3aeb4;
+      --faint: #b98a92;
+      --accent: #8a1530;
+      --accent-hover: #a51c3c;
+      --accent-text: #f0a3b2;
+      --on-accent: #ffffff;
+      --badge-bg: #2a0e16;
+      --badge-text: #f0c9cf;
+      --price: #f0a3b2;
+    }
+    html.light {
+      --bg: #dff2fa;
+      --surface: #f2fbfe;
+      --surface-2: #e6f4fb;
+      --surface-3: #d3ecf6;
+      --border: #14532d;
+      --border-soft: #7fb08c;
+      --text: #0f3d24;
+      --muted: #1e5c3a;
+      --faint: #2f6b4a;
+      --accent: #14532d;
+      --accent-hover: #1b6b3c;
+      --accent-text: #14532d;
+      --on-accent: #ffffff;
+      --badge-bg: #dff2fa;
+      --badge-text: #14532d;
+      --price: #14532d;
+    }
     html { color-scheme: dark; }
     html.light { color-scheme: light; }
-    html.light body { background-color: #f1f5f9 !important; color: #0f172a !important; }
-    html.light .bg-slate-950 { background-color: #e2e8f0 !important; }
-    html.light .bg-slate-900,
-    html.light .bg-slate-900\/80 { background-color: #ffffff !important; }
-    html.light .bg-slate-800 { background-color: #f1f5f9 !important; }
-    html.light .border-slate-800,
-    html.light .border-slate-700 { border-color: #cbd5e1 !important; }
-    html.light .text-slate-100,
-    html.light .text-slate-200,
-    html.light .text-slate-300 { color: #0f172a !important; }
-    html.light .text-slate-400,
-    html.light .text-slate-500 { color: #475569 !important; }
-    html.light select,
-    html.light input { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-    html.light #themeToggleBtn {
-      background-color: #e2e8f0 !important;
-      color: #0f172a !important;
-      border: 1px solid #cbd5e1;
+    body { background-color: var(--bg) !important; color: var(--text) !important; }
+    .bg-slate-950 { background-color: var(--bg) !important; }
+    .bg-slate-900, .bg-slate-900\/80 { background-color: var(--surface) !important; }
+    .bg-slate-800 { background-color: var(--surface-2) !important; }
+    .hover\:bg-slate-700:hover, .hover\:bg-slate-800:hover { background-color: var(--surface-3) !important; }
+    .border-slate-800, .border-slate-700 { border-color: var(--border-soft) !important; }
+    .text-slate-100, .text-slate-200, .text-slate-300 { color: var(--text) !important; }
+    .text-slate-400 { color: var(--muted) !important; }
+    .text-slate-500 { color: var(--faint) !important; }
+    .hover\:text-white:hover { color: var(--accent-text) !important; }
+    .text-indigo-400, .hover\:text-indigo-300:hover { color: var(--accent-text) !important; }
+    .bg-indigo-600 { background-color: var(--accent) !important; color: var(--on-accent) !important; }
+    .hover\:bg-indigo-500:hover, .hover\:bg-indigo-600:hover { background-color: var(--accent-hover) !important; }
+    .hover\:border-indigo-500\/70:hover { border-color: var(--accent) !important; }
+    .text-emerald-400, .text-emerald-300 { color: var(--price) !important; }
+    .bg-emerald-600 { background-color: var(--accent) !important; }
+    .bg-emerald-950\/70, .bg-purple-950\/70, .bg-sky-950\/70,
+    .bg-amber-950\/70, .bg-rose-950\/70 { background-color: var(--badge-bg) !important; }
+    .text-purple-300, .text-sky-300, .text-amber-300, .text-rose-300 { color: var(--badge-text) !important; }
+    .border-emerald-700\/60 { border-color: var(--border) !important; }
+    .hover\:bg-emerald-900\/70:hover { background-color: var(--surface-3) !important; }
+    select, input[type="search"], input[type="text"] {
+      background-color: var(--surface) !important;
+      color: var(--text) !important;
+      border-color: var(--border) !important;
     }
-    html.light #themeToggleBtn:hover {
-      background-color: #cbd5e1 !important;
+    input[type="checkbox"] { accent-color: var(--accent); }
+    button { min-height: 44px; }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+    #themeToggleBtn {
+      background-color: var(--surface-2) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
     }
+    #themeToggleBtn:hover { background-color: var(--surface-3) !important; }
+    .watch-card-media { border-color: var(--border-soft); background: var(--bg); }
+    /* Większy, czytelniejszy tekst kart (uwaga Kitki). */
+    .watch-card h3 { font-size: 1.125rem; line-height: 1.35; }
+    .watch-card .watch-card-brand { font-size: 0.8125rem; }
+    .watch-card .watch-card-price { font-size: 1rem; }
+    .watch-card .watch-card-meta { font-size: 0.75rem; line-height: 1.45; }
+    .watch-card .watch-card-badges { font-size: 0.75rem; }
+    .watch-card .watch-card-badges > span { padding: 0.2rem 0.55rem; }
+    .watch-card-desc { font-size: 0.875rem; line-height: 1.55; }
+    .watch-placeholder-brand { font-size: 0.75rem; }
+    .watch-placeholder-model { font-size: 1.125rem; }
+    .watch-placeholder-ref { font-size: 0.8125rem; }
+    .watch-placeholder-note { font-size: 0.75rem; }
+    /* Mniej filtrów naraz: zaawansowane zwinięte do przycisku
+       „Więcej filtrów” (uwaga Kitki); aktywne same się rozwijają. */
+    .filter-advanced { display: none; }
+    body.filters-expanded .filter-advanced { display: block; }
+    body.filters-expanded .filter-advanced.flex { display: flex; }
+    #moreFiltersBtn {
+      min-height: 44px; width: 100%; margin-top: 1rem; padding: 0.6rem 1rem;
+      border-radius: 0.6rem; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+    #moreFiltersBtn:hover { background: var(--surface-3); }
 
-    .condition-slider { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: rgb(30 41 59); border: 1px solid rgb(51 65 85); border-radius: 999px; padding: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-    .condition-slider-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: rgb(79 70 229); transition: transform 0.25s ease; pointer-events: none; }
+    .condition-slider { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .condition-slider-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--accent); transition: transform 0.25s ease; pointer-events: none; }
     .condition-slider[data-state="uzywany"] .condition-slider-thumb { transform: translateX(100%); }
-    .condition-slider button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; color: rgb(148 163 184); background: transparent; }
+    .condition-slider button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; color: var(--muted); background: transparent; }
     .condition-slider button[aria-checked="true"] { color: #fff; }
     .condition-slider button:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
     /* Skrót opisu tylko na karcie: 3 linie z wielokropkiem.
@@ -205,23 +282,18 @@
     label:has(> input[type="checkbox"]) { min-height: 44px; }
     input[type="checkbox"] { width: 24px; height: 24px; flex: none; }
     .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .action-btn { min-height: 44px; padding: 0.4rem 0.8rem; border-radius: 0.6rem; border: 1px solid rgb(51 65 85); background: rgb(2 6 23); color: rgb(203 213 225); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
-    .action-btn[aria-pressed="true"] { border-color: rgb(99 102 241); color: #a5b4fc; background: rgb(30 27 75); }
-    .action-btn-active { border-color: rgb(99 102 241) !important; color: #a5b4fc !important; }
-    html.light .action-btn { background: #fff; color: #0f172a; border-color: #cbd5e1; }
-    .quiz-why { margin-top: 0.6rem; font-size: 0.75rem; line-height: 1.45; color: rgb(167 243 208); background: rgb(6 40 30 / 0.55); border: 1px solid rgb(6 95 70 / 0.6); border-radius: 0.6rem; padding: 0.5rem 0.65rem; overflow-wrap: break-word; }
-    html.light .quiz-why { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
-    .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid rgb(51 65 85); border-radius: 999px; overflow: hidden; }
-    .saved-search-chip button { min-height: 44px; padding: 0 0.8rem; background: rgb(15 23 42); color: rgb(226 232 240); font-size: 0.75rem; cursor: pointer; }
-    html.light .saved-search-chip button { background: #fff; color: #0f172a; }
+    .action-btn { min-height: 44px; min-width: 44px; padding: 0.4rem 0.8rem; border-radius: 0.6rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+    .action-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
+    .action-btn-active { border-color: var(--accent) !important; color: var(--accent-text) !important; }
+    .quiz-why { margin-top: 0.6rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.65rem; overflow-wrap: break-word; }
+    .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .saved-search-chip button { min-height: 44px; min-width: 44px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font-size: 0.8125rem; cursor: pointer; }
     .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .compare-table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.8125rem; }
-    .compare-table th, .compare-table td { border: 1px solid rgb(51 65 85); padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-    .compare-table thead th { background: rgb(2 6 23); }
-    .compare-table tbody th { color: rgb(148 163 184); font-weight: 600; white-space: nowrap; }
-    html.light .compare-table th, html.light .compare-table td { border-color: #cbd5e1; }
-    html.light .compare-table thead th { background: #f1f5f9; }
-    .compare-remove { display: block; margin-top: 0.35rem; min-height: 44px; font-size: 0.7rem; color: #fca5a5; cursor: pointer; }
+    .compare-table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.875rem; }
+    .compare-table th, .compare-table td { border: 1px solid var(--border-soft); padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    .compare-table thead th { background: var(--surface-2); }
+    .compare-table tbody th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .compare-remove { display: block; margin-top: 0.35rem; min-height: 44px; min-width: 44px; font-size: 0.8125rem; color: var(--accent-text); cursor: pointer; }
     @media (max-width: 640px) {
       select, input[type="search"], button, #detailOfferLinks a, #detailOfficialLink { min-height: 44px; }
     }
@@ -292,7 +364,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label class="block text-xs font-medium text-slate-400 mb-1">5. Mechanizm</label>
           <select id="movement" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
@@ -305,7 +377,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label class="block text-xs font-medium text-slate-400 mb-1">6. Rozmiar koperty</label>
           <select id="size" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
@@ -315,7 +387,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label for="lugToLug" class="block text-xs font-medium text-slate-400 mb-1">7. Lug-to-lug</label>
           <select id="lugToLug" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
@@ -330,7 +402,7 @@
           </label>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label class="block text-xs font-medium text-slate-400 mb-1">8. Kolor tarczy</label>
           <select id="color" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny</option>
@@ -354,7 +426,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label class="block text-xs font-medium text-slate-400 mb-1">9. Wodoszczelność</label>
           <select id="wr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolna</option>
@@ -367,7 +439,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label class="block text-xs font-medium text-slate-400 mb-1">10. Pasek czy bransoleta?</label>
           <select id="strap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Obojętnie</option>
@@ -382,7 +454,7 @@
           <p class="text-[11px] text-slate-500 mt-1">„Na pasku — wszystkie rodzaje” obejmuje podtypy oznaczone ↳; ich liczniki sumują się do tej grupy.</p>
         </div>
 
-        <div>
+        <div class="filter-advanced">
           <label class="block text-xs font-medium text-slate-400 mb-1">11. Czy pod mankiet?</label>
           <select id="cuff" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Nie / obojętnie (11 mm+)</option>
@@ -390,7 +462,7 @@
           </select>
         </div>
 
-        <div class="flex items-end">
+        <div class="filter-advanced flex items-end">
           <label class="flex items-center gap-2 min-h-[44px] text-sm text-slate-300 cursor-pointer bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 w-full">
             <input id="microOnly" type="checkbox" class="accent-indigo-500" />
             <span id="microOnlyLabel">Tylko mikrobrandy</span>
@@ -398,7 +470,7 @@
         </div>
       </div>
 
-      <div class="mt-4 relative" id="complicationsDropdown">
+      <div class="filter-advanced mt-4 relative" id="complicationsDropdown">
         <span class="block text-xs font-medium text-slate-400 mb-1">12. Komplikacje</span>
         <button id="complicationsToggle" type="button" aria-haspopup="true" aria-expanded="false" class="min-h-[44px] w-full sm:w-80 flex items-center justify-between gap-2 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 cursor-pointer">
           <span id="complicationsToggleLabel">Komplikacje</span>
@@ -424,7 +496,7 @@
         <p class="text-[11px] text-slate-500 mt-1">Zaznaczenie kilku komplikacji pokazuje modele mające wszystkie zaznaczone.</p>
       </div>
 
-      <div class="mt-4 relative" id="finishStylesDropdown">
+      <div class="filter-advanced mt-4 relative" id="finishStylesDropdown">
         <span class="block text-xs font-medium text-slate-400 mb-1">13. Style wykończenia</span>
         <button id="finishStylesToggle" type="button" aria-haspopup="true" aria-expanded="false" class="min-h-[44px] w-full sm:w-80 flex items-center justify-between gap-2 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 cursor-pointer">
           <span id="finishStylesToggleLabel">Style wykończenia</span>
@@ -437,6 +509,8 @@
         </div>
         <p class="text-[11px] text-slate-500 mt-1">Zaznaczenie kilku stylów pokazuje modele mające którykolwiek z zaznaczonych.</p>
       </div>
+
+      <button id="moreFiltersBtn" type="button" aria-expanded="false">Więcej filtrów ▾</button>
 
       <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 min-w-0 max-w-full">
         <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
@@ -629,9 +703,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=104"></script>
-  <script src="./catalog-loader.js?v=104"></script>
-  <script src="./app.js?v=104"></script>
+  <script src="./quiz/quiz.js?v=105"></script>
+  <script src="./catalog-loader.js?v=105"></script>
+  <script src="./app.js?v=105"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");

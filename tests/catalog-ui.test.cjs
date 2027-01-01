@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=104',
+    './data/generated-watch-catalog/watches-001.json?v=105',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -1058,7 +1058,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=104/);
+  assert.match(html, /styles\.css\?v=105/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1071,11 +1071,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v104 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v105 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '104'/);
-  assert.match(loader, /CATALOG_VERSION = '104'/);
-  assert.match(sw, /watch-finder-v104/);
+  assert.match(app, /ASSET_VERSION = '105'/);
+  assert.match(loader, /CATALOG_VERSION = '105'/);
+  assert.match(sw, /watch-finder-v105/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 
@@ -1140,4 +1140,28 @@ test('favorites, compare, saved searches and quiz why reasons', () => {
   for (const id of ['favoritesBtn', 'compareBtn', 'saveSearchBtn', 'savedSearchesPanel', 'compareModal', 'compareTableWrap']) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
+});
+
+
+test('kolory: ciemny burgund, jasny lazur z butelkową zielenią, mniej filtrów', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const quizCss = fs.readFileSync(path.join(root, 'quiz/quiz.css'), 'utf8');
+  // Ciemny: czarne tło + burgund; jasny: lazurowe tło + butelkowa zieleń.
+  assert.match(html, /--bg: #000000;/);
+  assert.match(html, /--accent: #8a1530;/);
+  assert.match(html, /html\.light \{[^}]*--bg: #dff2fa;[^}]*--accent: #14532d;/s);
+  assert.match(html, /html\.light \{[^}]*--text: #0f3d24;/s);
+  assert.match(quizCss, /var\(--accent/);
+  // Większy tekst kart i cele dotyku 44 px.
+  assert.match(html, /\.watch-card h3 \{ font-size: 1\.125rem;/);
+  assert.match(html, /\.watch-card-desc \{ font-size: 0\.875rem;/);
+  assert.match(html, /button \{ min-height: 44px; \}/);
+  assert.match(app, /class="watch-card /);
+  // Mniej filtrów naraz: zaawansowane zwinięte, aktywne się rozwijają.
+  assert.match(html, /id="moreFiltersBtn"[^>]*aria-expanded="false"/);
+  assert.ok((html.match(/filter-advanced/g) || []).length >= 10);
+  assert.match(html, /\.filter-advanced \{ display: none; \}/);
+  assert.match(app, /function advancedFiltersActive\(\)/);
+  assert.match(app, /initAdvancedFilters\(\);/);
 });

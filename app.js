@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '104';
+const ASSET_VERSION = '105';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -642,6 +642,7 @@ function isFiniteNumber(val) {
 function applyTheme(theme) {
   const isLight = theme === 'light';
   document.documentElement.classList.toggle('light', isLight);
+  document.querySelector?.('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#dff2fa' : '#000000');
   const btn = el('themeToggleBtn');
   if (btn) {
     btn.setAttribute('aria-pressed', String(isLight));
@@ -659,6 +660,37 @@ function initThemeToggle() {
     const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
     localStorage.setItem(THEME_STORAGE_KEY, next);
     applyTheme(next);
+  });
+}
+
+const ADVANCED_FILTER_IDS = ['movement', 'size', 'lugToLug', 'color', 'wr', 'strap', 'cuff'];
+
+function advancedFiltersActive() {
+  const selectActive = ADVANCED_FILTER_IDS.some((id) => {
+    const field = el(id);
+    return field && field.value && field.value !== 'any';
+  });
+  const checkboxActive = ['l2lMeasuredOnly', 'microOnly'].some((id) => el(id)?.checked);
+  const dropdownActive = typeof document.querySelector === 'function'
+    && Boolean(document.querySelector('#complications input[type="checkbox"]:checked, #finishStyles input[type="checkbox"]:checked'));
+  return selectActive || checkboxActive || dropdownActive;
+}
+
+function setAdvancedFiltersExpanded(expanded) {
+  document.body?.classList?.toggle('filters-expanded', expanded);
+  const btn = el('moreFiltersBtn');
+  if (btn) {
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.textContent = expanded ? 'Mniej filtrów ▴' : 'Więcej filtrów ▾';
+  }
+}
+
+function initAdvancedFilters() {
+  // Aktywny filtr zaawansowany nigdy nie chowa się przed użytkownikiem
+  // (np. po zastosowaniu zapisanego wyszukiwania).
+  if (advancedFiltersActive()) setAdvancedFiltersExpanded(true);
+  el('moreFiltersBtn')?.addEventListener('click', () => {
+    setAdvancedFiltersExpanded(!document.body?.classList?.contains('filters-expanded'));
   });
 }
 
@@ -925,6 +957,7 @@ function applySavedSearch(id) {
   setChecks('#finishStyles input[type="checkbox"]', state.finishStyles);
   updateComplicationsToggleLabel();
   updateFinishStylesToggleLabel();
+  if (advancedFiltersActive()) setAdvancedFiltersExpanded(true);
   favoritesOnly = Boolean(state.favoritesOnly);
   updateFavoritesUI();
   updateBrandDropdown();
@@ -2244,21 +2277,21 @@ function renderWatchCards(list, options = {}) {
       const l2lBadge = formatLugToLugBadge(w);
 
       return `
-        <article onclick="openDetails('${w.id}')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+        <article onclick="openDetails('${w.id}')" class="watch-card cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
           ${renderWatchPlaceholder(w)}
           <div>
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
+                <p class="watch-card-brand text-xs uppercase tracking-wider text-indigo-400 font-semibold">${w.brand}</p>
                 <h3 class="text-base font-bold leading-snug break-words">${w.model}</h3>
               </div>
               <div class="text-right shrink-0 max-w-[45%]">
                 ${options.fromQuiz ? '<span class="block text-xs font-bold text-emerald-400">Podobny model</span>' : ''}
-                <span class="block text-sm font-semibold ${getWatchPrice(w) > 0 ? 'text-emerald-400' : 'text-slate-400 font-normal'} break-words">${formatPriceSummary(w)}</span>
+                <span class="watch-card-price block text-sm font-semibold ${getWatchPrice(w) > 0 ? 'text-emerald-400' : 'text-slate-400 font-normal'} break-words">${formatPriceSummary(w)}</span>
               </div>
             </div>
-            <p class="text-[10px] text-slate-400 mt-1 break-words">${formatPriceMeta(w)}</p>
-            <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+            <p class="watch-card-meta text-[10px] text-slate-400 mt-1 break-words">${formatPriceMeta(w)}</p>
+            <div class="watch-card-badges flex flex-wrap gap-1.5 mt-2 text-[11px]">
               ${CATEGORY_LABELS[w.category] && w.category !== w.movement ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${CATEGORY_LABELS[w.category]}</span>` : ''}
               ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${sizeLabel}</span>
@@ -2593,6 +2626,7 @@ async function fetchOptionalJson(url) {
 
 async function init() {
   initThemeToggle();
+  initAdvancedFilters();
   populateBudgets();
 
   try {
