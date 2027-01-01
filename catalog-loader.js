@@ -2,7 +2,7 @@
   // Wersja katalogu w URL-u: normalny cache HTTP/service workera
   // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
   // ASSET_VERSION w app.js i parametrami ?v= w index.html.
-  const CATALOG_VERSION = '103';
+  const CATALOG_VERSION = '104';
   const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
   const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;

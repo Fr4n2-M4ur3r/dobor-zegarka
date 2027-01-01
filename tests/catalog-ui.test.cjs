@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=103',
+    './data/generated-watch-catalog/watches-001.json?v=104',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -1058,7 +1058,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=103/);
+  assert.match(html, /styles\.css\?v=104/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1071,10 +1071,73 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v103 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v104 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '103'/);
-  assert.match(loader, /CATALOG_VERSION = '103'/);
-  assert.match(sw, /watch-finder-v103/);
+  assert.match(app, /ASSET_VERSION = '104'/);
+  assert.match(loader, /CATALOG_VERSION = '104'/);
+  assert.match(sw, /watch-finder-v104/);
   assert.match(sw, /searchParams\.has\('v'\)/);
+});
+
+
+test('favorites, compare, saved searches and quiz why reasons', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const ctx = page.context;
+  const watch = {
+    id: 'fav-1', brand: 'Seiko', model: '5 Sports', ref: 'SRPE53K1',
+    category: 'gada', movement: 'automatyczny', diameterMm: 40,
+    waterResistanceM: 100, pricePln: 1200, color: 'black', strap: 'bransoleta',
+  };
+  // Ulubione i porównanie przełączają się i trafiają na kartę.
+  assert.equal(ctx.isFavorite('fav-1'), false);
+  ctx.toggleFavorite('fav-1');
+  assert.equal(ctx.isFavorite('fav-1'), true);
+  assert.match(ctx.renderWatchCards([watch]), /♥ W ulubionych/);
+  ctx.toggleCompare('fav-1');
+  ctx.toggleCompare('fav-2');
+  assert.equal(ctx.isInCompare('fav-2'), true);
+  assert.match(ctx.renderWatchCards([watch]), /✓ W porównaniu/);
+  // Limit porównania: czwarty model nie wchodzi.
+  ctx.toggleCompare('fav-3');
+  assert.equal(ctx.toggleCompare('fav-4'), false);
+  assert.equal(ctx.isInCompare('fav-4'), false);
+  // Tabela porównania z kluczowymi wierszami.
+  vm.runInNewContext(`WATCHES = [${JSON.stringify(watch)}, { ...${JSON.stringify(watch)}, id: 'fav-2', model: 'Inny', pricePln: 900 }]`, ctx);
+  ctx.renderCompare();
+  const table = page.elements.get('compareTableWrap').innerHTML;
+  assert.match(table, /compare-table/);
+  assert.match(table, /Mechanizm/);
+  assert.match(table, /Wodoszczelność/);
+  // „Dlaczego ten?” tylko spełnione odpowiedzi, bez procentów.
+  const reasons = ctx.quizWhyReasons(watch, {
+    budget: '1000_3000', category: 'gada', movement: 'automatyczny',
+    diameter: 'medium', waterResistance: 'swim',
+  });
+  assert.equal(reasons.length, 5);
+  assert.match(reasons.join(' '), /budżet 1 000–3 000 zł/);
+  assert.doesNotMatch(reasons.join(' '), /%/);
+  const card = ctx.renderWatchCards([watch], { fromQuiz: true, answers: { budget: '1000_3000', movement: 'automatyczny' } });
+  assert.match(card, /Dlaczego ten\?/);
+  // Zapisane wyszukiwanie: zapis, lista i zastosowanie stanu.
+  page.elements.get('watchSearch').value = 'seiko';
+  const entry = ctx.saveCurrentSearch();
+  assert.equal(entry.name, 'seiko');
+  assert.match(page.elements.get('savedSearchesList').innerHTML, /seiko/);
+  page.elements.get('watchSearch').value = '';
+  assert.equal(ctx.applySavedSearch(entry.id), true);
+  assert.equal(page.elements.get('watchSearch').value, 'seiko');
+  ctx.deleteSavedSearch(entry.id);
+  assert.equal(ctx.loadSavedSearches().length, 0);
+  // Alert cenowy ulubionych: spadek względem ceny przy dodaniu.
+  vm.runInNewContext(`WATCHES = [${JSON.stringify(watch)}]; favoritePrices = { 'fav-1': 1500 }`, ctx);
+  assert.match(ctx.favoritePriceAlert(watch), /Cena spadła/);
+  assert.equal(ctx.favoritePriceAlerts().length, 1);
+  // UI w HTML: przyciski, panel i modal porównania.
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const id of ['favoritesBtn', 'compareBtn', 'saveSearchBtn', 'savedSearchesPanel', 'compareModal', 'compareTableWrap']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
 });

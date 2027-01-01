@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '103';
+const ASSET_VERSION = '104';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -626,6 +626,12 @@ let searchDebounceTimer = null;
 
 const QUIZ_STORAGE_KEY = 'dobor_zegarka_saved_quiz_v1';
 const THEME_STORAGE_KEY = 'dobor_zegarka_theme_v1';
+const FAVORITES_STORAGE_KEY = 'dobor_zegarka_favorites_v1';
+const COMPARE_STORAGE_KEY = 'dobor_zegarka_compare_v1';
+const SAVED_SEARCHES_STORAGE_KEY = 'dobor_zegarka_saved_searches_v1';
+const FAVORITE_PRICES_STORAGE_KEY = 'dobor_zegarka_favorite_prices_v1';
+const COMPARE_MAX = 3;
+let favoritesOnly = false;
 
 const el = (id) => document.getElementById(id);
 
@@ -726,6 +732,268 @@ function updateSavedQuizUI() {
   restoreBtn.textContent = `Ostatnie wyniki quizu (${saved.watches.length}${dateLabel ? ` · ${dateLabel}` : ''})`;
   restoreBtn.classList.remove('hidden');
   clearBtn?.classList.remove('hidden');
+}
+
+// --- Ulubione, porównanie modeli i zapisane wyszukiwania ---
+// Wszystko lokalnie (localStorage), bez konta i bez wysyłania danych.
+function loadStoredIds(key) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+  } catch { return []; }
+}
+function saveStoredIds(key, ids) {
+  try { localStorage.setItem(key, JSON.stringify(ids)); } catch {}
+}
+let favoriteIds = new Set(loadStoredIds(FAVORITES_STORAGE_KEY));
+function loadFavoritePrices() {
+  try { const p = JSON.parse(localStorage.getItem(FAVORITE_PRICES_STORAGE_KEY) || '{}'); return p && typeof p === 'object' ? p : {}; }
+  catch { return {}; }
+}
+let favoritePrices = loadFavoritePrices();
+// Spadek ceny / pojawienie się oferty względem ceny z chwili dodania
+// do ulubionych. Sprawdzane lokalnie przy wczytaniu katalogu, bez konta.
+function favoritePriceAlert(w) {
+  if (!w || !favoriteIds.has(w.id) || !(w.id in favoritePrices)) return null;
+  const before = favoritePrices[w.id];
+  const now = getWatchPrice(w);
+  if (before > 0 && now > 0 && now < before) return `Cena spadła: ${formatPrice(before)} → ${formatPrice(now)}`;
+  if (!before && now > 0) return `Pojawiła się cena: ${formatPrice(now)}`;
+  return null;
+}
+function favoritePriceAlerts() {
+  return WATCHES.map((w) => ({ watch: w, alert: favoritePriceAlert(w) })).filter((x) => x.alert);
+}
+let compareIds = loadStoredIds(COMPARE_STORAGE_KEY).slice(0, COMPARE_MAX);
+
+function isFavorite(id) { return favoriteIds.has(id); }
+function isInCompare(id) { return compareIds.includes(id); }
+
+function updateFavoritesUI() {
+  const btn = el('favoritesBtn');
+  if (btn) {
+    const alerts = WATCHES.length ? favoritePriceAlerts().length : 0;
+    btn.textContent = `♥ Ulubione (${favoriteIds.size})${alerts ? ` · ${alerts} ${alerts === 1 ? 'zmiana ceny' : 'zmiany cen'}` : ''}`;
+    btn.setAttribute?.('aria-pressed', String(favoritesOnly));
+    btn.classList?.toggle?.('action-btn-active', favoritesOnly);
+  }
+}
+function updateCompareUI() {
+  const btn = el('compareBtn');
+  if (btn) {
+    btn.textContent = `Porównaj (${compareIds.length}/${COMPARE_MAX})`;
+    btn.disabled = compareIds.length < 2;
+    btn.title = compareIds.length < 2
+      ? 'Wybierz 2–3 modele przyciskiem „Porównaj” na karcie'
+      : 'Pokaż porównanie wybranych modeli';
+  }
+}
+// Po zmianie ulubionych/porównania odświeżamy tylko przyciski na kartach
+// przez ponowny render bieżącej listy (bez gubienia wyników quizu).
+function refreshCurrentList() {
+  if (Array.isArray(lastQuizResults)) renderQuizResults(lastQuizResults, lastQuizMeta);
+  else if (WATCHES.length) renderResults();
+}
+function toggleFavorite(id) {
+  if (favoriteIds.has(id)) {
+    favoriteIds.delete(id);
+    delete favoritePrices[id];
+  } else {
+    favoriteIds.add(id);
+    const w = WATCHES.find((x) => x.id === id);
+    favoritePrices[id] = w ? getWatchPrice(w) : 0;
+  }
+  saveStoredIds(FAVORITES_STORAGE_KEY, [...favoriteIds]);
+  try { localStorage.setItem(FAVORITE_PRICES_STORAGE_KEY, JSON.stringify(favoritePrices)); } catch {}
+  updateFavoritesUI();
+  refreshCurrentList();
+}
+function toggleCompare(id) {
+  if (compareIds.includes(id)) {
+    compareIds = compareIds.filter((x) => x !== id);
+  } else if (compareIds.length >= COMPARE_MAX) {
+    if (typeof window.alert === 'function') {
+      window.alert(`Możesz porównać najwyżej ${COMPARE_MAX} modele. Usuń jeden z porównania, żeby dodać kolejny.`);
+    }
+    return false;
+  } else {
+    compareIds = [...compareIds, id];
+  }
+  saveStoredIds(COMPARE_STORAGE_KEY, compareIds);
+  updateCompareUI();
+  refreshCurrentList();
+  return true;
+}
+function clearCompare() {
+  compareIds = [];
+  saveStoredIds(COMPARE_STORAGE_KEY, compareIds);
+  updateCompareUI();
+  el('compareModal')?.classList?.add('hidden');
+  refreshCurrentList();
+}
+function compareRows(watches) {
+  const val = (fn) => watches.map(fn);
+  return [
+    ['Cena', val((w) => formatPriceSummary(w))],
+    ['Referencja', val((w) => w.ref || 'brak')],
+    ['Kategoria', val((w) => CATEGORY_LABELS[w.category] || w.category || 'brak')],
+    ['Mechanizm', val((w) => MOVEMENT_LABELS[w.movement] || 'brak informacji o mechanizmie')],
+    ['Średnica koperty', val((w) => formatSizeLabel(w))],
+    ['Lug-to-lug', val((w) => { const i = resolveLugToLug(w); return i?.value ? `${i.value} mm${i.estimated ? ' (szac.)' : ''}` : 'brak'; })],
+    ['Wodoszczelność', val((w) => w.waterResistanceM ? `${w.waterResistanceM} m` : 'brak')],
+    ['Kolor tarczy', val((w) => w.color ? formatColorLabel(w.color) : 'brak')],
+    ['Pasek / bransoleta', val((w) => formatStrapLabel(w) || 'brak')],
+    ['Komplikacje', val((w) => (w.complications || []).map((t) => COMPLICATION_LABELS[t]).filter(Boolean).join(', ') || 'brak')],
+    ['Stan', val((w) => isVintageWatch(w) ? 'vintage (używany)' : (w.condition || []).map((c) => c === 'nowy' ? 'nowy' : 'używany').join(' / ') || 'brak')],
+  ];
+}
+function renderCompare() {
+  const watches = compareIds.map((id) => WATCHES.find((w) => w.id === id)).filter(Boolean);
+  const wrap = el('compareTableWrap');
+  if (!wrap) return watches;
+  if (watches.length < 2) {
+    wrap.innerHTML = '<p class="text-sm text-slate-400">Wybierz 2–3 modele przyciskiem „Porównaj” na karcie.</p>';
+    return watches;
+  }
+  const head = watches.map((w) =>
+    `<th scope="col"><span class="block text-xs uppercase tracking-wider text-indigo-400">${escapeHtml(w.brand)}</span>${escapeHtml(w.model)}<button type="button" class="compare-remove" onclick="toggleCompare('${w.id}'); renderCompare();">Usuń</button></th>`).join('');
+  const rows = compareRows(watches).map(([label, values]) =>
+    `<tr><th scope="row">${escapeHtml(label)}</th>${values.map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('');
+  wrap.innerHTML = `<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Cecha</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return watches;
+}
+function openCompare() {
+  renderCompare();
+  el('compareModal')?.classList?.remove('hidden');
+}
+
+// Zapisane wyszukiwania: cały stan filtrów + zapytanie, lokalnie.
+const SAVED_SEARCH_FIELDS = ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr', 'sortBy'];
+function loadSavedSearches() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SAVED_SEARCHES_STORAGE_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((s) => s && s.name && s.state) : [];
+  } catch { return []; }
+}
+function storeSavedSearches(list) {
+  try { localStorage.setItem(SAVED_SEARCHES_STORAGE_KEY, JSON.stringify(list)); } catch {}
+}
+function captureSearchState() {
+  const state = { query: el('watchSearch')?.value || '' };
+  for (const id of SAVED_SEARCH_FIELDS) state[id] = el(id)?.value || 'any';
+  state.microOnly = Boolean(el('microOnly')?.checked);
+  state.l2lMeasuredOnly = Boolean(el('l2lMeasuredOnly')?.checked);
+  state.complications = getSelectedComplications();
+  state.finishStyles = getSelectedFinishStyles();
+  state.favoritesOnly = favoritesOnly;
+  return state;
+}
+function savedSearchName(state, count) {
+  if (state.query?.trim()) return state.query.trim();
+  const parts = [state.brand, state.purpose, state.movement].filter((v) => v && v !== 'any');
+  return parts.length ? parts.join(' · ') : `Zapisane wyszukiwanie ${count + 1}`;
+}
+function saveCurrentSearch() {
+  const state = captureSearchState();
+  const list = loadSavedSearches();
+  let name = savedSearchName(state, list.length);
+  if (typeof window.prompt === 'function') {
+    const answer = window.prompt('Nazwa zapisanego wyszukiwania:', name);
+    if (answer === null) return null;
+    if (answer.trim()) name = answer.trim();
+  }
+  const entry = { id: `s${Date.now()}`, name, state, savedAt: new Date().toISOString() };
+  storeSavedSearches([...list, entry]);
+  renderSavedSearches();
+  return entry;
+}
+function applySavedSearch(id) {
+  const entry = loadSavedSearches().find((s) => s.id === id);
+  if (!entry) return false;
+  const state = entry.state;
+  if (el('watchSearch')) el('watchSearch').value = state.query || '';
+  for (const field of SAVED_SEARCH_FIELDS) {
+    if (field !== 'brand' && el(field)) el(field).value = state[field] || 'any';
+  }
+  if (el('microOnly')) el('microOnly').checked = Boolean(state.microOnly);
+  if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = Boolean(state.l2lMeasuredOnly);
+  const setChecks = (selector, values) => {
+    if (typeof document.querySelectorAll !== 'function') return;
+    document.querySelectorAll(selector).forEach((input) => { input.checked = (values || []).includes(input.value); });
+  };
+  setChecks('#complications input[type="checkbox"]', state.complications);
+  setChecks('#finishStyles input[type="checkbox"]', state.finishStyles);
+  updateComplicationsToggleLabel();
+  updateFinishStylesToggleLabel();
+  favoritesOnly = Boolean(state.favoritesOnly);
+  updateFavoritesUI();
+  updateBrandDropdown();
+  if (el('brand')) {
+    const wanted = state.brand || 'any';
+    el('brand').value = [...(el('brand').options || [])].some((o) => o.value === wanted) ? wanted : 'any';
+    if (!el('brand').options) el('brand').value = wanted;
+  }
+  renderResults();
+  return true;
+}
+function deleteSavedSearch(id) {
+  storeSavedSearches(loadSavedSearches().filter((s) => s.id !== id));
+  renderSavedSearches();
+}
+function renderSavedSearches() {
+  const panel = el('savedSearchesPanel');
+  const listEl = el('savedSearchesList');
+  if (!panel || !listEl) return;
+  const list = loadSavedSearches();
+  panel.classList?.toggle?.('hidden', list.length === 0);
+  listEl.innerHTML = list.map((s) =>
+    `<span class="saved-search-chip"><button type="button" onclick="applySavedSearch('${s.id}')" title="Zastosuj zapisane wyszukiwanie">${escapeHtml(s.name)}</button><button type="button" aria-label="Usuń zapisane wyszukiwanie ${escapeHtml(s.name)}" onclick="deleteSavedSearch('${s.id}')">✕</button></span>`).join('');
+}
+
+// „Dlaczego ten?” — które odpowiedzi quizu ten model spełnia.
+// Jawne reguły, bez procentów dopasowania.
+function quizWhyReasons(w, answers) {
+  if (!w || !answers) return [];
+  const reasons = [];
+  const budgets = {
+    '0_1000': [0, 1000, 'budżet do 1 000 zł'], '1000_3000': [1000, 3000, 'budżet 1 000–3 000 zł'],
+    '3000_5000': [3000, 5000, 'budżet 3 000–5 000 zł'], '5000_7500': [5000, 7500, 'budżet 5 000–7 500 zł'],
+    '7500_10000': [7500, 10000, 'budżet 7 500–10 000 zł'], '10000_20000': [10000, 20000, 'budżet 10 000–20 000 zł'],
+    '20000_50000': [20000, 50000, 'budżet 20 000–50 000 zł'], '50000_100000': [50000, 100000, 'budżet 50 000–100 000 zł'],
+    over_100000: [100000, Infinity, 'budżet powyżej 100 000 zł'],
+  };
+  const budget = budgets[answers.budget];
+  if (budget) {
+    const price = getWatchPrice(w);
+    const min = isFiniteNumber(w.priceRange?.min) ? w.priceRange.min : price;
+    const max = isFiniteNumber(w.priceRange?.max) ? w.priceRange.max : price;
+    if (price > 0 && min > budget[0] && max <= budget[1]) reasons.push(budget[2]);
+  }
+  const categories = {
+    gada: [['gada', 'uniwersal', 'everyday', 'field'], 'uniwersalny charakter'],
+    sportowy: [['sport', 'diver', 'nurek', 'chrono', 'pilot', 'toolwatch'], 'sportowy charakter'],
+    garniturowy: [['garnitur', 'dress', 'elegan', 'classic'], 'elegancki charakter'],
+  };
+  const cat = categories[answers.category];
+  if (cat && cat[0].some((n) => String(w.category || '').toLowerCase().includes(n))) reasons.push(cat[1]);
+  const movements = {
+    automatyczny: [['automat', 'automatic'], 'mechanizm automatyczny'],
+    mechaniczny: [['mechan', 'manual', 'hand-wound'], 'mechanizm mechaniczny'],
+    kwarc: [['kwarc', 'quartz', 'solar', 'eco-drive', 'radio'], 'mechanizm kwarcowy'],
+  };
+  const mov = movements[answers.movement];
+  if (mov && mov[0].some((n) => String(w.movement || '').toLowerCase().includes(n))) reasons.push(mov[1]);
+  const diameter = getWatchDiameter(w);
+  if (diameter !== null) {
+    if (answers.diameter === 'small' && diameter <= 38) reasons.push(`koperta ${diameter} mm (do 38 mm)`);
+    if (answers.diameter === 'medium' && diameter >= 38 && diameter <= 41) reasons.push(`koperta ${diameter} mm (38–41 mm)`);
+    if (answers.diameter === 'large' && diameter > 41) reasons.push(`koperta ${diameter} mm (powyżej 41 mm)`);
+  }
+  const wr = w.waterResistanceM || 0;
+  if (answers.waterResistance === 'swim' && wr >= 100) reasons.push(`wodoszczelność ${wr} m (min. 100 m)`);
+  if (answers.waterResistance === 'diver' && wr >= 200) reasons.push(`wodoszczelność ${wr} m (min. 200 m)`);
+  if (answers.waterResistance === 'casual' && wr >= 30) reasons.push(`wodoszczelność ${wr} m (min. 30 m)`);
+  return reasons;
 }
 
 function getWatchPrice(w) {
@@ -2000,6 +2268,12 @@ function renderWatchCards(list, options = {}) {
               ${isVintageWatch(w) ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
             </div>
             <p class="watch-card-desc text-xs text-slate-400 mt-3 line-clamp-3">${escapeHtml(translateDescriptionMaterials(w.desc))}</p>
+            ${favoritePriceAlert(w) ? `<p class="quiz-why">♥ ${escapeHtml(favoritePriceAlert(w))}</p>` : ''}
+            ${options.fromQuiz && options.answers ? (() => { const reasons = quizWhyReasons(w, options.answers); return `<p class="quiz-why"><strong>Dlaczego ten?</strong> ${reasons.length ? escapeHtml(reasons.join(' · ')) : 'Najbliższe dopasowanie przy twardych kryteriach budżetu i mechanizmu.'}</p>`; })() : ''}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="action-btn" aria-pressed="${isFavorite(w.id)}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥ W ulubionych' : '♡ Ulubione'}</button>
+            <button type="button" class="action-btn" aria-pressed="${isInCompare(w.id)}" onclick="event.stopPropagation(); toggleCompare('${w.id}')">${isInCompare(w.id) ? '✓ W porównaniu' : '⇄ Porównaj'}</button>
           </div>
           <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
             <span class="inline-flex items-center min-h-[44px] px-2 -ml-2 text-xs text-slate-400">Szczegóły i oferty →</span>
@@ -2121,6 +2395,7 @@ function renderResults() {
   const state = getFilterState();
   const filtered = WATCHES.filter(
     (w) => watchFilterFailures(w, state).length === 0
+      && (!favoritesOnly || favoriteIds.has(w.id))
   );
 
   updateBrandDropdown();
@@ -2150,7 +2425,7 @@ function scheduleSearchRender() {
 
 function renderQuizResults(filtered, meta) {
   const sorted = sortWatches(filtered);
-  renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true });
+  renderPaginatedList(sorted, { ...(meta || {}), fromQuiz: true, answers: meta?.answers || lastQuizAnswers });
 }
 
 let detailRequestId = 0;
@@ -2362,6 +2637,22 @@ async function init() {
   }
 
   updateSavedQuizUI();
+  updateFavoritesUI();
+  updateCompareUI();
+  renderSavedSearches();
+
+  el('favoritesBtn')?.addEventListener('click', () => {
+    favoritesOnly = !favoritesOnly;
+    updateFavoritesUI();
+    renderResults();
+  });
+  el('compareBtn')?.addEventListener('click', openCompare);
+  el('saveSearchBtn')?.addEventListener('click', saveCurrentSearch);
+  el('closeCompareModal')?.addEventListener('click', () => el('compareModal')?.classList.add('hidden'));
+  el('clearCompareBtn')?.addEventListener('click', clearCompare);
+  el('compareModal')?.addEventListener('click', (e) => {
+    if (e.target === el('compareModal')) el('compareModal').classList.add('hidden');
+  });
 
   el('openQuizBtn')?.addEventListener('click', () => {
     if (typeof window.openWatchQuiz === 'function') {
@@ -2487,6 +2778,8 @@ async function init() {
     closeFinishStylesDropdown();
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
+    favoritesOnly = false;
+    updateFavoritesUI();
     updateBrandDropdown();
     renderResults();
   });
@@ -2507,6 +2800,7 @@ async function init() {
       closeFinishStylesDropdown();
       el('similarModal').classList.add('hidden');
       el('detailModal')?.classList.add('hidden');
+      el('compareModal')?.classList.add('hidden');
     }
   });
 
@@ -2514,5 +2808,11 @@ async function init() {
     navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION}`).catch(() => {});
   }
 }
+
+window.toggleFavorite = toggleFavorite;
+window.toggleCompare = toggleCompare;
+window.renderCompare = renderCompare;
+window.applySavedSearch = applySavedSearch;
+window.deleteSavedSearch = deleteSavedSearch;
 
 document.addEventListener('DOMContentLoaded', init);
