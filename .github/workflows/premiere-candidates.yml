@@ -30,11 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Scrape premiere candidates (5 pilot brands)
+      - name: Scrape premiere candidates (pilot + 5 brands)
         run: |
           mkdir -p premiere-candidates
           python3 scripts/scrape_premieres.py --ci \
-            --max-requests 5 \
+            --max-requests 10 \
             --timeout 30 \
             --delay 2 \
             --retries 1 \

@@ -2,6 +2,13 @@
 
 Skrypt: `scripts/scrape_premieres.py` (tylko biblioteka standardowa Pythona).
 
+## Pierwsza rozszerzona paczka marek
+
+Po pilocie dodano kolejne 5 celów: Horage, Christopher Ward, Yema,
+Zelos i Formex. Wszystkie są adresami stron producentów lub ich oficjalnych
+sklepow, a scraper nadal ogranicza przebieg do 10 zapytań (pilot + paczka),
+ponawia tylko błędy przejściowe i nie wdraża kandydatów do katalogu.
+
 ## Co robi
 
 - Pobiera strony produktow producentow 5 marek pilota: Farer, Traska,

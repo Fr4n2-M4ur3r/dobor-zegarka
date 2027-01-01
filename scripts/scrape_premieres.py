@@ -42,6 +42,17 @@ PILOT_TARGETS = [
     {"brand": "Tsao Baltimore", "url": "https://tsaobaltimore.com/products/balt-pilot-worldtimer-camden-orange"},
 ]
 
+# Pierwsza rozszerzona paczka 5 marek. Każdy adres wskazuje stronę
+# producenta/marki z ceną i referencją; błędy pojedynczej marki trafiają
+# do raportu zamiast przerywać cały przebieg.
+NEXT_TARGETS = [
+    {"brand": "Horage", "url": "https://horage.com/products/k1"},
+    {"brand": "Christopher Ward", "url": "https://www.christopherward.com/en/c12-la-joux-perret.html"},
+    {"brand": "Yema", "url": "https://yema.com/products/yema-superman-500"},
+    {"brand": "Zelos", "url": "https://zeloswatches.com/products/horizon-36"},
+    {"brand": "Formex", "url": "https://formexwatch.com/products/essence-chronometer"},
+]
+
 CURRENCY_BY_SYMBOL = {"€": "EUR", "$": "USD", "£": "GBP", "zł": "PLN"}
 
 
@@ -89,9 +100,17 @@ def parse_meta_price(html: str) -> dict:
     title = re.search(r'property="og:title"\s+content="([^"]+)"', html)
     if not amount:
         return {}
+    raw_amount = amount.group(1).replace("\xa0", "").replace(" ", "")
+    if "," in raw_amount and "." in raw_amount:
+        raw_amount = raw_amount.replace(".", "").replace(",", ".")
+    elif "," in raw_amount:
+        raw_amount = raw_amount.replace(",", ".")
+    elif raw_amount.count(".") > 1:
+        prefix, decimal = raw_amount.rsplit(".", 1)
+        raw_amount = prefix.replace(".", "") + "." + decimal
     return {
         "model": unescape(title.group(1)) if title else None,
-        "price": float(amount.group(1).replace(",", ".")),
+        "price": float(raw_amount),
         "currency": currency.group(1) if currency else None,
     }
 
@@ -302,7 +321,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     targets = (
-        [{"brand": args.brand or "", "url": args.url}] if args.url else PILOT_TARGETS
+        [{"brand": args.brand or "", "url": args.url}]
+        if args.url
+        else PILOT_TARGETS + NEXT_TARGETS
     )
     # Limit zapytan jest twardy takze w CI: automatyzacja ma byc lekka
     # dla producentow i przewidywalna kosztowo.

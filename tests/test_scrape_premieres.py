@@ -4,7 +4,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from scrape_premieres import build_report, fetch_with_retries, load_catalog_keys, mark_duplicates, parse_product_page, render_markdown
+from scrape_premieres import (
+    NEXT_TARGETS,
+    PILOT_TARGETS,
+    build_report,
+    fetch_with_retries,
+    load_catalog_keys,
+    mark_duplicates,
+    parse_product_page,
+    render_markdown,
+)
 
 SHOPIFY_HTML = """
 <html><head>
@@ -27,6 +36,11 @@ META_HTML = """
 
 
 class ScrapePremieresTest(unittest.TestCase):
+    def test_extended_brand_batch_is_five_targets(self):
+        self.assertEqual(len(PILOT_TARGETS), 5)
+        self.assertEqual(len(NEXT_TARGETS), 5)
+        self.assertEqual(len({t["brand"] for t in NEXT_TARGETS}), 5)
+
     def test_json_ld_product_and_specs(self):
         c = parse_product_page(SHOPIFY_HTML, "Farer", "https://eur.farer.com/products/endeavour-iv")
         self.assertEqual(c["model"], "Aqua Compressor Endeavour IV")
@@ -42,6 +56,11 @@ class ScrapePremieresTest(unittest.TestCase):
         self.assertEqual(c["price"], 1250.0)
         self.assertEqual(c["currency"], "USD")
         self.assertEqual(c["vatStatus"], "excluded")
+
+    def test_meta_price_european_thousands_format(self):
+        html = '<meta property="og:price:amount" content="1.550.00">'
+        c = parse_product_page(html, "X", "https://example.com")
+        self.assertEqual(c["price"], 1550.0)
 
     def test_no_vat_guess(self):
         c = parse_product_page("<p>Watch 1 550 EUR</p>", "X", "https://example.com")
