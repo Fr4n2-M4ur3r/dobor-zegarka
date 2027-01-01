@@ -1,0 +1,509 @@
+diff --git a/.github/workflows/duplicate-candidates.yml b/.github/workflows/duplicate-candidates.yml
+new file mode 100644
+index 0000000..409bd78
+--- /dev/null
++++ b/.github/workflows/duplicate-candidates.yml
+@@ -0,0 +1,49 @@
++name: Duplicate candidates (manual acceptance)
++
++# Automatyzacja duplikatow modeli: raz w tygodniu grupuje katalog
++# po znormalizowanej marce i referencji i zapisuje raport grup jako
++# artefakt. NIE commituje, NIE pushuje, NIE scala i NIE zmienia
++# danych katalogu - grupy czekaja na decyzje Sebastiana. Skan jest
++# lokalny (bez zapytan sieciowych), wiec nie nadwyreza niczyjego
++# limitu; limit Muse jest zuzywany tylko przy akceptacji.
++
++on:
++  schedule:
++    # Poniedzialek 07:47 UTC, po premierach (07:17) i promocjach
++    # (07:23), zeby raporty kandydatow byly gotowe razem na przeglad.
++    - cron: "47 7 * * 1"
++  workflow_dispatch:
++
++# Tylko odczyt repo: artefakt nie wymaga zapisu, a brak contents: write
++# gwarantuje, ze workflow nie moze sam zmienic danych katalogu.
++permissions:
++  contents: read
++
++concurrency:
++  group: duplicate-candidates
++  cancel-in-progress: false
++
++jobs:
++  duplicate-candidates:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++      - name: Find duplicate model candidates (same brand and reference)
++        run: |
++          mkdir -p duplicate-candidates
++          python3 scripts/find_duplicates.py --ci \
++            --max-groups 200 \
++            --output duplicate-candidates/kandydaci.json \
++            --report-md duplicate-candidates/kandydaci.md
++          cat duplicate-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
++      - name: Upload duplicate candidates report
++        uses: actions/upload-artifact@v4
++        with:
++          name: duplicate-candidates
++          path: duplicate-candidates/
++          retention-days: 90
++          if-no-files-found: error
+diff --git a/docs/duplikaty-automatyzacja.md b/docs/duplikaty-automatyzacja.md
+new file mode 100644
+index 0000000..ebabf67
+--- /dev/null
++++ b/docs/duplikaty-automatyzacja.md
+@@ -0,0 +1,52 @@
++# Automatyzacja duplikatow modeli
++
++Skrypt: `scripts/find_duplicates.py` (tylko biblioteka standardowa Pythona).
++Workflow: `.github/workflows/duplicate-candidates.yml`.
++
++Cel: wykrywanie duplikatow ma robic GitHub, a nie Cezary ani Copilot,
++zeby nie nadwyrezac limitu Muse. Cezary i Sebastian wchodza dopiero
++przy decyzji, czy grupe scalic, zostawic jako osobne warianty, czy
++poprawic referencje.
++
++## Co robi
++
++- Czyta wygenerowany katalog
++  (`data/generated-watch-catalog/watches-*.json`) i grupuje rekordy
++  o tej samej znormalizowanej marce i referencji: male litery, bez
++  znakow diakrytycznych i interpunkcji, wiec np. `103.079` i `103079`
++  trafiaja do jednej grupy.
++- Grupa kandydatow to co najmniej dwa rozne `id` tej samej marki
++  i referencji. Raport pokazuje dla kazdego rekordu id, model, kolor,
++  srednice i cene oraz liste pol, ktorymi rekordy sie roznia - to
++  pomaga odroznic prawdziwy duplikat od osobnych wariantow.
++- Rekordy bez referencji i z referencja-zastepnikiem (`N/A` itp.)
++  sa pomijane i tylko zliczane: zastepnik nie identyfikuje modelu.
++  Rekordy z robocza referencja (`refWorkingName`, nazwa modelu zamiast
++  kodu producenta) sa oznaczane w raporcie.
++- Grupy juz rozstrzygniete decyzja Sebastiana trafiaja do osobnej
++  sekcji "Znane i rozstrzygniete" i nie wracaja jako nowi kandydaci.
++  Obecnie: Traska Venturer GMT `4217` (zwykly i Meteorite Original -
++  2026 edition zostaja osobno, decyzja z 2026-12-31).
++- Wynik: artefakt `duplicate-candidates` z `kandydaci.json`
++  i `kandydaci.md`, retencja 90 dni, podsumowanie takze w
++  `$GITHUB_STEP_SUMMARY`. Przebieg w poniedzialek 07:47 UTC oraz
++  recznie przez `workflow_dispatch`.
++
++## Czego nie robi
++
++- Niczego nie scala, nie usuwa i nie zmienia w katalogu; workflow ma
++  `permissions: contents: read` i niczego nie commituje ani nie pushuje.
++- Nie wykonuje zapytan sieciowych: skan jest lokalny na danych repo,
++  wiec nie ma limitow zapytan jak przy automatyzacjach cenowych.
++  Jedyny limit to 200 grup w raporcie (nadwyzka jest zliczana
++  i oznaczana jako przyciecie listy).
++- Nie wykrywa duplikatow o roznych referencjach (np. ten sam model
++  pod dwoma kodami producenta) ani bledow w nazwach modeli - to nadal
++  wymaga przegladu czlowieka albo osobnej reguly.
++
++## Stan przy wdrozeniu
++
++Przeglad katalogu z 2027-01-01 (6593 modele, 297 marek): zero nowych
++kandydatow, jedna znana grupa Traski, 330 rekordow pominietych bez
++referencji albo z zastepnikiem. Automatyzacja pilnuje, zeby po
++kolejnych importach i premierach duplikaty nie wracaly po cichu.
+diff --git a/scripts/find_duplicates.py b/scripts/find_duplicates.py
+new file mode 100644
+index 0000000..a772d81
+--- /dev/null
++++ b/scripts/find_duplicates.py
+@@ -0,0 +1,239 @@
++#!/usr/bin/env python3
++"""Raport kandydatow na duplikaty modeli w katalogu Doboru Zegarka.
++
++Tylko biblioteka standardowa. Skrypt czyta wygenerowany katalog
++(data/generated-watch-catalog/watches-*.json) i grupuje rekordy o tej
++samej znormalizowanej marce i referencji. Wynik to raport (JSON + MD)
++do recznej akceptacji Sebastiana: skrypt niczego nie scala, nie zmienia
++danych katalogu i nie wykonuje zadnych zapytan sieciowych.
++
++Grupy juz rozstrzygniete przez Sebastiana (KNOWN_GROUPS) trafiaja do
++osobnej sekcji raportu, zeby nie wracaly jako nowi kandydaci.
++"""
++
++import argparse
++import json
++import re
++import sys
++import unicodedata
++from collections import defaultdict
++from datetime import date
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++DEFAULT_CATALOG_DIR = ROOT / "data" / "generated-watch-catalog"
++
++# Referencje-zastepniki: nie identyfikuja modelu, wiec nie moga tworzyc
++# grup duplikatow (np. 41 rekordow z ref "N/A" roznych marek).
++PLACEHOLDER_REFS = {"", "na", "none", "null", "unknown", "brak", "bd"}
++
++# Grupy rozstrzygniete decyzja Sebastiana: (znormalizowana marka,
++# znormalizowana referencja) -> notatka. Rekordy zostaja osobno.
++KNOWN_GROUPS = {
++    ("traska", "4217"): (
++        "Decyzja Sebastiana z 2026-12-31: oba rekordy Traska Venturer GMT "
++        "zostaja (zwykly i Meteorite Original - 2026 edition), to nie duplikat."
++    ),
++}
++
++# Pola pokazywane w raporcie i porownywane miedzy rekordami grupy.
++COMPARE_FIELDS = (
++    "model", "color", "category", "movement", "diameterMm",
++    "thicknessMm", "waterResistanceM", "strap", "pricePln",
++)
++
++
++def normalize(value):
++    """Male litery, bez znakow diakrytycznych i interpunkcji.
++
++    Dzieki temu "103.079" i "103079" oraz "NOMOS Glashutte" i
++    "Nomos Glashütte" trafiaja do tej samej grupy kandydatow.
++    """
++    text = unicodedata.normalize("NFKD", str(value or ""))
++    text = text.encode("ascii", "ignore").decode("ascii").lower()
++    return re.sub(r"[^a-z0-9]", "", text)
++
++
++def load_catalog(catalog_dir):
++    """Wczytaj wszystkie paczki watches-*.json wygenerowanego katalogu."""
++    items = []
++    for path in sorted(Path(catalog_dir).glob("watches-*.json")):
++        data = json.loads(path.read_text(encoding="utf-8"))
++        if isinstance(data, list):
++            items.extend(data)
++    return items
++
++
++def record_summary(watch):
++    summary = {
++        "id": watch.get("id"),
++        "brand": watch.get("brand"),
++        "model": watch.get("model"),
++        "ref": watch.get("ref"),
++    }
++    for field in COMPARE_FIELDS:
++        if field != "model":
++            summary[field] = watch.get(field)
++    if watch.get("refWorkingName"):
++        summary["refWorkingName"] = True
++    return summary
++
++
++def differing_fields(records):
++    """Pola, ktorymi rekordy grupy roznia sie miedzy soba."""
++    diffs = []
++    for field in COMPARE_FIELDS:
++        values = {json.dumps(r.get(field), ensure_ascii=False, sort_keys=True)
++                  for r in records}
++        if len(values) > 1:
++            diffs.append(field)
++    return diffs
++
++
++def find_duplicate_groups(items):
++    """Grupy tej samej marki i referencji o roznych id.
++
++    Zwraca (kandydaci, znane, pominiete): kandydaci do decyzji, grupy
++    juz rozstrzygniete oraz liczbe rekordow pominietych (brak referencji
++    albo referencja-zastepnik).
++    """
++    grouped = defaultdict(list)
++    skipped = 0
++    for watch in items:
++        brand_key = normalize(watch.get("brand"))
++        ref_key = normalize(watch.get("ref"))
++        if not brand_key or ref_key in PLACEHOLDER_REFS:
++            skipped += 1
++            continue
++        grouped[(brand_key, ref_key)].append(watch)
++
++    candidates, known = [], []
++    for (brand_key, ref_key), records in sorted(grouped.items()):
++        if len({r.get("id") for r in records}) < 2:
++            continue
++        records = sorted(records, key=lambda r: str(r.get("id")))
++        summaries = [record_summary(r) for r in records]
++        group = {
++            "brand": records[0].get("brand"),
++            "ref": records[0].get("ref"),
++            "brandKey": brand_key,
++            "refKey": ref_key,
++            "recordCount": len(records),
++            "differingFields": differing_fields(records),
++            "records": summaries,
++        }
++        note = KNOWN_GROUPS.get((brand_key, ref_key))
++        if note:
++            group["decision"] = note
++            known.append(group)
++        else:
++            candidates.append(group)
++    return candidates, known, skipped
++
++
++def build_report(items, checked_at=None, max_groups=200):
++    candidates, known, skipped = find_duplicate_groups(items)
++    return {
++        "checkedAt": checked_at or date.today().isoformat(),
++        "catalogModels": len(items),
++        "catalogBrands": len({normalize(i.get("brand")) for i in items
++                               if normalize(i.get("brand"))}),
++        "skippedNoRef": skipped,
++        "candidateGroups": len(candidates),
++        "candidateRecords": sum(g["recordCount"] for g in candidates),
++        "knownGroups": len(known),
++        "truncated": len(candidates) > max_groups,
++        "candidates": candidates[:max_groups],
++        "known": known,
++    }
++
++
++def _group_lines(group):
++    lines = [f"### {group['brand']} {group['ref']} "
++             f"({group['recordCount']} rekordy)"]
++    if group.get("decision"):
++        lines.append(f"- {group['decision']}")
++    if group["differingFields"]:
++        lines.append("- Rozniace pola: " + ", ".join(group["differingFields"]))
++    else:
++        lines.append("- Rekordy identyczne w porownywanych polach.")
++    for record in group["records"]:
++        details = [f"`{record['id']}`", str(record.get("model"))]
++        for field in ("color", "diameterMm", "pricePln"):
++            if record.get(field) is not None:
++                details.append(f"{field}: {record[field]}")
++        if record.get("refWorkingName"):
++            details.append("ref roboczy (nazwa modelu)")
++        lines.append("- " + " · ".join(details))
++    lines.append("")
++    return lines
++
++
++def render_markdown(report):
++    lines = [
++        "# Duplikaty modeli - kandydaci do decyzji",
++        "",
++        f"Data sprawdzenia: {report['checkedAt']}",
++        f"Katalog: {report['catalogModels']} modeli, "
++        f"{report['catalogBrands']} marek.",
++        f"Pominiete bez referencji (lub zastepnik): {report['skippedNoRef']}.",
++        "",
++        "Raport tylko do recznej akceptacji: nic nie zostalo scalone ani "
++        "zmienione w katalogu.",
++        "",
++        f"## Kandydaci ({report['candidateGroups']} grup, "
++        f"{report['candidateRecords']} rekordow)",
++        "",
++    ]
++    if report["candidates"]:
++        for group in report["candidates"]:
++            lines.extend(_group_lines(group))
++        if report["truncated"]:
++            lines.append("Lista przycieta do limitu grup; pelna liczba "
++                         "powyzej, szczegoly w kandydaci.json.")
++            lines.append("")
++    else:
++        lines.append("Brak nowych kandydatow na duplikaty "
++                     "(ta sama marka i referencja).")
++        lines.append("")
++    lines.append(f"## Znane i rozstrzygniete ({report['knownGroups']} grup)")
++    lines.append("")
++    if report["known"]:
++        for group in report["known"]:
++            lines.extend(_group_lines(group))
++    else:
++        lines.append("Brak.")
++        lines.append("")
++    return "\n".join(lines)
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--ci", action="store_true",
++                        help="tryb GitHub Actions (bez pytan)")
++    parser.add_argument("--catalog-dir", default=str(DEFAULT_CATALOG_DIR))
++    parser.add_argument("--max-groups", type=int, default=200,
++                        help="limit grup w raporcie (jak limity innych "
++                             "automatyzacji; nadwyzka tylko zliczana)")
++    parser.add_argument("--output", help="sciezka raportu JSON")
++    parser.add_argument("--report-md", help="sciezka raportu Markdown")
++    args = parser.parse_args(argv)
++
++    items = load_catalog(args.catalog_dir)
++    if not items:
++        print(f"Brak modeli w katalogu: {args.catalog_dir}", file=sys.stderr)
++        return 1
++    report = build_report(items, max_groups=max(1, args.max_groups))
++    markdown = render_markdown(report)
++    if args.output:
++        Path(args.output).write_text(
++            json.dumps(report, ensure_ascii=False, indent=2) + "\n",
++            encoding="utf-8")
++    if args.report_md:
++        Path(args.report_md).write_text(markdown, encoding="utf-8")
++    print(markdown)
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tests/test_find_duplicates.py b/tests/test_find_duplicates.py
+new file mode 100644
+index 0000000..e0eb23e
+--- /dev/null
++++ b/tests/test_find_duplicates.py
+@@ -0,0 +1,145 @@
++import json
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
++
++from find_duplicates import (
++    build_report,
++    find_duplicate_groups,
++    load_catalog,
++    normalize,
++    render_markdown,
++)
++
++ROOT = Path(__file__).resolve().parent.parent
++
++
++def watch(wid, brand="Seiko", model="Test", ref="SRPE53K1", **extra):
++    base = {"id": wid, "brand": brand, "model": model, "ref": ref,
++            "color": "niebieski", "category": "sportowy",
++            "movement": "automatyczny", "diameterMm": 40.0,
++            "thicknessMm": 13.0, "waterResistanceM": 100,
++            "strap": "bransoleta", "pricePln": 1500}
++    base.update(extra)
++    return base
++
++
++class NormalizeTest(unittest.TestCase):
++    def test_punctuation_and_case(self):
++        self.assertEqual(normalize("103.079"), normalize("103079"))
++        self.assertEqual(normalize("GA-2100-1A1"), "ga21001a1")
++
++    def test_diacritics(self):
++        self.assertEqual(normalize("NOMOS Glashütte"),
++                         normalize("Nomos Glashutte"))
++
++    def test_empty(self):
++        self.assertEqual(normalize(None), "")
++        self.assertEqual(normalize(""), "")
++
++
++class GroupsTest(unittest.TestCase):
++    def test_same_brand_and_ref_is_candidate(self):
++        items = [watch("a"), watch("b", color="czarny"), watch("c", ref="X1")]
++        candidates, known, skipped = find_duplicate_groups(items)
++        self.assertEqual(len(candidates), 1)
++        self.assertEqual(candidates[0]["recordCount"], 2)
++        self.assertEqual(candidates[0]["differingFields"], ["color"])
++        self.assertEqual(known, [])
++        self.assertEqual(skipped, 0)
++
++    def test_ref_punctuation_variant_grouped(self):
++        items = [watch("a", brand="Sinn", ref="103.079"),
++                 watch("b", brand="Sinn", ref="103079")]
++        candidates, _, _ = find_duplicate_groups(items)
++        self.assertEqual(len(candidates), 1)
++
++    def test_same_ref_different_brand_not_grouped(self):
++        items = [watch("a", brand="Ultramarine", ref="1111"),
++                 watch("b", brand="NOMOS Glashütte", ref="1111")]
++        candidates, known, _ = find_duplicate_groups(items)
++        self.assertEqual(candidates, [])
++        self.assertEqual(known, [])
++
++    def test_placeholder_and_missing_ref_skipped(self):
++        items = [watch("a", ref="N/A"), watch("b", ref="N/A"),
++                 watch("c", ref=None), watch("d", ref="")]
++        candidates, _, skipped = find_duplicate_groups(items)
++        self.assertEqual(candidates, [])
++        self.assertEqual(skipped, 4)
++
++    def test_same_id_twice_not_candidate(self):
++        items = [watch("a"), watch("a")]
++        candidates, _, _ = find_duplicate_groups(items)
++        self.assertEqual(candidates, [])
++
++    def test_known_traska_group_separated(self):
++        items = [
++            watch("traska-venturer-gmt", brand="Traska",
++                  model="Venturer GMT", ref="4217", color="bialy"),
++            watch("traska-venturer-gmt-meteorite-original", brand="Traska",
++                  model="Venturer GMT Meteorite Original - 2026 edition",
++                  ref="4217", color="srebrny"),
++        ]
++        candidates, known, _ = find_duplicate_groups(items)
++        self.assertEqual(candidates, [])
++        self.assertEqual(len(known), 1)
++        self.assertIn("2026-12-31", known[0]["decision"])
++
++    def test_working_ref_flagged(self):
++        items = [watch("a", ref="Observatoire", refWorkingName=True),
++                 watch("b", ref="Observatoire", refWorkingName=True)]
++        candidates, _, _ = find_duplicate_groups(items)
++        self.assertTrue(candidates[0]["records"][0]["refWorkingName"])
++
++
++class ReportTest(unittest.TestCase):
++    def test_report_counts_and_markdown(self):
++        items = [watch("a"), watch("b"), watch("c", ref=None)]
++        report = build_report(items, checked_at="2027-01-01")
++        self.assertEqual(report["catalogModels"], 3)
++        self.assertEqual(report["candidateGroups"], 1)
++        self.assertEqual(report["candidateRecords"], 2)
++        self.assertEqual(report["skippedNoRef"], 1)
++        markdown = render_markdown(report)
++        self.assertIn("Kandydaci (1 grup, 2 rekordow)", markdown)
++        self.assertIn("nic nie zostalo scalone", markdown)
++
++    def test_empty_report_says_no_candidates(self):
++        report = build_report([watch("a")], checked_at="2027-01-01")
++        self.assertIn("Brak nowych kandydatow", render_markdown(report))
++
++    def test_max_groups_truncates(self):
++        items = []
++        for i in range(3):
++            items += [watch(f"a{i}", ref=f"R{i}"), watch(f"b{i}", ref=f"R{i}")]
++        report = build_report(items, checked_at="2027-01-01", max_groups=2)
++        self.assertEqual(report["candidateGroups"], 3)
++        self.assertEqual(len(report["candidates"]), 2)
++        self.assertTrue(report["truncated"])
++
++
++class CatalogTest(unittest.TestCase):
++    def test_load_catalog_reads_batches(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            Path(tmp, "watches-001.json").write_text(
++                json.dumps([watch("a")]), encoding="utf-8")
++            Path(tmp, "watches-002.json").write_text(
++                json.dumps([watch("b")]), encoding="utf-8")
++            Path(tmp, "search-index.json").write_text(
++                json.dumps([watch("x")]), encoding="utf-8")
++            items = load_catalog(tmp)
++        self.assertEqual([i["id"] for i in items], ["a", "b"])
++
++    def test_real_catalog_has_no_new_candidates(self):
++        items = load_catalog(ROOT / "data" / "generated-watch-catalog")
++        report = build_report(items, checked_at="2027-01-01")
++        self.assertEqual(report["candidateGroups"], 0)
++        self.assertEqual(report["knownGroups"], 1)
++
++
++if __name__ == "__main__":
++    unittest.main()
