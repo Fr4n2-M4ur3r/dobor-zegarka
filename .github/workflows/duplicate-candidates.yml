@@ -1,0 +1,49 @@
+name: Duplicate candidates (manual acceptance)
+
+# Automatyzacja duplikatow modeli: raz w tygodniu grupuje katalog
+# po znormalizowanej marce i referencji i zapisuje raport grup jako
+# artefakt. NIE commituje, NIE pushuje, NIE scala i NIE zmienia
+# danych katalogu - grupy czekaja na decyzje Sebastiana. Skan jest
+# lokalny (bez zapytan sieciowych), wiec nie nadwyreza niczyjego
+# limitu; limit Muse jest zuzywany tylko przy akceptacji.
+
+on:
+  schedule:
+    # Poniedzialek 07:47 UTC, po premierach (07:17) i promocjach
+    # (07:23), zeby raporty kandydatow byly gotowe razem na przeglad.
+    - cron: "47 7 * * 1"
+  workflow_dispatch:
+
+# Tylko odczyt repo: artefakt nie wymaga zapisu, a brak contents: write
+# gwarantuje, ze workflow nie moze sam zmienic danych katalogu.
+permissions:
+  contents: read
+
+concurrency:
+  group: duplicate-candidates
+  cancel-in-progress: false
+
+jobs:
+  duplicate-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find duplicate model candidates (same brand and reference)
+        run: |
+          mkdir -p duplicate-candidates
+          python3 scripts/find_duplicates.py --ci \
+            --max-groups 200 \
+            --output duplicate-candidates/kandydaci.json \
+            --report-md duplicate-candidates/kandydaci.md
+          cat duplicate-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload duplicate candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: duplicate-candidates
+          path: duplicate-candidates/
+          retention-days: 90
+          if-no-files-found: error
