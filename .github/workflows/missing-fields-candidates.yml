@@ -1,0 +1,49 @@
+name: Missing color/strap candidates (manual acceptance)
+
+# Automatyzacja brakow koloru i paska: cyklicznie sprawdza kolejna
+# paczke modeli z brakami na stronach zrodlowych znanych z katalogu
+# i zapisuje kandydatow jako artefakt. NIE commituje, NIE pushuje
+# i NIE wdraza niczego do katalogu - kandydaci czekaja na decyzje
+# Sebastiana. Limit Muse jest zuzywany tylko przy akceptacji.
+
+on:
+  schedule:
+    # Sroda i sobota 07:37 UTC, zeby nie kolidowac z premierami (pon.),
+    # promocjami (pon./czw.) i najnizsza cena (wt./pt.).
+    - cron: "37 7 * * 3,6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: missing-fields-candidates
+  cancel-in-progress: false
+
+jobs:
+  missing-fields-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find missing color/strap candidates
+        run: |
+          mkdir -p missing-fields-candidates
+          python3 scripts/find_missing_fields.py --ci \
+            --max-requests 30 \
+            --timeout 30 \
+            --delay 2 \
+            --retries 1 \
+            --output missing-fields-candidates/kandydaci.json \
+            --report-md missing-fields-candidates/kandydaci.md
+          cat missing-fields-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload missing fields candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: missing-fields-candidates
+          path: missing-fields-candidates/
+          retention-days: 90
+          if-no-files-found: error
