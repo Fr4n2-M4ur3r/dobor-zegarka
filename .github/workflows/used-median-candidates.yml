@@ -1,0 +1,56 @@
+name: Used median candidates (manual acceptance)
+
+# Automatyzacja median cen uzywanych: cyklicznie sprawdza kolejna
+# paczke modeli jeszcze niesprawdzonych w data/used-medians.json,
+# szuka ofert uzywanych dokladnej referencji (Chrono24, eBay Kup
+# Teraz, OLX) i zapisuje kandydatow jako artefakt. Mediana tylko
+# przy co najmniej 5 ofertach. NIE commituje, NIE pushuje i NIE
+# wdraza niczego do katalogu - kandydaci czekaja na decyzje
+# Sebastiana. Dzieki temu limit Muse jest zuzywany tylko przy
+# akceptacji, a nie na zbieranie cen.
+
+on:
+  schedule:
+    # Niedziela i czwartek 07:41 UTC (ok. 08:41/09:41 w Polsce),
+    # zeby nie kolidowac z premierami (pon.), promocjami (pon./czw.),
+    # najnizsza cena (wt./pt.) i brakami (sr./sob.).
+    # Rotacja paczek w skrypcie idzie po kolejnych modelach.
+    - cron: "41 7 * * 0,4"
+  workflow_dispatch:
+
+# Tylko odczyt repo: artefakt nie wymaga zapisu, a brak contents: write
+# gwarantuje, ze workflow nie moze sam zmienic danych katalogu.
+permissions:
+  contents: read
+
+concurrency:
+  group: used-median-candidates
+  cancel-in-progress: false
+
+jobs:
+  used-median-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find used median candidates (Chrono24, eBay, OLX)
+        run: |
+          mkdir -p used-median-candidates
+          python3 scripts/find_used_medians.py --ci \
+            --max-requests 30 \
+            --timeout 30 \
+            --delay 2 \
+            --retries 1 \
+            --output used-median-candidates/kandydaci.json \
+            --report-md used-median-candidates/kandydaci.md
+          cat used-median-candidates/kandydaci.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload used median candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: used-median-candidates
+          path: used-median-candidates/
+          retention-days: 90
+          if-no-files-found: error
