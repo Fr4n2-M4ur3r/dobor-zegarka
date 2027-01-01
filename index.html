@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=107">
-  <link rel="stylesheet" href="quiz/quiz.css?v=107">
+  <link rel="stylesheet" href="./styles.css?v=108">
+  <link rel="stylesheet" href="quiz/quiz.css?v=108">
   <style>
     .watch-card-media {
       width: 100%;
@@ -306,12 +306,27 @@
     .watch-sketch svg circle, .watch-sketch svg rect, .watch-sketch svg path, .watch-sketch svg line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .watch-sketch .sketch-ticks line { stroke-width: 2.4; }
     .watch-sketch .sketch-thin { stroke-width: 1.2; }
-    .watch-sketch .sketch-bezel { stroke-width: 4; stroke-dasharray: 3 4; }
+    .watch-sketch .sketch-dial { fill: var(--surface); }
+    .watch-sketch .sketch-case-thick, .watch-sketch .sketch-octagon { stroke-width: 3; }
+    .watch-sketch .sketch-coin-bezel { stroke-width: 4; stroke-dasharray: 2.5 3; }
+    .watch-sketch .sketch-fluted { stroke-width: 4; stroke-dasharray: 1.5 2.5; }
+    .watch-sketch .sketch-tachy, .watch-sketch .sketch-minute-track { stroke-width: 2.5; stroke-dasharray: 1.5 3.5; }
+    .watch-sketch .sketch-stitch { stroke-width: 1.1; stroke-dasharray: 3 3; }
+    .watch-sketch .sketch-dot { fill: currentColor; stroke: none; }
+    .watch-sketch .sketch-bold-marker { stroke-width: 3.6; }
+    .watch-sketch .sketch-hand { stroke-width: 2.6; }
+    .watch-sketch .sketch-date { fill: var(--surface); stroke-width: 1.2; }
+    .watch-sketch svg text { fill: currentColor; stroke: none; text-anchor: middle; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+    .watch-sketch .sketch-numeral { font-size: 9px; }
+    .watch-sketch .sketch-numeral-large { font-size: 11px; }
+    .watch-sketch .sketch-roman { font-size: 8px; letter-spacing: 0.08em; }
+    .watch-sketch .sketch-date-text { font-size: 6.5px; }
+    .watch-sketch .sketch-digital { font-family: ui-monospace, monospace; font-size: 11px; }
     .watch-sketch .sketch-accent { stroke: var(--accent); stroke-width: 2.6; }
     .watch-sketch .sketch-accent-fill { fill: var(--accent); stroke: var(--accent); }
-    .watch-sketch .sketch-gmt-top { stroke: var(--accent); stroke-width: 6; }
-    .watch-sketch .sketch-gmt-bottom { stroke: var(--border); stroke-width: 6; }
-    .watch-sketch-label { display: block; margin-top: 0.2rem; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+    .watch-sketch .sketch-gmt-top { stroke: #8a1530; stroke-width: 7; }
+    .watch-sketch .sketch-gmt-bottom { stroke: #14532d; stroke-width: 7; }
+    .watch-sketch-label { display: block; margin-top: 0.2rem; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
     @media (max-width: 640px) {
       .watch-card-main { gap: 0.65rem; }
       .watch-sketch { flex-basis: 4.25rem; width: 4.25rem; padding: 0.35rem 0.25rem 0.3rem; }
@@ -728,9 +743,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=107"></script>
-  <script src="./catalog-loader.js?v=107"></script>
-  <script src="./app.js?v=107"></script>
+  <script src="./quiz/quiz.js?v=108"></script>
+  <script src="./catalog-loader.js?v=108"></script>
+  <script src="./app.js?v=108"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");

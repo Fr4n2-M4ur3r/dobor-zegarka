@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '107';
+const ASSET_VERSION = '108';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -2292,26 +2292,63 @@ function getWatchSketchKind(watch) {
 function renderWatchSketch(watch) {
   const kind = getWatchSketchKind(watch);
   const label = SKETCH_LABELS[kind];
-  const ticks = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6;
-    const r1 = kind === 'diver' || kind === 'gmt' ? 19 : 21;
-    return `<line x1="${(40 + r1 * Math.sin(a)).toFixed(1)}" y1="${(48 - r1 * Math.cos(a)).toFixed(1)}" x2="${(40 + 24 * Math.sin(a)).toFixed(1)}" y2="${(48 - 24 * Math.cos(a)).toFixed(1)}"/>`;
+  const polar = (radius, degrees) => {
+    const a = (degrees * Math.PI) / 180;
+    return [(40 + radius * Math.sin(a)).toFixed(1), (48 - radius * Math.cos(a)).toFixed(1)];
+  };
+  const batons = (radius = 20, length = 4, className = '', skip = []) => Array.from({ length: 12 }, (_, i) => {
+    if (skip.includes(i)) return '';
+    const [x1, y1] = polar(radius, i * 30);
+    const [x2, y2] = polar(radius + length, i * 30);
+    return `<line class="${className}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
   }).join('');
-  const extras = {
-    diver: '<path class="sketch-accent-fill" d="M40 14 L46 24 L34 24 Z"/><circle cx="40" cy="48" r="30" class="sketch-bezel"/>',
-    gmt: '<path class="sketch-gmt-top" d="M14 48 A26 26 0 0 1 66 48"/><path class="sketch-gmt-bottom" d="M14 48 A26 26 0 0 0 66 48"/><line class="sketch-accent" x1="40" y1="48" x2="58" y2="34"/><path class="sketch-accent-fill" d="M58 30 L62 38 L53 37 Z"/>',
-    chronograf: '<circle cx="28" cy="42" r="7"/><circle cx="52" cy="42" r="7"/><circle cx="40" cy="60" r="7"/><line x1="66" y1="30" x2="72" y2="26"/><line x1="66" y1="66" x2="72" y2="70"/>',
-    field: '<path d="M40 20 L45 29 L35 29 Z"/><line x1="40" y1="24" x2="40" y2="72"/><line x1="16" y1="48" x2="64" y2="48"/>',
-    pilot: '<path d="M40 18 L46 29 L34 29 Z"/><circle cx="40" cy="33" r="1.8" class="sketch-accent-fill"/><circle cx="34" cy="30" r="1.8" class="sketch-accent-fill"/><circle cx="46" cy="30" r="1.8" class="sketch-accent-fill"/>',
-    toolwatch: '<rect x="13" y="21" width="54" height="54" rx="10"/><circle cx="19" cy="27" r="1.8"/><circle cx="61" cy="27" r="1.8"/><circle cx="19" cy="69" r="1.8"/><circle cx="61" cy="69" r="1.8"/>',
-    smartwatch: '<rect x="18" y="20" width="44" height="56" rx="13"/><line x1="66" y1="38" x2="70" y2="38"/>',
-    garniturowy: '<circle cx="40" cy="48" r="28" class="sketch-thin"/>',
-    luksusowy: '<circle cx="40" cy="48" r="28" class="sketch-thin"/><circle cx="40" cy="48" r="24" class="sketch-thin"/>'
-  }[kind] || '';
-  const caseShape = ['toolwatch', 'smartwatch'].includes(kind)
-    ? ''
-    : `<circle cx="40" cy="48" r="${kind === 'diver' || kind === 'gmt' ? 31 : 28}"/>`;
-  return `<div class="watch-sketch sketch-${kind}" role="img" aria-label="Szkic rodzaju zegarka: ${label}" title="${label}"><svg viewBox="0 0 80 96" aria-hidden="true" focusable="false"><path d="M31 2 L35 20 M49 2 L45 20 M31 94 L35 76 M49 94 L45 76"/><rect x="68" y="43" width="5" height="10" rx="2"/>${caseShape}${extras}<g class="sketch-ticks">${ticks}</g><line x1="40" y1="48" x2="29" y2="39"/><line x1="40" y1="48" x2="49" y2="31"/><circle cx="40" cy="48" r="2.4" class="sketch-accent-fill"/></svg><span class="watch-sketch-label">${label}</span></div>`;
+  const dots = (radius = 20, skip = []) => Array.from({ length: 12 }, (_, i) => {
+    if (skip.includes(i)) return '';
+    const [x, y] = polar(radius, i * 30);
+    return `<circle class="sketch-dot" cx="${x}" cy="${y}" r="${i % 3 === 0 ? 2.4 : 1.7}"/>`;
+  }).join('');
+  const numerals = (className = 'sketch-numeral') =>
+    `<text class="${className}" x="40" y="31">12</text><text class="${className}" x="59" y="51">3</text><text class="${className}" x="40" y="70">6</text><text class="${className}" x="21" y="51">9</text>`;
+  const straps = {
+    bracelet: '<g class="sketch-bracelet"><path d="M29 2 H51 L53 23 H27 Z M27 73 H53 L51 94 H29 Z"/><path d="M28 9 H52 M27.5 16 H52.5 M27.5 80 H52.5 M28 87 H52 M35 2 L36 23 M45 2 L44 23 M36 73 L35 94 M44 73 L45 94"/></g>',
+    jubilee: '<g class="sketch-bracelet sketch-jubilee"><path d="M29 2 H51 L53 23 H27 Z M27 73 H53 L51 94 H29 Z"/><path d="M28 9 H52 M27.5 16 H52.5 M27.5 80 H52.5 M28 87 H52 M33 2 L34 23 M37.5 2 L38 23 M42.5 2 L42 23 M47 2 L46 23 M34 73 L33 94 M38 73 L37.5 94 M42 73 L42.5 94 M46 73 L47 94"/></g>',
+    integrated: '<g class="sketch-bracelet sketch-integrated"><path d="M27 2 H53 L59 26 H21 Z M21 70 H59 L53 94 H27 Z"/><path d="M26 10 H54 M24 18 H56 M24 78 H56 M26 86 H54 M34 2 L32 26 M46 2 L48 26 M32 70 L34 94 M48 70 L46 94"/></g>',
+    leather: '<g class="sketch-leather"><path d="M31 2 H49 L52 24 H28 Z M28 72 H52 L49 94 H31 Z"/><path class="sketch-stitch" d="M34 3 L35 22 M46 3 L45 22 M35 74 L34 93 M45 74 L46 93"/><rect x="34" y="1" width="12" height="7" rx="2"/></g>',
+    nato: '<g class="sketch-nato"><path d="M30 2 H50 L52 24 H28 Z M28 72 H52 L50 94 H30 Z"/><path d="M36 2 L37 24 M44 2 L43 24 M37 72 L36 94 M43 72 L44 94 M29 12 H51 M29 84 H51"/></g>',
+    rubber: '<g class="sketch-rubber"><path d="M28 2 H52 L55 25 H25 Z M25 71 H55 L52 94 H28 Z"/><path d="M27 10 H53 M26 17 H54 M26 79 H54 M27 86 H53"/><circle class="sketch-dot" cx="40" cy="82" r="1.5"/><circle class="sketch-dot" cx="40" cy="89" r="1.5"/></g>',
+    smart: '<g class="sketch-rubber"><path d="M29 2 H51 L54 22 H26 Z M26 74 H54 L51 94 H29 Z"/><circle class="sketch-dot" cx="40" cy="82" r="1.5"/><circle class="sketch-dot" cx="40" cy="89" r="1.5"/></g>'
+  };
+  const strap = {
+    diver: straps.bracelet, chronograf: straps.bracelet, gmt: straps.jubilee,
+    luksusowy: straps.jubilee, gada: straps.integrated,
+    garniturowy: straps.leather, pilot: straps.leather, neutral: straps.leather,
+    field: straps.nato, sportowy: straps.rubber, sport: straps.rubber,
+    toolwatch: straps.rubber, smartwatch: straps.smart
+  }[kind];
+  const crown = kind === 'pilot'
+    ? '<circle cx="71" cy="48" r="4"/><path d="M68 44 L74 52 M68 52 L74 44"/>'
+    : kind === 'smartwatch'
+      ? '<rect x="64" y="36" width="5" height="10" rx="2"/><line x1="64" y1="56" x2="69" y2="56"/>'
+      : kind === 'chronograf'
+        ? '<rect x="68" y="43" width="5" height="10" rx="2"/><path d="M64 29 L71 24 M64 67 L71 72"/>'
+        : '<rect x="68" y="43" width="5" height="10" rx="2"/>';
+  const dials = {
+    diver: `<circle class="sketch-coin-bezel" cx="40" cy="48" r="30"/><circle class="sketch-dial" cx="40" cy="48" r="24"/><path class="sketch-accent-fill" d="M40 17 L45 25 H35 Z"/>${dots(19, [0, 3, 6, 9])}<path class="sketch-bold-marker" d="M40 63 V68 M18 48 H23"/><rect class="sketch-date" x="53" y="43" width="9" height="10"/><text class="sketch-date-text" x="57.5" y="51">28</text>`,
+    gmt: `<path class="sketch-gmt-top" d="M12 48 A28 28 0 0 1 68 48"/><path class="sketch-gmt-bottom" d="M12 48 A28 28 0 0 0 68 48"/><circle class="sketch-dial" cx="40" cy="48" r="23"/><path class="sketch-accent-fill" d="M40 18 L44 25 H36 Z"/>${dots(18, [0, 3])}<rect class="sketch-date" x="53" y="43" width="9" height="10"/><text class="sketch-date-text" x="57.5" y="51">28</text><line class="sketch-accent" x1="40" y1="48" x2="57" y2="35"/><path class="sketch-accent-fill" d="M57 31 L61 39 L52 38 Z"/>`,
+    chronograf: `<circle cx="40" cy="48" r="29"/><circle class="sketch-tachy" cx="40" cy="48" r="25"/><circle class="sketch-dial" cx="40" cy="48" r="22"/>${batons(18, 3, 'sketch-thin')}<circle class="sketch-dial" cx="29" cy="43" r="6.5"/><circle class="sketch-dial" cx="51" cy="43" r="6.5"/><circle class="sketch-dial" cx="40" cy="59" r="6.5"/><path class="sketch-thin" d="M29 43 L32 39 M51 43 L48 39 M40 59 L40 54"/>`,
+    field: `<circle cx="40" cy="48" r="27"/><circle class="sketch-dial" cx="40" cy="48" r="23"/><path class="sketch-thin" d="M40 25 V71 M17 48 H63"/>${numerals()}${batons(20, 2.5, 'sketch-thin', [0, 3, 6, 9])}`,
+    pilot: `<circle cx="40" cy="48" r="28"/><circle class="sketch-dial" cx="40" cy="48" r="24"/><path d="M40 25 L45 33 H35 Z"/><circle class="sketch-dot" cx="33" cy="30" r="1.7"/><circle class="sketch-dot" cx="47" cy="30" r="1.7"/><text class="sketch-numeral sketch-numeral-large" x="58" y="52">3</text><text class="sketch-numeral sketch-numeral-large" x="40" y="70">6</text><text class="sketch-numeral sketch-numeral-large" x="22" y="52">9</text>`,
+    garniturowy: `<circle class="sketch-thin" cx="40" cy="48" r="26"/><circle class="sketch-dial sketch-thin" cx="40" cy="48" r="23"/>${batons(18, 4, 'sketch-thin')}`,
+    luksusowy: `<circle class="sketch-fluted" cx="40" cy="48" r="28"/><circle class="sketch-dial" cx="40" cy="48" r="23"/><text class="sketch-roman" x="40" y="32">XII</text><text class="sketch-roman" x="40" y="69">VI</text>${batons(18, 4, 'sketch-thin')}`,
+    gada: `<polygon class="sketch-octagon" points="29,21 51,21 67,37 67,59 51,75 29,75 13,59 13,37"/><circle class="sketch-dial" cx="40" cy="48" r="22"/>${batons(17, 4, '', [3])}<rect class="sketch-date" x="53" y="43" width="9" height="10"/><text class="sketch-date-text" x="57.5" y="51">28</text>`,
+    sportowy: `<path class="sketch-crown-guard" d="M63 36 L70 41 M63 60 L70 55"/><circle class="sketch-case-thick" cx="40" cy="48" r="28"/><circle class="sketch-minute-track" cx="40" cy="48" r="24"/><circle class="sketch-dial" cx="40" cy="48" r="21"/><text class="sketch-numeral sketch-numeral-large" x="40" y="34">12</text>${batons(16, 4, 'sketch-bold-marker', [0])}<line class="sketch-accent" x1="40" y1="48" x2="31" y2="62"/>`,
+    toolwatch: `<rect class="sketch-case-thick" x="13" y="21" width="54" height="54" rx="11"/><rect class="sketch-dial" x="19" y="27" width="42" height="42" rx="8"/><circle class="sketch-dot" cx="19" cy="27" r="1.8"/><circle class="sketch-dot" cx="61" cy="27" r="1.8"/><circle class="sketch-dot" cx="19" cy="69" r="1.8"/><circle class="sketch-dot" cx="61" cy="69" r="1.8"/>${batons(16, 4, 'sketch-bold-marker')}`,
+    smartwatch: `<rect class="sketch-case-thick" x="17" y="19" width="46" height="58" rx="14"/><rect class="sketch-dial" x="22" y="24" width="36" height="48" rx="10"/><text class="sketch-digital" x="40" y="47">10:09</text><path class="sketch-accent" d="M29 58 A12 12 0 0 1 51 58"/><path class="sketch-thin" d="M31 64 H49"/>`,
+    neutral: `<circle cx="40" cy="48" r="27"/><circle class="sketch-dial" cx="40" cy="48" r="23"/>${batons(18, 4)}`
+  };
+  const hands = kind === 'smartwatch' ? '' :
+    `<line class="sketch-hand" x1="40" y1="48" x2="30" y2="40"/><line class="sketch-hand" x1="40" y1="48" x2="50" y2="32"/>${kind === 'diver' ? '<circle cx="32" cy="42" r="3.5"/>' : ''}<circle class="sketch-accent-fill" cx="40" cy="48" r="2.4"/>`;
+  return `<div class="watch-sketch sketch-${kind}" data-sketch-kind="${kind}" role="img" aria-label="Szkic rodzaju zegarka: ${label}" title="${label}"><svg viewBox="0 0 80 96" aria-hidden="true" focusable="false">${strap}${crown}${dials[kind === 'sport' ? 'sportowy' : kind] || dials.neutral}${hands}</svg><span class="watch-sketch-label">${label}</span></div>`;
 }
 
 // Opis na karcie jest świadomie skracany CSS-em do 3 linii z wielokropkiem
