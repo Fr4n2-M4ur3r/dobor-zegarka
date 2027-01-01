@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '105';
+const ASSET_VERSION = '106';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -1511,9 +1511,9 @@ function formatLugToLugBadge(w) {
   const info = resolveLugToLug(w);
   if (info.source === 'none' || !isFiniteNumber(info.value)) return '';
   if (info.source === 'measured') {
-    return `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">L2L ${info.value} mm</span>`;
+    return `<span class="l2l-chip">L2L ${info.value} mm</span>`;
   }
-  return `<span class="px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/40" title="Szacunek ze średnicy i kategorii">L2L ~${info.value} mm (szac.)</span>`;
+  return `<span class="l2l-chip l2l-chip-estimated" title="Szacunek ze średnicy i kategorii">L2L ~${info.value} mm (szac.)</span>`;
 }
 
 function formatPrice(val) {
@@ -1783,11 +1783,14 @@ function ensureDetailPriceMetaElement() {
   return metaEl;
 }
 
-function renderDetailPlaceholder() {
-  // Zostawiamy ten kontener w DOM jako przyszłe miejsce na zdjęcia
-  // użytkowników, ale na razie nie pokazujemy pustego okna w modalu.
+function renderDetailPlaceholder(watch) {
+  // Placeholder typograficzny tylko w modalu szczegółów; karty na stronie
+  // głównej są bez niego, żeby lista była gęstsza (decyzja Sebastiana).
   const wrap = el('detailImageWrap');
-  if (wrap) wrap.classList.add('hidden');
+  if (!wrap) return;
+  if (!watch) { wrap.classList.add('hidden'); wrap.innerHTML = ''; return; }
+  wrap.innerHTML = renderWatchPlaceholder(watch);
+  wrap.classList.remove('hidden');
 }
 
 function getSelectedBudget() {
@@ -2278,7 +2281,6 @@ function renderWatchCards(list, options = {}) {
 
       return `
         <article onclick="openDetails('${w.id}')" class="watch-card cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-          ${renderWatchPlaceholder(w)}
           <div>
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
@@ -2305,7 +2307,7 @@ function renderWatchCards(list, options = {}) {
             ${options.fromQuiz && options.answers ? (() => { const reasons = quizWhyReasons(w, options.answers); return `<p class="quiz-why"><strong>Dlaczego ten?</strong> ${reasons.length ? escapeHtml(reasons.join(' · ')) : 'Najbliższe dopasowanie przy twardych kryteriach budżetu i mechanizmu.'}</p>`; })() : ''}
           </div>
           <div class="card-actions">
-            <button type="button" class="action-btn" aria-pressed="${isFavorite(w.id)}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥ W ulubionych' : '♡ Ulubione'}</button>
+            <button type="button" class="action-btn favorite-heart-btn" aria-pressed="${isFavorite(w.id)}" aria-label="${isFavorite(w.id) ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}" title="${isFavorite(w.id) ? 'W ulubionych' : 'Ulubione'}" onclick="event.stopPropagation(); toggleFavorite('${w.id}')">${isFavorite(w.id) ? '♥' : '♡'}</button>
             <button type="button" class="action-btn" aria-pressed="${isInCompare(w.id)}" onclick="event.stopPropagation(); toggleCompare('${w.id}')">${isInCompare(w.id) ? '✓ W porównaniu' : '⇄ Porównaj'}</button>
           </div>
           <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
@@ -2471,6 +2473,7 @@ window.openDetails = async function (id) {
   el('detailBrand').textContent = indexEntry.brand;
   el('detailModel').textContent = indexEntry.model;
   detailWatch = indexEntry;
+  renderDetailPlaceholder(indexEntry);
   initDetailConditionSlider();
   renderDetailCondition(getDefaultDetailCondition(indexEntry, el('condition')?.value));
   el('detailDesc').textContent = 'Wczytywanie pełnych danych modelu…';
@@ -2496,7 +2499,7 @@ window.openDetails = async function (id) {
 
   // Pełny opis w modalu: bez line-clamp i bez ucinania w JS.
   el('detailDesc').textContent = translateDescriptionMaterials(w.desc) || 'Brak dodatkowego opisu.';
-  renderDetailPlaceholder();
+  renderDetailPlaceholder(w);
 
   el('detailBadges').innerHTML = `
     ${CATEGORY_LABELS[w.category] && w.category !== w.movement ? `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${CATEGORY_LABELS[w.category]}</span>` : ''}

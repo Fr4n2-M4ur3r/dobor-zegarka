@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=105">
-  <link rel="stylesheet" href="quiz/quiz.css?v=105">
+  <link rel="stylesheet" href="./styles.css?v=106">
+  <link rel="stylesheet" href="quiz/quiz.css?v=106">
   <style>
     .watch-card-media {
       width: 100%;
@@ -17,9 +17,9 @@
       background: rgb(2 6 23);
     }
     .watch-card-placeholder {
-      --placeholder-bg: #1e1b4b;
-      --placeholder-bg-2: #0f172a;
-      --placeholder-accent: #a5b4fc;
+      --placeholder-bg: #6d1226;
+      --placeholder-bg-2: #2a0e16;
+      --placeholder-accent: #f5e6c8;
       --placeholder-ring-width: 2px;
       position: relative;
       isolation: isolate;
@@ -63,7 +63,7 @@
     .placeholder-theme-gada {
       --placeholder-bg: #581c2c;
       --placeholder-bg-2: #2b0f1d;
-      --placeholder-accent: #e7c46a;
+      --placeholder-accent: #f5e6c8;
     }
     .placeholder-theme-diver,
     .placeholder-theme-sportowy,
@@ -77,14 +77,14 @@
     .placeholder-theme-luksusowy {
       --placeholder-bg: #292524;
       --placeholder-bg-2: #0c0a09;
-      --placeholder-accent: #d6b25e;
+      --placeholder-accent: #f5e6c8;
     }
     .placeholder-theme-toolwatch,
     .placeholder-theme-field,
     .placeholder-theme-pilot {
-      --placeholder-bg: #3f4a2a;
-      --placeholder-bg-2: #1c2415;
-      --placeholder-accent: #d9c27a;
+      --placeholder-bg: #14532d;
+      --placeholder-bg-2: #0f3d24;
+      --placeholder-accent: #f5e6c8;
     }
     .placeholder-theme-chronograf,
     .placeholder-theme-gmt {
@@ -285,6 +285,16 @@
     .action-btn { min-height: 44px; min-width: 44px; padding: 0.4rem 0.8rem; border-radius: 0.6rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
     .action-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
     .action-btn-active { border-color: var(--accent) !important; color: var(--accent-text) !important; }
+    /* Chip L2L: kremowe tło, ciemny tekst i burgundowa obwódka w obu
+       motywach (uwaga Anny i Kitki: ciemna zieleń na brązie była nieczytelna). */
+    .l2l-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 0.25rem; background: #fff7e6 !important; color: #4a0e1c !important; border: 1px solid #8a1530; font-weight: 600; }
+    .l2l-chip-estimated { border-style: dashed; }
+    /* Ulubione jako samo serduszko, cel dotyku min. 44x44 px. */
+    .favorite-heart-btn { min-width: 44px; min-height: 44px; padding: 0.4rem 0.7rem; font-size: 1.35rem; line-height: 1; color: var(--accent-text); }
+    .favorite-heart-btn[aria-pressed="true"] { color: var(--on-accent); }
+    /* Placeholder tylko w modalu: pełna szerokość, bez pustego okna. */
+    #detailImageWrap { margin-bottom: 1rem; }
+    #detailImageWrap .watch-card-media { border-color: var(--border-soft); }
     .quiz-why { margin-top: 0.6rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.65rem; overflow-wrap: break-word; }
     .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .saved-search-chip button { min-height: 44px; min-width: 44px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font-size: 0.8125rem; cursor: pointer; }
@@ -620,14 +630,8 @@
         <button id="closeDetailModal" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
 
-      <!-- Ukryte na razie miejsce na przyszłe zdjęcia użytkowników -->
-      <div id="detailImageWrap" class="hidden mb-3 flex justify-center items-center bg-slate-950 rounded-xl p-4 border border-slate-800 min-h-[132px]">
-        <div id="detailImagePlaceholder" class="flex flex-col items-center justify-center text-center py-2 px-3 gap-1">
-          <span id="detailMediaBrand" class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold"></span>
-          <span id="detailMediaModel" class="text-sm font-medium text-slate-300"></span>
-          <span class="text-xs text-slate-500 mt-1">Zdjęcia modelu w Google Grafika</span>
-        </div>
-      </div>
+      <!-- Placeholder typograficzny modelu: tylko w modalu, nie na kartach. -->
+      <div id="detailImageWrap" class="hidden"></div>
 
       <div class="flex flex-wrap gap-2 mb-4">
         <a
@@ -703,9 +707,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=105"></script>
-  <script src="./catalog-loader.js?v=105"></script>
-  <script src="./app.js?v=105"></script>
+  <script src="./quiz/quiz.js?v=106"></script>
+  <script src="./catalog-loader.js?v=106"></script>
+  <script src="./app.js?v=106"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");

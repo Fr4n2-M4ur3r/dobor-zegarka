@@ -226,11 +226,12 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=105',
+    './data/generated-watch-catalog/watches-001.json?v=106',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
-  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), true);
+  assert.equal(page.elements.get('detailImageWrap').classList.contains('hidden'), false);
+  assert.match(page.elements.get('detailImageWrap').innerHTML, /watch-card-placeholder/);
 
   const importedEntry = index.items.find((watch) => watch.id.startsWith('timepiecepedia-'));
   assert.ok(importedEntry);
@@ -244,11 +245,11 @@ test('page uses the generated index for search, filters and quiz; details load o
     new RegExp(`openDetails\\('${importedEntry.id}'\\)`)
   );
   const importedCard = page.context.renderWatchCards([importedEntry]);
-  assert.match(importedCard, /watch-card-placeholder/);
+  assert.doesNotMatch(importedCard, /watch-card-placeholder/);
   assert.doesNotMatch(importedCard, /<img/);
 });
 
-test('watch cards always use typographic placeholders instead of model photos', () => {
+test('typographic placeholders only in detail modal, not on watch cards', () => {
   const page = createPageContext();
   for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, {
@@ -273,27 +274,32 @@ test('watch cards always use typographic placeholders instead of model photos', 
     priceType: 'market',
   };
   const placeholderCard = page.context.renderWatchCards([baseWatch]);
-
-  assert.match(placeholderCard, /style="aspect-ratio: 16 \/ 10"/);
-  assert.match(placeholderCard, /placeholder-theme-sportowy/);
-  assert.match(placeholderCard, /Sportowy · Automatyczny/);
-  assert.match(placeholderCard, /Example &amp; Co/);
-  assert.match(placeholderCard, /Ref\. EX-123/);
+  // Karta na stronie głównej: bez placeholdera (zajmował za dużo miejsca).
+  assert.doesNotMatch(placeholderCard, /watch-card-placeholder/);
   assert.doesNotMatch(placeholderCard, /<img/);
   assert.doesNotMatch(placeholderCard, /similar-watch\.jpg/);
+  // Placeholder typograficzny żyje w modalu szczegółów.
+  const placeholder = page.context.renderWatchPlaceholder(baseWatch);
+  assert.match(placeholder, /style="aspect-ratio: 16 \/ 10"/);
+  assert.match(placeholder, /placeholder-theme-sportowy/);
+  assert.match(placeholder, /Sportowy · Automatyczny/);
+  assert.match(placeholder, /Example &amp; Co/);
+  assert.match(placeholder, /Ref\. EX-123/);
+  assert.doesNotMatch(placeholder, /<img/);
 
   const approvedCard = page.context.renderWatchCards([
     { ...baseWatch, id: 'watch-approved' },
   ]);
-  assert.match(approvedCard, /watch-card-placeholder/);
+  assert.doesNotMatch(approvedCard, /watch-card-placeholder/);
   assert.doesNotMatch(approvedCard, /<img/);
   assert.doesNotMatch(approvedCard, /exact-model\.jpg/);
 
   const importedCard = page.context.renderWatchCards([
     { ...baseWatch, id: 'watch-imported', category: null, movement: null },
   ]);
-  assert.match(importedCard, /placeholder-theme-neutral/);
-  assert.match(importedCard, /Zdjęcia modelu w Google Grafika/);
+  assert.doesNotMatch(importedCard, /placeholder-theme-neutral/);
+  assert.match(page.context.renderWatchPlaceholder({ ...baseWatch, id: 'watch-imported', category: null, movement: null }), /placeholder-theme-neutral/);
+  assert.match(page.context.renderWatchPlaceholder({ ...baseWatch, id: 'watch-imported', category: null, movement: null }), /Zdjęcia modelu w Google Grafika/);
   assert.doesNotMatch(importedCard, /undefined/);
 });
 
@@ -1058,7 +1064,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=105/);
+  assert.match(html, /styles\.css\?v=106/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1071,11 +1077,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v105 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v106 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '105'/);
-  assert.match(loader, /CATALOG_VERSION = '105'/);
-  assert.match(sw, /watch-finder-v105/);
+  assert.match(app, /ASSET_VERSION = '106'/);
+  assert.match(loader, /CATALOG_VERSION = '106'/);
+  assert.match(sw, /watch-finder-v106/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 
@@ -1095,7 +1101,8 @@ test('favorites, compare, saved searches and quiz why reasons', () => {
   assert.equal(ctx.isFavorite('fav-1'), false);
   ctx.toggleFavorite('fav-1');
   assert.equal(ctx.isFavorite('fav-1'), true);
-  assert.match(ctx.renderWatchCards([watch]), /♥ W ulubionych/);
+  assert.match(ctx.renderWatchCards([watch]), /favorite-heart-btn[^>]*aria-label="Usuń z ulubionych"[^>]*>♥<\/button>/);
+  assert.doesNotMatch(ctx.renderWatchCards([watch]), /♡ Ulubione|♥ W ulubionych/);
   ctx.toggleCompare('fav-1');
   ctx.toggleCompare('fav-2');
   assert.equal(ctx.isInCompare('fav-2'), true);
@@ -1164,4 +1171,25 @@ test('kolory: ciemny burgund, jasny lazur z butelkową zielenią, mniej filtrów
   assert.match(html, /\.filter-advanced \{ display: none; \}/);
   assert.match(app, /function advancedFiltersActive\(\)/);
   assert.match(app, /initAdvancedFilters\(\);/);
+});
+
+test('poprawki: chip L2L, placeholder w modalu, serduszko ulubionych', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  // Chip L2L: kremowe tło, ciemny tekst, burgundowa obwódka.
+  assert.match(html, /\.l2l-chip \{[^}]*background: #fff7e6 !important;[^}]*color: #4a0e1c !important;[^}]*border: 1px solid #8a1530;/s);
+  assert.match(app, /class="l2l-chip l2l-chip-estimated"/);
+  assert.doesNotMatch(app, /bg-amber-950\/60 text-amber-300[^"]*">L2L/);
+  // Placeholder toolwatcha: butelkowa zieleń z kremowym akcentem, bez oliwki.
+  assert.match(html, /placeholder-theme-toolwatch,[\s\S]*?--placeholder-bg: #14532d;[\s\S]*?--placeholder-accent: #f5e6c8;/);
+  assert.doesNotMatch(html, /--placeholder-bg: #3f4a2a;/);
+  // Placeholder tylko w modalu; karta bez niego.
+  assert.match(html, /id="detailImageWrap"/);
+  assert.match(app, /renderDetailPlaceholder\(indexEntry\)/);
+  assert.match(app, /renderDetailPlaceholder\(w\)/);
+  assert.doesNotMatch(app, /watch-card[\s\S]{0,200}\$\{renderWatchPlaceholder\(w\)\}/);
+  // Ulubione jako serduszko z etykietą dla czytników ekranu.
+  assert.match(html, /\.favorite-heart-btn \{ min-width: 44px; min-height: 44px;/);
+  assert.match(app, /favorite-heart-btn/);
+  assert.match(app, /aria-label="\$\{isFavorite\(w\.id\) \? 'Usuń z ulubionych' : 'Dodaj do ulubionych'\}"/);
 });
