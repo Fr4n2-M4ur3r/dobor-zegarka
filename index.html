@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=108">
-  <link rel="stylesheet" href="quiz/quiz.css?v=108">
+  <link rel="stylesheet" href="./styles.css?v=109">
+  <link rel="stylesheet" href="quiz/quiz.css?v=109">
   <style>
     .watch-card-media {
       width: 100%;
@@ -335,7 +335,8 @@
     .saved-search-chip { display: inline-flex; align-items: stretch; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .saved-search-chip button { min-height: 44px; min-width: 44px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font-size: 0.8125rem; cursor: pointer; }
     .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .compare-table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.875rem; }
+    .compare-table { border-collapse: collapse; width: 100%; min-width: 28rem; font-size: 0.875rem; }
+    .compare-scroll-hint { font-size: 0.75rem; color: var(--muted); margin: 0 0 0.5rem; }
     .compare-table th, .compare-table td { border: 1px solid var(--border-soft); padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
     .compare-table thead th { background: var(--surface-2); }
     .compare-table tbody th { color: var(--muted); font-weight: 600; white-space: nowrap; }
@@ -712,9 +713,9 @@
       </div>
 
       <div class="border-t border-slate-800 pt-4">
-        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Oferty i porównywarki</p>
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Oferty i sklepy</p>
         <div id="detailLowestNew" class="mb-3"></div>
-        <div id="detailOfferLinks" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        <div id="detailOfferLinks"></div>
       </div>
 
       <div class="border-t border-slate-800 mt-5 pt-4 flex items-center justify-between">
@@ -728,7 +729,7 @@
   <!-- Modal quizu -->
   <div id="quizModal" class="quiz-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="quizTitle">
     <div class="quiz-card">
-      <button type="button" id="quizClose" class="quiz-close" aria-label="Zamknij quiz">&times;</button>
+      <button type="button" id="quizClose" class="quiz-close" aria-label="Zamknij quiz" title="Zamknij quiz">&times;</button>
       <div id="quizProgress" class="quiz-progress">Pytanie 1 z 5</div>
       <h2 id="quizTitle" class="quiz-title"></h2>
       <p id="quizSubtitle" class="quiz-subtitle"></p>
@@ -737,15 +738,15 @@
 
       <div class="quiz-footer">
         <button type="button" id="quizBack" class="quiz-btn quiz-btn-secondary">Wstecz</button>
-        <button type="button" id="quizSkip" class="quiz-btn quiz-btn-link">Pomiń</button>
+        <button type="button" id="quizSkip" class="quiz-btn quiz-btn-skip">Pomiń quiz</button>
         <button type="button" id="quizNext" class="quiz-btn quiz-btn-primary">Dalej</button>
       </div>
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=108"></script>
-  <script src="./catalog-loader.js?v=108"></script>
-  <script src="./app.js?v=108"></script>
+  <script src="./quiz/quiz.js?v=109"></script>
+  <script src="./catalog-loader.js?v=109"></script>
+  <script src="./app.js?v=109"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");

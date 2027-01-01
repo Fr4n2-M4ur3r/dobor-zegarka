@@ -1106,8 +1106,12 @@ def build_export(
             "recordIndex": record_index % chunk_size,
         }
         for field in INDEX_FIELDS:
-            item[field] = watch.get(field)
             value = watch.get(field)
+            if field == "lowestNew" and isinstance(value, dict):
+                # Lista ofert tylko w pełnych paczkach (modal), nie w lekkim
+                # indeksie startowym, żeby go nie powiększać.
+                value = {k: v for k, v in value.items() if k != "offers"}
+            item[field] = value
             if field == "condition" and isinstance(value, list):
                 facet_values[field].update(
                     entry for entry in value if isinstance(entry, str) and entry
@@ -1250,14 +1254,26 @@ def apply_lowest_new(watches, document):
         if isinstance(w, dict) and w.get("id") in by_id:
             w = dict(w)
             e = by_id[w["id"]]
-            offers = [o for o in e.get("offers", []) if isinstance(o, dict) and o.get("pricePln")]
-            lowest = min(offers, key=lambda o: o["pricePln"]) if offers else None
+            offers = sorted(
+                (o for o in e.get("offers", []) if isinstance(o, dict) and o.get("pricePln")),
+                key=lambda o: o["pricePln"],
+            )
+            lowest = offers[0] if offers else None
             w["lowestNew"] = {
                 "status": "found" if lowest else "none",
                 "checkedAt": e.get("checkedAt"),
                 "ref": e.get("ref"),
                 "offerCount": len(offers),
                 "lowest": ({k: lowest.get(k) for k in ("shop", "pricePln", "url", "availability") if lowest.get(k) is not None} if lowest else None),
+                # Wszystkie zweryfikowane oferty, nie tylko najtańsza:
+                # modal pokazuje je jako zwartą listę sklepów z cenami.
+                # Jedna oferta jest już w "lowest"; listę dokładamy tylko,
+                # gdy jest co porównywać.
+                **({"offers": [
+                    {k: o.get(k) for k, v in o.items()
+                     if k in ("shop", "pricePln", "url", "availability") and v is not None}
+                    for o in offers
+                ]} if len(offers) > 1 else {}),
             }
             matched += 1
         out.append(w)

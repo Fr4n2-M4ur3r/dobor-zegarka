@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '108';
+const ASSET_VERSION = '109';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -830,6 +830,8 @@ function toggleFavorite(id) {
   if (favoriteIds.has(id)) {
     favoriteIds.delete(id);
     delete favoritePrices[id];
+    // Bez ulubionych filtr nie może zostać aktywny na pustej liście.
+    if (!favoriteIds.size) favoritesOnly = false;
   } else {
     favoriteIds.add(id);
     const w = WATCHES.find((x) => x.id === id);
@@ -871,7 +873,7 @@ function compareRows(watches) {
     ['Kategoria', val((w) => CATEGORY_LABELS[w.category] || w.category || 'brak')],
     ['Mechanizm', val((w) => MOVEMENT_LABELS[w.movement] || 'brak informacji o mechanizmie')],
     ['Średnica koperty', val((w) => formatSizeLabel(w))],
-    ['Lug-to-lug', val((w) => { const i = resolveLugToLug(w); return i?.value ? `${i.value} mm${i.estimated ? ' (szac.)' : ''}` : 'brak'; })],
+    ['Lug-to-lug', val((w) => { const i = resolveLugToLug(w); return i?.value ? (i.source === 'estimated' ? `~${i.value} mm (szac.)` : `${i.value} mm`) : 'brak'; })],
     ['Wodoszczelność', val((w) => w.waterResistanceM ? `${w.waterResistanceM} m` : 'brak')],
     ['Kolor tarczy', val((w) => w.color ? formatColorLabel(w.color) : 'brak')],
     ['Pasek / bransoleta', val((w) => formatStrapLabel(w) || 'brak')],
@@ -891,7 +893,7 @@ function renderCompare() {
     `<th scope="col"><span class="block text-xs uppercase tracking-wider text-indigo-400">${escapeHtml(w.brand)}</span>${escapeHtml(w.model)}<button type="button" class="compare-remove" onclick="toggleCompare('${w.id}'); renderCompare();">Usuń</button></th>`).join('');
   const rows = compareRows(watches).map(([label, values]) =>
     `<tr><th scope="row">${escapeHtml(label)}</th>${values.map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('');
-  wrap.innerHTML = `<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Cecha</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  wrap.innerHTML = `<p class="compare-scroll-hint">Tabela przewija się w bok, jeśli nie mieści się na ekranie.</p><div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Cecha</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   return watches;
 }
 function openCompare() {
@@ -1958,7 +1960,22 @@ function buildLowestNewHtml(w, condition, now = new Date()) {
         ? `Najniższa znaleziona cena z ${date}`
         : 'Najniższa znaleziona cena · brak daty migawki';
     const label = `${heading} · ${n.lowest.shop} · ${formatPrice(n.lowest.pricePln)} ↗`;
-    return `<a href="${escapeHtml(n.lowest.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-h-[44px] w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">${escapeHtml(label)}</a>`;
+    const button = `<a href="${escapeHtml(n.lowest.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-h-[44px] w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">${escapeHtml(label)}</a>`;
+    // Pozostałe zweryfikowane oferty jako zwarta lista sklepów z cenami,
+    // żeby było widać więcej sklepów bez rozmywania widoku modala.
+    const offers = (Array.isArray(n.offers) ? n.offers : [])
+      .filter((o) => o?.shop && o?.url && isFiniteNumber(o.pricePln))
+      .sort((a, b) => a.pricePln - b.pricePln);
+    if (offers.length < 2) return button;
+    const rows = offers.map((o, i) => `
+      <a href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition text-sm">
+        <span class="font-medium">${escapeHtml(o.shop)}${i === 0 ? ' <span class="text-xs text-emerald-400">najniższa</span>' : ''}</span>
+        <span class="font-semibold">${escapeHtml(formatPrice(o.pricePln))} ↗</span>
+      </a>`).join('');
+    return `${button}
+      <p class="text-xs text-slate-400 mt-3 mb-2">Zweryfikowane oferty w polskich sklepach${date ? ` z ${date}` : ''}:</p>
+      <div class="grid gap-1.5">${rows}</div>`;
   }
   if (n.status === 'none') {
     const base = date
@@ -2065,15 +2082,21 @@ function renderDetailCondition(condition) {
 
   const lowestEl = el('detailLowestNew');
   if (lowestEl) lowestEl.innerHTML = buildLowestNewHtml(w, detailCondition);
-  el('detailOfferLinks').innerHTML = buildOfferLinks(w, detailCondition)
-    .map(
-      (l) =>
-        `<a href="${l.url}" target="_blank" rel="noopener"
+  const offerGroups = [];
+  for (const link of buildOfferLinks(w, detailCondition)) {
+    const group = offerGroups.find((g) => g.name === (link.group || 'Oferty'));
+    if (group) group.links.push(link);
+    else offerGroups.push({ name: link.group || 'Oferty', links: [link] });
+  }
+  el('detailOfferLinks').innerHTML = offerGroups.map((group) => `
+    <p class="text-xs text-slate-400 font-semibold mt-3 mb-2">${escapeHtml(group.name)}</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+      ${group.links.map((l) =>
+        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center justify-center min-h-[44px] text-xs text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 transition font-medium">
-          ${l.label} ↗
-        </a>`
-    )
-    .join('');
+          ${escapeHtml(l.label)} ↗
+        </a>`).join('')}
+    </div>`).join('');
 }
 
 function initDetailConditionSlider() {
@@ -2108,23 +2131,31 @@ function initDetailConditionSlider() {
 
 function buildOfferLinks(w, conditionFilter) {
   const q = encodeURIComponent(`${w.brand} ${w.model}`);
+  // W sklepach najlepiej szuka się po referencji, nie po nazwie marketingowej.
+  const qShop = encodeURIComponent(`${w.brand} ${w.ref || w.model}`);
   const isUsed = conditionFilter === 'uzywany' || conditionFilter === 'vintage' || isVintageWatch(w);
 
   if (isUsed) {
     return [
-      { label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` },
-      { label: 'eBay', url: `https://www.ebay.com/sch/i.html?_nkw=${q}` },
-      { label: 'OLX', url: `https://www.olx.pl/oferty/q-${q}/` }
+      { group: 'Rynek wtórny', label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` },
+      { group: 'Rynek wtórny', label: 'eBay', url: `https://www.ebay.com/sch/i.html?_nkw=${q}` },
+      { group: 'Rynek wtórny', label: 'OLX', url: `https://www.olx.pl/oferty/q-${q}/` }
     ];
   }
 
   return [
-    { label: 'Ceneo', url: `https://www.ceneo.pl/;szukaj-${q}` },
-    { label: 'Allegro', url: `https://allegro.pl/listing?string=${q}` },
-    { label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` },
-    { label: 'Zegarownia', url: `https://zegarownia.pl/catalogsearch/result/?q=${q}` },
-    { label: 'W.KRUK', url: `https://wkruk.pl/search?q=${q}` },
-    { label: 'Apart', url: `https://www.apart.pl/zegarki/szukaj?q=${q}` }
+    // Polskie sklepy najpierw i w osobnej grupie, żeby były widoczne,
+    // a modal nie zamieniał się w jedną długą listę linków.
+    { group: 'Sklepy polskie', label: 'Zatoka Zegarków', url: `https://zatokazegarkow.pl/search.php?text=${qShop}` },
+    { group: 'Sklepy polskie', label: 'Time Trend', url: `https://www.timetrend.pl/catalogsearch/result/?q=${qShop}` },
+    { group: 'Sklepy polskie', label: 'Zegarek.net', url: `https://www.zegarek.net/szukaj?search=${qShop}` },
+    { group: 'Sklepy polskie', label: 'zegarki.zgora.pl', url: `https://www.google.com/search?q=${encodeURIComponent(`site:zegarki.zgora.pl ${w.brand} ${w.ref || w.model}`)}` },
+    { group: 'Sklepy polskie', label: 'Zegarownia', url: `https://zegarownia.pl/catalogsearch/result/?q=${qShop}` },
+    { group: 'Sklepy polskie', label: 'W.KRUK', url: `https://wkruk.pl/search?q=${q}` },
+    { group: 'Sklepy polskie', label: 'Apart', url: `https://www.apart.pl/zegarki/szukaj?q=${q}` },
+    { group: 'Porównywarki i marketplace', label: 'Ceneo', url: `https://www.ceneo.pl/;szukaj-${q}` },
+    { group: 'Porównywarki i marketplace', label: 'Allegro', url: `https://allegro.pl/listing?string=${q}` },
+    { group: 'Porównywarki i marketplace', label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` }
   ];
 }
 

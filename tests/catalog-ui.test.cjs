@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=108',
+    './data/generated-watch-catalog/watches-001.json?v=109',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -498,7 +498,7 @@ test('mobile UX puts search before filters with 44px touch targets', () => {
   assert.match(html, /id="editQuizBtn"/);
   const quizCss = fs.readFileSync(path.join(root, 'quiz/quiz.css'), 'utf8');
   assert.match(quizCss, /\.quiz-option \{[^}]*min-height: 44px/s);
-  assert.match(quizCss, /\.quiz-btn \{[^}]*min-height: 44px/s);
+  assert.match(quizCss, /\.quiz-btn \{[^}]*min-height: 48px/s);
 });
 
 test('similar models keep ranking without similarity percentages', () => {
@@ -1064,7 +1064,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=108/);
+  assert.match(html, /styles\.css\?v=109/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1077,11 +1077,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v108 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v109 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '108'/);
-  assert.match(loader, /CATALOG_VERSION = '108'/);
-  assert.match(sw, /watch-finder-v108/);
+  assert.match(app, /ASSET_VERSION = '109'/);
+  assert.match(loader, /CATALOG_VERSION = '109'/);
+  assert.match(sw, /watch-finder-v109/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 
@@ -1215,4 +1215,53 @@ test('szkice rodzajów zegarków po lewej stronie karty, w tym GMT', () => {
   assert.match(app, /gada: straps\.integrated/);
   assert.match(html, /\.watch-sketch-label \{[^}]*white-space: nowrap;/);
   assert.doesNotMatch(app, /renderWatchSketch[\s\S]{0,9000}<img/);
+});
+
+test('quiz sticky footer, Pomiń quiz i sklepy w modalu', () => {
+  const page = createPageContext();
+  for (const file of ['catalog-loader.js', 'quiz/quiz.js', 'app.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), page.context, { filename: file });
+  }
+  const ctx = page.context;
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const quizCss = fs.readFileSync(path.join(root, 'quiz/quiz.css'), 'utf8');
+  // Quiz: karta w granicach ekranu, opcje przewijane, stopka zawsze widoczna.
+  assert.match(quizCss, /\.quiz-card \{[^}]*max-height: calc\(100dvh - 24px\);/s);
+  assert.match(quizCss, /\.quiz-options \{[^}]*overflow-y: auto;/s);
+  assert.match(quizCss, /\.quiz-footer \{[^}]*position: sticky;[^}]*bottom: 0;/s);
+  assert.match(quizCss, /\.quiz-btn \{[^}]*min-height: 48px;/s);
+  assert.match(html, /id="quizSkip" class="quiz-btn quiz-btn-skip">Pomiń quiz</);
+  assert.match(html, /id="quizClose"[^>]*aria-label="Zamknij quiz" title="Zamknij quiz"/);
+  // Sklepy polskie w osobnej grupie, szukane po referencji.
+  const links = ctx.buildOfferLinks(
+    { brand: 'Sinn', model: '556 A', ref: '556.014', condition: ['nowy'] }, 'nowy');
+  const labels = links.map((l) => l.label);
+  for (const shop of ['Zatoka Zegarków', 'Time Trend', 'Zegarek.net', 'zegarki.zgora.pl']) {
+    assert.ok(labels.includes(shop), shop);
+  }
+  assert.equal(links[0].group, 'Sklepy polskie');
+  assert.match(links.find((l) => l.label === 'Zegarek.net').url, /zegarek\.net\/szukaj\?search=Sinn%20556\.014/);
+  const usedLabels = ctx.buildOfferLinks(
+    { brand: 'Sinn', model: '556 A', ref: '556.014', condition: ['uzywany'] }, 'uzywany')
+    .map((l) => l.label);
+  assert.equal(usedLabels.join(','), 'Chrono24,eBay,OLX');
+  // Wszystkie zweryfikowane oferty jako zwarta lista, najtańsza oznaczona.
+  const w = { condition: ['nowy'], lowestNew: { status: 'found', checkedAt: '2026-12-30', offerCount: 2,
+    lowest: { shop: 'Zatoka Zegarków', pricePln: 5000, url: 'https://zatokazegarkow.pl/x' },
+    offers: [
+      { shop: 'Time Trend', pricePln: 5400, url: 'https://www.timetrend.pl/x' },
+      { shop: 'Zatoka Zegarków', pricePln: 5000, url: 'https://zatokazegarkow.pl/x' },
+    ] } };
+  const offersHtml = ctx.buildLowestNewHtml(w, 'nowy', new Date(2026, 11, 31));
+  assert.match(offersHtml, /Zweryfikowane oferty w polskich sklepach z 30\.12\.2026/);
+  assert.ok(offersHtml.indexOf('Zatoka Zegarków') < offersHtml.indexOf('Time Trend'));
+  assert.match(offersHtml, /najniższa/);
+  // Porównanie: szacunkowe L2L oznaczone jak na karcie.
+  const rows = ctx.compareRows([{ brand: 'A', model: 'B', diameterMm: 40, category: 'gada', condition: ['nowy'] }]);
+  assert.match(rows.find(([label]) => label === 'Lug-to-lug')[1][0], /^~\d+(\.\d+)? mm \(szac\.\)$/);
+  // Usunięcie ostatniego ulubionego wyłącza filtr ulubionych.
+  ctx.toggleFavorite('fav-x');
+  vm.runInNewContext('favoritesOnly = true', ctx);
+  ctx.toggleFavorite('fav-x');
+  assert.equal(vm.runInNewContext('favoritesOnly', ctx), false);
 });

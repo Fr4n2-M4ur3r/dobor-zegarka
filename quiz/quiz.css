@@ -9,15 +9,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
   background: rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(4px);
 }
 
 .quiz-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 480px;
+  /* Karta nigdy nie wychodzi poza ekran: opcje przewijają się w środku,
+     a stopka z „Pomiń quiz” / „Dalej” zawsze zostaje widoczna. */
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
   background: var(--surface, #12060a);
   color: var(--text, #f8ecec);
   border: 1px solid var(--border, #6d1226);
@@ -60,10 +66,19 @@
   color: var(--muted, #d3aeb4);
 }
 
+.quiz-progress, .quiz-title, .quiz-subtitle, .quiz-edit-notice {
+  flex: none;
+}
+
 .quiz-options {
   display: grid;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
 }
 
 .quiz-option {
@@ -90,19 +105,33 @@
 
 .quiz-footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
   gap: 10px;
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border, #6d1226);
+  background: var(--surface, #12060a);
 }
 
 .quiz-btn {
   border-radius: 10px;
-  min-height: 44px;
+  min-height: 48px;
   min-width: 44px;
   padding: 12px 18px;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
   border: 0;
+}
+
+#quizSkip, #quizNext {
+  flex: 1 1 0;
+}
+
+#quizBack {
+  flex: 0 0 auto;
 }
 
 .quiz-btn-primary {
@@ -118,4 +147,20 @@
 .quiz-btn-link {
   background: transparent;
   color: var(--muted, #d3aeb4);
+}
+
+/* „Pomiń quiz” to pełnoprawny przycisk, nie drobny napis obok „Dalej”. */
+.quiz-btn-skip {
+  background: var(--surface-2, #1d0a10);
+  color: var(--text, #f8ecec);
+  border: 1px solid var(--border, #6d1226);
+}
+
+@media (max-width: 480px) {
+  .quiz-card { padding: 18px; }
+  .quiz-title { font-size: 20px; padding-right: 44px; }
+  .quiz-options { gap: 8px; }
+  .quiz-option { padding: 10px 12px; }
+  .quiz-footer { gap: 8px; }
+  .quiz-btn { padding: 12px 10px; }
 }

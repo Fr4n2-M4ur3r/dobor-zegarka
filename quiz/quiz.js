@@ -271,11 +271,12 @@
       if (progressEl) progressEl.textContent = `Pytanie ${stepIndex + 1} z ${QUIZ_STEPS.length}`;
       if (titleEl) titleEl.textContent = step.title;
       if (subtitleEl) subtitleEl.textContent = step.subtitle;
-      if (backBtn) backBtn.style.visibility = stepIndex === 0 ? "hidden" : "visible";
+      if (backBtn) backBtn.style.display = stepIndex === 0 ? "none" : "";
       if (nextBtn) nextBtn.textContent = stepIndex === QUIZ_STEPS.length - 1 ? "Pokaż wyniki" : "Dalej";
 
       if (!optionsEl) return;
       optionsEl.innerHTML = "";
+      optionsEl.scrollTop = 0;
       step.options.forEach((opt) => {
         const btn = document.createElement("button");
         btn.type = "button";

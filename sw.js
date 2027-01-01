@@ -1,20 +1,20 @@
-const CACHE_NAME = 'watch-finder-v108';
+const CACHE_NAME = 'watch-finder-v109';
 const IMAGE_CACHE = 'watch-images-v1';
 const MAX_IMAGE_ENTRIES = 200;
 
-// Zasoby wersjonowane (?v=108): cache-first, nowa wersja = nowy URL.
+// Zasoby wersjonowane (?v=109): cache-first, nowa wersja = nowy URL.
 // Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
 // w catalog-loader.js i parametrami ?v= w index.html.
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=108',
-  './app.js?v=108',
-  './catalog-loader.js?v=108',
-  './data/generated-watch-catalog/search-index.json?v=108',
+  './styles.css?v=109',
+  './app.js?v=109',
+  './catalog-loader.js?v=109',
+  './data/generated-watch-catalog/search-index.json?v=109',
   './manifest.json',
-  './quiz/quiz.css?v=108',
-  './quiz/quiz.js?v=108'
+  './quiz/quiz.css?v=109',
+  './quiz/quiz.js?v=109'
 ];
 
 async function trimCache(cacheName, maxEntries) {
