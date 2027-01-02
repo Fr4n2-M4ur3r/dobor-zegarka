@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '118';
+const ASSET_VERSION = '119';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -700,7 +700,7 @@ const SIMPLE_FILTER_ICONS = {
 const SIMPLE_FILTERS = [
   { id: 'budget', label: 'Budżet', title: 'Budżet' },
   { id: 'purpose', label: 'Rodzaj', title: 'Rodzaj zegarka' },
-  { id: 'wr', label: 'Wodoszcz.', title: 'Wodoszczelność' },
+  { id: 'wr', label: 'WR', title: 'Wodoszczelność' },
   { id: 'strap', label: 'Pasek', title: 'Pasek czy bransoleta?' },
   { id: 'movement', label: 'Mechanizm', title: 'Mechanizm' },
   { id: 'brand', label: 'Marka', title: 'Marka' },
