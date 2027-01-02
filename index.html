@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=119">
-  <link rel="stylesheet" href="quiz/quiz.css?v=119">
+  <link rel="stylesheet" href="./styles.css?v=120">
+  <link rel="stylesheet" href="quiz/quiz.css?v=120">
   <style>
     .watch-card-media {
       width: 100%;
@@ -557,6 +557,13 @@
             <span id="microOnlyLabel">Tylko mikrobrandy</span>
           </label>
         </div>
+
+        <div class="filter-advanced flex items-end">
+          <label class="flex items-center gap-2 min-h-[44px] text-sm text-slate-300 cursor-pointer bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 w-full">
+            <input id="limitedOnly" type="checkbox" class="accent-indigo-500" />
+            <span id="limitedOnlyLabel">Tylko edycje limitowane</span>
+          </label>
+        </div>
       </div>
 
       <div class="filter-advanced mt-4 relative" id="complicationsDropdown">
@@ -787,9 +794,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=119"></script>
-  <script src="./catalog-loader.js?v=119"></script>
-  <script src="./app.js?v=119"></script>
+  <script src="./quiz/quiz.js?v=120"></script>
+  <script src="./catalog-loader.js?v=120"></script>
+  <script src="./app.js?v=120"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");

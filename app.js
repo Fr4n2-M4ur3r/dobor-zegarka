@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '119';
+const ASSET_VERSION = '120';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -670,7 +670,7 @@ function advancedFiltersActive() {
     const field = el(id);
     return field && field.value && field.value !== 'any';
   });
-  const checkboxActive = ['l2lMeasuredOnly', 'microOnly'].some((id) => el(id)?.checked);
+  const checkboxActive = ['l2lMeasuredOnly', 'microOnly', 'limitedOnly'].some((id) => el(id)?.checked);
   const dropdownActive = typeof document.querySelector === 'function'
     && Boolean(document.querySelector('#complications input[type="checkbox"]:checked, #finishStyles input[type="checkbox"]:checked'));
   return selectActive || checkboxActive || dropdownActive;
@@ -1051,6 +1051,7 @@ function captureSearchState() {
   const state = { query: el('watchSearch')?.value || '' };
   for (const id of SAVED_SEARCH_FIELDS) state[id] = el(id)?.value || 'any';
   state.microOnly = Boolean(el('microOnly')?.checked);
+  state.limitedOnly = Boolean(el('limitedOnly')?.checked);
   state.l2lMeasuredOnly = Boolean(el('l2lMeasuredOnly')?.checked);
   state.complications = getSelectedComplications();
   state.finishStyles = getSelectedFinishStyles();
@@ -1085,6 +1086,7 @@ function applySavedSearch(id) {
     if (field !== 'brand' && el(field)) el(field).value = state[field] || 'any';
   }
   if (el('microOnly')) el('microOnly').checked = Boolean(state.microOnly);
+  if (el('limitedOnly')) el('limitedOnly').checked = Boolean(state.limitedOnly);
   if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = Boolean(state.l2lMeasuredOnly);
   const setChecks = (selector, values) => {
     if (typeof document.querySelectorAll !== 'function') return;
@@ -1245,6 +1247,7 @@ function getFilterState() {
     complications: getSelectedComplications(),
     finishStyles: getSelectedFinishStyles(),
     microOnly: Boolean(el('microOnly')?.checked),
+    limitedOnly: Boolean(el('limitedOnly')?.checked),
     searchQuery: normalizeSearchQuery(el('watchSearch')?.value)
   };
   // Klucz stanu bez zapytania: porażki filtrów innych niż wyszukiwanie
@@ -1253,7 +1256,7 @@ function getFilterState() {
     state.budget.id, state.condition, state.brand, state.purpose,
     state.movement, state.size, state.color, state.strap, state.wr,
     state.lugToLug, state.l2lMeasuredOnly, state.cuff,
-    state.complications.join(','), state.finishStyles.join(','), state.microOnly
+    state.complications.join(','), state.finishStyles.join(','), state.microOnly, state.limitedOnly
   ].join('|');
   return state;
 }
@@ -1293,6 +1296,7 @@ function watchFilterFailures(w, state) {
     if (!matchesComplicationsFilter(w, state.complications)) failures.push('complications');
     if (!matchesFinishStylesFilter(w, state.finishStyles)) failures.push('finishStyles');
     if (state.microOnly && !w.isMicrobrand) failures.push('microOnly');
+    if (state.limitedOnly && !w.limitedEdition) failures.push('limitedOnly');
     if (cacheable) filterFailuresCache.set(w, failures);
   }
   if (!matchesWatchSearch(w, state.searchQuery)) {
@@ -1367,7 +1371,7 @@ function populateFilterCounts() {
   const paidBuckets = BUDGET_RANGES.filter(
     (b) => b.id !== 'any' && b.id !== 'no-price'
   );
-  let microCount = 0;
+  let microCount = 0, limitedCount = 0;
   let straddling = 0;
 
   // Jedno przejście katalogu dla wszystkich liczników. Przynależność
@@ -1391,6 +1395,7 @@ function populateFilterCounts() {
     // Licznik mikrobrandów: dynamiczny przy bieżących pozostałych filtrach
     // i wyszukiwarce (wcześniej zawsze globalny).
     if (w.isMicrobrand && passesExceptFilter(failures, 'microOnly')) microCount += 1;
+    if (w.limitedEdition && passesExceptFilter(failures, 'limitedOnly')) limitedCount += 1;
     // Modele, których zakres ceny przekracza granicę kubełków budżetu, nie
     // wpadają do żadnego płatnego przedziału (reguła całego zakresu zostaje).
     if (
@@ -1429,6 +1434,10 @@ function populateFilterCounts() {
   const microLabel = el('microOnlyLabel');
   if (microLabel) {
     microLabel.textContent = `Tylko mikrobrandy (${microCount})`;
+  }
+  const limitedLabel = el('limitedOnlyLabel');
+  if (limitedLabel) {
+    limitedLabel.textContent = `Tylko edycje limitowane (${limitedCount})`;
   }
 
   const budgetHint = el('budgetHint');
@@ -3002,7 +3011,7 @@ async function init() {
     renderResults();
   });
 
-  ['budget', 'condition', 'microOnly'].forEach((id) =>
+  ['budget', 'condition', 'microOnly', 'limitedOnly'].forEach((id) =>
     el(id).addEventListener('change', () => {
       updateBrandDropdown();
       renderResults();
@@ -3075,6 +3084,7 @@ async function init() {
     closeFinishStylesDropdown();
     if (el('sortBy')) el('sortBy').value = 'default';
     el('microOnly').checked = false;
+    if (el('limitedOnly')) el('limitedOnly').checked = false;
     favoritesOnly = false;
     updateFavoritesUI();
     updateBrandDropdown();
