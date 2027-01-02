@@ -1,0 +1,33 @@
+ZADANIE DLA GITHUB COPILOTA: EDYCJE LIMITOWANE W „DOBORZE ZEGARKA”
+
+Cel: oznaczyć edycje limitowane dużych marek, żeby nie mieszały się ze stałymi modelami. Mikrobrandy pomijamy — one są z zasady limitowane.
+
+WAŻNE: PEWNE PRZYPADKI OZNACZ OD RAZU. Niepewnych nie ruszaj — trafiają tylko do raportu. Nie commituj i nie pushuj; zatrzymaj się po wdrożeniu pewnych i raporcie, czekaj na akceptację Sebastiana.
+
+1. Najpierw sprawdź aktualny main i strukturę katalogu. Nie zakładaj liczby modeli z tego promptu — policz ją z repo i podaj w raporcie.
+2. Szukaj dowodów najpierw w samym katalogu: nazwa modelu, referencja, notatki, tagi i inne istniejące pola. Dopiero gdy w katalogu nie ma dowodu, możesz sprawdzić stronę producenta dla dokładnej referencji.
+3. Słowa pomocnicze m.in.: „edycja limitowana”, „limitowana”, „limited edition”, „limited”, „édition limitée”, „numbered edition”, „limit do X sztuk”, „X pieces”. Samo słowo w adresie URL nie jest dowodem. Nazwa sklepu typu „The Limited Edition” też nie jest dowodem.
+4. „Special edition” / „edycja specjalna” NIE oznacza automatycznie edycji limitowanej. Bez jawnej informacji o limitowanej lub numerowanej produkcji model jest niepewny — nie oznaczaj go.
+5. Mikrobrandy pomiń całkowicie. Jeśli nie masz pewności, czy marka jest duża czy mikrobrandem, nie zgaduj — model jest niepewny, nie oznaczaj go.
+6. Nie zmieniaj cen, nie scalaj duplikatów, nie usuwaj modeli i nie ruszaj automatyzacji GitHub Actions.
+
+OZNACZANIE PEWNYCH PRZYPADKÓW:
+- Dodaj pole zgodne z obecną konwencją repo (np. limitedEdition: true). Jeśli nakład jest jawnie podany, zapisz go osobno (np. limitedEditionCount); jeśli nie jest podany, nie wymyślaj go.
+- Oznaczenie ma być widoczne: badge „Edycja limitowana” na karcie i/lub w modalu, w stylu istniejących badge'y. Jeśli nakład jest znany, pokaż go przy oznaczeniu (np. „Edycja limitowana · 500 szt.”).
+- Nie dodawaj nowego filtra w tym etapie.
+- Przebuduj katalog, podbij wersję cache i uruchom pełne testy JS i Python. Wszystkie mają przejść; jeśli któryś padnie, napraw przyczynę albo zgłoś wprost, co padło.
+
+RAPORT MA MIEĆ TRZY SEKCJE:
+
+A. OZNACZONE — pewne przypadki wdrożone w tym zadaniu.
+Dla każdego modelu: marka, nazwa, referencja, id rekordu (jeśli istnieje), nakład (jeśli podany), dokładny cytat-dowód i jego źródło (pole w katalogu albo URL producenta).
+
+B. NIEPEWNE — do decyzji Sebastiana, bez zmian w danych.
+Dla każdego: marka, nazwa, referencja, powód niepewności i najlepszy znaleziony dowód. Osobno zaznacz przypadki „special edition” bez limitu oraz marki o niejasnym statusie duża/mikro.
+
+C. ZMIANY W REPO.
+Lista zmienionych plików, nazwa dodanego pola, gdzie pokazuje się badge, nowa wersja cache oraz wyniki testów i builda (liczby).
+
+Na końcu raportu podaj liczby: modeli w katalogu, oznaczonych, niepewnych, pominiętych mikrobrandów (jeśli da się policzyć bez zgadywania) oraz listę marek z sekcji A z liczbą modeli.
+
+Jeśli czegoś nie da się ustalić, napisz wprost „nie ustalono”. Nie uzupełniaj braków domysłami i nie kończ zadania ogólnikiem — raport ma pozwalać Sebastianowi zweryfikować oznaczenia model po modelu.
