@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '111';
+const ASSET_VERSION = '112';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -1938,7 +1938,13 @@ function formatPriceMetaForCondition(w, condition, now = new Date()) {
 }
 
 function buildLowestNewHtml(w, condition, now = new Date()) {
-  if (condition !== 'nowy' || !w.lowestNew) return '';
+  if (condition !== 'nowy') return '';
+  // Osobna sekcja potwierdzonych ofert, wyraźnie oddzielona od linków
+  // do wyszukiwania poniżej — link nigdy nie wygląda jak oferta.
+  const heading = '<p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mt-4 mb-2">✓ Potwierdzone oferty nowych</p>';
+  if (!w.lowestNew) {
+    return `${heading}<p class="text-xs text-slate-400">Ofert w polskich sklepach jeszcze nie sprawdzono. Poniżej tylko linki do wyszukiwania.</p>`;
+  }
   const n = w.lowestNew;
   const date = formatUpdatedAt(n.checkedAt);
   const stale = isStalePriceDate(n.checkedAt, now);
@@ -1956,23 +1962,22 @@ function buildLowestNewHtml(w, condition, now = new Date()) {
     const offers = (Array.isArray(n.offers) ? n.offers : [])
       .filter((o) => o?.shop && o?.url && isFiniteNumber(o.pricePln))
       .sort((a, b) => a.pricePln - b.pricePln);
-    if (offers.length < 2) return button;
+    if (offers.length < 2) return `${heading}${button}`;
     const rows = offers.map((o, i) => `
       <a href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer"
          class="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition text-sm">
         <span class="font-medium">${escapeHtml(o.shop)}${i === 0 ? ' <span class="text-xs text-emerald-400">najniższa</span>' : ''}</span>
         <span class="font-semibold">${escapeHtml(formatPrice(o.pricePln))} ↗</span>
       </a>`).join('');
-    return `${button}
+    return `${heading}${button}
       <p class="text-xs text-slate-400 mt-3 mb-2">Zweryfikowane oferty w polskich sklepach${date ? ` z ${date}` : ''}:</p>
       <div class="grid gap-1.5">${rows}</div>`;
   }
   if (n.status === 'none') {
     const base = date
-      ? `Brak potwierdzonych ofert nowych w sprawdzonych polskich sklepach z ${date}`
-      : 'Brak potwierdzonych ofert nowych w sprawdzonych polskich sklepach · brak daty migawki';
-    const note = 'Poniższe linki prowadzą tylko do wyszukiwania w sklepach, nie do potwierdzonych ofert.';
-    return `<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}. ${note}` : `${base}. ${note}`)}</p>`;
+      ? `Nie znaleziono ofert w sprawdzonych polskich sklepach (sprawdzono ${date})`
+      : 'Nie znaleziono ofert w sprawdzonych polskich sklepach · brak daty migawki';
+    return `${heading}<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}.` : `${base}.`)}</p>`;
   }
   return '';
 }
@@ -2080,7 +2085,8 @@ function renderDetailCondition(condition) {
     else offerGroups.push({ name: link.group || 'Oferty', links: [link] });
   }
   el('detailOfferLinks').innerHTML = offerGroups.map((group) => `
-    <p class="text-xs text-slate-400 font-semibold mt-3 mb-2">${escapeHtml(group.name === 'Sklepy polskie' ? 'Sklepy polskie — wyszukiwanie' : group.name)}</p>
+    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-4 mb-1">${escapeHtml(group.name === 'Sklepy polskie' ? '🔎 Linki do wyszukiwania w polskich sklepach' : group.name === 'Porównywarki i marketplace' ? '🔎 Porównywarki i marketplace — wyszukiwanie' : group.name)}</p>
+    ${group.name === 'Sklepy polskie' ? '<p class="text-xs text-slate-400 mb-2">Same linki do wyszukiwarki sklepu — bez potwierdzonej oferty ani ceny.</p>' : ''}
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
       ${group.links.map((l) =>
         `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"

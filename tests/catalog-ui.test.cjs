@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=111',
+    './data/generated-watch-catalog/watches-001.json?v=112',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -899,7 +899,9 @@ test('lowest new price button label', () => {
   assert.match(page.context.buildLowestNewHtml(w,'nowy',new Date(2026,11,31)), /Najniższa znaleziona cena z 30\.12\.2026 · Time Trend · 1.234/);
   assert.equal(page.context.buildLowestNewHtml(w,'uzywany'), '');
   const none = { condition:['nowy'], lowestNew:{status:'none',checkedAt:'2026-12-30',offerCount:0,lowest:null} };
-  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Brak potwierdzonych ofert nowych[\s\S]*tylko do wyszukiwania w sklepach/);
+  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Potwierdzone oferty nowych[\s\S]*Nie znaleziono ofert w sprawdzonych polskich sklepach \(sprawdzono 30\.12\.2026\)/);
+  const unchecked = { condition:['nowy'] };
+  assert.match(page.context.buildLowestNewHtml(unchecked,'nowy'), /Potwierdzone oferty nowych[\s\S]*jeszcze nie sprawdzono/);
 });
 
 test('QA3: median presentation, unchecked note, Polish plurals, touch targets, ref search', () => {
@@ -1064,7 +1066,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=111/);
+  assert.match(html, /styles\.css\?v=112/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1077,11 +1079,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v111 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v112 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '111'/);
-  assert.match(loader, /CATALOG_VERSION = '111'/);
-  assert.match(sw, /watch-finder-v111/);
+  assert.match(app, /ASSET_VERSION = '112'/);
+  assert.match(loader, /CATALOG_VERSION = '112'/);
+  assert.match(sw, /watch-finder-v112/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 
@@ -1278,9 +1280,11 @@ test('porownanie: widoczny komunikat, latwe zamkniecie, etykieta ofert', () => {
   assert.match(html, /\.compare-modal-foot \{ position: sticky; bottom: 0;/);
   assert.match(html, /\.compare-close-btn \{ min-height: 48px; min-width: 48px;/);
   assert.match(app, /closeCompareModalFoot/);
-  // Etykieta ofert: linki sklepów to wyszukiwanie, nie potwierdzone oferty.
-  assert.match(app, /Sklepy polskie — wyszukiwanie/);
-  assert.match(app, /Brak potwierdzonych ofert nowych/);
+  // Oferty i linki w osobnych sekcjach: linki nigdy jako oferty.
+  assert.match(app, /✓ Potwierdzone oferty nowych/);
+  assert.match(app, /🔎 Linki do wyszukiwania w polskich sklepach/);
+  assert.match(app, /bez potwierdzonej oferty ani ceny/);
+  assert.doesNotMatch(app, /Brak potwierdzonych ofert nowych/);
   // Placeholderów nie ma w modalu szczegółów.
   assert.doesNotMatch(html, /id="detailImageWrap"/);
   assert.doesNotMatch(app, /renderDetailPlaceholder/);
