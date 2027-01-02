@@ -1,0 +1,309 @@
+diff --git a/app.js b/app.js
+index 1d8d9f4..95b5f2d 100644
+--- a/app.js
++++ b/app.js
+@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
+ const PAGE_SIZE = 48;
+ // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
+ // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
+-const ASSET_VERSION = '111';
++const ASSET_VERSION = '112';
+ const SEARCH_DEBOUNCE_MS = 200;
+ 
+ let WATCHES = [];
+@@ -1938,7 +1938,13 @@ function formatPriceMetaForCondition(w, condition, now = new Date()) {
+ }
+ 
+ function buildLowestNewHtml(w, condition, now = new Date()) {
+-  if (condition !== 'nowy' || !w.lowestNew) return '';
++  if (condition !== 'nowy') return '';
++  // Osobna sekcja potwierdzonych ofert, wyraźnie oddzielona od linków
++  // do wyszukiwania poniżej — link nigdy nie wygląda jak oferta.
++  const heading = '<p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mt-4 mb-2">✓ Potwierdzone oferty nowych</p>';
++  if (!w.lowestNew) {
++    return `${heading}<p class="text-xs text-slate-400">Ofert w polskich sklepach jeszcze nie sprawdzono. Poniżej tylko linki do wyszukiwania.</p>`;
++  }
+   const n = w.lowestNew;
+   const date = formatUpdatedAt(n.checkedAt);
+   const stale = isStalePriceDate(n.checkedAt, now);
+@@ -1956,23 +1962,22 @@ function buildLowestNewHtml(w, condition, now = new Date()) {
+     const offers = (Array.isArray(n.offers) ? n.offers : [])
+       .filter((o) => o?.shop && o?.url && isFiniteNumber(o.pricePln))
+       .sort((a, b) => a.pricePln - b.pricePln);
+-    if (offers.length < 2) return button;
++    if (offers.length < 2) return `${heading}${button}`;
+     const rows = offers.map((o, i) => `
+       <a href="${escapeHtml(o.url)}" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition text-sm">
+         <span class="font-medium">${escapeHtml(o.shop)}${i === 0 ? ' <span class="text-xs text-emerald-400">najniższa</span>' : ''}</span>
+         <span class="font-semibold">${escapeHtml(formatPrice(o.pricePln))} ↗</span>
+       </a>`).join('');
+-    return `${button}
++    return `${heading}${button}
+       <p class="text-xs text-slate-400 mt-3 mb-2">Zweryfikowane oferty w polskich sklepach${date ? ` z ${date}` : ''}:</p>
+       <div class="grid gap-1.5">${rows}</div>`;
+   }
+   if (n.status === 'none') {
+     const base = date
+-      ? `Brak potwierdzonych ofert nowych w sprawdzonych polskich sklepach z ${date}`
+-      : 'Brak potwierdzonych ofert nowych w sprawdzonych polskich sklepach · brak daty migawki';
+-    const note = 'Poniższe linki prowadzą tylko do wyszukiwania w sklepach, nie do potwierdzonych ofert.';
+-    return `<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}. ${note}` : `${base}. ${note}`)}</p>`;
++      ? `Nie znaleziono ofert w sprawdzonych polskich sklepach (sprawdzono ${date})`
++      : 'Nie znaleziono ofert w sprawdzonych polskich sklepach · brak daty migawki';
++    return `${heading}<p class="text-xs text-slate-400">${escapeHtml(ageNote ? `${base} · ${ageNote}.` : `${base}.`)}</p>`;
+   }
+   return '';
+ }
+@@ -2080,7 +2085,8 @@ function renderDetailCondition(condition) {
+     else offerGroups.push({ name: link.group || 'Oferty', links: [link] });
+   }
+   el('detailOfferLinks').innerHTML = offerGroups.map((group) => `
+-    <p class="text-xs text-slate-400 font-semibold mt-3 mb-2">${escapeHtml(group.name === 'Sklepy polskie' ? 'Sklepy polskie — wyszukiwanie' : group.name)}</p>
++    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-4 mb-1">${escapeHtml(group.name === 'Sklepy polskie' ? '🔎 Linki do wyszukiwania w polskich sklepach' : group.name === 'Porównywarki i marketplace' ? '🔎 Porównywarki i marketplace — wyszukiwanie' : group.name)}</p>
++    ${group.name === 'Sklepy polskie' ? '<p class="text-xs text-slate-400 mb-2">Same linki do wyszukiwarki sklepu — bez potwierdzonej oferty ani ceny.</p>' : ''}
+     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+       ${group.links.map((l) =>
+         `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"
+diff --git a/catalog-loader.js b/catalog-loader.js
+index 158f940..95af1eb 100644
+--- a/catalog-loader.js
++++ b/catalog-loader.js
+@@ -2,7 +2,7 @@
+   // Wersja katalogu w URL-u: normalny cache HTTP/service workera
+   // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
+   // ASSET_VERSION w app.js i parametrami ?v= w index.html.
+-  const CATALOG_VERSION = '111';
++  const CATALOG_VERSION = '112';
+   const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
+   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
+   const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;
+diff --git a/index.html b/index.html
+index 66818b8..50c4a83 100644
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,8 @@
+   <title>Dobór Zegarka – PWA</title>
+   <meta name="theme-color" content="#000000" />
+   <link rel="manifest" href="./manifest.json" />
+-  <link rel="stylesheet" href="./styles.css?v=111">
+-  <link rel="stylesheet" href="quiz/quiz.css?v=111">
++  <link rel="stylesheet" href="./styles.css?v=112">
++  <link rel="stylesheet" href="quiz/quiz.css?v=112">
+   <style>
+     .watch-card-media {
+       width: 100%;
+@@ -749,9 +749,9 @@
+     </div>
+   </div>
+ 
+-  <script src="./quiz/quiz.js?v=111"></script>
+-  <script src="./catalog-loader.js?v=111"></script>
+-  <script src="./app.js?v=111"></script>
++  <script src="./quiz/quiz.js?v=112"></script>
++  <script src="./catalog-loader.js?v=112"></script>
++  <script src="./app.js?v=112"></script>
+   <script>
+     (() => {
+       const brandEl = document.getElementById("detailBrand");
+diff --git a/sw.js b/sw.js
+index 86960ad..153f106 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,20 +1,20 @@
+-const CACHE_NAME = 'watch-finder-v111';
++const CACHE_NAME = 'watch-finder-v112';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+-// Zasoby wersjonowane (?v=111): cache-first, nowa wersja = nowy URL.
++// Zasoby wersjonowane (?v=112): cache-first, nowa wersja = nowy URL.
+ // Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
+ // w catalog-loader.js i parametrami ?v= w index.html.
+ const ASSETS = [
+   './',
+   './index.html',
+-  './styles.css?v=111',
+-  './app.js?v=111',
+-  './catalog-loader.js?v=111',
+-  './data/generated-watch-catalog/search-index.json?v=111',
++  './styles.css?v=112',
++  './app.js?v=112',
++  './catalog-loader.js?v=112',
++  './data/generated-watch-catalog/search-index.json?v=112',
+   './manifest.json',
+-  './quiz/quiz.css?v=111',
+-  './quiz/quiz.js?v=111'
++  './quiz/quiz.css?v=112',
++  './quiz/quiz.js?v=112'
+ ];
+ 
+ async function trimCache(cacheName, maxEntries) {
+diff --git a/tests/catalog-loader.test.cjs b/tests/catalog-loader.test.cjs
+index 5767ed1..8c5e31f 100644
+--- a/tests/catalog-loader.test.cjs
++++ b/tests/catalog-loader.test.cjs
+@@ -38,31 +38,31 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
+   };
+   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=111': index,
+-    './data/generated-watch-catalog/watches-001.json?v=111': [fullWatch],
++    './data/generated-watch-catalog/search-index.json?v=112': index,
++    './data/generated-watch-catalog/watches-001.json?v=112': [fullWatch],
+   });
+ 
+   const result = await catalog.loadCatalog();
+   assert.equal(result.source, 'index');
+   assert.equal(result.watches.length, 1);
+-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=111']);
++  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=112']);
+ 
+   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
+   await catalog.loadWatch(result.watches[0]);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=111',
+-    './data/generated-watch-catalog/watches-001.json?v=111',
++    './data/generated-watch-catalog/search-index.json?v=112',
++    './data/generated-watch-catalog/watches-001.json?v=112',
+   ]);
+   // Wersjonowane URL-e i normalny cache zamiast no-store.
+   assert.ok(requestOptions.every((options) => options?.cache === 'default'));
+-  assert.equal(catalog.CATALOG_VERSION, '111');
++  assert.equal(catalog.CATALOG_VERSION, '112');
+ });
+ 
+ test('falls back to watches.json if the generated index is unavailable', async () => {
+   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=111': new Error('offline'),
+-    './watches.json?v=111': fallback,
++    './data/generated-watch-catalog/search-index.json?v=112': new Error('offline'),
++    './watches.json?v=112': fallback,
+   });
+ 
+   const result = await catalog.loadCatalog();
+@@ -70,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
+   assert.equal(result.source, 'fallback');
+   assert.deepEqual(result.watches, fallback);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=111',
+-    './watches.json?v=111',
++    './data/generated-watch-catalog/search-index.json?v=112',
++    './watches.json?v=112',
+   ]);
+ });
+ 
+ test('falls back to watches.json for a failed detail chunk', async () => {
+   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/watches-001.json?v=111': new Error('chunk offline'),
+-    './watches.json?v=111': [fallbackWatch],
++    './data/generated-watch-catalog/watches-001.json?v=112': new Error('chunk offline'),
++    './watches.json?v=112': [fallbackWatch],
+   });
+ 
+   const result = await catalog.loadWatch({
+@@ -90,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
+ 
+   assert.deepEqual(result, fallbackWatch);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/watches-001.json?v=111',
+-    './watches.json?v=111',
++    './data/generated-watch-catalog/watches-001.json?v=112',
++    './watches.json?v=112',
+   ]);
+ });
+\ No newline at end of file
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 69bed08..2061194 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   const requestsBeforeDetails = page.requests.length;
+   await page.window.openDetails('casio-f91w');
+   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
+-    './data/generated-watch-catalog/watches-001.json?v=111',
++    './data/generated-watch-catalog/watches-001.json?v=112',
+   ]);
+   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+@@ -899,7 +899,9 @@ test('lowest new price button label', () => {
+   assert.match(page.context.buildLowestNewHtml(w,'nowy',new Date(2026,11,31)), /Najniższa znaleziona cena z 30\.12\.2026 · Time Trend · 1.234/);
+   assert.equal(page.context.buildLowestNewHtml(w,'uzywany'), '');
+   const none = { condition:['nowy'], lowestNew:{status:'none',checkedAt:'2026-12-30',offerCount:0,lowest:null} };
+-  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Brak potwierdzonych ofert nowych[\s\S]*tylko do wyszukiwania w sklepach/);
++  assert.match(page.context.buildLowestNewHtml(none,'nowy',new Date(2026,11,31)), /Potwierdzone oferty nowych[\s\S]*Nie znaleziono ofert w sprawdzonych polskich sklepach \(sprawdzono 30\.12\.2026\)/);
++  const unchecked = { condition:['nowy'] };
++  assert.match(page.context.buildLowestNewHtml(unchecked,'nowy'), /Potwierdzone oferty nowych[\s\S]*jeszcze nie sprawdzono/);
+ });
+ 
+ test('QA3: median presentation, unchecked note, Polish plurals, touch targets, ref search', () => {
+@@ -1064,7 +1066,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+   // Lokalny CSS zamiast Tailwind CDN runtime.
+   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
+-  assert.match(html, /styles\.css\?v=111/);
++  assert.match(html, /styles\.css\?v=112/);
+   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
+   assert.match(styles, /\.bg-slate-950/);
+@@ -1077,11 +1079,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   assert.match(app, /searchScoreCacheQuery/);
+   // Liczniki w jednym przejściu katalogu.
+   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
+-  // Wersjonowane URL-e, normalny cache, zgodna wersja v111 wszędzie.
++  // Wersjonowane URL-e, normalny cache, zgodna wersja v112 wszędzie.
+   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
+-  assert.match(app, /ASSET_VERSION = '111'/);
+-  assert.match(loader, /CATALOG_VERSION = '111'/);
+-  assert.match(sw, /watch-finder-v111/);
++  assert.match(app, /ASSET_VERSION = '112'/);
++  assert.match(loader, /CATALOG_VERSION = '112'/);
++  assert.match(sw, /watch-finder-v112/);
+   assert.match(sw, /searchParams\.has\('v'\)/);
+ });
+ 
+@@ -1278,9 +1280,11 @@ test('porownanie: widoczny komunikat, latwe zamkniecie, etykieta ofert', () => {
+   assert.match(html, /\.compare-modal-foot \{ position: sticky; bottom: 0;/);
+   assert.match(html, /\.compare-close-btn \{ min-height: 48px; min-width: 48px;/);
+   assert.match(app, /closeCompareModalFoot/);
+-  // Etykieta ofert: linki sklepów to wyszukiwanie, nie potwierdzone oferty.
+-  assert.match(app, /Sklepy polskie — wyszukiwanie/);
+-  assert.match(app, /Brak potwierdzonych ofert nowych/);
++  // Oferty i linki w osobnych sekcjach: linki nigdy jako oferty.
++  assert.match(app, /✓ Potwierdzone oferty nowych/);
++  assert.match(app, /🔎 Linki do wyszukiwania w polskich sklepach/);
++  assert.match(app, /bez potwierdzonej oferty ani ceny/);
++  assert.doesNotMatch(app, /Brak potwierdzonych ofert nowych/);
+   // Placeholderów nie ma w modalu szczegółów.
+   assert.doesNotMatch(html, /id="detailImageWrap"/);
+   assert.doesNotMatch(app, /renderDetailPlaceholder/);
+diff --git a/tests/service-worker.test.cjs b/tests/service-worker.test.cjs
+index 88ef8d4..dcbd730 100644
+--- a/tests/service-worker.test.cjs
++++ b/tests/service-worker.test.cjs
+@@ -55,10 +55,10 @@ test('install precaches app and index, not fallback or full-data chunks', async
+   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
+   await installPromise;
+ 
+-  assert.ok(worker.addedAssets.includes('./styles.css?v=111'));
+-  assert.ok(worker.addedAssets.includes('./app.js?v=111'));
+-  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=111'));
+-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=111'));
++  assert.ok(worker.addedAssets.includes('./styles.css?v=112'));
++  assert.ok(worker.addedAssets.includes('./app.js?v=112'));
++  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=112'));
++  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=112'));
+   assert.equal(worker.addedAssets.includes('./watches.json'), false);
+   assert.equal(
+     worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
+@@ -89,7 +89,7 @@ test('versioned assets are cache-first after the first fetch', async () => {
+   const worker = createServiceWorker();
+   const request = {
+     method: 'GET',
+-    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=111',
++    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=112',
+     mode: 'cors',
+   };
+   let first;
