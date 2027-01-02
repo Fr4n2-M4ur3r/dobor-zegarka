@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '112';
+const ASSET_VERSION = '114';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -1518,6 +1518,12 @@ function formatLugToLugBadge(w) {
   return `<span class="l2l-chip l2l-chip-estimated" title="Szacunek ze średnicy i kategorii">L2L ~${info.value} mm (szac.)</span>`;
 }
 
+function formatLimitedEditionBadge(w) {
+  if (!w?.limitedEdition) return '';
+  const count = Number.isFinite(w.limitedEditionCount) ? ` · ${w.limitedEditionCount} szt.` : '';
+  return `<span class="px-2.5 py-1 rounded bg-amber-950/70 text-amber-300 border border-amber-700/40">Edycja limitowana${count}</span>`;
+}
+
 function formatPrice(val) {
   return new Intl.NumberFormat('pl-PL', { useGrouping: 'always' }).format(val) + ' zł';
 }
@@ -2409,6 +2415,7 @@ function renderWatchCards(list, options = {}) {
               ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
               <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${sizeLabel}</span>
               ${l2lBadge}
+              ${formatLimitedEditionBadge(w)}
               ${w.waterResistanceM ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
               ${w.isMicrobrand ? '<span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
               ${isVintageWatch(w) ? '<span class="px-2 py-0.5 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}
@@ -2616,6 +2623,7 @@ window.openDetails = async function (id) {
     ${MOVEMENT_LABELS[w.movement] ? `<span class="px-2.5 py-1 rounded bg-purple-950/70 text-purple-300">${MOVEMENT_LABELS[w.movement]}</span>` : ''}
     <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">${sizeLabel}</span>
     ${l2lBadge}
+    ${formatLimitedEditionBadge(w)}
     ${w.waterResistanceM ? `<span class="px-2.5 py-1 rounded bg-sky-950/70 text-sky-300">WR ${w.waterResistanceM} m</span>` : ''}
     ${w.isMicrobrand ? '<span class="px-2.5 py-1 rounded bg-amber-950/70 text-amber-300">Mikrobrand</span>' : ''}
     ${isVintageWatch(w) ? '<span class="px-2.5 py-1 rounded bg-rose-950/70 text-rose-300">Vintage</span>' : ''}

@@ -44,6 +44,8 @@ INDEX_FIELDS = (
     "finishStyles",
     "category",
     "movement",
+    "limitedEdition",
+    "limitedEditionCount",
     "color",
     "strap",
     "condition",
@@ -1111,6 +1113,8 @@ def build_export(
                 # Lista ofert tylko w pełnych paczkach (modal), nie w lekkim
                 # indeksie startowym, żeby go nie powiększać.
                 value = {k: v for k, v in value.items() if k != "offers"}
+            if field in {"limitedEdition", "limitedEditionCount"} and value is None:
+                continue
             item[field] = value
             if field == "condition" and isinstance(value, list):
                 facet_values[field].update(
