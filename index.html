@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=116">
-  <link rel="stylesheet" href="quiz/quiz.css?v=116">
+  <link rel="stylesheet" href="./styles.css?v=117">
+  <link rel="stylesheet" href="quiz/quiz.css?v=117">
   <style>
     .watch-card-media {
       width: 100%;
@@ -265,6 +265,27 @@
     }
     #moreFiltersBtn:hover { background: var(--surface-3); }
 
+
+    /* Widok prosty filtrów: slider Prosty/Zaawansowany i przesuwane kafelki z ikonami. */
+    .filter-mode-slider { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; max-width: 28rem; margin-bottom: 1rem; }
+    .filter-mode-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--accent); transition: transform 0.25s ease; pointer-events: none; }
+    .filter-mode-slider[data-mode="advanced"] .filter-mode-thumb { transform: translateX(100%); }
+    .filter-mode-slider button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; color: var(--muted); background: transparent; cursor: pointer; }
+    .filter-mode-slider button[aria-checked="true"] { color: #fff; }
+    .simple-filter-row { display: flex; gap: 0.625rem; overflow-x: auto; padding: 2px 2px 0.625rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .simple-filter-row::-webkit-scrollbar { display: none; }
+    .simple-filter-tile { flex: 0 0 5.125rem; scroll-snap-align: start; height: 5.75rem; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.75rem 0.25rem 0.625rem; text-align: center; color: var(--text); cursor: pointer; }
+    .simple-filter-tile svg { width: 1.75rem; height: 1.75rem; stroke: var(--accent-text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .simple-filter-tile b { display: block; font-size: 0.75rem; margin-top: 0.375rem; white-space: nowrap; }
+    .simple-filter-tile span { display: block; font-size: 0.6875rem; color: var(--accent-text); margin-top: 0.125rem; height: 0.875rem; white-space: nowrap; overflow: hidden; }
+    .simple-filter-tile.sel { border-color: var(--accent-text); }
+    .simple-filter-panel { margin-top: 0.625rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.875rem; min-height: 7.375rem; }
+    .simple-filter-panel h3 { margin: 0 0 0.625rem; font-size: 0.9375rem; font-weight: 700; }
+    .simple-filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .simple-filter-chip { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 999px; padding: 0.5rem 0.75rem; font-size: 0.8125rem; min-height: 44px; cursor: pointer; }
+    .simple-filter-chip.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+    .simple-brand-input { width: 100%; padding: 0.6875rem 0.75rem; border-radius: 0.75rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 0.875rem; margin-bottom: 0.625rem; min-height: 44px; }
+    .simple-brand-note { font-size: 0.6875rem; color: var(--muted); margin-top: 0.5rem; }
     .condition-slider { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .condition-slider-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--accent); transition: transform 0.25s ease; pointer-events: none; }
     .condition-slider[data-state="uzywany"] .condition-slider-thumb { transform: translateX(100%); }
@@ -373,6 +394,22 @@
           class="w-full min-h-[44px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-base sm:text-sm" />
       </div>
 
+
+      <div id="filterModeSlider" class="filter-mode-slider" role="radiogroup" aria-label="Widok filtrów" data-mode="simple">
+        <div class="filter-mode-thumb" aria-hidden="true"></div>
+        <button id="filterModeSimple" type="button" role="radio" aria-checked="true">Prosty</button>
+        <button id="filterModeAdvanced" type="button" role="radio" aria-checked="false">Zaawansowany</button>
+      </div>
+
+      <div id="simpleFilters">
+        <div id="simpleFilterRow" class="simple-filter-row" aria-label="Filtry proste"></div>
+        <div class="simple-filter-panel">
+          <h3 id="simpleFilterTitle">Budżet</h3>
+          <div id="simpleFilterBody"></div>
+        </div>
+      </div>
+
+      <div id="advancedFilters" class="hidden">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label for="budget" class="block text-xs font-medium text-slate-400 mb-1">1. Budżet</label>
@@ -399,7 +436,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">4. Do czego ma służyć?</label>
+          <label class="block text-xs font-medium text-slate-400 mb-1">4. Rodzaj zegarka</label>
           <select id="purpose" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 min-h-[44px] text-sm">
             <option value="any">Dowolny (wszystkie kategorie)</option>
             <option value="gada">Na co dzień / uniwersalny (GADA)</option>
@@ -563,6 +600,7 @@
       </div>
 
       <button id="moreFiltersBtn" type="button" aria-expanded="false">Więcej filtrów ▾</button>
+      </div>
 
       <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 min-w-0 max-w-full">
         <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
@@ -749,9 +787,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=116"></script>
-  <script src="./catalog-loader.js?v=116"></script>
-  <script src="./app.js?v=116"></script>
+  <script src="./quiz/quiz.js?v=117"></script>
+  <script src="./catalog-loader.js?v=117"></script>
+  <script src="./app.js?v=117"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");

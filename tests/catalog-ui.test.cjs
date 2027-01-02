@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=116',
+    './data/generated-watch-catalog/watches-001.json?v=117',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -1074,7 +1074,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=116/);
+  assert.match(html, /styles\.css\?v=117/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1087,11 +1087,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v116 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v117 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '116'/);
-  assert.match(loader, /CATALOG_VERSION = '116'/);
-  assert.match(sw, /watch-finder-v116/);
+  assert.match(app, /ASSET_VERSION = '117'/);
+  assert.match(loader, /CATALOG_VERSION = '117'/);
+  assert.match(sw, /watch-finder-v117/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 
@@ -1181,6 +1181,12 @@ test('kolory: ciemny burgund, jasny lazur z butelkową zielenią, mniej filtrów
   assert.match(html, /\.filter-advanced \{ display: none; \}/);
   assert.match(app, /function advancedFiltersActive\(\)/);
   assert.match(app, /initAdvancedFilters\(\);/);
+  // Widok prosty: slider, kafelki w jednej linii, marka top 10 + wyszukiwarka.
+  assert.match(html, /id="filterModeSlider"[^>]*data-mode="simple"/);
+  assert.match(html, /id="simpleFilterRow" class="simple-filter-row"/);
+  assert.match(html, /4\. Rodzaj zegarka/);
+  assert.match(app, /function topBrands\(limit = 10\)/);
+  assert.match(app, /10 najpopularniejszych marek/);
 });
 
 test('poprawki: chip L2L, brak placeholdera w modalu, serduszko ulubionych', () => {

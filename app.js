@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '116';
+const ASSET_VERSION = '117';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -683,6 +683,141 @@ function setAdvancedFiltersExpanded(expanded) {
     btn.setAttribute('aria-expanded', String(expanded));
     btn.textContent = expanded ? 'Mniej filtrów ▴' : 'Więcej filtrów ▾';
   }
+}
+
+
+// Widok prosty filtrów: kafelki z ikonami sterują tymi samymi selectami
+// co widok zaawansowany, więc liczniki i logika filtrowania są wspólne.
+const SIMPLE_FILTER_ICONS = {
+  budget: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v13a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><circle cx="16.5" cy="13.5" r="1"/></svg>',
+  purpose: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9 3h6M9 21h6M10 6l.5-3h3L14 6M10 18l.5 3h3L14 18"/></svg>',
+  wr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6.5 6-11z"/></svg>',
+  strap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6h-4zM9 21h6l-1-6H10z"/><rect x="8" y="9" width="8" height="6" rx="2"/></svg>',
+  movement: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
+  brand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>',
+  condition: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'
+};
+const SIMPLE_FILTERS = [
+  { id: 'budget', label: 'Budżet', title: 'Budżet' },
+  { id: 'purpose', label: 'Rodzaj', title: 'Rodzaj zegarka' },
+  { id: 'wr', label: 'Wodoszcz.', title: 'Wodoszczelność' },
+  { id: 'strap', label: 'Pasek', title: 'Pasek czy bransoleta?' },
+  { id: 'movement', label: 'Mechanizm', title: 'Mechanizm' },
+  { id: 'brand', label: 'Marka', title: 'Marka' },
+  { id: 'condition', label: 'Stan', title: 'Nowy / używany' }
+];
+let simpleFilterCurrent = 'budget';
+let simpleBrandQuery = '';
+
+function cleanSimpleOptionLabel(text) {
+  return String(text || '')
+    .replace(/\s*↳\s*/g, '')
+    .replace(/\s*\(\d[\d\s]*\)\s*$/, '')
+    .trim();
+}
+
+function topBrands(limit = 10) {
+  const counts = {};
+  for (const w of WATCHES) counts[w.brand] = (counts[w.brand] || 0) + 1;
+  return Object.keys(counts)
+    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, 'pl'))
+    .slice(0, limit);
+}
+
+function allBrandNames() {
+  return [...new Set(WATCHES.map((w) => w.brand))].sort((a, b) => a.localeCompare(b, 'pl'));
+}
+
+function setSimpleFilterValue(id, value) {
+  const field = el(id);
+  if (!field) return;
+  if (id === 'brand' && value !== 'any' && !Array.from(field.options || []).some((o) => o.value === value)) {
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = value;
+    field.appendChild(opt);
+  }
+  field.value = field.value === value ? 'any' : value;
+  field.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function renderSimpleFilters() {
+  const row = el('simpleFilterRow');
+  const body = el('simpleFilterBody');
+  if (!row || !body) return;
+  const scrollLeft = row.scrollLeft;
+  row.innerHTML = SIMPLE_FILTERS.map((f) => {
+    const field = el(f.id);
+    const selected = field && field.value !== 'any'
+      ? cleanSimpleOptionLabel(Array.from(field.options || [])[field.selectedIndex]?.textContent || field.value)
+      : '';
+    return `<button type="button" class="simple-filter-tile ${f.id === simpleFilterCurrent ? 'sel' : ''}" data-simple-filter="${f.id}">${SIMPLE_FILTER_ICONS[f.id]}<b>${f.label}</b><span>${escapeHtml(selected)}</span></button>`;
+  }).join('');
+  row.scrollLeft = scrollLeft;
+  row.querySelectorAll('[data-simple-filter]').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      simpleFilterCurrent = tile.dataset.simpleFilter;
+      renderSimpleFilters();
+    });
+  });
+
+  const current = SIMPLE_FILTERS.find((f) => f.id === simpleFilterCurrent) || SIMPLE_FILTERS[0];
+  el('simpleFilterTitle').textContent = current.title;
+  const field = el(current.id);
+  const value = field?.value || 'any';
+
+  if (current.id === 'brand') {
+    const query = normalizeSearchQuery(simpleBrandQuery);
+    const brands = query
+      ? allBrandNames().filter((b) => normalizeSearchQuery(b).includes(query))
+      : topBrands(10);
+    body.innerHTML = `<input id="simpleBrandInput" class="simple-brand-input" type="search" autocomplete="off" placeholder="Wpisz markę, np. sinn…" value="${escapeHtml(simpleBrandQuery)}" aria-label="Wpisz markę" />
+      <div class="simple-filter-chips">${brands.map((b) => `<button type="button" class="simple-filter-chip ${value === b ? 'on' : ''}" data-simple-value="${escapeHtml(b)}">${escapeHtml(b)}</button>`).join('') || '<span class="simple-brand-note">Brak marki o tej nazwie</span>'}</div>
+      <div class="simple-brand-note">${query ? 'Wyniki ze wszystkich marek katalogu.' : '10 najpopularniejszych marek — wpisz, by szukać w pozostałych.'} Tymczasowy filtr.</div>`;
+    const input = el('simpleBrandInput');
+    input?.addEventListener('input', () => {
+      simpleBrandQuery = input.value;
+      const pos = input.selectionStart;
+      renderSimpleFilters();
+      const next = el('simpleBrandInput');
+      next?.focus();
+      try { next?.setSelectionRange(pos, pos); } catch { /* ignoruj */ }
+    });
+  } else {
+    const options = field ? Array.from(field.options || []).filter((o) => o.value !== 'unknown') : [];
+    body.innerHTML = `<div class="simple-filter-chips">${options.map((o) => `<button type="button" class="simple-filter-chip ${value === o.value ? 'on' : ''}" data-simple-value="${escapeHtml(o.value)}">${escapeHtml(cleanSimpleOptionLabel(o.textContent))}</button>`).join('')}</div>`;
+  }
+  body.querySelectorAll('[data-simple-value]').forEach((chip) => {
+    chip.addEventListener('click', () => setSimpleFilterValue(current.id, chip.dataset.simpleValue));
+  });
+}
+
+function setFilterMode(mode) {
+  const advanced = mode === 'advanced';
+  const slider = el('filterModeSlider');
+  if (slider) slider.dataset.mode = advanced ? 'advanced' : 'simple';
+  el('filterModeSimple')?.setAttribute('aria-checked', String(!advanced));
+  el('filterModeAdvanced')?.setAttribute('aria-checked', String(advanced));
+  el('simpleFilters')?.classList.toggle('hidden', advanced);
+  el('advancedFilters')?.classList.toggle('hidden', !advanced);
+  if (advanced) setAdvancedFiltersExpanded(true);
+  else renderSimpleFilters();
+}
+
+function initSimpleFilters() {
+  const slider = el('filterModeSlider');
+  if (!slider) return;
+  el('filterModeSimple')?.addEventListener('click', () => setFilterMode('simple'));
+  el('filterModeAdvanced')?.addEventListener('click', () => setFilterMode('advanced'));
+  let startX = null;
+  slider.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  slider.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 24) setFilterMode(dx > 0 ? 'advanced' : 'simple');
+  });
+  renderSimpleFilters();
 }
 
 function initAdvancedFilters() {
@@ -2557,6 +2692,7 @@ function renderResults() {
 
   updateBrandDropdown();
   populateFilterCounts();
+  renderSimpleFilters();
   let sorted = sortWatches(filtered);
   if (state.searchQuery && (!el('sortBy')?.value || el('sortBy').value === 'default')) {
     // Przy wyszukiwaniu dokładna referencja ma być na górze listy.
@@ -2752,6 +2888,7 @@ async function init() {
   initThemeToggle();
   initAdvancedFilters();
   populateBudgets();
+  initSimpleFilters();
 
   try {
     const [catalog, l2lMap, overridesMap] = await Promise.all([
