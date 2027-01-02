@@ -1,0 +1,23 @@
+ZADANIE DLA GITHUB COPILOTA: EDYCJE LIMITOWANE, RUNDA 2 (NIEPEWNE)
+
+Kontekst: w rundzie 1 oznaczyłeś 36 pewnych modeli (pole limitedEdition, badge, cache 113) i zostawiłeś 56 niepewnych. Sebastian zdecydował o drugiej rundzie. Pracuj na obecnym stanie repo z rundą 1, nie cofaj jej. Nie commituj i nie pushuj; zatrzymaj się po raporcie.
+
+DECYZJE SEBASTIANA CO DO MAREK:
+- Duże marki, oznaczaj przy jawnym „Limited Edition” / „Limited” w nazwie modelu albo jawnym nakładzie: Hermès, Bvlgari, Credor, Porsche Design, Louis Vuitton, Breitling, TAG Heuer oraz wszystkie marki już oznaczone w rundzie 1.
+- Bremont: marka ustalona, nie mikrobrand. Oznaczaj tylko modele z jawnym dowodem limitu w rekordzie (nazwa, kolekcja „Special & Limited” sama w sobie nie wystarcza dla każdego modelu — sprawdź model po modelu, nakład zapisz, jeśli podany).
+- Zostaw jako niepewne, bez oznaczania: Leijona, Breva, Eberhard, Leroy, Roger W. Smith, Schwarz Etienne i inne marki niezależne o niejasnym statusie.
+- „Special edition” / „Special Editions” bez jawnego limitu nadal NIE oznaczaj, także u dużych marek (Breitling Japan Special Edition, TAG Heuer Red Bull i Connected Special Editions zostają nieoznaczone, chyba że znajdziesz jawny nakład u producenta dla dokładnej referencji).
+
+ZASADY:
+1. Dowód najpierw w katalogu (nazwa, notatki, tagi), potem strona producenta dla dokładnej referencji. Sam URL nie jest dowodem.
+2. Oznaczaj tym samym polem co w rundzie 1: limitedEdition: true, nakład w limitedEditionCount tylko gdy jawnie podany.
+3. Nie zmieniaj cen, nie scalaj duplikatów, nie usuwaj modeli, nie ruszaj automatyzacji GitHub Actions.
+4. Przebuduj katalog, podbij cache o 1, uruchom pełne testy JS i Python.
+
+RAPORT:
+A. Nowo oznaczone: marka, nazwa, referencja, id, nakład jeśli znany, cytat-dowód i źródło.
+B. Nadal niepewne: marka, nazwa, powód. Osobno „special edition” bez limitu.
+C. Zmienione pliki, nowa wersja cache, wyniki testów i builda.
+Na końcu liczby: katalog, oznaczone łącznie po obu rundach, nowo oznaczone w tej rundzie, nadal niepewne.
+
+Jeśli czegoś nie da się ustalić, napisz „nie ustalono”. Nie zgaduj.
