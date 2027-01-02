@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
   const requestsBeforeDetails = page.requests.length;
   await page.window.openDetails('casio-f91w');
   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
-    './data/generated-watch-catalog/watches-001.json?v=110',
+    './data/generated-watch-catalog/watches-001.json?v=111',
   ]);
   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
@@ -1064,7 +1064,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   // Lokalny CSS zamiast Tailwind CDN runtime.
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
-  assert.match(html, /styles\.css\?v=110/);
+  assert.match(html, /styles\.css\?v=111/);
   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
   assert.match(styles, /\.bg-slate-950/);
@@ -1077,11 +1077,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS', 
   assert.match(app, /searchScoreCacheQuery/);
   // Liczniki w jednym przejściu katalogu.
   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
-  // Wersjonowane URL-e, normalny cache, zgodna wersja v110 wszędzie.
+  // Wersjonowane URL-e, normalny cache, zgodna wersja v111 wszędzie.
   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
-  assert.match(app, /ASSET_VERSION = '110'/);
-  assert.match(loader, /CATALOG_VERSION = '110'/);
-  assert.match(sw, /watch-finder-v110/);
+  assert.match(app, /ASSET_VERSION = '111'/);
+  assert.match(loader, /CATALOG_VERSION = '111'/);
+  assert.match(sw, /watch-finder-v111/);
   assert.match(sw, /searchParams\.has\('v'\)/);
 });
 

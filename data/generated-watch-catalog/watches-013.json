@@ -1,5 +1,159 @@
 [
   {
+    "id": "timepiecepedia-swatch-sutw404",
+    "brand": "Swatch",
+    "model": "Sistem Planet",
+    "ref": "SUTW404",
+    "caliberType": "Swatch caliber Sistem51 Date",
+    "caseMaterial": "Plastic",
+    "diameterMm": 42,
+    "waterResistanceM": 30,
+    "productionYear": "2017",
+    "collectionFamily": "Sistem 51",
+    "sourceUrl": "https://timepiecepedia.com/swatch/sistem-51/sutw404",
+    "color": "niebieski",
+    "thicknessMm": 13.9,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Sistem 51. Koperta: tworzywo, średnica 42 mm, wodoszczelność 30 m. Rok produkcji: 2017.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-tag-heuer-car2a1z-ft6044-aka-car2a1zft6044-car2a1z",
+    "brand": "TAG Heuer",
+    "model": "Carrera Calibre Heuer 01 45 Stainless Steel / Skeleton / Rubber",
+    "ref": "CAR2A1Z.FT6044 (aka: CAR2A1ZFT6044, CAR2A1Z)",
+    "caliberType": "TAG Heuer caliber Calibre Heuer 01 Hours, Minutes, Small Seconds | Date | Chronograph, Column wheel",
+    "caseMaterial": "Ceramic, Stainless Steel",
+    "diameterMm": 45,
+    "waterResistanceM": null,
+    "productionYear": "2015",
+    "collectionFamily": "Carrera",
+    "sourceUrl": "https://timepiecepedia.com/tag-heuer/carrera/car2a1z-ft6044",
+    "strap": "guma",
+    "priceEstimate": {
+      "basis": "secondary",
+      "currency": "PLN",
+      "min": 13818,
+      "max": 13818,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Analog:Shift",
+          "priceType": "secondary",
+          "amount": 13818,
+          "originalAmount": 3300,
+          "originalCurrency": "USD",
+          "ratePln": 4.1874,
+          "rateDate": "2026-12-31",
+          "url": "https://www.analogshift.com/products/tag-heuer-carrera-skeleton-as07273",
+          "checkedAt": "2026-12-27",
+          "condition": "uzywany",
+          "note": "Oferta dealera rynku wtórnego (pre-owned), dokładna referencja na stronie."
+        }
+      ]
+    },
+    "pricePln": 13818,
+    "price": 13818,
+    "priceRange": {
+      "min": 13818,
+      "max": 13818
+    },
+    "priceType": "secondary",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "finishStyles": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "complications": [
+      "chronograph"
+    ],
+    "finishStyles": [
+      "skeleton"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Carrera. Koperta: ceramika, stal nierdzewna, średnica 45 mm. Rok produkcji: 2015.",
+    "dataCompleteness": 77
+  },
+  {
     "id": "timepiecepedia-tissot-t156-410-33-051-00",
     "brand": "Tissot",
     "model": "Ballade 40 Stainless Yellow Gold / Black / Bracelet",
@@ -32993,131 +33147,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji L.U.C. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 50 m. Rok produkcji: 2011.",
-    "dataCompleteness": 85
-  },
-  {
-    "id": "timepiecepedia-damasko-dk200",
-    "brand": "Damasko",
-    "model": "DK 200",
-    "ref": "DK200",
-    "caliberType": "Damasko caliber A35-2 Hours, Minutes, Seconds, Additional 24 Hour Hand (adjustable) | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 42,
-    "waterResistanceM": 100,
-    "productionYear": null,
-    "collectionFamily": "Sporty Elegant Line",
-    "sourceUrl": "https://timepiecepedia.com/damasko/sporty-elegant-line/dk200",
-    "color": "czarny",
-    "thicknessMm": 14.2,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "manufacturer-or-watchbase",
-        "url": "https://watchbase.com/damasko/caliber/a35-2",
-        "evidence": "WatchBase: Damasko A35-2 Movement Automatic, self-winding",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "brand/toolwatch",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "category",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "toolwatch",
-    "strap": "pasek",
-    "complications": [
-      "gmt"
-    ],
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Sporty Elegant Line. Koperta: stal nierdzewna, średnica 42 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-de-bethune-db25qpaws1",
-    "brand": "De Bethune",
-    "model": "DB25 Perpetual Calendar White Gold / Silver",
-    "ref": "DB25QPAWS1",
-    "caliberType": "De Bethune caliber DB2324 Hours, Minutes | Date, Day, Leap Year, Month, Perpetual Calendar | Moonphase",
-    "caseMaterial": "White Gold",
-    "diameterMm": 44,
-    "waterResistanceM": null,
-    "productionYear": "2011",
-    "collectionFamily": "DB25",
-    "sourceUrl": "https://timepiecepedia.com/de-bethune/db25/db25qpaws1",
-    "color": "srebrny",
-    "thicknessMm": 11.2,
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "collectionFamily",
-        "confidence": "high"
-      },
-      "complications": {
-        "source": "derived",
-        "basis": "collectionFamily/model",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "luksusowy",
-    "strap": "skora",
-    "complications": [
-      "perpetual-calendar"
-    ],
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji DB25. Koperta: białe złoto, średnica 44 mm. Rok produkcji: 2011.",
     "dataCompleteness": 85
   }
 ]

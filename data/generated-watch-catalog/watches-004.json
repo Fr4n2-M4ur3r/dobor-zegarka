@@ -1,5 +1,119 @@
 [
   {
+    "id": "timepiecepedia-maurice-lacroix-el1098-ss001-112-1",
+    "brand": "Maurice Lacroix",
+    "model": "Eliros Chronograph",
+    "ref": "EL1098-SS001-112-1",
+    "caliberType": "Quartz Chronograph",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 40.0,
+    "waterResistanceM": 50.0,
+    "productionYear": null,
+    "collectionFamily": "Eliros",
+    "sourceUrl": "https://timepiecepedia.com/maurice-lacroix/eliros/eliros-chronograph",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "color": "srebrny",
+    "complications": [
+      "chronograph"
+    ],
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Eliros. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m.",
+    "dataCompleteness": 77
+  },
+  {
+    "id": "timepiecepedia-mb-f-02-wl-p",
+    "brand": "MB&F",
+    "model": "Legacy Machine N°2 LM2 White Gold / Purple",
+    "ref": "02.WL.P",
+    "caliberType": "MB&F caliber LM2 Hours, Minutes",
+    "caseMaterial": "White Gold",
+    "diameterMm": 44.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2018",
+    "collectionFamily": "Legacy Machines",
+    "sourceUrl": "https://timepiecepedia.com/mb-f/legacy-machines/02-wl-p",
+    "color": "bialy",
+    "thicknessMm": 20.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "sportowy",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Legacy Machines. Koperta: białe złoto, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2018.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-meistersinger-edat14",
     "brand": "MeisterSinger",
     "model": "Neo Ostarrichi",
@@ -32504,150 +32618,5 @@
     ],
     "desc": "Model z kolekcji Three-hand Models. Koperta: superluminova, średnica 42 mm, wodoszczelność 100 m.",
     "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-defakto-4-det-0101",
-    "brand": "Defakto",
-    "model": "Detail Mono Black",
-    "ref": "4.DET-0101",
-    "caliberType": "Ronda caliber 715 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 40.0,
-    "waterResistanceM": 50.0,
-    "productionYear": "2012",
-    "collectionFamily": "Detail",
-    "sourceUrl": "https://timepiecepedia.com/defakto/detail/4-det-0101",
-    "color": "czarny",
-    "movement": "kwarc",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "strap": "pasek",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Detail. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2012.",
-    "dataCompleteness": 85
-  },
-  {
-    "id": "timepiecepedia-deutsche-uhrenmanufaktur-glashutte-p2dw-ls",
-    "brand": "Deutsche Uhrenmanufaktur Glashütte",
-    "model": "Purist Typ 2 Datum Stainless Steel / White",
-    "ref": "P2DW-LS",
-    "caliberType": "Deutsche Uhrenmanufaktur Glashütte caliber DUG 400 Hours, Minutes, Seconds",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 40.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2024",
-    "collectionFamily": "Purist Type 2",
-    "sourceUrl": "https://timepiecepedia.com/deutsche-uhrenmanufaktur-glashutte/purist-typ-2/p2dw-ls",
-    "color": "bialy",
-    "thicknessMm": 10.95,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "manufacturer-or-watchbase",
-        "url": "https://dug-glashuette.com/pages/ai",
-        "evidence": "Producent: Kaliber DUG 200 und DUG 400 basieren auf Schweizer Automatikwerken von Sellita (DUG 400 = Sellita SW400).",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 6212,
-      "max": 6212,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "DUG Deutsche Uhrenmanufaktur Glashütte (producent)",
-          "priceType": "retail",
-          "amount": 6212,
-          "originalAmount": 1399,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4405,
-          "rateDate": "2026-12-31",
-          "url": "https://dug-glashuette.com/products/purist-typ-2?variant=50266113933578",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena producenta (z VAT) za wariant Purist Typ 2, Mondweiß, z datą, pasek skórzany czarny; konfigurator na stronie produktu DUG."
-        }
-      ]
-    },
-    "pricePln": 6212,
-    "price": 6212,
-    "priceRange": {
-      "min": 6212,
-      "max": 6212
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "category": "garniturowy",
-    "strap": "pasek",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Purist Type 2. Koperta: stal nierdzewna, średnica 40 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 100
   }
 ]
