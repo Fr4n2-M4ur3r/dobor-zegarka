@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '122';
+const ASSET_VERSION = '123';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -663,7 +663,7 @@ function initThemeToggle() {
   });
 }
 
-const ADVANCED_FILTER_IDS = ['movement', 'size', 'lugToLug', 'color', 'wr', 'strap', 'cuff'];
+const ADVANCED_FILTER_IDS = ['movement', 'size', 'lugToLug', 'wrist', 'color', 'wr', 'strap', 'cuff'];
 
 function advancedFiltersActive() {
   const selectActive = ADVANCED_FILTER_IDS.some((id) => {
@@ -695,6 +695,7 @@ const SIMPLE_FILTER_ICONS = {
   strap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M8 20h8M9 4v3.5M15 4v3.5M9 16.5V20M15 16.5V20"/><rect x="7.5" y="7.5" width="9" height="9" rx="4.5"/><path d="M12 10v2l1.4 1"/></svg>',
   movement: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.4"/><path d="M12 5v5.6M12 13.4V19M5 12h5.6M13.4 12H19M7.2 7.2l3.4 3.4M13.4 13.4l3.4 3.4M16.8 7.2l-3.4 3.4M10.6 13.4l-3.4 3.4"/></svg>',
   brand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3.5 5L12 20 3.5 9z"/><path d="M3.5 9h17M7 4l5 5 5-5M12 9v11M7 4l2.5 5M17 4l-2.5 5"/></svg>',
+  wrist: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c2-4 5-6 8-6s6 2 8 6"/><path d="M4 15h16M7 19h10"/><path d="M12 9V5M9.5 5h5"/></svg>',
   condition: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>'
 };
 const SIMPLE_FILTERS = [
@@ -704,7 +705,8 @@ const SIMPLE_FILTERS = [
   { id: 'strap', label: 'Pasek', title: 'Pasek czy bransoleta?' },
   { id: 'movement', label: 'Mechanizm', title: 'Mechanizm' },
   { id: 'brand', label: 'Marka', title: 'Marka' },
-  { id: 'condition', label: 'Stan', title: 'Nowy / używany' }
+  { id: 'condition', label: 'Stan', title: 'Nowy / używany' },
+  { id: 'wrist', label: 'Nadgarstek', title: 'Twój nadgarstek (obwód)' }
 ];
 let simpleFilterCurrent = 'budget';
 let simpleBrandQuery = '';
@@ -1037,7 +1039,7 @@ function openCompare() {
 }
 
 // Zapisane wyszukiwania: cały stan filtrów + zapytanie, lokalnie.
-const SAVED_SEARCH_FIELDS = ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr', 'sortBy'];
+const SAVED_SEARCH_FIELDS = ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'wrist', 'color', 'strap', 'cuff', 'wr', 'sortBy'];
 function loadSavedSearches() {
   try {
     const parsed = JSON.parse(localStorage.getItem(SAVED_SEARCHES_STORAGE_KEY) || '[]');
@@ -1242,6 +1244,7 @@ function getFilterState() {
     strap: el('strap')?.value || 'any',
     wr: el('wr')?.value || 'any',
     lugToLug: el('lugToLug')?.value || 'any',
+    wrist: el('wrist')?.value || 'any',
     l2lMeasuredOnly: Boolean(el('l2lMeasuredOnly')?.checked),
     cuff: el('cuff')?.value || 'any',
     complications: getSelectedComplications(),
@@ -1255,7 +1258,7 @@ function getFilterState() {
   state.key = [
     state.budget.id, state.condition, state.brand, state.purpose,
     state.movement, state.size, state.color, state.strap, state.wr,
-    state.lugToLug, state.l2lMeasuredOnly, state.cuff,
+    state.lugToLug, state.wrist, state.l2lMeasuredOnly, state.cuff,
     state.complications.join(','), state.finishStyles.join(','), state.microOnly, state.limitedOnly
   ].join('|');
   return state;
@@ -1292,6 +1295,7 @@ function watchFilterFailures(w, state) {
     if (!matchesStrapFilter(w, state.strap)) failures.push('strap');
     if (!matchesWaterResistanceFilter(w, state.wr)) failures.push('wr');
     if (!matchesLugToLugFilter(w, state.lugToLug, state.l2lMeasuredOnly)) failures.push('lugToLug');
+    if (state.wrist !== 'any') { const l2l = resolveLugToLug(w).value; if (isFiniteNumber(l2l) && l2l > Math.round(Number(state.wrist) * 10 / 2.75)) failures.push('wrist'); }
     if (state.cuff === 'tak' && (!isFiniteNumber(w.thicknessMm) || w.thicknessMm > 11)) failures.push('cuff');
     if (!matchesComplicationsFilter(w, state.complications)) failures.push('complications');
     if (!matchesFinishStylesFilter(w, state.finishStyles)) failures.push('finishStyles');
@@ -3018,7 +3022,7 @@ async function init() {
     })
   );
 
-  ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
+  ['brand', 'purpose', 'movement', 'size', 'lugToLug', 'wrist', 'l2lMeasuredOnly', 'color', 'strap', 'cuff', 'wr'].forEach((id) =>
     el(id)?.addEventListener('change', renderResults)
   );
   el('watchSearch')?.addEventListener('input', scheduleSearchRender);
@@ -3064,7 +3068,7 @@ async function init() {
   });
 
   el('resetBtn').addEventListener('click', () => {
-    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
+    ['budget', 'condition', 'brand', 'purpose', 'movement', 'size', 'lugToLug', 'wrist', 'color', 'strap', 'cuff', 'wr'].forEach((id) => {
       if (el(id)) el(id).value = 'any';
     });
     if (el('watchSearch')) el('watchSearch').value = '';

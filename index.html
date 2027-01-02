@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=122">
-  <link rel="stylesheet" href="quiz/quiz.css?v=122">
+  <link rel="stylesheet" href="./styles.css?v=123">
+  <link rel="stylesheet" href="quiz/quiz.css?v=123">
   <style>
     .watch-card-media {
       width: 100%;
@@ -282,6 +282,10 @@
     html.light .simple-filter-tile { background: linear-gradient(180deg, #fffdf7, #f7efdd); border-color: #c9a86a; color: #0f3d24; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
     html.light .simple-filter-tile svg { stroke: #8a1530; color: #8a1530; }
     html.light .simple-filter-tile.sel { border-color: #8a1530; background: linear-gradient(180deg, #fdf3e3, #f3e2c8); }
+    .site-logo { height: 4.2rem; width: auto; display: block; }
+    .logo-dark { display: none; }
+    html:not(.light) .logo-light { display: none; }
+    html:not(.light) .logo-dark { display: block; }
     .simple-filter-panel { margin-top: 0.625rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.875rem; min-height: 7.375rem; }
     .simple-filter-panel h3 { margin: 0 0 0.625rem; font-size: 0.9375rem; font-weight: 700; }
     .simple-filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -379,7 +383,7 @@
   <div class="max-w-6xl mx-auto px-4 py-8">
     <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
       <div>
-        <h1 class="text-3xl font-bold tracking-tight">Dobór Zegarka</h1>
+        <h1><img class="site-logo logo-light" src="assets/logo.png?v=123" alt="Dobór Zegarka" /><img class="site-logo logo-dark" src="assets/logo-dark.png?v=123" alt="" aria-hidden="true" /></h1>
         <p class="text-slate-400 text-sm mt-1">
           Modułowa aplikacja PWA — dynamiczne filtry, linki do ofert i porównywarka modeli.
         </p>
@@ -404,6 +408,7 @@
         <button id="filterModeAdvanced" type="button" role="radio" aria-checked="false">Zaawansowany</button>
       </div>
 
+      <select id="wrist" class="hidden" aria-hidden="true" tabindex="-1"><option value="any">Dowolny</option><option value="14">14 cm (L2L do 51 mm)</option><option value="15">15 cm (L2L do 55 mm)</option><option value="16">16 cm (L2L do 58 mm)</option><option value="17">17 cm (L2L do 62 mm)</option><option value="18">18 cm (L2L do 65 mm)</option><option value="19">19 cm (L2L do 69 mm)</option><option value="20">20 cm (L2L do 73 mm)</option><option value="21">21 cm (L2L do 76 mm)</option></select>
       <div id="simpleFilters">
         <div id="simpleFilterRow" class="simple-filter-row" aria-label="Filtry proste"></div>
         <div class="simple-filter-panel">
@@ -797,9 +802,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=122"></script>
-  <script src="./catalog-loader.js?v=122"></script>
-  <script src="./app.js?v=122"></script>
+  <script src="./quiz/quiz.js?v=123"></script>
+  <script src="./catalog-loader.js?v=123"></script>
+  <script src="./app.js?v=123"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");
