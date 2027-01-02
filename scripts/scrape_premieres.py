@@ -29,6 +29,7 @@ from datetime import date
 from html import unescape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -51,6 +52,14 @@ NEXT_TARGETS = [
     {"brand": "Yema", "url": "https://yema.com/products/yema-superman-500"},
     {"brand": "Zelos", "url": "https://zeloswatches.com/products/horizon-36"},
     {"brand": "Formex", "url": "https://formexwatch.com/products/essence-chronometer"},
+]
+
+# Pilot duzych marek: strony news producentow. Seiko i Citizen wypuszczaja
+# najwiecej premier, ale nie maja prostych stron produktowych jak
+# mikrobrandy - kandydatem jest najnowszy komunikat prasowy do akceptacji.
+NEWS_TARGETS = [
+    {"brand": "Seiko", "url": "https://www.seikowatches.com/global-en/news"},
+    {"brand": "Citizen", "url": "https://www.citizenwatch-global.com/news/"},
 ]
 
 CURRENCY_BY_SYMBOL = {"€": "EUR", "$": "USD", "£": "GBP", "zł": "PLN"}
@@ -172,6 +181,43 @@ def parse_product_page(html: str, brand: str, url: str) -> dict:
     candidate["fieldsFound"] = sorted(
         k for k in ("model", "ref", "price", "currency", "diameterMm",
                     "thicknessMm", "lugToLugMm", "waterResistanceM", "vatStatus")
+        if candidate.get(k) not in (None, "")
+    )
+    return candidate
+
+
+def parse_news_listing(html: str, base_url: str, limit: int = 3) -> list:
+    """Linki do artykulow news z data w adresie, najnowsze pierwsze.
+
+    Citizen: /news/2026/20261210/index.html; Seiko: /news/20261210.
+    Zwraca [{url, date}] bez duplikatow, posortowane malejaco po dacie.
+    """
+    found = {}
+    for href in re.findall(r'href="([^"]+)"', html):
+        match = re.search(r"/news/(?:\d{4}/)?(\d{4})(\d{2})(\d{2})(?:[_/-]|$)", href)
+        if not match:
+            continue
+        url = urljoin(base_url, unescape(href))
+        found[url] = f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
+    items = [{"url": url, "date": d} for url, d in found.items()]
+    items.sort(key=lambda item: item["date"], reverse=True)
+    return items[:limit]
+
+
+def parse_news_article(html: str, brand: str, url: str, date_str: str = None) -> dict:
+    """Kandydat z komunikatu prasowego: tytul jako nazwa, data, zrodlo."""
+    title = re.search(r'property="og:title"\s+content="([^"]+)"', html)
+    if not title:
+        title = re.search(r"<title>([^<]+)</title>", html, re.I)
+    model = unescape(title.group(1)).strip() if title else None
+    if model:
+        model = re.sub(r"\s*\|.*$", "", model).strip()
+    candidate = {"brand": brand, "model": model, "sourceUrl": url, "kind": "news"}
+    if date_str:
+        candidate["premiereDate"] = date_str
+    candidate.update(parse_specs(strip_tags(html)))
+    candidate["fieldsFound"] = sorted(
+        k for k in ("model", "diameterMm", "thicknessMm", "lugToLugMm", "waterResistanceM")
         if candidate.get(k) not in (None, "")
     )
     return candidate
@@ -341,6 +387,42 @@ def main(argv=None) -> int:
             errors.append({"brand": target["brand"], "url": target["url"], "error": str(exc)})
             continue
         candidates.append(parse_product_page(html, target["brand"], target["url"]))
+    # Pilot Seiko/Citizen: listing news + najnowsze artykuly, w ramach
+    # tego samego twardego limitu zapytan.
+    requests_used = len(targets)
+    for target in ([] if args.url else NEWS_TARGETS):
+        if requests_used >= max(0, args.max_requests):
+            break
+        requests_used += 1
+        if args.delay > 0:
+            time.sleep(args.delay)
+        try:
+            listing = fetch_with_retries(
+                target["url"], timeout=args.timeout, max_bytes=args.max_bytes,
+                retries=max(0, args.retries), delay=max(0.0, args.delay),
+            )
+        except Exception as exc:
+            errors.append({"brand": target["brand"], "url": target["url"], "error": str(exc)})
+            continue
+        articles = parse_news_listing(listing, target["url"], limit=3)
+        if not articles:
+            errors.append({"brand": target["brand"], "url": target["url"],
+                           "error": "brak linkow news z data (strona ladowana JS?)"})
+        for article in articles:
+            if requests_used >= max(0, args.max_requests):
+                break
+            requests_used += 1
+            if args.delay > 0:
+                time.sleep(args.delay)
+            try:
+                html = fetch_with_retries(
+                    article["url"], timeout=args.timeout, max_bytes=args.max_bytes,
+                    retries=max(0, args.retries), delay=max(0.0, args.delay),
+                )
+            except Exception as exc:
+                errors.append({"brand": target["brand"], "url": article["url"], "error": str(exc)})
+                continue
+            candidates.append(parse_news_article(html, target["brand"], article["url"], article["date"]))
     mark_duplicates(candidates, load_catalog_keys())
     report = build_report(targets, candidates, errors)
     payload = json.dumps(report, ensure_ascii=False, indent=2)

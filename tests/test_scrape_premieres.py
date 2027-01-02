@@ -5,12 +5,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from scrape_premieres import (
+    NEWS_TARGETS,
     NEXT_TARGETS,
     PILOT_TARGETS,
     build_report,
     fetch_with_retries,
     load_catalog_keys,
     mark_duplicates,
+    parse_news_article,
+    parse_news_listing,
     parse_product_page,
     render_markdown,
 )
@@ -40,6 +43,23 @@ class ScrapePremieresTest(unittest.TestCase):
         self.assertEqual(len(PILOT_TARGETS), 5)
         self.assertEqual(len(NEXT_TARGETS), 5)
         self.assertEqual(len({t["brand"] for t in NEXT_TARGETS}), 5)
+
+    def test_news_pilot_seiko_citizen(self):
+        self.assertEqual([t["brand"] for t in NEWS_TARGETS], ["Seiko", "Citizen"])
+        listing = """
+        <a href="https://www.citizenwatch-global.com/news/2026/20261119/index.html">a</a>
+        <a href="https://www.citizenwatch-global.com/news/2026/20261210/index.html">b</a>
+        <a href="/news/2026/index.html">rok</a>
+        """
+        items = parse_news_listing(listing, "https://www.citizenwatch-global.com/news/")
+        self.assertEqual([i["date"] for i in items], ["2026-12-10", "2026-11-19"])
+        article = parse_news_article(
+            '<meta property="og:title" content="CITIZEN ATTESA New Model | CITIZEN">'
+            "<p>Case diameter: 41 mm</p>",
+            "Citizen", items[0]["url"], items[0]["date"])
+        self.assertEqual(article["model"], "CITIZEN ATTESA New Model")
+        self.assertEqual(article["premiereDate"], "2026-12-10")
+        self.assertEqual(article["kind"], "news")
 
     def test_json_ld_product_and_specs(self):
         c = parse_product_page(SHOPIFY_HTML, "Farer", "https://eur.farer.com/products/endeavour-iv")
