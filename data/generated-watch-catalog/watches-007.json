@@ -1,5 +1,107 @@
 [
   {
+    "id": "timepiecepedia-sinn-240-021",
+    "brand": "Sinn",
+    "model": "Series 240 C",
+    "ref": "240.021",
+    "caliberType": "Sellita caliber SW220-1 Hours, Minutes, Seconds | Date, Day",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 43.0,
+    "waterResistanceM": 100.0,
+    "productionYear": "2015",
+    "collectionFamily": "Instrument Watches",
+    "sourceUrl": "https://timepiecepedia.com/sinn/instrument-watches/240-021",
+    "color": "czarny",
+    "thicknessMm": 11.0,
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/toolwatch",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "toolwatch",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Instrument Watches. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
+    "dataCompleteness": 85
+  },
+  {
+    "id": "timepiecepedia-steinhart-f0318",
+    "brand": "Steinhart",
+    "model": "Nav B-Uhr 47 Handwinding",
+    "ref": "F0318",
+    "caliberType": "ETA caliber 6497-1 Hours, Minutes, Small Seconds",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 47.0,
+    "waterResistanceM": 30.0,
+    "productionYear": null,
+    "collectionFamily": "Pilot",
+    "sourceUrl": "https://timepiecepedia.com/steinhart/pilot/f0318",
+    "color": "czarny",
+    "thicknessMm": 14.2,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "pilot",
+    "strap": "skora",
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 47 mm, wodoszczelność 30 m.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-swatch-so33m700",
     "brand": "Swatch",
     "model": "MoonSwatch Mission to Earthphase",
@@ -33425,106 +33527,5 @@
     ],
     "desc": "Model z kolekcji Grande Seconde. Tarcza: masa perłowa, średnica 39 mm, wodoszczelność 30 m.",
     "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-junghans-041-4465-00",
-    "brand": "Junghans",
-    "model": "Max Bill Quartz Black Stick",
-    "ref": "041/4465.00",
-    "caliberType": "Junghans caliber J645.33 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 38.0,
-    "waterResistanceM": 30.0,
-    "productionYear": null,
-    "collectionFamily": "Max Bill",
-    "sourceUrl": "https://timepiecepedia.com/junghans/max-bill/041-4465-00",
-    "color": "czarny",
-    "thicknessMm": 7.9,
-    "movement": "kwarc",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "ref",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "garniturowy",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Max Bill. Koperta: stal nierdzewna, średnica 38 mm, wodoszczelność 30 m.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-leroy-ll201-5",
-    "brand": "Leroy",
-    "model": "Automatic Deck Chronometer Pink Gold Anthracite",
-    "ref": "LL201/5",
-    "caliberType": "Leroy caliber L511 Hours, Minutes, Small Seconds | Chronometer, Power Reserve Indicator",
-    "caseMaterial": "Pink Gold",
-    "diameterMm": 43.0,
-    "waterResistanceM": 100.0,
-    "productionYear": null,
-    "collectionFamily": "Marine Range",
-    "sourceUrl": "https://timepiecepedia.com/leroy/marine-range/ll201-5",
-    "color": "czarny",
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "diver",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Marine Range. Koperta: różowe złoto, średnica 43 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 85
   }
 ]

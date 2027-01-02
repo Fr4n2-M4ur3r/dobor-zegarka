@@ -38,31 +38,31 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
   };
   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
   const { catalog, requests, requestOptions } = createCatalog({
-    './data/generated-watch-catalog/search-index.json?v=115': index,
-    './data/generated-watch-catalog/watches-001.json?v=115': [fullWatch],
+    './data/generated-watch-catalog/search-index.json?v=116': index,
+    './data/generated-watch-catalog/watches-001.json?v=116': [fullWatch],
   });
 
   const result = await catalog.loadCatalog();
   assert.equal(result.source, 'index');
   assert.equal(result.watches.length, 1);
-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=115']);
+  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=116']);
 
   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
   await catalog.loadWatch(result.watches[0]);
   assert.deepEqual(requests, [
-    './data/generated-watch-catalog/search-index.json?v=115',
-    './data/generated-watch-catalog/watches-001.json?v=115',
+    './data/generated-watch-catalog/search-index.json?v=116',
+    './data/generated-watch-catalog/watches-001.json?v=116',
   ]);
   // Wersjonowane URL-e i normalny cache zamiast no-store.
   assert.ok(requestOptions.every((options) => options?.cache === 'default'));
-  assert.equal(catalog.CATALOG_VERSION, '115');
+  assert.equal(catalog.CATALOG_VERSION, '116');
 });
 
 test('falls back to watches.json if the generated index is unavailable', async () => {
   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
   const { catalog, requests, requestOptions } = createCatalog({
-    './data/generated-watch-catalog/search-index.json?v=115': new Error('offline'),
-    './watches.json?v=115': fallback,
+    './data/generated-watch-catalog/search-index.json?v=116': new Error('offline'),
+    './watches.json?v=116': fallback,
   });
 
   const result = await catalog.loadCatalog();
@@ -70,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
   assert.equal(result.source, 'fallback');
   assert.deepEqual(result.watches, fallback);
   assert.deepEqual(requests, [
-    './data/generated-watch-catalog/search-index.json?v=115',
-    './watches.json?v=115',
+    './data/generated-watch-catalog/search-index.json?v=116',
+    './watches.json?v=116',
   ]);
 });
 
 test('falls back to watches.json for a failed detail chunk', async () => {
   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
   const { catalog, requests, requestOptions } = createCatalog({
-    './data/generated-watch-catalog/watches-001.json?v=115': new Error('chunk offline'),
-    './watches.json?v=115': [fallbackWatch],
+    './data/generated-watch-catalog/watches-001.json?v=116': new Error('chunk offline'),
+    './watches.json?v=116': [fallbackWatch],
   });
 
   const result = await catalog.loadWatch({
@@ -90,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
 
   assert.deepEqual(result, fallbackWatch);
   assert.deepEqual(requests, [
-    './data/generated-watch-catalog/watches-001.json?v=115',
-    './watches.json?v=115',
+    './data/generated-watch-catalog/watches-001.json?v=116',
+    './watches.json?v=116',
   ]);
 });

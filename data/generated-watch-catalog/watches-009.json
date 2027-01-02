@@ -1,5 +1,165 @@
 [
   {
+    "id": "timepiecepedia-breguet-5347br-2a-9zu",
+    "brand": "Breguet",
+    "model": "Double Tourbillon Rose Gold / Grey",
+    "ref": "5347BR/2A/9ZU",
+    "caliberType": "Breguet caliber 588 Hours, Minutes | Tourbillon Escapement",
+    "caseMaterial": "Rose Gold",
+    "diameterMm": 44.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2019",
+    "collectionFamily": "Classique Complications",
+    "sourceUrl": "https://timepiecepedia.com/breguet/classique-complications/5347br-2a-9zu",
+    "color": "srebrny",
+    "thicknessMm": 17.05,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "strap": "skora",
+    "complications": [
+      "tourbillon"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Classique Complications. Koperta: różowe złoto, średnica 44 mm, wodoszczelność 30 m. Rok produkcji: 2019.",
+    "dataCompleteness": 92
+  },
+  {
+    "id": "timepiecepedia-bremont-mbiiian",
+    "brand": "Bremont",
+    "model": "MB III GMT Anthracite",
+    "ref": "MBIIIAn",
+    "caliberType": "Bremont caliber BE-93-2AE Hours, Minutes, Seconds, Additional 24 Hour Hand (adjustable) | Date | Chronometer",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 43.0,
+    "waterResistanceM": 100.0,
+    "productionYear": "2014",
+    "collectionFamily": "Martin-Baker",
+    "sourceUrl": "https://timepiecepedia.com/bremont/martin-baker/mbiiian",
+    "color": "czarny",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 26373,
+      "max": 26373,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Bremont",
+          "priceType": "retail",
+          "amount": 26373,
+          "originalAmount": 4950,
+          "originalCurrency": "GBP",
+          "ratePln": 5.3279,
+          "rateDate": "2026-12-31",
+          "url": "https://www.bremont.com/products/mbiii",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena producenta na otwartej stronie produktu MBIII, wariant Anthracite Barrel £4,950; model wycofany, brak stanu. Dokładny zapis referencji MBIIIAn na stronie nie występuje; strona używa MBIII + kolor barrela Anthracite."
+        }
+      ]
+    },
+    "pricePln": 26373,
+    "price": 26373,
+    "priceRange": {
+      "min": 26373,
+      "max": 26373
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gmt",
+    "strap": "pasek",
+    "complications": [
+      "gmt"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Martin-Baker. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2014.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-bulgari-103068",
     "brand": "Bvlgari",
     "model": "Octo Finissimo Chronograph GMT Automatic",
@@ -34119,115 +34279,5 @@
     ],
     "desc": "Model z kolekcji Jazzmaster. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
     "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-hublot-457-nx-1270-nx",
-    "brand": "Hublot",
-    "model": "Big Bang Integrated 38 Time Only Titanium / Black",
-    "ref": "457.NX.1270.NX",
-    "caliberType": "Hublot caliber HUB1115 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Titanium, Composite",
-    "diameterMm": 38.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2024",
-    "collectionFamily": "Big Bang Integrated",
-    "sourceUrl": "https://timepiecepedia.com/hublot/big-bang-integrated/457-nx-1270-nx",
-    "color": "czarny",
-    "thicknessMm": 9.4,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "watchbase",
-        "url": "https://watchbase.com/hublot/big-bang-integrated/457-ox-1280-ox",
-        "evidence": "WatchBase: caliber HUB1115, 'self-winding movement'",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "ref",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "strap": "bransoleta",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Big Bang Integrated. Koperta: tytan, composite, średnica 38 mm, wodoszczelność 100 m. Rok produkcji: 2024.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-iwc-iw3240-02-aka-3240-02-iw324002",
-    "brand": "IWC",
-    "model": "Pilot's Watch 36 Grey / Bracelet",
-    "ref": "IW3240-02 (aka: 3240-02, IW324002)",
-    "caliberType": "IWC caliber 35111 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 36.0,
-    "waterResistanceM": 60.0,
-    "productionYear": "2016 - 2018",
-    "collectionFamily": "Pilot",
-    "sourceUrl": "https://timepiecepedia.com/iwc/pilot/iw3240-02",
-    "color": "szary",
-    "thicknessMm": 10.5,
-    "strap": "bransoleta",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "pilot",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 36 mm, wodoszczelność 60 m. Rok produkcji: 2016 - 2018.",
-    "dataCompleteness": 92
   }
 ]

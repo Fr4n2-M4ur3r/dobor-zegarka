@@ -1,5 +1,203 @@
 [
   {
+    "id": "timepiecepedia-h-moser-cie-6902-1201",
+    "brand": "H. Moser & Cie.",
+    "model": "Streamliner Flyback Automatic Stainless Steel / Funky Blue",
+    "ref": "6902-1201",
+    "caliberType": "H. Moser & Cie caliber HMC 902 Hours, Minutes | Chronograph, Column wheel, Flyback",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 42.3,
+    "waterResistanceM": 120.0,
+    "productionYear": "2020",
+    "collectionFamily": "Streamliner",
+    "sourceUrl": "https://timepiecepedia.com/h-moser-cie/streamliner/6902-1201",
+    "color": "niebieski",
+    "thicknessMm": 14.2,
+    "rawBrand": "H. Moser & Cie",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 183827,
+      "max": 183827,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Exquisite Timepieces",
+          "priceType": "dealer",
+          "amount": 183827,
+          "originalAmount": 43900,
+          "originalCurrency": "USD",
+          "ratePln": 4.1874,
+          "rateDate": "2026-12-31",
+          "url": "https://www.exquisitetimepieces.com/products/h-moser-cie-streamliner-flyback-chronograph-blue-dial-6902-1201",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Autoryzowany dealer, Condition: New, InStock."
+        }
+      ]
+    },
+    "pricePln": 183827,
+    "price": 183827,
+    "priceRange": {
+      "min": 183827,
+      "max": 183827
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "collectionFamily/model/category",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "strap": "bransoleta",
+    "complications": [
+      "flyback",
+      "chronograph"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Streamliner. Koperta: stal nierdzewna, średnica 42,3 mm, wodoszczelność 120 m. Rok produkcji: 2020.",
+    "dataCompleteness": 100
+  },
+  {
+    "id": "timepiecepedia-hublot-411-jr-4901-rt",
+    "brand": "Hublot",
+    "model": "Big Bang Unico 45 Red Sapphire",
+    "ref": "411.JR.4901.RT",
+    "caliberType": "Hublot caliber HUB1242 Hours, Minutes | Date | Chronograph, Flyback, Column wheel",
+    "caseMaterial": "Titanium, Sapphire",
+    "diameterMm": 45.0,
+    "waterResistanceM": 50.0,
+    "productionYear": "2017",
+    "collectionFamily": "Big Bang",
+    "sourceUrl": "https://timepiecepedia.com/hublot/big-bang/411-jr-4901-rt",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 309868,
+      "max": 309868,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Prestige Time",
+          "priceType": "dealer",
+          "amount": 309868,
+          "originalAmount": 74000,
+          "originalCurrency": "USD",
+          "ratePln": 4.1874,
+          "rateDate": "2026-12-31",
+          "url": "https://www.prestigetime.com/Hublot-Big-Bang-UNICO-45mm-411-jr-4901-rt-Red-Sapphire.html",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena dealera Prestige Time na otwartej stronie produktu; egzemplarz nowy/nieużywany (New/Unworn), strona wskazywała brak stanu (OutOfStock)."
+        }
+      ]
+    },
+    "pricePln": 309868,
+    "price": 309868,
+    "priceRange": {
+      "min": 309868,
+      "max": 309868
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "high"
+      },
+      "color": {
+        "source": "derived",
+        "basis": "model",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "ref",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "chronograf",
+    "color": "czerwony",
+    "strap": "guma",
+    "complications": [
+      "chronograph"
+    ],
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Big Bang. Koperta: tytan, szafir, średnica 45 mm, wodoszczelność 50 m. Rok produkcji: 2017.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-iwc-iw3227-06-aka-iw322706",
     "brand": "IWC",
     "model": "Ingenieur Automatic Titanium / CLS55 / Strap",
@@ -33307,108 +33505,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji P-Series. Koperta: silicone, stal nierdzewna, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-sinn-240-021",
-    "brand": "Sinn",
-    "model": "Series 240 C",
-    "ref": "240.021",
-    "caliberType": "Sellita caliber SW220-1 Hours, Minutes, Seconds | Date, Day",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 43.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2015",
-    "collectionFamily": "Instrument Watches",
-    "sourceUrl": "https://timepiecepedia.com/sinn/instrument-watches/240-021",
-    "color": "czarny",
-    "thicknessMm": 11.0,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/toolwatch",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "toolwatch",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Instrument Watches. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m. Rok produkcji: 2015.",
-    "dataCompleteness": 85
-  },
-  {
-    "id": "timepiecepedia-steinhart-f0318",
-    "brand": "Steinhart",
-    "model": "Nav B-Uhr 47 Handwinding",
-    "ref": "F0318",
-    "caliberType": "ETA caliber 6497-1 Hours, Minutes, Small Seconds",
-    "caseMaterial": "Stainless Steel",
-    "diameterMm": 47.0,
-    "waterResistanceM": 30.0,
-    "productionYear": null,
-    "collectionFamily": "Pilot",
-    "sourceUrl": "https://timepiecepedia.com/steinhart/pilot/f0318",
-    "color": "czarny",
-    "thicknessMm": 14.2,
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "high"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "collectionFamily",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "pilot",
-    "strap": "skora",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Pilot. Koperta: stal nierdzewna, średnica 47 mm, wodoszczelność 30 m.",
     "dataCompleteness": 92
   }
 ]

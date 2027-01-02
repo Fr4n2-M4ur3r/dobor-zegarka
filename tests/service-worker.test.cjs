@@ -55,10 +55,10 @@ test('install precaches app and index, not fallback or full-data chunks', async 
   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
 
-  assert.ok(worker.addedAssets.includes('./styles.css?v=115'));
-  assert.ok(worker.addedAssets.includes('./app.js?v=115'));
-  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=115'));
-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=115'));
+  assert.ok(worker.addedAssets.includes('./styles.css?v=116'));
+  assert.ok(worker.addedAssets.includes('./app.js?v=116'));
+  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=116'));
+  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=116'));
   assert.equal(worker.addedAssets.includes('./watches.json'), false);
   assert.equal(
     worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
@@ -89,7 +89,7 @@ test('versioned assets are cache-first after the first fetch', async () => {
   const worker = createServiceWorker();
   const request = {
     method: 'GET',
-    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=115',
+    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=116',
     mode: 'cors',
   };
   let first;
