@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '114';
+const ASSET_VERSION = '115';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -2142,7 +2142,9 @@ function buildOfferLinks(w, conditionFilter) {
     return [
       { group: 'Rynek wtórny', label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` },
       { group: 'Rynek wtórny', label: 'eBay', url: `https://www.ebay.com/sch/i.html?_nkw=${q}` },
-      { group: 'Rynek wtórny', label: 'OLX', url: `https://www.olx.pl/oferty/q-${q}/` }
+      { group: 'Rynek wtórny', label: 'OLX', url: `https://www.olx.pl/oferty/q-${q}/` },
+      { group: 'Rynek wtórny', label: 'Watchfinder (pilot)', url: `https://www.watchfinder.com/search?q=${q}` },
+      { group: 'Rynek wtórny', label: 'Allegro Lokalnie', url: `https://www.google.com/search?q=${encodeURIComponent(`site:allegrolokalnie.pl ${w.brand} ${w.model}`)}` }
     ];
   }
 
@@ -2158,7 +2160,8 @@ function buildOfferLinks(w, conditionFilter) {
     { group: 'Sklepy polskie', label: 'Apart', url: `https://www.apart.pl/zegarki/szukaj?q=${q}` },
     { group: 'Porównywarki i marketplace', label: 'Ceneo', url: `https://www.ceneo.pl/;szukaj-${q}` },
     { group: 'Porównywarki i marketplace', label: 'Allegro', url: `https://allegro.pl/listing?string=${q}` },
-    { group: 'Porównywarki i marketplace', label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` }
+    { group: 'Porównywarki i marketplace', label: 'Chrono24', url: `https://www.chrono24.pl/search/index.htm?query=${q}&dosearch=true&searchexplain=1` },
+    { group: 'Porównywarki i marketplace', label: 'Amazon', url: `https://www.amazon.pl/s?k=${qShop}` }
   ];
 }
 
