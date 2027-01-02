@@ -1,0 +1,274 @@
+diff --git a/app.js b/app.js
+index 5277ad1..2214fc5 100644
+--- a/app.js
++++ b/app.js
+@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
+ const PAGE_SIZE = 48;
+ // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
+ // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
+-const ASSET_VERSION = '117';
++const ASSET_VERSION = '118';
+ const SEARCH_DEBOUNCE_MS = 200;
+ 
+ let WATCHES = [];
+@@ -689,13 +689,13 @@ function setAdvancedFiltersExpanded(expanded) {
+ // Widok prosty filtrów: kafelki z ikonami sterują tymi samymi selectami
+ // co widok zaawansowany, więc liczniki i logika filtrowania są wspólne.
+ const SIMPLE_FILTER_ICONS = {
+-  budget: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v13a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><circle cx="16.5" cy="13.5" r="1"/></svg>',
+-  purpose: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9 3h6M9 21h6M10 6l.5-3h3L14 6M10 18l.5 3h3L14 18"/></svg>',
+-  wr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6.5 6-11z"/></svg>',
+-  strap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6h-4zM9 21h6l-1-6H10z"/><rect x="8" y="9" width="8" height="6" rx="2"/></svg>',
+-  movement: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
+-  brand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>',
+-  condition: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'
++  budget: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H19a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 15.5z"/><path d="M4 8.5h15"/><circle cx="16" cy="13" r="1.1"/><path d="M7 6V5a2 2 0 0 1 2-2h8"/></svg>',
++  purpose: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><path d="M12 9.5V12l1.8 1.2M9.5 3.5h5M9.5 20.5h5M10.2 6.8l.6-3.3h2.4l.6 3.3M10.2 17.2l.6 3.3h2.4l.6-3.3"/></svg>',
++  wr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.4 3.4 4.5 6 4.5 8.7a4.5 4.5 0 1 1-9 0C7.5 9.5 9.6 6.9 12 3.5z"/><path d="M4 20c1.7-1.2 3.3-1.2 5 0s3.3 1.2 5 0 3.3-1.2 5 0"/></svg>',
++  strap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M8 20h8M9 4v3.5M15 4v3.5M9 16.5V20M15 16.5V20"/><rect x="7.5" y="7.5" width="9" height="9" rx="4.5"/><path d="M12 10v2l1.4 1"/></svg>',
++  movement: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.4"/><path d="M12 5v5.6M12 13.4V19M5 12h5.6M13.4 12H19M7.2 7.2l3.4 3.4M13.4 13.4l3.4 3.4M16.8 7.2l-3.4 3.4M10.6 13.4l-3.4 3.4"/></svg>',
++  brand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3.5 5L12 20 3.5 9z"/><path d="M3.5 9h17M7 4l5 5 5-5M12 9v11M7 4l2.5 5M17 4l-2.5 5"/></svg>',
++  condition: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>'
+ };
+ const SIMPLE_FILTERS = [
+   { id: 'budget', label: 'Budżet', title: 'Budżet' },
+@@ -3059,6 +3059,7 @@ async function init() {
+       if (el(id)) el(id).value = 'any';
+     });
+     if (el('watchSearch')) el('watchSearch').value = '';
++    simpleBrandQuery = '';
+     if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = false;
+     if (typeof document.querySelectorAll === 'function') {
+       document
+diff --git a/catalog-loader.js b/catalog-loader.js
+index 6be01a4..2b674a0 100644
+--- a/catalog-loader.js
++++ b/catalog-loader.js
+@@ -2,7 +2,7 @@
+   // Wersja katalogu w URL-u: normalny cache HTTP/service workera
+   // zamiast no-store. Podbij razem z CACHE_NAME w sw.js,
+   // ASSET_VERSION w app.js i parametrami ?v= w index.html.
+-  const CATALOG_VERSION = '117';
++  const CATALOG_VERSION = '118';
+   const DEFAULT_INDEX_URL = `./data/generated-watch-catalog/search-index.json?v=${CATALOG_VERSION}`;
+   const DEFAULT_CHUNK_BASE_URL = './data/generated-watch-catalog/';
+   const DEFAULT_FALLBACK_URL = `./watches.json?v=${CATALOG_VERSION}`;
+diff --git a/index.html b/index.html
+index 0563629..47eac0a 100644
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,8 @@
+   <title>Dobór Zegarka – PWA</title>
+   <meta name="theme-color" content="#000000" />
+   <link rel="manifest" href="./manifest.json" />
+-  <link rel="stylesheet" href="./styles.css?v=117">
+-  <link rel="stylesheet" href="quiz/quiz.css?v=117">
++  <link rel="stylesheet" href="./styles.css?v=118">
++  <link rel="stylesheet" href="quiz/quiz.css?v=118">
+   <style>
+     .watch-card-media {
+       width: 100%;
+@@ -274,11 +274,11 @@
+     .filter-mode-slider button[aria-checked="true"] { color: #fff; }
+     .simple-filter-row { display: flex; gap: 0.625rem; overflow-x: auto; padding: 2px 2px 0.625rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+     .simple-filter-row::-webkit-scrollbar { display: none; }
+-    .simple-filter-tile { flex: 0 0 5.125rem; scroll-snap-align: start; height: 5.75rem; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.75rem 0.25rem 0.625rem; text-align: center; color: var(--text); cursor: pointer; }
+-    .simple-filter-tile svg { width: 1.75rem; height: 1.75rem; stroke: var(--accent-text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+-    .simple-filter-tile b { display: block; font-size: 0.75rem; margin-top: 0.375rem; white-space: nowrap; }
++    .simple-filter-tile { flex: 0 0 5.25rem; scroll-snap-align: start; height: 6.125rem; overflow: hidden; background: linear-gradient(180deg, #221619, #180f12); border: 1px solid #6d4a3a; border-radius: 1.125rem; padding: 0.875rem 0.25rem 0.6875rem; text-align: center; color: var(--text); cursor: pointer; box-shadow: inset 0 1px 0 rgba(232,201,160,.25); }
++    .simple-filter-tile svg { width: 1.875rem; height: 1.875rem; stroke: #e8c9a0; color: #e8c9a0; fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
++    .simple-filter-tile b { display: block; font-size: 0.75rem; margin-top: 0.4375rem; white-space: nowrap; font-family: Georgia, serif; letter-spacing: .04em; }
+     .simple-filter-tile span { display: block; font-size: 0.6875rem; color: var(--accent-text); margin-top: 0.125rem; height: 0.875rem; white-space: nowrap; overflow: hidden; }
+-    .simple-filter-tile.sel { border-color: var(--accent-text); }
++    .simple-filter-tile.sel { border-color: #e8c9a0; background: linear-gradient(180deg, #2d1b1e, #1c1214); }
+     .simple-filter-panel { margin-top: 0.625rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.875rem; min-height: 7.375rem; }
+     .simple-filter-panel h3 { margin: 0 0 0.625rem; font-size: 0.9375rem; font-weight: 700; }
+     .simple-filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+@@ -787,9 +787,9 @@
+     </div>
+   </div>
+ 
+-  <script src="./quiz/quiz.js?v=117"></script>
+-  <script src="./catalog-loader.js?v=117"></script>
+-  <script src="./app.js?v=117"></script>
++  <script src="./quiz/quiz.js?v=118"></script>
++  <script src="./catalog-loader.js?v=118"></script>
++  <script src="./app.js?v=118"></script>
+   <script>
+     (() => {
+       const brandEl = document.getElementById("detailBrand");
+diff --git a/sw.js b/sw.js
+index 4688022..bcad98a 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,20 +1,20 @@
+-const CACHE_NAME = 'watch-finder-v117';
++const CACHE_NAME = 'watch-finder-v118';
+ const IMAGE_CACHE = 'watch-images-v1';
+ const MAX_IMAGE_ENTRIES = 200;
+ 
+-// Zasoby wersjonowane (?v=117): cache-first, nowa wersja = nowy URL.
++// Zasoby wersjonowane (?v=118): cache-first, nowa wersja = nowy URL.
+ // Podbij razem z ASSET_VERSION w app.js, CATALOG_VERSION
+ // w catalog-loader.js i parametrami ?v= w index.html.
+ const ASSETS = [
+   './',
+   './index.html',
+-  './styles.css?v=117',
+-  './app.js?v=117',
+-  './catalog-loader.js?v=117',
+-  './data/generated-watch-catalog/search-index.json?v=117',
++  './styles.css?v=118',
++  './app.js?v=118',
++  './catalog-loader.js?v=118',
++  './data/generated-watch-catalog/search-index.json?v=118',
+   './manifest.json',
+-  './quiz/quiz.css?v=117',
+-  './quiz/quiz.js?v=117'
++  './quiz/quiz.css?v=118',
++  './quiz/quiz.js?v=118'
+ ];
+ 
+ async function trimCache(cacheName, maxEntries) {
+diff --git a/tests/catalog-loader.test.cjs b/tests/catalog-loader.test.cjs
+index 910a8ee..992fb0d 100644
+--- a/tests/catalog-loader.test.cjs
++++ b/tests/catalog-loader.test.cjs
+@@ -38,31 +38,31 @@ test('loads the lightweight index first and fetches a chunk only on detail reque
+   };
+   const fullWatch = { id: 'watch-1', brand: 'Example', desc: 'Full record' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=117': index,
+-    './data/generated-watch-catalog/watches-001.json?v=117': [fullWatch],
++    './data/generated-watch-catalog/search-index.json?v=118': index,
++    './data/generated-watch-catalog/watches-001.json?v=118': [fullWatch],
+   });
+ 
+   const result = await catalog.loadCatalog();
+   assert.equal(result.source, 'index');
+   assert.equal(result.watches.length, 1);
+-  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=117']);
++  assert.deepEqual(requests, ['./data/generated-watch-catalog/search-index.json?v=118']);
+ 
+   assert.deepEqual(await catalog.loadWatch(result.watches[0]), fullWatch);
+   await catalog.loadWatch(result.watches[0]);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=117',
+-    './data/generated-watch-catalog/watches-001.json?v=117',
++    './data/generated-watch-catalog/search-index.json?v=118',
++    './data/generated-watch-catalog/watches-001.json?v=118',
+   ]);
+   // Wersjonowane URL-e i normalny cache zamiast no-store.
+   assert.ok(requestOptions.every((options) => options?.cache === 'default'));
+-  assert.equal(catalog.CATALOG_VERSION, '117');
++  assert.equal(catalog.CATALOG_VERSION, '118');
+ });
+ 
+ test('falls back to watches.json if the generated index is unavailable', async () => {
+   const fallback = [{ id: 'watch-1', brand: 'Example', model: 'Fallback' }];
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/search-index.json?v=117': new Error('offline'),
+-    './watches.json?v=117': fallback,
++    './data/generated-watch-catalog/search-index.json?v=118': new Error('offline'),
++    './watches.json?v=118': fallback,
+   });
+ 
+   const result = await catalog.loadCatalog();
+@@ -70,16 +70,16 @@ test('falls back to watches.json if the generated index is unavailable', async (
+   assert.equal(result.source, 'fallback');
+   assert.deepEqual(result.watches, fallback);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/search-index.json?v=117',
+-    './watches.json?v=117',
++    './data/generated-watch-catalog/search-index.json?v=118',
++    './watches.json?v=118',
+   ]);
+ });
+ 
+ test('falls back to watches.json for a failed detail chunk', async () => {
+   const fallbackWatch = { id: 'watch-1', brand: 'Example', model: 'Fallback full' };
+   const { catalog, requests, requestOptions } = createCatalog({
+-    './data/generated-watch-catalog/watches-001.json?v=117': new Error('chunk offline'),
+-    './watches.json?v=117': [fallbackWatch],
++    './data/generated-watch-catalog/watches-001.json?v=118': new Error('chunk offline'),
++    './watches.json?v=118': [fallbackWatch],
+   });
+ 
+   const result = await catalog.loadWatch({
+@@ -90,7 +90,7 @@ test('falls back to watches.json for a failed detail chunk', async () => {
+ 
+   assert.deepEqual(result, fallbackWatch);
+   assert.deepEqual(requests, [
+-    './data/generated-watch-catalog/watches-001.json?v=117',
+-    './watches.json?v=117',
++    './data/generated-watch-catalog/watches-001.json?v=118',
++    './watches.json?v=118',
+   ]);
+ });
+\ No newline at end of file
+diff --git a/tests/catalog-ui.test.cjs b/tests/catalog-ui.test.cjs
+index 9a84a65..c46e68d 100644
+--- a/tests/catalog-ui.test.cjs
++++ b/tests/catalog-ui.test.cjs
+@@ -226,7 +226,7 @@ test('page uses the generated index for search, filters and quiz; details load o
+   const requestsBeforeDetails = page.requests.length;
+   await page.window.openDetails('casio-f91w');
+   assert.deepEqual(page.requests.slice(requestsBeforeDetails), [
+-    './data/generated-watch-catalog/watches-001.json?v=117',
++    './data/generated-watch-catalog/watches-001.json?v=118',
+   ]);
+   assert.match(page.elements.get('detailDesc').textContent, /Ikoniczny zegarek cyfrowy/);
+   assert.equal(page.elements.get('detailModal').classList.contains('hidden'), false);
+@@ -1074,7 +1074,7 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+   // Lokalny CSS zamiast Tailwind CDN runtime.
+   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
+-  assert.match(html, /styles\.css\?v=117/);
++  assert.match(html, /styles\.css\?v=118/);
+   const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+   assert.ok(styles.length > 5000 && styles.length < 100000, `styles=${styles.length}`);
+   assert.match(styles, /\.bg-slate-950/);
+@@ -1087,11 +1087,11 @@ test('performance: debounce, cached search index, versioned assets, local CSS',
+   assert.match(app, /searchScoreCacheQuery/);
+   // Liczniki w jednym przejściu katalogu.
+   assert.match(app, /Jedno przejście katalogu dla wszystkich liczników/);
+-  // Wersjonowane URL-e, normalny cache, zgodna wersja v117 wszędzie.
++  // Wersjonowane URL-e, normalny cache, zgodna wersja v118 wszędzie.
+   assert.doesNotMatch(app + loader, /cache: 'no-store'/);
+-  assert.match(app, /ASSET_VERSION = '117'/);
+-  assert.match(loader, /CATALOG_VERSION = '117'/);
+-  assert.match(sw, /watch-finder-v117/);
++  assert.match(app, /ASSET_VERSION = '118'/);
++  assert.match(loader, /CATALOG_VERSION = '118'/);
++  assert.match(sw, /watch-finder-v118/);
+   assert.match(sw, /searchParams\.has\('v'\)/);
+ });
+ 
+diff --git a/tests/service-worker.test.cjs b/tests/service-worker.test.cjs
+index 5d0e270..528b847 100644
+--- a/tests/service-worker.test.cjs
++++ b/tests/service-worker.test.cjs
+@@ -55,10 +55,10 @@ test('install precaches app and index, not fallback or full-data chunks', async
+   worker.handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
+   await installPromise;
+ 
+-  assert.ok(worker.addedAssets.includes('./styles.css?v=117'));
+-  assert.ok(worker.addedAssets.includes('./app.js?v=117'));
+-  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=117'));
+-  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=117'));
++  assert.ok(worker.addedAssets.includes('./styles.css?v=118'));
++  assert.ok(worker.addedAssets.includes('./app.js?v=118'));
++  assert.ok(worker.addedAssets.includes('./catalog-loader.js?v=118'));
++  assert.ok(worker.addedAssets.includes('./data/generated-watch-catalog/search-index.json?v=118'));
+   assert.equal(worker.addedAssets.includes('./watches.json'), false);
+   assert.equal(
+     worker.addedAssets.some((asset) => /watches-\d+\.json(\?|$)/.test(asset)),
+@@ -89,7 +89,7 @@ test('versioned assets are cache-first after the first fetch', async () => {
+   const worker = createServiceWorker();
+   const request = {
+     method: 'GET',
+-    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=117',
++    url: 'https://watch.example/data/generated-watch-catalog/search-index.json?v=118',
+     mode: 'cors',
+   };
+   let first;
