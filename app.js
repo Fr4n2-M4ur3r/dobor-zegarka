@@ -611,7 +611,7 @@ const L2L_OFFSETS = {
 const PAGE_SIZE = 48;
 // Wersja zasobów i katalogu: podbij razem z CACHE_NAME w sw.js,
 // CATALOG_VERSION w catalog-loader.js i parametrami ?v= w index.html.
-const ASSET_VERSION = '117';
+const ASSET_VERSION = '118';
 const SEARCH_DEBOUNCE_MS = 200;
 
 let WATCHES = [];
@@ -689,13 +689,13 @@ function setAdvancedFiltersExpanded(expanded) {
 // Widok prosty filtrów: kafelki z ikonami sterują tymi samymi selectami
 // co widok zaawansowany, więc liczniki i logika filtrowania są wspólne.
 const SIMPLE_FILTER_ICONS = {
-  budget: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v13a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><circle cx="16.5" cy="13.5" r="1"/></svg>',
-  purpose: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9 3h6M9 21h6M10 6l.5-3h3L14 6M10 18l.5 3h3L14 18"/></svg>',
-  wr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6.5 6-11z"/></svg>',
-  strap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6h-4zM9 21h6l-1-6H10z"/><rect x="8" y="9" width="8" height="6" rx="2"/></svg>',
-  movement: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
-  brand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>',
-  condition: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'
+  budget: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H19a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 15.5z"/><path d="M4 8.5h15"/><circle cx="16" cy="13" r="1.1"/><path d="M7 6V5a2 2 0 0 1 2-2h8"/></svg>',
+  purpose: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><path d="M12 9.5V12l1.8 1.2M9.5 3.5h5M9.5 20.5h5M10.2 6.8l.6-3.3h2.4l.6 3.3M10.2 17.2l.6 3.3h2.4l.6-3.3"/></svg>',
+  wr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.4 3.4 4.5 6 4.5 8.7a4.5 4.5 0 1 1-9 0C7.5 9.5 9.6 6.9 12 3.5z"/><path d="M4 20c1.7-1.2 3.3-1.2 5 0s3.3 1.2 5 0 3.3-1.2 5 0"/></svg>',
+  strap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M8 20h8M9 4v3.5M15 4v3.5M9 16.5V20M15 16.5V20"/><rect x="7.5" y="7.5" width="9" height="9" rx="4.5"/><path d="M12 10v2l1.4 1"/></svg>',
+  movement: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.4"/><path d="M12 5v5.6M12 13.4V19M5 12h5.6M13.4 12H19M7.2 7.2l3.4 3.4M13.4 13.4l3.4 3.4M16.8 7.2l-3.4 3.4M10.6 13.4l-3.4 3.4"/></svg>',
+  brand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3.5 5L12 20 3.5 9z"/><path d="M3.5 9h17M7 4l5 5 5-5M12 9v11M7 4l2.5 5M17 4l-2.5 5"/></svg>',
+  condition: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>'
 };
 const SIMPLE_FILTERS = [
   { id: 'budget', label: 'Budżet', title: 'Budżet' },
@@ -3059,6 +3059,7 @@ async function init() {
       if (el(id)) el(id).value = 'any';
     });
     if (el('watchSearch')) el('watchSearch').value = '';
+    simpleBrandQuery = '';
     if (el('l2lMeasuredOnly')) el('l2lMeasuredOnly').checked = false;
     if (typeof document.querySelectorAll === 'function') {
       document

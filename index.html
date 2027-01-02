@@ -6,8 +6,8 @@
   <title>Dobór Zegarka – PWA</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=117">
-  <link rel="stylesheet" href="quiz/quiz.css?v=117">
+  <link rel="stylesheet" href="./styles.css?v=118">
+  <link rel="stylesheet" href="quiz/quiz.css?v=118">
   <style>
     .watch-card-media {
       width: 100%;
@@ -274,11 +274,11 @@
     .filter-mode-slider button[aria-checked="true"] { color: #fff; }
     .simple-filter-row { display: flex; gap: 0.625rem; overflow-x: auto; padding: 2px 2px 0.625rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .simple-filter-row::-webkit-scrollbar { display: none; }
-    .simple-filter-tile { flex: 0 0 5.125rem; scroll-snap-align: start; height: 5.75rem; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.75rem 0.25rem 0.625rem; text-align: center; color: var(--text); cursor: pointer; }
-    .simple-filter-tile svg { width: 1.75rem; height: 1.75rem; stroke: var(--accent-text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .simple-filter-tile b { display: block; font-size: 0.75rem; margin-top: 0.375rem; white-space: nowrap; }
+    .simple-filter-tile { flex: 0 0 5.25rem; scroll-snap-align: start; height: 6.125rem; overflow: hidden; background: linear-gradient(180deg, #221619, #180f12); border: 1px solid #6d4a3a; border-radius: 1.125rem; padding: 0.875rem 0.25rem 0.6875rem; text-align: center; color: var(--text); cursor: pointer; box-shadow: inset 0 1px 0 rgba(232,201,160,.25); }
+    .simple-filter-tile svg { width: 1.875rem; height: 1.875rem; stroke: #e8c9a0; color: #e8c9a0; fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+    .simple-filter-tile b { display: block; font-size: 0.75rem; margin-top: 0.4375rem; white-space: nowrap; font-family: Georgia, serif; letter-spacing: .04em; }
     .simple-filter-tile span { display: block; font-size: 0.6875rem; color: var(--accent-text); margin-top: 0.125rem; height: 0.875rem; white-space: nowrap; overflow: hidden; }
-    .simple-filter-tile.sel { border-color: var(--accent-text); }
+    .simple-filter-tile.sel { border-color: #e8c9a0; background: linear-gradient(180deg, #2d1b1e, #1c1214); }
     .simple-filter-panel { margin-top: 0.625rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 0.875rem; min-height: 7.375rem; }
     .simple-filter-panel h3 { margin: 0 0 0.625rem; font-size: 0.9375rem; font-weight: 700; }
     .simple-filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -787,9 +787,9 @@
     </div>
   </div>
 
-  <script src="./quiz/quiz.js?v=117"></script>
-  <script src="./catalog-loader.js?v=117"></script>
-  <script src="./app.js?v=117"></script>
+  <script src="./quiz/quiz.js?v=118"></script>
+  <script src="./catalog-loader.js?v=118"></script>
+  <script src="./app.js?v=118"></script>
   <script>
     (() => {
       const brandEl = document.getElementById("detailBrand");
