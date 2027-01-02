@@ -18802,6 +18802,65 @@
     "dataCompleteness": 100
   },
   {
+    "id": "turnia-tatry-rysy",
+    "brand": "Turnia",
+    "model": "Tatry Rysy",
+    "ref": "Tatry Rysy",
+    "refWorkingName": true,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "isVintage": false,
+    "isMicrobrand": true,
+    "category": "toolwatch",
+    "movement": "kwarcowy",
+    "color": "czarny",
+    "strap": "nylon",
+    "diameterMm": 42,
+    "thicknessMm": 12,
+    "waterResistanceM": 50,
+    "caseMaterial": "Stainless Steel 316L",
+    "caliberType": "Miyota 2035",
+    "limitedEdition": true,
+    "limitedEditionCount": 200,
+    "desc": "Polski mikrobrand. Czarna tarcza z trójwymiarowym reliefem Rysów, szafirowe szkło z powłoką antyrefleksyjną, Super-LumiNova Grade X2, japoński kwarc Miyota 2035. Pierwsza seria limitowana do 200 sztuk.",
+    "sourceUrl": "https://turnia.com.pl/",
+    "productionYear": "2026",
+    "pricePln": 849,
+    "price": 849,
+    "priceType": "msrp",
+    "priceUpdatedAt": "2027-01-02",
+    "priceRange": {
+      "min": 849,
+      "max": 849
+    },
+    "priceEstimate": {
+      "basis": "msrp",
+      "currency": "PLN",
+      "min": 849,
+      "max": 849,
+      "offerCount": 1,
+      "checkedAt": "2027-01-02",
+      "sources": [
+        {
+          "source": "Turnia (producent)",
+          "priceType": "msrp",
+          "amount": 849,
+          "originalAmount": 849,
+          "originalCurrency": "PLN",
+          "ratePln": null,
+          "rateDate": null,
+          "url": "https://turnia.com.pl/",
+          "checkedAt": "2027-01-02",
+          "condition": "nowy",
+          "note": "Cena producenta za wersję na pasku nylonowym; pierwsza seria limitowana do 200 sztuk."
+        }
+      ]
+    },
+    "dataCompleteness": 100
+  },
+  {
     "brand": "A. Lange & Söhne",
     "model": "Odysseus Honey Gold / Brown / Bracelet",
     "ref": "63.150",
@@ -26392,94 +26451,5 @@
     ],
     "desc": "Model z kolekcji Numbers. Tarcza: emalia, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2019.",
     "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-berneron-m34ll",
-    "brand": "Berneron",
-    "model": "Mirage 34 Lapis Lazuli",
-    "ref": "M34LL",
-    "caliberType": "Berneron caliber Berneron 215 Hours, Minutes, Small Seconds",
-    "caseMaterial": "Lapis Lazuli",
-    "diameterMm": 30.0,
-    "waterResistanceM": 30.0,
-    "productionYear": "2024",
-    "collectionFamily": "Mirage",
-    "sourceUrl": "https://timepiecepedia.com/berneron/mirage/m34ll",
-    "color": "niebieski",
-    "thicknessMm": 7.0,
-    "movement": "mechaniczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "manufacturer-or-watchbase",
-        "url": "https://www.berneron.ch/mirage-34-lapis-lazuli",
-        "evidence": "Producent: Calibre 215 hand-wound.",
-        "checkedAt": "2026-12-29"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "brand",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "priceEstimate": {
-      "basis": "msrp",
-      "currency": "PLN",
-      "min": 281016,
-      "max": 281016,
-      "offerCount": 1,
-      "checkedAt": "2026-12-28",
-      "sources": [
-        {
-          "source": "Berneron",
-          "priceType": "msrp",
-          "amount": 281016,
-          "originalAmount": 58500,
-          "originalCurrency": "CHF",
-          "ratePln": 4.8037,
-          "rateDate": "2026-12-31",
-          "url": "https://www.berneron.ch/mirage-34-lapis-lazuli",
-          "checkedAt": "2026-12-28",
-          "condition": "nowy",
-          "note": "Cena producenta bez VAT; alokacja na zamówienie."
-        }
-      ]
-    },
-    "pricePln": 281016,
-    "price": 281016,
-    "priceRange": {
-      "min": 281016,
-      "max": 281016
-    },
-    "priceType": "msrp",
-    "priceUpdatedAt": "2026-12-28",
-    "category": "garniturowy",
-    "strap": "pasek",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Mirage. Tarcza: lapis lazuli, średnica 30 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
-    "dataCompleteness": 100
   }
 ]

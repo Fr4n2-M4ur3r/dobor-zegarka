@@ -1,5 +1,95 @@
 [
   {
+    "id": "timepiecepedia-casio-ga-100-a9",
+    "brand": "Casio",
+    "model": "GA-100A-9A Bumblebee",
+    "ref": "GA-100-A9",
+    "caliberType": "Casio caliber 5081 World Time | Perpetual Calendar | Chronograph, Countdown | Alarm",
+    "caseMaterial": "Resin",
+    "diameterMm": 55.0,
+    "waterResistanceM": 200.0,
+    "productionYear": null,
+    "collectionFamily": "G-Shock GA-100",
+    "sourceUrl": "https://timepiecepedia.com/casio/g-shock-ga-100/ga-100-a9",
+    "color": "czarny",
+    "thicknessMm": 16.9,
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 415,
+      "max": 415,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Watchia",
+          "priceType": "dealer",
+          "amount": 415,
+          "originalAmount": 99,
+          "originalCurrency": "USD",
+          "ratePln": 4.1874,
+          "rateDate": "2026-12-31",
+          "url": "https://www.watchia.com/world/casio-g-shock-ga-100a-9aer.html",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "aka GA-100A-9AER, out of stock"
+        }
+      ]
+    },
+    "pricePln": 415,
+    "price": 415,
+    "priceRange": {
+      "min": 415,
+      "max": 415
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "brand/collectionFamily",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/toolwatch",
+        "confidence": "high"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "collectionFamily",
+        "confidence": "high"
+      },
+      "complications": {
+        "source": "derived",
+        "basis": "category",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "toolwatch",
+    "strap": "guma",
+    "complications": [
+      "gmt"
+    ],
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji G-Shock GA-100. Koperta: żywica, średnica 55 mm, wodoszczelność 200 m.",
+    "dataCompleteness": 100
+  },
+  {
     "id": "timepiecepedia-chopard-161920-1005",
     "brand": "Chopard",
     "model": "L.U.C XPS White Gold / Cognac",
@@ -32602,89 +32692,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji ALT1. Koperta: stal nierdzewna, średnica 43 mm, wodoszczelność 100 m.",
-    "dataCompleteness": 100
-  },
-  {
-    "id": "timepiecepedia-bulgari-103023",
-    "brand": "Bvlgari",
-    "model": "Octo Finissimo Automatic Titanium / Grey / Arab Watch Club",
-    "ref": "103023",
-    "caliberType": "Bulgari caliber BVL 138 Hours, Minutes, Small Seconds",
-    "caseMaterial": "Titanium",
-    "diameterMm": 40,
-    "waterResistanceM": 30,
-    "productionYear": null,
-    "collectionFamily": "Octo",
-    "sourceUrl": "https://timepiecepedia.com/bulgari/octo/103023",
-    "color": "szary",
-    "thicknessMm": 5.15,
-    "rawBrand": "Bulgari",
-    "priceEstimate": {
-      "basis": "secondary",
-      "currency": "PLN",
-      "min": 64387,
-      "max": 64387,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Chrono24 (Giacobazzi Gioielli Srl Unipersonale)",
-          "priceType": "secondary",
-          "amount": 64387,
-          "originalAmount": 14500,
-          "originalCurrency": "EUR",
-          "ratePln": 4.4405,
-          "rateDate": "2026-12-31",
-          "url": "https://www.chrono24.com/bulgari/octo-finissimo-arabic--id49209109.htm",
-          "checkedAt": "2026-12-27",
-          "condition": "uzywany",
-          "note": "Oferta dealera na Chrono24, rok 2021, tytan, szara tarcza z arabskimi indeksami, komplet box/papiery; cena na otwartej stronie 14 500 EUR."
-        }
-      ]
-    },
-    "pricePln": 64387,
-    "price": 64387,
-    "priceRange": {
-      "min": 64387,
-      "max": 64387
-    },
-    "priceType": "secondary",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "model",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "strap": "bransoleta",
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Octo. Koperta: tytan, średnica 40 mm, wodoszczelność 30 m.",
     "dataCompleteness": 100
   }
 ]

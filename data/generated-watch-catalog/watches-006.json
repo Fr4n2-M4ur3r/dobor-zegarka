@@ -1,5 +1,57 @@
 [
   {
+    "id": "timepiecepedia-hamilton-h11421114",
+    "brand": "Hamilton",
+    "model": "Ardmore Quartz 23.4 Stainless Steel / Silver / Bracelet",
+    "ref": "H11421114",
+    "caliberType": "ETA caliber 980.163 Hours, Minutes, Small Seconds",
+    "caseMaterial": "Stainless Steel",
+    "diameterMm": 23.4,
+    "waterResistanceM": 30.0,
+    "productionYear": "2024",
+    "collectionFamily": "American Classic",
+    "sourceUrl": "https://timepiecepedia.com/hamilton/american-classic/h11421114",
+    "color": "srebrny",
+    "thicknessMm": 7.0,
+    "strap": "bransoleta",
+    "movement": "kwarc",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "garniturowy",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji American Classic. Koperta: stal nierdzewna, średnica 23,4 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
+    "dataCompleteness": 92
+  },
+  {
     "id": "timepiecepedia-h-moser-cie-6902-1201",
     "brand": "H. Moser & Cie.",
     "model": "Streamliner Flyback Automatic Stainless Steel / Funky Blue",
@@ -33448,63 +33500,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Prospex Divers. Koperta: stal nierdzewna, średnica 45 mm, wodoszczelność 200 m. Rok produkcji: 2015.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-sevenfriday-p3-04",
-    "brand": "SevenFriday",
-    "model": "P3/04 KUKA",
-    "ref": "P3/04",
-    "caliberType": "Miyota caliber 82S7 Additional 24 Hour Hand (fixed), Small Seconds, Hours, Minutes",
-    "caseMaterial": "Silicone, Stainless Steel",
-    "diameterMm": 47.0,
-    "waterResistanceM": 30.0,
-    "productionYear": "2016",
-    "collectionFamily": "P-Series",
-    "sourceUrl": "https://timepiecepedia.com/sevenfriday/p-series/p3-04",
-    "color": "czarny",
-    "thicknessMm": 13.0,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "caseMaterial",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "strap": "guma",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji P-Series. Koperta: silicone, stal nierdzewna, średnica 47 mm, wodoszczelność 30 m. Rok produkcji: 2016.",
     "dataCompleteness": 92
   }
 ]

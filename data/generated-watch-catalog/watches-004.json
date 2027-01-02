@@ -1,5 +1,88 @@
 [
   {
+    "id": "timepiecepedia-louis-vuitton-w1yg10",
+    "brand": "Louis Vuitton",
+    "model": "Tambour Automatic Yellow Gold / Silver / Bracelet",
+    "ref": "W1YG10",
+    "caliberType": "Louis Vuitton caliber LFT023 PS Hours, Minutes, Small Seconds",
+    "caseMaterial": "Yellow Gold",
+    "diameterMm": 40.0,
+    "waterResistanceM": 50.0,
+    "productionYear": "2023",
+    "collectionFamily": "Tambour",
+    "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/w1yg10",
+    "color": "srebrny",
+    "thicknessMm": 8.3,
+    "strap": "bransoleta",
+    "priceEstimate": {
+      "basis": "retail_range",
+      "currency": "PLN",
+      "min": 265900,
+      "max": 265900,
+      "offerCount": 1,
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "source": "Louis Vuitton",
+          "priceType": "retail",
+          "amount": 265900,
+          "originalAmount": 63500,
+          "originalCurrency": "USD",
+          "ratePln": 4.1874,
+          "rateDate": "2026-12-31",
+          "url": "https://us.louisvuitton.com/eng-us/products/tambour-automatic-40mm-yellow-gold-nvprod4540027v/W1YG10",
+          "checkedAt": "2026-12-27",
+          "condition": "nowy",
+          "note": "Cena na otwartej karcie produktu producenta; referencja zgodna z katalogiem."
+        }
+      ]
+    },
+    "pricePln": 265900,
+    "price": 265900,
+    "priceRange": {
+      "min": 265900,
+      "max": 265900
+    },
+    "priceType": "retail",
+    "priceUpdatedAt": "2026-12-27",
+    "movement": "automatyczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "derived",
+        "basis": "caliberType",
+        "confidence": "high"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "category": "gada",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Tambour. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
+    "dataCompleteness": 100
+  },
+  {
     "id": "timepiecepedia-lundis-bleus-1100-04",
     "brand": "Lundis Bleus",
     "model": "Lundis Bleus Ref. 1100 Stainless Steel / Silver / Rose Index",
@@ -32604,63 +32687,6 @@
       "uzywany"
     ],
     "desc": "Model z kolekcji Classic Racing. Koperta: różowe złoto, stal nierdzewna, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2008.",
-    "dataCompleteness": 92
-  },
-  {
-    "id": "timepiecepedia-corum-l082-02990-aka-082-310-98-0061-d0002",
-    "brand": "Corum",
-    "model": "Bubble 47 Lunar System",
-    "ref": "L082/02990 (aka: 082.310.98/0061 D0002)",
-    "caliberType": "Corum caliber CO 082 Hours, Minutes, Seconds | Date",
-    "caseMaterial": "Brass",
-    "diameterMm": 47.0,
-    "waterResistanceM": 100.0,
-    "productionYear": "2016",
-    "collectionFamily": "Bubble",
-    "sourceUrl": "https://timepiecepedia.com/corum/bubble/l082-02990",
-    "color": "czarny",
-    "thicknessMm": 18.5,
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "strap": {
-        "source": "derived",
-        "basis": "collectionFamily",
-        "confidence": "high"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "strap": "guma",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Bubble. Koperta: mosiądz, średnica 47 mm, wodoszczelność 100 m. Rok produkcji: 2016.",
     "dataCompleteness": 92
   }
 ]

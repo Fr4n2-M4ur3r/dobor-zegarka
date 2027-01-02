@@ -1,5 +1,94 @@
 [
   {
+    "id": "timepiecepedia-berneron-m34ll",
+    "brand": "Berneron",
+    "model": "Mirage 34 Lapis Lazuli",
+    "ref": "M34LL",
+    "caliberType": "Berneron caliber Berneron 215 Hours, Minutes, Small Seconds",
+    "caseMaterial": "Lapis Lazuli",
+    "diameterMm": 30.0,
+    "waterResistanceM": 30.0,
+    "productionYear": "2024",
+    "collectionFamily": "Mirage",
+    "sourceUrl": "https://timepiecepedia.com/berneron/mirage/m34ll",
+    "color": "niebieski",
+    "thicknessMm": 7.0,
+    "movement": "mechaniczny",
+    "dataProvenance": {
+      "movement": {
+        "source": "manufacturer-or-watchbase",
+        "url": "https://www.berneron.ch/mirage-34-lapis-lazuli",
+        "evidence": "Producent: Calibre 215 hand-wound.",
+        "checkedAt": "2026-12-29"
+      },
+      "category": {
+        "source": "derived",
+        "basis": "collectionFamily/model/caliberType",
+        "confidence": "medium"
+      },
+      "strap": {
+        "source": "derived",
+        "basis": "brand",
+        "confidence": "high"
+      },
+      "isVintage": {
+        "source": "derived",
+        "basis": "productionYear",
+        "confidence": "high"
+      },
+      "condition": {
+        "source": "derived",
+        "basis": "defaultCondition",
+        "confidence": "high"
+      },
+      "desc": {
+        "source": "derived",
+        "basis": "collectionFamily/caliberType/specs",
+        "confidence": "high"
+      }
+    },
+    "priceEstimate": {
+      "basis": "msrp",
+      "currency": "PLN",
+      "min": 281016,
+      "max": 281016,
+      "offerCount": 1,
+      "checkedAt": "2026-12-28",
+      "sources": [
+        {
+          "source": "Berneron",
+          "priceType": "msrp",
+          "amount": 281016,
+          "originalAmount": 58500,
+          "originalCurrency": "CHF",
+          "ratePln": 4.8037,
+          "rateDate": "2026-12-31",
+          "url": "https://www.berneron.ch/mirage-34-lapis-lazuli",
+          "checkedAt": "2026-12-28",
+          "condition": "nowy",
+          "note": "Cena producenta bez VAT; alokacja na zamówienie."
+        }
+      ]
+    },
+    "pricePln": 281016,
+    "price": 281016,
+    "priceRange": {
+      "min": 281016,
+      "max": 281016
+    },
+    "priceType": "msrp",
+    "priceUpdatedAt": "2026-12-28",
+    "category": "garniturowy",
+    "strap": "pasek",
+    "isVintage": false,
+    "condition": [
+      "nowy",
+      "uzywany"
+    ],
+    "desc": "Model z kolekcji Mirage. Tarcza: lapis lazuli, średnica 30 mm, wodoszczelność 30 m. Rok produkcji: 2024.",
+    "dataCompleteness": 100
+  },
+  {
     "id": "timepiecepedia-blancpain-00222-1500-53b",
     "brand": "Blancpain",
     "model": "L-Evolution Carrousel Saphir Volant Une Minute Tantalum",
@@ -31939,88 +32028,5 @@
     ],
     "desc": "Model z kolekcji Excellence. Koperta: wood, średnica 42 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
     "dataCompleteness": 77
-  },
-  {
-    "id": "timepiecepedia-louis-vuitton-w1yg10",
-    "brand": "Louis Vuitton",
-    "model": "Tambour Automatic Yellow Gold / Silver / Bracelet",
-    "ref": "W1YG10",
-    "caliberType": "Louis Vuitton caliber LFT023 PS Hours, Minutes, Small Seconds",
-    "caseMaterial": "Yellow Gold",
-    "diameterMm": 40.0,
-    "waterResistanceM": 50.0,
-    "productionYear": "2023",
-    "collectionFamily": "Tambour",
-    "sourceUrl": "https://timepiecepedia.com/louis-vuitton/tambour/w1yg10",
-    "color": "srebrny",
-    "thicknessMm": 8.3,
-    "strap": "bransoleta",
-    "priceEstimate": {
-      "basis": "retail_range",
-      "currency": "PLN",
-      "min": 265900,
-      "max": 265900,
-      "offerCount": 1,
-      "checkedAt": "2026-12-27",
-      "sources": [
-        {
-          "source": "Louis Vuitton",
-          "priceType": "retail",
-          "amount": 265900,
-          "originalAmount": 63500,
-          "originalCurrency": "USD",
-          "ratePln": 4.1874,
-          "rateDate": "2026-12-31",
-          "url": "https://us.louisvuitton.com/eng-us/products/tambour-automatic-40mm-yellow-gold-nvprod4540027v/W1YG10",
-          "checkedAt": "2026-12-27",
-          "condition": "nowy",
-          "note": "Cena na otwartej karcie produktu producenta; referencja zgodna z katalogiem."
-        }
-      ]
-    },
-    "pricePln": 265900,
-    "price": 265900,
-    "priceRange": {
-      "min": 265900,
-      "max": 265900
-    },
-    "priceType": "retail",
-    "priceUpdatedAt": "2026-12-27",
-    "movement": "automatyczny",
-    "dataProvenance": {
-      "movement": {
-        "source": "derived",
-        "basis": "caliberType",
-        "confidence": "high"
-      },
-      "category": {
-        "source": "derived",
-        "basis": "collectionFamily/model/caliberType",
-        "confidence": "medium"
-      },
-      "isVintage": {
-        "source": "derived",
-        "basis": "productionYear",
-        "confidence": "high"
-      },
-      "condition": {
-        "source": "derived",
-        "basis": "defaultCondition",
-        "confidence": "high"
-      },
-      "desc": {
-        "source": "derived",
-        "basis": "collectionFamily/caliberType/specs",
-        "confidence": "high"
-      }
-    },
-    "category": "gada",
-    "isVintage": false,
-    "condition": [
-      "nowy",
-      "uzywany"
-    ],
-    "desc": "Model z kolekcji Tambour. Koperta: żółte złoto, średnica 40 mm, wodoszczelność 50 m. Rok produkcji: 2023.",
-    "dataCompleteness": 100
   }
 ]
